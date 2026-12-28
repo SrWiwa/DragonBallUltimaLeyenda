@@ -2,8 +2,9 @@
 
 Estado: diseño original histórico (2026-12-28), conservado como referencia.
 El juego construido difiere en lo ya decidido después: solo Ki (sin PP),
-sin cartas del Dragon Ball clásico en el roster actual, ultimate con Ki
-≥80%, transformación encadenable una por turno y tasas de banner reales
+sin cartas del Dragon Ball clásico en el roster actual, ultimate
+repetible con Ki ≥80% (decisión de Jesus, 2026-12-28), transformación
+encadenable una por turno y tasas de banner reales
 (SR 80% en Leyendas). Ver README.md para el estado vigente.
 
 ## Idea base (Jesús, 2026-12-28)

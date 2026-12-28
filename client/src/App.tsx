@@ -997,7 +997,7 @@ function CardDetail({ card, owned, data, invalidate, setNotice, onClose, openZoo
                 </p>
               ))}
             </div>
-            <p className="text-sm font-semibold">★ Ultimate: <span className="text-fuchsia-300">{card.ultimate}</span> (1 vez por personaje y combate, con el Ki al 80% o más)</p>
+            <p className="text-sm font-semibold">★ Ultimate: <span className="text-fuchsia-300">{card.ultimate}</span> (repetible con el Ki al 80% o más; al lanzarlo quedas sin Ki y expuesto)</p>
           </div>
         </div>
 
@@ -1370,7 +1370,7 @@ function Training({ data, startBattle }: { data: State; startBattle: (b: BattleS
     { id: "facil", label: "Fácil", desc: "Rivales aleatorios por debajo de tu nivel. Para calentar.", levelDelta: -4, count: 3, maxPower: 140, xp: 300, gems: 2, zeni: 900, ball: "3%", scene: "paramo" },
     { id: "normal", label: "Normal", desc: "Rivales aleatorios a tu nivel, distintos en cada intento.", levelDelta: 0, count: 4, maxPower: 185, xp: 540, gems: 4, zeni: 1620, ball: "5%", scene: "namek" },
     { id: "dificil", label: "Difícil", desc: "Rivales aleatorios por encima y con estrategia: cambios y transformaciones.", levelDelta: 6, count: 5, maxPower: 230, xp: 960, gems: 7, zeni: 2880, ball: "8%", scene: "laboratorio" },
-    { id: "extremo", label: "Extremo", desc: "Equipo completo aleatorio, cambios tácticos y ultimate por personaje para rematar.", levelDelta: 12, count: 6, maxPower: 999, xp: 1650, gems: 12, zeni: 4950, ball: "12%", scene: "vacio" },
+    { id: "extremo", label: "Extremo", desc: "Equipo completo aleatorio, cambios tácticos y ultimates repetibles para rematar.", levelDelta: 12, count: 6, maxPower: 999, xp: 1650, gems: 12, zeni: 4950, ball: "12%", scene: "vacio" },
   ];
   return (
     <div className="space-y-4">
@@ -1417,7 +1417,7 @@ function Training({ data, startBattle }: { data: State; startBattle: (b: BattleS
       </div>
       <p className="text-sm font-semibold text-[var(--dim)]">
         Consejo: los ataques solo cuestan Ki, sin PP. Carga Ki para los caros, cambia ante tipos
-        desfavorables y guarda el ultimate de cada personaje para rematar (exige el Ki al 80% o más).
+        desfavorables y carga Ki hasta el 80% para lanzar el ultimate; es repetible, pero te deja sin Ki y expuesto.
       </p>
     </div>
   );

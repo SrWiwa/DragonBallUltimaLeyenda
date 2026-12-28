@@ -75,8 +75,11 @@ Arreglos de código/datos aplicados tras la auditoría (sin tocar artes):
   ni paga dos veces. Límite conocido: el delta Elo y el anuncio
   nueva/duplicado se calculan sobre la foto leída; en paralelo pueden ir
   un paso por detrás, pero saldos y colección quedan exactos.
-- **Ultimate** exige Ki ≥80% (constante única motor/IA/UI); con el 45%
-  inicial no sale en el turno 1. Al lanzarlo, Ki a 0 y expuesto.
+- **Ultimate repetible** (decisión de Jesus, 2026-12-28): exige Ki ≥80%
+  (constante única motor/IA/UI), sin límite por personaje ni por combate;
+  con el 45% inicial no sale en el turno 1. Al lanzarlo, Ki a 0 y
+  expuesto; para repetirlo hay que volver a cargar Ki hasta el 80%.
+  Sin Ki suficiente no se lanza ni se consume.
 - **Transformación** encadenable: máximo una por turno, la cadena de formas
   sigue en turnos sucesivos si se cumple la puerta (Vida ≤55% o Ki ≥85%),
   conservando los ataques equipados por nivel de aprendizaje.

@@ -1,5 +1,6 @@
 // Motor de combate por turnos: 1vs1 con equipo de 6, cambios, solo Ki
-// (sin PP), 4 ataques equipados + 1 ultimate por personaje, transformaciones.
+// (sin PP), 4 ataques equipados + ultimate repetible por personaje,
+// transformaciones.
 //
 // Profundidad táctica (v15):
 // - Ventaja de tipo fuerte y visible (×1,65 / ×0,6) con daño estimado.
@@ -10,7 +11,7 @@
 // - Esquiva por Velocidad, estados (quemadura y parálisis), combos que
 //   suben el daño y la probabilidad de crítico, críticos que se explican.
 // - Jefes con fases: a 2/3 y 1/3 de Vida se limpian estados, suben stats
-//   y en la última fase recuperan su ultimate.
+//   y en la última fase el Ki al máximo deja su ultimate listo otra vez.
 // - IA que lee el combate: remata, castiga al expuesto, no spamea físicos
 //   contra la guardia, cambia por tipo, se cura, defiende el ultimate rival.
 import {
@@ -27,7 +28,10 @@ export type StatusKind = "quemadura" | "paralisis";
 export interface Fighter {
   cardId: string; level: number; rarityTier: number; displayName: string;
   hp: number; maxHp: number; ki: number; maxKi: number;
-  equipped: string[]; ultimateUsed: boolean;
+  equipped: string[];
+  /** Legado de combates guardados con la regla antigua (1 ultimate por
+   *  personaje): ya no limita nada; el ultimate es repetible con Ki ≥80%. */
+  ultimateUsed: boolean;
   atkStage: number; defStage: number; spdStage: number;
   stunned: boolean; transformed: boolean; fainted: boolean;
   /** Último turno en que se transformó: máximo una transformación por
@@ -140,10 +144,12 @@ export function canTransform(f: Fighter, turn: number): boolean {
   return !!c.transformTo && (f.lastTransformTurn ?? -1) < turn
     && (f.hp <= f.maxHp * 0.55 || f.ki >= f.maxKi * 0.85);
 }
-/** Ultimate: 1 vez por personaje y combate, y solo con el Ki casi lleno
- *  (≥80% del máximo). Sin ese Ki no se lanza ni se consume. */
+/** Ultimate repetible: sin límite por personaje ni por combate; solo exige
+ *  el Ki casi lleno (≥80% del máximo). Al lanzarlo el Ki queda a 0 y el
+ *  luchador expuesto, así que para repetirlo hay que volver a cargar Ki
+ *  hasta el 80%. Sin ese Ki no se lanza ni se consume. */
 export function canUltimate(f: Fighter): boolean {
-  return !f.ultimateUsed && f.ki >= f.maxKi * ULTIMATE_KI_RATIO;
+  return f.ki >= f.maxKi * ULTIMATE_KI_RATIO;
 }
 
 const stageMult = (stage: number) => stage >= 0 ? 1 + stage * 0.22 : 1 / (1 - stage * 0.22);
@@ -271,10 +277,8 @@ function checkBossPhase(s: BattleState, team: TeamState): boolean {
     f.defStage = Math.min(3, f.defStage + 1);
     f.spdStage = Math.min(3, f.spdStage + 1);
     f.ki = f.maxKi;
-    const ultBack = f.ultimateUsed;
-    f.ultimateUsed = false;
     pushEvent(s, { side, kind: "phase", note: "¡FASE FINAL!" });
-    s.log.push(`⚠ ¡FASE FINAL de ${fighterName(f)}! Defensa y Velocidad suben, Ki al máximo${ultBack ? " y su ULTIMATE se recarga" : ""}. ¡Acaba con él ya!`);
+    s.log.push(`⚠ ¡FASE FINAL de ${fighterName(f)}! Defensa y Velocidad suben y Ki al máximo: su ULTIMATE está listo otra vez. ¡Acaba con él ya!`);
   }
   return changed;
 }
@@ -583,8 +587,8 @@ export function resolveRound(s: BattleState, choiceA: Choice, choiceB: Choice): 
     const fighter = activeFighter(team);
     if (fighter.fainted) continue;
     if (c.kind === "ultimate") {
-      if (fighter.ultimateUsed) { s.log.push(`${fighterName(fighter)} ya usó su ultimate en este combate.`); continue; }
-      // Puerta de Ki del ultimate en el motor (no solo en la UI): sin el Ki
+      // Ultimate repetible: no hay límite por personaje; la única puerta es
+      // el Ki. Puerta de Ki en el motor (no solo en la UI): sin el Ki
       // casi lleno no se lanza y no se consume; el turno se pierde.
       if (!canUltimate(fighter)) {
         const pct = Math.round((fighter.ki / Math.max(1, fighter.maxKi)) * 100);
@@ -599,7 +603,6 @@ export function resolveRound(s: BattleState, choiceA: Choice, choiceB: Choice): 
         s.log.push(`⚡ La parálisis frena a ${fighterName(fighter)}: guarda su ultimate para otro turno.`);
         continue;
       }
-      fighter.ultimateUsed = true;
       doAttack(s, team, s[other], ultimateMove(fighterCard(fighter)), true);
     } else if (c.kind === "attack") {
       // Solo los 4 ataques equipados: un ataque aprendido pero no equipado
@@ -633,7 +636,7 @@ export function aiChoice(s: BattleState, side: "a" | "b", difficulty: Difficulty
       if (f.fainted) return;
       const score = f.hp / f.maxHp * 2
         + (typeMultiplier(fighterCard(f).type, fighterCard(enemy).type) - 1)
-        + (f.ultimateUsed ? 0 : 0.25)
+        + (canUltimate(f) ? 0.25 : 0)
         - (f.status ? 0.4 : 0)
         + (f.ki / f.maxKi) * 0.2;
       if (score > bestScore) { bestScore = score; best = i; }
@@ -687,7 +690,7 @@ export function aiChoice(s: BattleState, side: "a" | "b", difficulty: Difficulty
   }
 
   // Defender el ultimate rival o limpiarse la exposición con poca Vida.
-  if (smart && !enemy.ultimateUsed && enemy.ki >= enemy.maxKi * 0.8 && myHp < 0.55 && Math.random() < 0.55) {
+  if (smart && canUltimate(enemy) && myHp < 0.55 && Math.random() < 0.55) {
     return { kind: "guard" };
   }
   if (me.exposedTurns > 0 && myHp < 0.4 && Math.random() < 0.6) return { kind: "guard" };

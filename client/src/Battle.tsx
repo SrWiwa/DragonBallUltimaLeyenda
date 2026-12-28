@@ -51,12 +51,12 @@ function Plate({ fighter, team, align }: { fighter: Fighter; team: TeamState; al
       </div>
       <div className={`mt-1.5 flex items-center gap-1 ${align === "right" ? "justify-end" : ""}`} aria-label="Equipo y ultimates">
         {team.fighters.map((f, i) => (
-          <span key={i} title={`${fighterName(f)}${f.ultimateUsed ? " · ultimate usado" : " · ultimate disponible"}`}
+          <span key={i} title={`${fighterName(f)}${canUltimate(f) ? " · ultimate listo (Ki ≥80%)" : " · ultimate: carga Ki hasta el 80%"}`}
             className={`flex h-4 w-4 items-center justify-center rounded-full border text-[9px] ${
               f.fainted ? "border-red-400 bg-red-800 text-red-200"
               : i === team.active ? "border-yellow-200 bg-yellow-400 text-yellow-900"
               : "border-emerald-300 bg-emerald-600 text-white"}`}>
-            {f.ultimateUsed ? "·" : "★"}
+            {canUltimate(f) ? "★" : "·"}
           </span>
         ))}
         {(fighter.atkStage !== 0 || fighter.defStage !== 0 || fighter.spdStage !== 0 || fighter.stunned) && (
@@ -347,7 +347,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
             Rueda de tipos: STR vence a PHY · PHY a INT · INT a TEQ · TEQ a AGL · AGL a STR
             (ventaja ×1,65, desventaja ×0,6: cambiar de luchador importa).
             Cargar Ki da mucho Ki pero te deja <b>expuesto</b> (+35% de daño recibido y más críticos);
-            gastar un ataque caro o el ultimate también expone. El ultimate exige el Ki casi lleno (≥80%) y es 1 vez por personaje; la transformación es 1 por turno pero encadenable en turnos sucesivos.
+            gastar un ataque caro o el ultimate también expone. El ultimate exige el Ki casi lleno (≥80%), te deja sin Ki y expuesto, y es repetible en cuanto vuelvas a cargar Ki hasta el 80%; la transformación es 1 por turno pero encadenable en turnos sucesivos.
             <b> Defender</b> reduce el daño, esquiva físicos, bloquea estados y bajadas, recupera Ki
             y puede contraatacar. Los ataques de Ki fuertes pueden <b>quemar</b> y los físicos fuertes
             <b> paralizar</b>. Encadenar golpes sube tu <b>combo</b> (+6% por golpe, hasta +30%);
@@ -361,7 +361,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
           ? "🎯 ¡El rival está EXPUESTO! Golpea fuerte ahora: +35% de daño y más críticos."
           : (myFighter.exposedTurns ?? 0) > 0
             ? "⚠ Estás expuesto: Defender o Cambiar lo limpia antes de que te castiguen."
-            : !foeFighter.ultimateUsed && foeFighter.ki >= foeFighter.maxKi * 0.8
+            : canUltimate(foeFighter)
               ? "⚠ Rival con el Ki casi lleno y el ultimate listo: valora Defender o rematarlo."
               : (myFighter.combo ?? 0) >= 3
                 ? `🔥 Combo ×${myFighter.combo}: sigue pegando para mantener el +${Math.min(5, myFighter.combo) * 6}% (fallar lo rompe).`
@@ -447,7 +447,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
                 })}
               </div>
               <button type="button" disabled={!canUltimate(myFighter)} onClick={() => choose({ kind: "ultimate" })}
-                aria-label={`Ultimate: ${ult.name}${myFighter.ultimateUsed ? " (ya usado por este personaje)" : canUltimate(myFighter) ? "" : ` (necesita Ki al ${Math.round(ULTIMATE_KI_RATIO * 100)}% o más; tienes el ${Math.round((myFighter.ki / Math.max(1, myFighter.maxKi)) * 100)}%)`}`}
+                aria-label={`Ultimate: ${ult.name}${canUltimate(myFighter) ? " (repetible: al lanzarlo quedas sin Ki y expuesto)" : ` (necesita Ki al ${Math.round(ULTIMATE_KI_RATIO * 100)}% o más; tienes el ${Math.round((myFighter.ki / Math.max(1, myFighter.maxKi)) * 100)}%)`}`}
                 className="anim-aura relative w-full overflow-hidden rounded-2xl bg-gradient-to-r from-fuchsia-700 via-pink-600 to-orange-500 p-3 text-left font-bold text-white ring-2 ring-yellow-200/70 disabled:opacity-40">
                 <span aria-hidden className="anim-shine-loop pointer-events-none absolute inset-y-0 left-0 w-1/4"
                   style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent)" }} />
@@ -456,13 +456,11 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
                   <span className="font-display epic-name leading-[1.02]" style={{ fontSize: epicNameSize(ult.name, 24) }}>{ult.name}</span>
                 </span>
                 <span className="relative block text-xs font-bold text-white/90">
-                  {myFighter.ultimateUsed
-                    ? "Ultimate ya usado por este personaje"
-                    : !canUltimate(myFighter)
+                  {!canUltimate(myFighter)
                       ? `★ ULTIMATE · necesita Ki ≥${Math.round(ULTIMATE_KI_RATIO * 100)}% (tienes el ${Math.round((myFighter.ki / Math.max(1, myFighter.maxKi)) * 100)}%): carga Ki antes`
                       : (() => {
                           const est = estimateDamage(myFighter, foeFighter, ult);
-                          return `★ ULTIMATE · 1 vez por personaje · ≈${est.min}–${est.max} daño${est.canKo ? " · ¡REMATA!" : ""} · te deja sin Ki y expuesto`;
+                          return `★ ULTIMATE repetible · ≈${est.min}–${est.max} daño${est.canKo ? " · ¡REMATA!" : ""} · te deja sin Ki y expuesto; recarga Ki al 80% para repetirlo`;
                         })()}
                 </span>
               </button>
@@ -519,11 +517,11 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
                   const hpPct = Math.max(0, Math.min(100, (f.hp / Math.max(1, f.maxHp)) * 100));
                   return (
                     <button key={i} type="button" disabled={disabled} onClick={() => choose({ kind: "switch", index: i })}
-                      aria-label={`Cambiar a ${fName}, vida ${f.hp} de ${f.maxHp}${mult > 1 ? ", ventaja de tipo" : mult < 1 ? ", desventaja de tipo" : ""}${f.status ? `, ${f.status}` : ""}${f.fainted ? ", caído" : ""}${f.ultimateUsed ? ", ultimate usado" : ", ultimate disponible"}`}
+                      aria-label={`Cambiar a ${fName}, vida ${f.hp} de ${f.maxHp}${mult > 1 ? ", ventaja de tipo" : mult < 1 ? ", desventaja de tipo" : ""}${f.status ? `, ${f.status}` : ""}${f.fainted ? ", caído" : ""}${canUltimate(f) ? ", ultimate listo" : ", ultimate sin Ki suficiente"}`}
                       className={`overflow-hidden rounded-2xl bg-[var(--surface2)] text-left ring-2 disabled:opacity-40 ${mult > 1 && !disabled ? "ring-emerald-400/80" : "ring-white/20"}`}>
                       <span className="relative block h-24 bg-gradient-to-b from-sky-900/70 to-indigo-950">
                         <CharacterArt card={card} displayName={fName} rarityTier={f.rarityTier} showLabel={false} className="h-full w-full" />
-                        <span className={`absolute right-1 top-1 text-base ${f.ultimateUsed ? "text-white/30" : "text-fuchsia-300"}`} aria-hidden>★</span>
+                        <span className={`absolute right-1 top-1 text-base ${canUltimate(f) ? "text-fuchsia-300" : "text-white/30"}`} aria-hidden>★</span>
                         <span className="absolute left-1 top-1"><TypeEmblem type={card.type} size={20} /></span>
                         {mult !== 1 && (
                           <span className={`absolute bottom-1 left-1 rounded-full px-1.5 py-px text-[10px] font-black text-white ${mult > 1 ? "bg-emerald-600" : "bg-red-700"}`}>
