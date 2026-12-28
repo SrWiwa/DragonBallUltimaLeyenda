@@ -16,10 +16,10 @@ Versión estática jugable en el navegador, sin Space ni servidor:
   turno conservando los ataques elegidos por nivel de aprendizaje.
 - Sin servidor no hay PvP real: el torneo es contra IA local, etiquetado
   como tal en la UI, con puntos y liga guardados en tu partida local.
-- Artes: 190 cartas + miniaturas + escenas como WebP junto a la web,
-  cargados solo al verse. En el repo viajan en `art-base64/` y el workflow
-  `.github/workflows/pages.yml` los decodifica a `docs/art/` al desplegar
-  (y activa GitHub Pages si aún no estaba activado).
+- Artes: 190 cartas + miniaturas + escenas junto a la web en `docs/art/`
+  como `.webp.txt` (base64, porque la subida al repo es por snapshot UTF-8):
+  se piden solo al pintarse, se decodifican a WebP en el navegador y se
+  cachean en memoria. Así la web funciona sirviendo `docs/` tal cual.
 
 Compilar de nuevo tras cambiar el juego:
 
@@ -27,4 +27,5 @@ Compilar de nuevo tras cambiar el juego:
 cd web && bun install && bun build.mjs   # regenera ../docs
 ```
 
-La publicación es automática al subir `docs/` a `main` (workflow de Pages).
+Publicación: GitHub Pages sirviendo la carpeta `docs/` de la rama `main`
+(Settings → Pages → Deploy from a branch → main → /docs).

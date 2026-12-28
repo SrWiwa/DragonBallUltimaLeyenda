@@ -10,5 +10,3 @@ server/dist/
 *.tsbuildinfo
 vendor/*.tgz
 
-# Artes decodificados solo al desplegar Pages (workflow)
-docs/art/

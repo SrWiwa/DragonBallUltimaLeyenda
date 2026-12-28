@@ -6,8 +6,10 @@
 //
 // Uso:  cd web && bun install && bun build.mjs
 // Salida: ../docs/index.html + ../docs/assets/main.js|css (+ .nojekyll).
-// Los artes NO van en docs/: el workflow de Pages los decodifica desde
-// art-base64/ a art/ al desplegar (ver .github/workflows/pages.yml).
+// Los artes viajan en docs/art/ como .webp.txt (base64, porque la subida
+// al repo es por snapshot UTF-8 y la app no tiene permiso de workflows
+// para decodificarlos en CI): la UI los pide solo al pintarlos, los
+// decodifica a blob WebP y los cachea en memoria.
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import tailwind from "bun-plugin-tailwind";
@@ -53,6 +55,55 @@ write("art-thumb.ts", artMap("client/src/art-thumb.ts", "art/thumb/", "ART_THUMB
 
 // ui.tsx: escenas como ficheros art/scenes/*.webp
 let ui = read("client/src/ui.tsx");
+ui = mustReplace(ui, 'import { Brain, Crosshair, Flame, Info, Shield, Wind, X } from "lucide-react";',
+  `import { useEffect, useState } from "react";
+import { Brain, Crosshair, Flame, Info, Shield, Wind, X } from "lucide-react";
+
+// Arte diferido: cada WebP viaja como .webp.txt en base64 junto a la web;
+// se pide solo al pintarse, se decodifica a blob y se cachea en memoria.
+const artCache = new Map<string, string>();
+const artPending = new Map<string, Promise<string>>();
+export function useArtSrc(src: string): string {
+  const [url, setUrl] = useState(() => artCache.get(src) ?? "");
+  useEffect(() => {
+    if (artCache.has(src)) { setUrl(artCache.get(src)!); return; }
+    let alive = true;
+    let pending = artPending.get(src);
+    if (!pending) {
+      pending = fetch(src + ".txt").then((r) => {
+        if (!r.ok) throw new Error("arte " + r.status);
+        return r.text();
+      }).then((b64) => {
+        const bin = atob(b64.trim());
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const objectUrl = URL.createObjectURL(new Blob([bytes], { type: "image/webp" }));
+        artCache.set(src, objectUrl);
+        return objectUrl;
+      }).catch(() => src);
+      artPending.set(src, pending);
+    }
+    pending.then((u) => { if (alive) setUrl(u); });
+    return () => { alive = false; };
+  }, [src]);
+  return url;
+}`, "ui art hook");
+ui = mustReplace(ui, `export function SceneBg({ scene, blur = true }: { scene: SceneId; blur?: boolean }) {
+  const s = SCENES[scene];`,
+  `export function SceneBg({ scene, blur = true }: { scene: SceneId; blur?: boolean }) {
+  const s = SCENES[scene];
+  const imgSrc = useArtSrc(s.img);`, "ui scene hook");
+ui = mustReplace(ui, '<img src={s.img} alt=""', '<img src={imgSrc} alt=""', "ui scene img");
+ui = mustReplace(ui, `  const name = displayName ?? cardName(card, heroName ?? null);`,
+  `  const name = displayName ?? cardName(card, heroName ?? null);
+  const artSrc = useArtSrc(ART[card.art]!);`, "ui character hook");
+ui = mustReplace(ui, '<img src={ART[card.art]} alt=""', '<img src={artSrc} alt=""', "ui character img");
+ui = mustReplace(ui, `  const corner = "pointer-events-none absolute z-20 h-5 w-5 border-white/80";`,
+  `  const corner = "pointer-events-none absolute z-20 h-5 w-5 border-white/80";
+  const thumbSrc = useArtSrc(ART_THUMB[card.art]!);
+  const mainSrc = useArtSrc(full ? ART[card.art]! : ART_THUMB[card.art]!);`, "ui tile hooks");
+ui = mustReplace(ui, '<img src={ART_THUMB[card.art]} alt=""', '<img src={thumbSrc} alt=""', "ui tile thumb");
+ui = mustReplace(ui, '<img src={full ? ART[card.art] : ART_THUMB[card.art]} alt=""', '<img src={mainSrc} alt=""', "ui tile main");
 ui = mustReplace(ui, 'from "../../server/src/catalog"', 'from "./server/catalog"', "ui catalog");
 ui = mustReplace(ui, 'from "../../server/src/story"', 'from "./server/story"', "ui story");
 for (const scene of ["torneo", "namek", "demonio", "vacio"]) {
@@ -86,6 +137,11 @@ function SafeAreaTopScrim({ backgroundColor }: { backgroundColor?: string }) {
   "app FIELDS",
 );
 app = mustReplace(app, "  useSpaceViewer();\n", "", "app viewer");
+app = mustReplace(app, "  TYPE_LABEL, TypeEmblem, cardCategory, cardName",
+  "  TYPE_LABEL, TypeEmblem, cardCategory, cardName, useArtSrc", "app art hook import");
+app = mustReplace(app, "  const speakerIdx = panel.speaker ? panel.art.indexOf(panel.speaker) : -1;",
+  "  const speakerIdx = panel.speaker ? panel.art.indexOf(panel.speaker) : -1;\n  const sceneSrc = useArtSrc(SCENES[scene].img);", "app manga hook");
+app = mustReplace(app, '<img src={SCENES[scene].img} alt=""', '<img src={sceneSrc} alt=""', "app manga img");
 app = mustReplace(app, '{ id: "online", label: "Online", Icon: Trophy }', '{ id: "online", label: "Torneo IA", Icon: Trophy }', "tab online");
 app = mustReplace(app, "defiende tu liga online", "defiende tu liga en el torneo contra IA local", "historia online");
 app = mustReplace(app, ">Online ranked</span>", ">Torneo IA local</span>", "home online");
@@ -191,4 +247,13 @@ writeFileSync(join(docs, "index.html"), `<!doctype html>
   </body>
 </html>
 `);
+// Artes base64 junto a la web (docs/art/**/*.webp.txt), desde art-base64/.
+const artSrcDir = join(root, "art-base64");
+if (existsSync(artSrcDir)) {
+  rmSync(join(docs, "art"), { recursive: true, force: true });
+  cpSync(artSrcDir, join(docs, "art"), { recursive: true, dereference: true });
+  console.log("artes copiados a docs/art desde art-base64/");
+} else {
+  console.warn("AVISO: falta art-base64/; docs/art no se ha regenerado");
+}
 console.log("docs/ listo:", join(docs, "index.html"));
