@@ -527,6 +527,10 @@ function MangaReader({ chapter, phase, data, onClose, onFight }: {
   const flashback = panel.flashback ?? chapter.flashback ?? false;
   const fightPanel = panel.mood === "accion" || panel.mood === "impacto";
   const tailSide = speakerIdx <= 0 ? "left" : speakerIdx >= panel.art.length - 1 ? "right" : "center";
+  // Reparto sin cortes en móvil: hasta 4 en una fila; 5-8 en dos filas.
+  // Nunca anchos que sumen más del 100% (antes 5+ personajes se salían).
+  const castCols = panel.art.length <= 4 ? Math.max(panel.art.length, 1) : panel.art.length <= 6 ? 3 : 4;
+  const castRows = panel.art.length <= 4 ? 1 : 2;
 
   const next = () => { if (!last) setIdx(idx + 1); };
   const prev = () => { if (idx > 0) setIdx(idx - 1); };
@@ -544,7 +548,7 @@ function MangaReader({ chapter, phase, data, onClose, onFight }: {
     if (panel.kind === "narracion") {
       return (
         <div className="max-w-[92%] border-[3px] border-black bg-[#fffdf4] px-3.5 py-2.5 shadow-[6px_6px_0_rgba(0,0,0,.8)]">
-          <p className="text-[16px] font-semibold leading-snug text-neutral-900">{text}</p>
+          <p className="break-words text-[16px] font-semibold leading-snug text-neutral-900">{text}</p>
         </div>
       );
     }
@@ -553,7 +557,7 @@ function MangaReader({ chapter, phase, data, onClose, onFight }: {
         <div className="anim-pop relative mx-auto max-w-[94%] bg-yellow-200 px-9 py-6 text-center shadow-[6px_6px_0_rgba(0,0,0,.8)]"
           style={{ clipPath: "polygon(50% 0%, 61% 12%, 78% 4%, 82% 20%, 98% 18%, 94% 36%, 100% 50%, 93% 63%, 99% 80%, 83% 80%, 79% 97%, 63% 88%, 50% 100%, 38% 88%, 22% 97%, 18% 80%, 2% 82%, 7% 64%, 0% 50%, 7% 36%, 2% 19%, 18% 20%, 22% 3%, 38% 12%)" }}>
           {speakerName && <p className="text-[11px] font-black uppercase tracking-wide text-red-800">{speakerName}</p>}
-          <p className="font-display text-[22px] leading-tight text-neutral-900">{text}</p>
+          <p className="font-display break-words text-[20px] leading-tight text-neutral-900 sm:text-[22px]">{text}</p>
         </div>
       );
     }
@@ -562,11 +566,11 @@ function MangaReader({ chapter, phase, data, onClose, onFight }: {
       <div className={`relative max-w-[92%] border-[3px] border-black bg-white px-4 py-3 shadow-[6px_6px_0_rgba(0,0,0,.8)] ${
         thought ? "rounded-[46%] px-6 py-4" : "rounded-[26px]"} ${tailSide === "right" ? "ml-auto" : ""}`}>
         {speakerName && (
-          <span className="absolute -top-3 left-4 rounded-full border-2 border-black bg-neutral-900 px-2 py-px text-[11px] font-black uppercase tracking-wide text-white">
+          <span className="absolute -top-3 left-4 max-w-[calc(100%-2rem)] truncate rounded-full border-2 border-black bg-neutral-900 px-2 py-px text-[11px] font-black uppercase tracking-wide text-white">
             {speakerName}
           </span>
         )}
-        <p className={`text-[16px] font-semibold leading-snug text-neutral-900 ${thought ? "italic" : ""}`}>{text}</p>
+        <p className={`break-words text-[16px] font-semibold leading-snug text-neutral-900 ${thought ? "italic" : ""}`}>{text}</p>
         {thought ? (
           <>
             <span aria-hidden className="absolute -bottom-4 h-3.5 w-3.5 rounded-full border-[2.5px] border-black bg-white"
@@ -593,7 +597,7 @@ function MangaReader({ chapter, phase, data, onClose, onFight }: {
       <SafeAreaTopScrim backgroundColor="transparent" />
       <div className="relative flex h-full flex-col px-3 pb-safe pt-safe">
         <div className="flex items-center justify-between gap-2 py-2">
-          <p className="font-display min-w-0 text-xl leading-tight text-white">
+          <p className="font-display min-w-0 break-words text-lg leading-tight text-white sm:text-xl">
             Cap. {chapter.id} · {chapter.title}
             <span className="ml-2 text-sm text-yellow-200">{chapter.sceneName}</span>
             {phase === "after" && <span className="ml-2 rounded-full bg-emerald-600 px-2 py-px align-middle text-xs font-black text-white">DESENLACE</span>}
@@ -614,7 +618,7 @@ function MangaReader({ chapter, phase, data, onClose, onFight }: {
             if (e.clientX - rect.left < rect.width * 0.25) prev(); else next();
           }}
           onKeyDown={(e) => { if (e.key === " ") { e.preventDefault(); next(); } }}
-          className={`anim-manga relative mx-auto w-full max-w-2xl flex-1 cursor-pointer select-none overflow-hidden border-4 border-black bg-white shadow-[10px_10px_0_rgba(0,0,0,.85)] ${panel.mood === "impacto" ? "anim-screen-shake" : ""}`}
+          className={`anim-manga relative mx-auto min-h-0 w-full max-w-2xl flex-1 cursor-pointer select-none overflow-hidden border-4 border-black bg-white shadow-[10px_10px_0_rgba(0,0,0,.85)] ${panel.mood === "impacto" ? "anim-screen-shake" : ""}`}
           style={{
             clipPath: idx % 3 === 0
               ? "polygon(0 0, 100% 1.2%, 99.2% 100%, .8% 98.8%)"
@@ -643,19 +647,27 @@ function MangaReader({ chapter, phase, data, onClose, onFight }: {
 
           {/* Personajes en color sobre el fondo en blanco y negro */}
           {panel.art.length > 0 && (
-            <div className="absolute inset-x-1 bottom-0 flex h-[74%] items-end justify-center"
-              style={flashback ? { filter: "grayscale(1) contrast(1.12)" } : undefined}>
+            <div data-cast-count={panel.art.length}
+              className={`absolute inset-x-1.5 bottom-1 grid items-end justify-items-center gap-x-1 ${castRows === 2 ? "h-[58%] gap-y-0" : panel.art.length === 4 ? "h-[62%]" : "h-[68%]"}`}
+              style={{
+                gridTemplateColumns: `repeat(${castCols}, minmax(0, 1fr))`,
+                gridTemplateRows: `repeat(${castRows}, minmax(0, 1fr))`,
+                ...(flashback ? { filter: "grayscale(1) contrast(1.12)" } : {}),
+              }}>
               {panel.art.map((cardId, i) => {
                 const card = getCard(cardId);
-                const width = panel.art.length === 1 ? "64%" : panel.art.length === 2 ? "50%" : panel.art.length === 3 ? "36%" : "28%";
-                const flip = panel.art.length > 1 && i === panel.art.length - 1;
+                const flip = panel.art.length > 1 && i === panel.art.length - 1 && castRows === 1;
+                const isSpeaker = panel.speaker === cardId;
                 return (
-                  <div key={`${cardId}-${i}`} className="relative h-full shrink-0" style={{ width, zIndex: i }}>
-                    <div className={`h-full ${panel.mood === "impacto" ? "anim-hit" : panel.mood === "accion" ? (i % 2 ? "anim-lunge-l" : "anim-lunge-r") : panel.mood === "epico" ? "anim-aura" : ""}`}
+                  <div key={`${cardId}-${i}`} className="relative h-full min-h-0 w-full min-w-0" style={{ zIndex: i }}>
+                    <div className={`h-full min-h-0 ${panel.mood === "impacto" ? "anim-hit" : panel.mood === "accion" ? (i % 2 ? "anim-lunge-l" : "anim-lunge-r") : panel.mood === "epico" ? "anim-aura" : ""}`}
                       style={flip ? { transform: "scaleX(-1)" } : undefined}>
                       <CharacterArt card={card} heroName={heroName} showLabel={false}
                         className="h-full w-full [&_img]:drop-shadow-[3px_3px_0_rgba(0,0,0,.85)]" />
                     </div>
+                    <span className={`absolute bottom-0 left-1/2 max-w-full -translate-x-1/2 truncate rounded-full px-1.5 py-px text-[10px] font-black leading-tight text-white ${isSpeaker ? "bg-red-700 ring-1 ring-white" : "bg-black/70"}`}>
+                      {cardName(card, heroName)}
+                    </span>
                   </div>
                 );
               })}
@@ -671,7 +683,7 @@ function MangaReader({ chapter, phase, data, onClose, onFight }: {
           )}
 
           {/* Bocadillo / caja de narración */}
-          <div className="absolute inset-x-3 top-4 z-30 max-h-[52%] overflow-y-auto pb-8 pt-3">
+          <div className="absolute inset-x-3 top-3 z-30 max-h-[44%] overflow-x-hidden overflow-y-auto pb-8 pt-3">
             {bubble()}
           </div>
         </div>
@@ -707,7 +719,7 @@ function MangaReader({ chapter, phase, data, onClose, onFight }: {
           </div>
           {phase === "pre" ? (
             <>
-              <p className="mt-2 text-center text-sm font-bold text-white/90">
+              <p className="mt-2 max-h-20 overflow-y-auto break-words text-center text-xs font-bold leading-snug text-white/90 sm:text-sm">
                 {chapter.noBattle ? (
                   <>Capítulo sin combate: solo historia y diálogos · Primera vez: {chapter.rewardStones} gemas · {chapter.rewardZeni.toLocaleString("es")} zeni</>
                 ) : (
