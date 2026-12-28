@@ -1,7 +1,11 @@
 // Catálogo de cartas, ataques y reglas base. Datos puros: lo usan cliente y servidor.
-// 190 cartas con diseño cerrado (61 originales + 129 reales). Las cartas sin
-// diseño se retiran momentáneamente del catálogo; sus filas en la DB se
-// conservan intactas.
+// Solo cartas con diseño cerrado de Jesús (61 creadas + 132 reales, fondo verde
+// con aura recortado a transparencia). Las cartas sin diseño se retiran
+// momentáneamente del catálogo; sus filas en la DB se conservan intactas.
+// C17 Súper usa el recorte limpio del guardabosques (verificado correcto).
+// Buu flaco (el Buu de Super que entrena contra Goku antes del Torneo del
+// Poder) y Baby criatura (antes de apoderarse de Vegeta): diseños ya hechos,
+// se quedan como estaban, jugables (confirmado por Jesús 2026-12-28).
 export type Rarity = "N" | "R" | "SR" | "SSR" | "UR" | "LR" | "DIVINA";
 export type CardType = "STR" | "AGL" | "TEQ" | "INT" | "PHY";
 export type Archetype = "fisico" | "ki" | "equilibrado" | "tanque" | "veloz" | "apoyo";
@@ -19,9 +23,9 @@ type Tuple = [string, string, string, Rarity, CardType, string, number, Archetyp
 const ORIG: Tuple[] = [
   ["hero-base", "{hero}", "Base", "SR", "STR", "orig/protagonista-base", 100, "equilibrado", "Puño del linaje", "Onda de dos linajes", "hero-ssj", "starter"],
   ["hero-ssj", "{hero}", "Super Saiyan", "SSR", "STR", "orig/protagonista-ssj", 128, "equilibrado", "Ráfaga dorada", "Kamehameha heredado", "hero-ssj2", "story"],
-  ["hero-ssj2", "{hero}", "Super Saiyan 2", "UR", "AGL", "orig/protagonista-ssj2", 152, "veloz", "Trueno contenido", "Descarga del despertar", undefined, "story"],
+  ["hero-ssj2", "{hero}", "Super Saiyan 2", "UR", "AGL", "orig/protagonista-ssj2", 152, "veloz", "Trueno contenido", "Descarga del despertar", "hero-ssj3", "story"],
   ["hero-ssj3", "{hero}", "Super Saiyan 3", "UR", "PHY", "orig/protagonista-ssj3", 168, "fisico", "Golpe que consume", "Onda sin freno", "hero-ssj4", "story"],
-  ["hero-ssj4", "{hero}", "Super Saiyan 4", "UR", "STR", "orig/protagonista-ssj4", 182, "fisico", "Instinto salvaje", "Kamehameha x10 heredado", "hero-ssj4-lb", "story"],
+  ["hero-ssj4", "{hero}", "Super Saiyan 4", "UR", "STR", "orig/protagonista-ssj4", 182, "fisico", "Instinto salvaje", "Kamehameha x10 heredado", undefined, "story"],
   ["hero-ssj4-lb", "{hero}", "SSJ4 Limit Breaker", "LR", "PHY", "orig/protagonista-ssj4-limit-breaker", 192, "fisico", "Romper el límite", "Puño del dragón heredado", "hero-god", "story"],
   ["hero-god", "{hero}", "Super Saiyan Dios", "LR", "TEQ", "orig/protagonista-god", 198, "ki", "Toque divino", "Esfera de los dioses", "hero-blue", "story"],
   ["hero-blue", "{hero}", "Super Saiyan Blue", "LR", "INT", "orig/protagonista-blue", 212, "ki", "Azul sereno", "Kamehameha Blue", "hero-blue-evo", "story"],
@@ -30,18 +34,18 @@ const ORIG: Tuple[] = [
   ["hero-ui", "{hero}", "Ultra Instinto", "DIVINA", "AGL", "orig/protagonista-ultra-instinto", 238, "veloz", "Cuerpo que decide", "Onda del instinto", undefined, "story"],
   ["hero-ultra-ego", "{hero}", "Ultra Ego", "DIVINA", "STR", "orig/protagonista-ultra-ego", 238, "fisico", "Aguantar y devolver", "Destrucción heredada", undefined, "story"],
   ["hero-final", "{hero}", "Ultra Ego del Instinto", "DIVINA", "INT", "orig/protagonista-ultra-ego-instinto", 262, "equilibrado", "Dos caminos, uno", "La última leyenda", undefined, "story"],
-  ["aka", "Aka", "Base", "SR", "TEQ", "orig/aka-base", 98, "veloz", "Trenza al viento", "Onda de quien protege", "aka-potencial", "starter"],
-  ["aka-potencial", "Aka", "Potencial desatado", "SSR", "TEQ", "orig/aka-potencial", 126, "ki", "Ki liberado", "Lluvia de energía", "aka-kaioken", "story"],
+  ["aka", "Aka", "Base", "SR", "TEQ", "orig/aka-base", 98, "veloz", "Trenza al viento", "Onda de quien protege", "aka-kaioken", "starter"],
+  ["aka-potencial", "Aka", "Potencial desatado", "SSR", "TEQ", "orig/aka-potencial", 126, "ki", "Ki liberado", "Lluvia de energía", undefined, "story"],
   ["aka-kaioken", "Aka", "Kaio-ken", "UR", "STR", "orig/aka-kaioken", 150, "veloz", "Kaio-ken x10", "Golpe carmesí", undefined, "story"],
-  ["kaito", "Kaito", "Base", "SR", "PHY", "orig/kaito-base", 98, "equilibrado", "Segunda vida", "Kaio-ken aprendido muerto", "kaito-potencial", "starter"],
-  ["kaito-potencial", "Kaito", "Potencial desatado", "SSR", "PHY", "orig/kaito-potencial", 126, "fisico", "Puño de Kaio", "Onda del Otro Mundo", "kaito-kaioken", "story"],
+  ["kaito", "Kaito", "Base", "SR", "PHY", "orig/kaito-base", 98, "equilibrado", "Segunda vida", "Kaio-ken aprendido muerto", "kaito-kaioken", "starter"],
+  ["kaito-potencial", "Kaito", "Potencial desatado", "SSR", "PHY", "orig/kaito-potencial", 126, "fisico", "Puño de Kaio", "Onda del Otro Mundo", undefined, "story"],
   ["kaito-kaioken", "Kaito", "Kaio-ken", "UR", "STR", "orig/kaito-kaioken", 154, "fisico", "Kaio-ken x20", "En honor a Kaio", undefined, "story"],
   ["nailo", "Nailo", "Base", "SR", "INT", "orig/nailo-base", 100, "apoyo", "Curación namekiana", "Makankosappo joven", "nailo-potencial", "story"],
-  ["nailo-potencial", "Nailo", "Potencial desatado", "SSR", "INT", "orig/nailo-potencial", 130, "ki", "Brazo elástico", "Cañón especial", "nailo-orange", "story"],
+  ["nailo-potencial", "Nailo", "Potencial desatado", "SSR", "INT", "orig/nailo-potencial", 130, "ki", "Brazo elástico", "Cañón especial", undefined, "story"],
   ["nailo-orange", "Nailo", "Orange", "UR", "PHY", "orig/nailo-orange", 158, "tanque", "Muralla naranja", "Golpe gigante", undefined, "story"],
   ["nailo-dios", "Nailo", "Forma divina", "LR", "TEQ", "orig/nailo-dios", 196, "apoyo", "Bendición de Namek", "Luz de su pueblo", undefined, "story"],
   ["glacier", "Glacier", "Base", "SSR", "INT", "orig/glacier-base", 132, "ki", "Rayo mortal propio", "Supernova contenida", "glacier-final", "story"],
-  ["glacier-final", "Glacier", "Forma final", "UR", "INT", "orig/glacier-forma-final", 162, "ki", "Disco cortante", "Planeta que no destruye", "glacier-negro", "story"],
+  ["glacier-final", "Glacier", "Forma final", "UR", "INT", "orig/glacier-forma-final", 162, "ki", "Disco cortante", "Planeta que no destruye", undefined, "story"],
   ["glacier-negro", "Glacier", "Cooler", "LR", "STR", "orig/glacier-cooler", 196, "fisico", "Sombra de Cooler", "Eclipse personal", "glacier-dorado", "story"],
   ["glacier-dorado", "Glacier", "Golden Glacier", "LR", "AGL", "orig/glacier-golden-cooler", 216, "veloz", "Brillo rebelde", "Nova dorada", "glacier-black", "story"],
   ["glacier-black", "Glacier", "Black Glacier", "DIVINA", "INT", "orig/glacier-black-cooler", 240, "ki", "Juicio negro", "Fin del linaje tirano", undefined, "story"],
@@ -50,7 +54,7 @@ const ORIG: Tuple[] = [
   ["rudo", "Rudo", "Base", "SR", "STR", "orig/rudo-base", 102, "fisico", "Puño rebelde", "Ráfaga infinita", "rudo-super", "story"],
   ["rudo-super", "Rudo", "Súper", "UR", "PHY", "orig/rudo-super", 160, "fisico", "Sin frenos", "Golpe de hermano", undefined, "story"],
   ["lapis-rudo", "Androide Perfecto", "Fusión", "LR", "TEQ", "orig/lapis-rudo-fusion", 206, "equilibrado", "No somos un deseo", "Onda de hermanos", undefined, "story"],
-  ["biru", "Biru", "Purificado", "UR", "INT", "orig/biru-purificado", 166, "ki", "Hakai elegido", "Destrucción con permiso propio", "biru-destruccion", "story"],
+  ["biru", "Biru", "Purificado", "UR", "INT", "orig/biru-purificado", 166, "ki", "Hakai elegido", "Destrucción con permiso propio", undefined, "story"],
   ["biru-destruccion", "Biru", "Destrucción", "LR", "STR", "orig/biru-destruccion", 210, "fisico", "Poder de Hakaishin", "Hakai total", undefined, "story"],
   ["biru-corrupto", "Biru", "Corrupto", "UR", "STR", "orig/biru-corrupto", 170, "fisico", "Hakai sin permiso", "Destrucción ciega", undefined, "story"],
   ["cellion", "Cellion", "Base", "SSR", "TEQ", "orig/cellion-base", 130, "equilibrado", "Caza Saiyans", "Absorción aprendida", "cellion-perfecto", "story"],
@@ -64,13 +68,13 @@ const ORIG: Tuple[] = [
   ["hatchi", "Hatchi", "Tsufur mutante", "SSR", "TEQ", "orig/hatchi-base", 126, "apoyo", "Control tecnológico", "Venganza tsufur", undefined, "story"],
   ["morgana", "Morgana", "Hechicera", "UR", "INT", "orig/morgana-base", 160, "ki", "Magia devuelta", "Hechizo de dos amos", undefined, "story"],
   ["zuke", "Zuke", "Base", "UR", "AGL", "orig/zuke-base", 162, "equilibrado", "Orgullo puro", "Onda del heredero", "zuke-ssj", "story"],
-  ["zuke-ssj", "Zuke", "Super Saiyan", "LR", "AGL", "orig/zuke-ssj", 198, "veloz", "Dorado arrogante", "Juicio del puro", "zuke-maligno", "story"],
+  ["zuke-ssj", "Zuke", "Super Saiyan", "LR", "AGL", "orig/zuke-ssj", 198, "veloz", "Dorado arrogante", "Juicio del puro", undefined, "story"],
   ["zuke-maligno", "Zuke", "SSJ Maligno", "DIVINA", "STR", "orig/zuke-ssj-maligno", 234, "fisico", "Ozaru perfeccionado", "Rugido maligno", undefined, "story"],
   ["korn", "Korn", "Base", "UR", "PHY", "orig/korn-base", 162, "fisico", "Provocación", "Garra que mide", "korn-ssj", "story"],
-  ["korn-ssj", "Korn", "Super Saiyan", "LR", "PHY", "orig/korn-ssj", 198, "fisico", "Risa dorada", "Impacto burlón", "korn-maligno", "story"],
+  ["korn-ssj", "Korn", "Super Saiyan", "LR", "PHY", "orig/korn-ssj", 198, "fisico", "Risa dorada", "Impacto burlón", undefined, "story"],
   ["korn-maligno", "Korn", "SSJ Maligno", "DIVINA", "PHY", "orig/korn-ssj-maligno", 234, "tanque", "Bestia que juega", "Aplastamiento maligno", undefined, "story"],
   ["nasu", "Nasu", "Base", "UR", "INT", "orig/nasu-base", 164, "ki", "Convicción", "Onda de la creyente", "nasu-ssj", "story"],
-  ["nasu-ssj", "Nasu", "Super Saiyan", "LR", "INT", "orig/nasu-ssj", 202, "ki", "Fe dorada", "Reescribir el mundo", "nasu-maligno", "story"],
+  ["nasu-ssj", "Nasu", "Super Saiyan", "LR", "INT", "orig/nasu-ssj", 202, "ki", "Fe dorada", "Reescribir el mundo", undefined, "story"],
   ["nasu-maligno", "Nasu", "SSJ Maligno", "DIVINA", "INT", "orig/nasu-ssj-maligno", 238, "ki", "La más peligrosa", "Sentencia maligna", undefined, "story"],
   ["daikon", "Daikon", "Saiyan Maligno", "LR", "STR", "orig/daikon-base", 208, "equilibrado", "Magia prohibida", "Romper realidades", "daikon-freezer", "story"],
   ["daikon-freezer", "Daikon", "ADN Freezer", "LR", "INT", "orig/daikon-freezer", 214, "ki", "Miedo heredado", "Supernova de Daikon", undefined, "story"],
@@ -166,7 +170,7 @@ const REAL: Tuple[] = [
   ["rumsshi", "Rumsshi", "Hakaishin del Universo 10", "LR", "PHY", "real/rumsshi-base", 228, "tanque", "Hakai de Rumsshi", "Destrucción del Universo 10"],
   ["belmod", "Belmod", "Hakaishin del Universo 11", "LR", "TEQ", "real/belmod-base", 226, "equilibrado", "Hakai de Belmod", "Destrucción del Universo 11"],
   ["geene", "Geene", "Hakaishin del Universo 12", "LR", "INT", "real/geene-base", 232, "ki", "Hakai de Geene", "Destrucción del Universo 12"],
-  // GT (2026-12-28)
+  // GT confirmados por Jesús con «sigue» (2026-12-28)
   ["goten-gt", "Goten GT", "Base", "SR", "AGL", "real/goten-gt-base", 118, "veloz", "Kamehameha de Goten", "Kamehameha GT de Goten"],
   ["goten-gt-ssj", "Goten GT", "Super Saiyan", "SSR", "STR", "real/goten-gt-ssj", 150, "fisico", "Kamehameha SSJ de Goten", "Kamehameha GT definitivo"],
   ["gohan-gt", "Gohan GT", "Base", "SSR", "INT", "real/gohan-gt-base", 140, "equilibrado", "Masenko de Gohan GT", "Kamehameha GT de Gohan"],
@@ -188,7 +192,7 @@ const REAL: Tuple[] = [
   ["eis-shenron", "Eis Shenron", "Dragón maligno", "UR", "AGL", "real/eis-shenron", 182, "veloz", "Hielo de Eis", "Congelación absoluta"],
   ["syn-shenron", "Syn Shenron", "Dragón maligno", "LR", "INT", "real/syn-shenron", 212, "ki", "Garra de Syn", "Bola de energía negativa"],
   ["omega-shenron", "Omega Shenron", "Dragón maligno", "DIVINA", "STR", "real/omega-shenron", 236, "equilibrado", "Bola de energía negativa", "Karma de Omega"],
-  // Daima (2026-12-28)
+  // Daima confirmados por Jesús con «sigue» (2026-12-28), calcados de sus capturas de la Wiki
   ["goku-daima-ssj4", "Goku Daima", "Super Saiyan 4", "LR", "STR", "real/goku-daima-ssj4", 232, "fisico", "Kamehameha de Daima", "Kamehameha definitivo de Daima"],
   ["goku-mini-ssj4", "Goku mini", "Super Saiyan 4", "LR", "AGL", "real/goku-mini-ssj4", 220, "veloz", "Kamehameha mini", "Kamehameha definitivo mini"],
   ["vegeta-daima-ssj3", "Vegeta Daima", "Super Saiyan 3", "LR", "PHY", "real/vegeta-daima-ssj3", 224, "fisico", "Galick Ho de Daima", "Final Flash definitivo de Daima"],
@@ -202,7 +206,7 @@ const REAL: Tuple[] = [
   ["majin-kuu", "Majin Kuu", "Base", "UR", "TEQ", "real/majin-kuu", 176, "equilibrado", "Rayo de Kuu", "Explosión de Kuu"],
   ["majin-duu", "Majin Duu", "Base", "LR", "PHY", "real/majin-duu", 204, "tanque", "Puño de Duu", "Furia de Duu"],
   ["tamagami-2", "Tamagami 2", "Guardián", "UR", "INT", "real/tamagami-2", 182, "veloz", "Tridente del Tamagami", "Estocada del guardián"],
-  // Daima y Broly Z (2026-12-28)
+  // Daima y Broly Z confirmados por Jesús (2026-12-28), calcados de sus capturas
   ["arinsu", "Arinsu", "Base", "UR", "INT", "real/arinsu-base", 176, "ki", "Magia de Arinsu", "Plan de la científica demoníaca"],
   ["degesu", "Degesu", "Base", "SSR", "INT", "real/degesu-base", 150, "apoyo", "Magia de Degesu", "Decreto de Degesu"],
   ["shin-adulto", "Shin", "Adulto", "UR", "INT", "real/shin-adulto", 178, "apoyo", "Poder del Kaioshin", "Juicio del Kaioshin"],
@@ -213,6 +217,10 @@ const REAL: Tuple[] = [
   ["broly-super-rage", "Broly Super", "Rage", "UR", "STR", "real/broly-super-rage", 198, "fisico", "Rayo bucal de Broly", "Furia del Ozaru"],
   ["broly-super-ssj", "Broly Super", "Super Saiyan", "LR", "STR", "real/broly-super-ssj", 224, "fisico", "Puño SSJ de Broly", "Furia SSJ de Broly"],
   ["broly-super-legendary", "Broly Super", "Legendario", "DIVINA", "PHY", "real/broly-super-legendary", 240, "tanque", "Rayo bucal legendario", "Furia legendaria total"],
+  // Ayudantes reales de la Saga 1, presentes en persona (arte fondo verde generado y recortado)
+  ["janemba", "Janemba", "Super Janemba", "UR", "PHY", "real/janemba-base", 190, "fisico", "Espada de Janemba", "Corte dimensional"],
+  ["zamasu", "Zamasu", "Base", "UR", "INT", "real/zamasu-base", 178, "ki", "Hoja divina de Zamasu", "Juicio de Zamasu"],
+  ["goku-black", "Goku Black", "Base", "UR", "STR", "real/goku-black-base", 186, "fisico", "Hoja de Ki de Goku Black", "Kamehameha Black"],
 ];
 
 function toCard(t: Tuple, origin: "original" | "real"): CardDef {
@@ -236,12 +244,9 @@ export function getCard(id: string): CardDef {
 
 export const RARITY_ORDER: Rarity[] = ["N", "R", "SR", "SSR", "UR", "LR", "DIVINA"];
 
-/** Sin cartas con arte pendiente: verificación visual confirmó que el arte
- *  en juego de c17-super (C17 guardabosques), buu-flaco (Buu flaco musculoso
- *  con capa de Super, distinto de super-buu) y baby (Baby criatura
- *  pre-Vegeta) es correcto; el error era de mapeo con los artes sueltos.
- *  Las tres son jugables sin cambios. El mecanismo queda vacío por si una
- *  futura carta necesitara retirarse de superficies jugables. */
+/** Sin cartas con arte pendiente: c17-super, buu-flaco y baby verificadas
+ *  correctas en juego y jugables. Mecanismo vacío por si una futura carta
+ *  necesitara retirarse de superficies jugables. */
 export const ART_PENDING_IDS: ReadonlySet<string> = new Set();
 export function isArtPending(cardId: string): boolean { return ART_PENDING_IDS.has(cardId); }
 export const TYPE_BEATS: Record<CardType, CardType> = {
@@ -396,6 +401,9 @@ const FAMILIES: [string, string[]][] = [
   ["shin-adulto", ["Poder del Kaioshin", "Teletransporte del Kaioshin", "Poder perfeccionado del Kaioshin", "Juicio del Kaioshin"]],
   ["broly-z", ["Onda de Broly", "Eraser Cannon", "Puño de Broly", "Onda perfeccionada de Broly", "Omega Blaster"]],
   ["broly-super", ["Puño de Broly", "Rayo bucal de Broly", "Onda de Broly", "Furia del Ozaru", "Puño perfeccionado de Broly"]],
+  ["janemba", ["Espada de Janemba", "Corte dimensional", "Puño de Janemba", "Espada perfeccionada de Janemba"]],
+  ["zamasu", ["Hoja divina de Zamasu", "Onda de Zamasu", "Juicio de Zamasu", "Hoja divina perfeccionada"]],
+  ["goku-black", ["Hoja de Ki de Goku Black", "Kamehameha Black", "Galick Ho Black", "Hoja de Ki perfeccionada"]],
   // Creados por nosotros, con ataques que encajan con su historia
   ["hero-", ["Kamehameha heredado", "Galick Ho heredado", "Taiyoken heredado", "Kamehameha instantáneo", "Final Flash heredado", "Big Bang heredado", "Genkidama de dos linajes", "Kamehameha x10 heredado", "Final Kamehameha heredado"]],
   ["aka", ["Kaio-ken", "Onda de quien protege", "Kaio-ken x10", "Kamehameha de Aka", "Kaio-ken perfeccionado"]],
@@ -432,24 +440,84 @@ function hash(s: string): number {
   return Math.abs(h);
 }
 
-const NAME_SUFFIXES = ["perfeccionado", "definitivo", "absoluto", "legendario", "supremo", "eterno", "divino", "infinito", "celestial", "primordial"];
-/** Nombre único dentro del learnset de una carta: si el nombre generado ya
- *  se usó en otro nivel (o ya trae un sufijo como «perfeccionado»), se pasa
- *  al siguiente sufijo libre. Así no hay ataques repetidos ni
- *  «…perfeccionado perfeccionado». Solo cambia el nombre derivado: los ids
- *  (`<carta>-m<nivel>`) y las partidas guardadas no se tocan. */
-function uniqueMoveName(name: string, used: Set<string>): string {
-  if (!used.has(name)) { used.add(name); return name; }
-  const base = name.replace(/ (perfeccionad[oa]s?|definitiv[oa]s?|absolut[oa]s?|legendari[oa]s?|suprem[oa]s?|etern[oa]s?|divin[oa]s?|infinit[oa]s?|celestial|primordial)$/, "");
-  for (const suffix of NAME_SUFFIXES) {
-    const candidate = `${base} ${suffix}`;
-    if (!used.has(candidate)) { used.add(candidate); return candidate; }
+// Nombres únicos por carta: cuando una familia de ataques propios se agota,
+// el siguiente nivel sube el calificativo (perfeccionado → definitivo →
+// supremo…) en vez de repetir el mismo nombre o apilar «perfeccionado
+// perfeccionado». Solo cambia el nombre: id, nivel, tipo, potencia, coste,
+// precisión y efecto quedan como estaban.
+const MOVE_QUALIFIERS: [string, string, string, string][] = [
+  ["perfeccionado", "perfeccionada", "perfeccionados", "perfeccionadas"],
+  ["definitivo", "definitiva", "definitivos", "definitivas"],
+  ["supremo", "suprema", "supremos", "supremas"],
+  ["legendario", "legendaria", "legendarios", "legendarias"],
+  ["absoluto", "absoluta", "absolutos", "absolutas"],
+  ["trascendido", "trascendida", "trascendidos", "trascendidas"],
+  ["divino", "divina", "divinos", "divinas"],
+  ["eterno", "eterna", "eternos", "eternas"],
+  ["infinito", "infinita", "infinitos", "infinitas"],
+  ["cósmico", "cósmica", "cósmicos", "cósmicas"],
+  ["universal", "universal", "universales", "universales"],
+  ["omnipotente", "omnipotente", "omnipotentes", "omnipotentes"],
+];
+const QUALIFIER_PATTERN =
+  "perfeccionad[oa]s?|perfect[oa]s?|definitiv[oa]s?|suprem[oa]s?|legendari[oa]s?"
+  + "|absolut[oa]s?|trascendid[oa]s?|divin[oa]s?|etern[oa]s?|infinit[oa]s?"
+  + "|cósmic[oa]s?|universal(?:es)?|omnipotente(?:s)?|final(?:es)?";
+
+function qualifierStage(word: string): number {
+  const w = word.toLowerCase();
+  if (w.startsWith("perfeccionad") || w.startsWith("perfect")) return 0;
+  if (w.startsWith("definitiv") || w.startsWith("final")) return 1;
+  if (w.startsWith("suprem")) return 2;
+  if (w.startsWith("legendari")) return 3;
+  if (w.startsWith("absolut")) return 4;
+  if (w.startsWith("trascendid")) return 5;
+  if (w.startsWith("divin")) return 6;
+  if (w.startsWith("etern")) return 7;
+  if (w.startsWith("infinit")) return 8;
+  if (w.startsWith("cósmic")) return 9;
+  if (w.startsWith("universal")) return 10;
+  return 11;
+}
+
+/** Índice género/número para el calificativo: 0 masc. sing., 1 fem. sing.,
+ *  2 masc. plural, 3 fem. plural. */
+function qualifierIndex(core: string, qualifier?: string): number {
+  const q = qualifier?.toLowerCase();
+  if (q?.endsWith("as")) return 3;
+  if (q?.endsWith("os")) return 2;
+  if (q?.endsWith("a")) return 1;
+  if (q?.endsWith("o")) return 0;
+  const first = core.toLowerCase().split(/\s+/)[0] ?? "";
+  if (["kamehameha", "planeta", "caos", "plan", "omega", "final"].includes(first)) return 0;
+  if (first.endsWith("as")) return 3;
+  if (first.endsWith("os")) return 2;
+  if (/(ción|sión|dad|tud)$/.test(first)) return 1;
+  if (["luz", "orden", "goma", "venganza", "explosión", "destrucción", "supernova",
+    "ráfaga", "onda", "barrera", "magia", "furia", "energía", "garra", "ayuda",
+    "llama", "niebla", "congelación", "electricidad", "esfera", "bola", "alma",
+    "aura", "mirada", "genkidama"].includes(first)) return 1;
+  if (first.endsWith("a")) return 1;
+  return 0;
+}
+
+/** Nombre siguiente de la progresión a partir de `base`, sin repetir ninguno
+ *  de `used`: sustituye el calificativo que ya traiga por el siguiente
+ *  (nunca «perfeccionado perfeccionado») o lo añade si no trae. */
+function progressedMoveName(base: string, steps: number, used: Set<string>): string {
+  const middle = base.match(new RegExp(`^(.*) (${QUALIFIER_PATTERN}) ((?:de|del) .+)$`, "i"));
+  const trailing = middle ? null : base.match(new RegExp(`^(.*) (${QUALIFIER_PATTERN})$`, "i"));
+  const core = middle?.[1] ?? trailing?.[1] ?? base;
+  const suffix = middle ? ` ${middle[3]}` : "";
+  const existing = middle?.[2] ?? trailing?.[2];
+  const startStage = (existing ? qualifierStage(existing) + 1 : 0) + steps;
+  const gender = qualifierIndex(core, existing);
+  for (let stage = startStage; ; stage++) {
+    const qualifier = MOVE_QUALIFIERS[Math.min(stage, MOVE_QUALIFIERS.length - 1)]![gender]!;
+    const candidate = `${core} ${qualifier}${suffix}`;
+    if (!used.has(candidate)) return candidate;
+    if (stage >= MOVE_QUALIFIERS.length - 1) return `${candidate} ${stage}`;
   }
-  let n = 2;
-  while (used.has(`${base} ${n}`)) n += 1;
-  const candidate = `${base} ${n}`;
-  used.add(candidate);
-  return candidate;
 }
 
 export function learnset(card: CardDef): MoveDef[] {
@@ -462,23 +530,42 @@ export function learnset(card: CardDef): MoveDef[] {
     const isSignature = sigIdx >= 0;
     const supportEvery = card.archetype === "apoyo" ? 3 : 5;
     if (!isSignature && i > 0 && i % supportEvery === supportEvery - 1) {
-      const [name, effect] = SUPPORT[(h + i) % SUPPORT.length] ?? SUPPORT[0]!;
+      const [baseName, effect] = SUPPORT[(h + i) % SUPPORT.length] ?? SUPPORT[0]!;
+      const name = usedNames.has(baseName)
+        ? progressedMoveName(baseName, 0, usedNames) : baseName;
+      usedNames.add(name);
       return {
-        id: `${card.id}-m${lvl}`, name: uniqueMoveName(name, usedNames), kind: "apoyo" as const, power: effect === "curar" ? 22 + tier : 0,
+        id: `${card.id}-m${lvl}`, name, kind: "apoyo" as const, power: effect === "curar" ? 22 + tier : 0,
         kiCost: 8 + tier, accuracy: 100, learnLevel: lvl, effect,
       };
     }
     const kiKind = card.archetype === "ki" || (card.archetype !== "fisico" && (h + i) % 2 === 0);
     const pool = kiKind ? KI : PHYS;
-    // Más niveles insignia que ataques de familia: se repite el último y
-    // uniqueMoveName le pone el siguiente sufijo libre (perfeccionado →
-    // definitivo → absoluto…), sin duplicar sufijos.
-    const rawName = isSignature
-      ? (family[Math.min(sigIdx, family.length - 1)] ?? card.signature)
-      : pool[(h + i * 3) % pool.length] ?? pool[0]!;
+    let name: string;
+    if (isSignature) {
+      name = sigIdx < family.length
+        ? family[sigIdx] ?? card.signature
+        : progressedMoveName(
+            family[family.length - 1] ?? card.signature,
+            sigIdx - family.length,
+            usedNames,
+          );
+      if (usedNames.has(name)) name = progressedMoveName(name, 0, usedNames);
+    } else {
+      // Genérico: si el nombre que tocaba ya lo usa esta carta, se avanza en
+      // el pool hasta uno libre (hay 16 nombres y 14 huecos genéricos).
+      let idx = (h + i * 3) % pool.length;
+      name = pool[idx] ?? pool[0]!;
+      for (let tries = 0; usedNames.has(name) && tries < pool.length; tries++) {
+        idx = (idx + 1) % pool.length;
+        name = pool[idx] ?? pool[0]!;
+      }
+      if (usedNames.has(name)) name = progressedMoveName(name, 0, usedNames);
+    }
+    usedNames.add(name);
     const power = Math.round((34 + tier * 7.5) * (isSignature ? 1.45 : 1));
     return {
-      id: `${card.id}-m${lvl}`, name: uniqueMoveName(rawName, usedNames), kind: kiKind ? "ki" as const : "fisico" as const,
+      id: `${card.id}-m${lvl}`, name, kind: kiKind ? "ki" as const : "fisico" as const,
       power, kiCost: Math.round(6 + tier * 2.6 + (isSignature ? 14 : 0)),
       accuracy: isSignature ? 92 : 96, learnLevel: lvl,
     };
@@ -498,34 +585,40 @@ export function defaultEquipped(card: CardDef, level: number): string[] {
   }
   return picked.slice(0, 4);
 }
-/** Ki mínimo para lanzar el ultimate: 80% del Ki máximo (Ki casi lleno).
- *  Lo exigen el motor, la IA y la UI con esta misma constante; al lanzarlo
- *  el Ki queda a 0 y el luchador expuesto. Con el 45% inicial no se puede
- *  usar en el turno 1: hay que cargar Ki o recibir daño antes. */
-export const ULTIMATE_KI_RATIO = 0.8;
 export function ultimateMove(card: CardDef): MoveDef {
+  // Si el ultimate se llama igual que un ataque aprendido de la misma carta,
+  // se distingue como su versión máxima para que ningún nombre se repita.
+  const usedNames = new Set(learnset(card).map((m) => m.name));
+  let name = card.ultimate;
+  if (usedNames.has(name)) {
+    const maximo = ["máximo", "máxima", "máximos", "máximas"][qualifierIndex(name)]!;
+    name = `${name} ${maximo}`;
+    if (usedNames.has(name)) name = progressedMoveName(name, 0, usedNames);
+  }
   return {
-    id: `${card.id}-ultimate`, name: card.ultimate, kind: card.archetype === "fisico" ? "fisico" : "ki",
+    id: `${card.id}-ultimate`, name, kind: card.archetype === "fisico" ? "fisico" : "ki",
     power: 440, kiCost: 0, accuracy: 100, learnLevel: 1,
   };
 }
 
 // ---- Banners gacha
 export interface Banner { id: string; name: string; desc: string; cost1: number; cost10: number; pool: (c: CardDef) => boolean; rates: [Rarity, number][] }
-// Tasas anunciadas = tasas efectivas: el pool real no tiene cartas N ni R,
-// así que el banner Leyendas anuncia directamente SR 80% (antes N/R caían a
-// SR por un fallback y la UI mostraba probabilidades imposibles).
+// El pool real no tiene cartas N ni R (la rareza mínima es SR), así que el
+// banner solo anuncia rarezas que existen, con su probabilidad real por
+// tirada: SR 80% (antes N 26 + R 30 + SR 24 caían todos en SR), SSR 12,5%,
+// UR 5%, LR 2% y Divina 0,5%. La garantía de la multi x10 y el pity SSR+
+// se explican en la pantalla de invocaciones.
 const BASE_RATES: [Rarity, number][] = [["SR", 80], ["SSR", 12.5], ["UR", 5], ["LR", 2], ["DIVINA", 0.5]];
 // Summons: solo personajes originales de Dragon Ball. Las cartas creadas
 // por nosotros se desbloquean jugando la historia, nunca en summons.
 export const BANNERS: Banner[] = [
   {
     id: "leyendas", name: "Leyendas de las realidades", desc: "Héroes y villanos originales de Dragon Ball de distintas realidades.",
-    cost1: 3, cost10: 25, pool: (c) => c.origin === "real" && c.obtain === "gacha" && !isArtPending(c.id), rates: BASE_RATES,
+    cost1: 3, cost10: 25, pool: (c) => c.origin === "real" && c.obtain === "gacha", rates: BASE_RATES,
   },
   {
     id: "divino", name: "Banner Divino", desc: "Probabilidades altas de UR, LR y rareza Divina.",
-    cost1: 6, cost10: 50, pool: (c) => c.origin === "real" && c.obtain === "gacha" && !isArtPending(c.id),
+    cost1: 6, cost10: 50, pool: (c) => c.origin === "real" && c.obtain === "gacha",
     rates: [["SR", 30], ["SSR", 34], ["UR", 22], ["LR", 11], ["DIVINA", 3]],
   },
 ];

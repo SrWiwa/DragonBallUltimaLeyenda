@@ -8,7 +8,7 @@ import {
 import { api, type ApiResponse } from "./api";
 
 export type PveRewards = NonNullable<ApiResponse<typeof api, "pveMove">["rewards"]>;
-import { effectiveRarity, typeMultiplier, ultimateMove, ULTIMATE_KI_RATIO } from "../../server/src/catalog";
+import { effectiveRarity, typeMultiplier, ultimateMove } from "../../server/src/catalog";
 import type { SceneId } from "../../server/src/story";
 import { music } from "./music";
 import { CharacterArt, RarityBadge, SceneBg, TypeEmblem, epicNameSize } from "./ui";
@@ -51,7 +51,7 @@ function Plate({ fighter, team, align }: { fighter: Fighter; team: TeamState; al
       </div>
       <div className={`mt-1.5 flex items-center gap-1 ${align === "right" ? "justify-end" : ""}`} aria-label="Equipo y ultimates">
         {team.fighters.map((f, i) => (
-          <span key={i} title={`${fighterName(f)}${canUltimate(f) ? " · ultimate listo (Ki ≥80%)" : " · ultimate: carga Ki hasta el 80%"}`}
+          <span key={i} title={`${fighterName(f)}${canUltimate(f) ? " · ultimate listo (Ki ≥80%)" : " · ultimate sin Ki suficiente"}`}
             className={`flex h-4 w-4 items-center justify-center rounded-full border text-[9px] ${
               f.fainted ? "border-red-400 bg-red-800 text-red-200"
               : i === team.active ? "border-yellow-200 bg-yellow-400 text-yellow-900"
@@ -347,7 +347,11 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
             Rueda de tipos: STR vence a PHY · PHY a INT · INT a TEQ · TEQ a AGL · AGL a STR
             (ventaja ×1,65, desventaja ×0,6: cambiar de luchador importa).
             Cargar Ki da mucho Ki pero te deja <b>expuesto</b> (+35% de daño recibido y más críticos);
-            gastar un ataque caro o el ultimate también expone. El ultimate exige el Ki casi lleno (≥80%), te deja sin Ki y expuesto, y es repetible en cuanto vuelvas a cargar Ki hasta el 80%; la transformación es 1 por turno pero encadenable en turnos sucesivos.
+            gastar un ataque caro o el ultimate también expone. El <b>ultimate</b> se suelta con
+            el Ki al 80% o más y es <b>repetible</b>: al volver el Ki al 80% puedes usarlo otra vez,
+            pero te deja sin Ki y expuesto. La <b>transformación</b> es máximo 1 por turno, se
+            puede encadenar en turnos siguientes para seguir subiendo de forma y conserva tus
+            ataques elegidos que la nueva forma pueda usar.
             <b> Defender</b> reduce el daño, esquiva físicos, bloquea estados y bajadas, recupera Ki
             y puede contraatacar. Los ataques de Ki fuertes pueden <b>quemar</b> y los físicos fuertes
             <b> paralizar</b>. Encadenar golpes sube tu <b>combo</b> (+6% por golpe, hasta +30%);
@@ -362,7 +366,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
           : (myFighter.exposedTurns ?? 0) > 0
             ? "⚠ Estás expuesto: Defender o Cambiar lo limpia antes de que te castiguen."
             : canUltimate(foeFighter)
-              ? "⚠ Rival con el Ki casi lleno y el ultimate listo: valora Defender o rematarlo."
+              ? "⚠ Rival con el Ki al 80% o más y el ultimate listo: valora Defender o rematarlo."
               : (myFighter.combo ?? 0) >= 3
                 ? `🔥 Combo ×${myFighter.combo}: sigue pegando para mantener el +${Math.min(5, myFighter.combo) * 6}% (fallar lo rompe).`
                 : null;
@@ -447,7 +451,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
                 })}
               </div>
               <button type="button" disabled={!canUltimate(myFighter)} onClick={() => choose({ kind: "ultimate" })}
-                aria-label={`Ultimate: ${ult.name}${canUltimate(myFighter) ? " (repetible: al lanzarlo quedas sin Ki y expuesto)" : ` (necesita Ki al ${Math.round(ULTIMATE_KI_RATIO * 100)}% o más; tienes el ${Math.round((myFighter.ki / Math.max(1, myFighter.maxKi)) * 100)}%)`}`}
+                aria-label={`Ultimate: ${ult.name}${canUltimate(myFighter) ? " (Ki al 80% o más, listo, repetible al volver el Ki al 80%)" : ` (necesita el Ki al 80%: ${myFighter.ki} de ${myFighter.maxKi})`}`}
                 className="anim-aura relative w-full overflow-hidden rounded-2xl bg-gradient-to-r from-fuchsia-700 via-pink-600 to-orange-500 p-3 text-left font-bold text-white ring-2 ring-yellow-200/70 disabled:opacity-40">
                 <span aria-hidden className="anim-shine-loop pointer-events-none absolute inset-y-0 left-0 w-1/4"
                   style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent)" }} />
@@ -457,20 +461,20 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
                 </span>
                 <span className="relative block text-xs font-bold text-white/90">
                   {!canUltimate(myFighter)
-                      ? `★ ULTIMATE · necesita Ki ≥${Math.round(ULTIMATE_KI_RATIO * 100)}% (tienes el ${Math.round((myFighter.ki / Math.max(1, myFighter.maxKi)) * 100)}%): carga Ki antes`
-                      : (() => {
-                          const est = estimateDamage(myFighter, foeFighter, ult);
-                          return `★ ULTIMATE repetible · ≈${est.min}–${est.max} daño${est.canKo ? " · ¡REMATA!" : ""} · te deja sin Ki y expuesto; recarga Ki al 80% para repetirlo`;
-                        })()}
+                    ? `★ ULTIMATE · necesita el Ki al 80% (${myFighter.ki}/${myFighter.maxKi}) · repetible`
+                    : (() => {
+                        const est = estimateDamage(myFighter, foeFighter, ult);
+                        return `★ ULTIMATE · Ki ≥80% · repetible · ≈${est.min}–${est.max} daño${est.canKo ? " · ¡REMATA!" : ""} · te deja sin Ki y expuesto`;
+                      })()}
                 </span>
               </button>
-              {canTransform(myFighter, state.turn) && (
-                <button type="button" onClick={() => choose({ kind: "transform" })} aria-label="Transformarse en combate"
+              {canTransform(myFighter, me) && (
+                <button type="button" onClick={() => choose({ kind: "transform" })} aria-label="Transformarse en combate (máximo 1 por turno, encadenable en turnos siguientes)"
                   className="anim-aura min-h-[56px] w-full rounded-2xl bg-gradient-to-r from-yellow-500 to-orange-600 p-2.5 text-left font-bold text-white ring-1 ring-yellow-200/70">
                   <span className="font-display flex items-center gap-1.5 text-xl leading-none">
                     <Sparkles size={18} /> ¡Transformarse!
                   </span>
-                  <span className="block text-xs font-semibold text-white/90">Nueva forma y stats · conserva tus ataques por nivel · limpia tu exposición · la cadena sigue el próximo turno</span>
+                  <span className="block text-xs font-semibold text-white/90">Nueva forma y stats · conserva tus ataques compatibles · limpia tu exposición · máximo 1 por turno, encadenable</span>
                 </button>
               )}
               <div className="grid grid-cols-3 gap-2">

@@ -1,6 +1,6 @@
 // Motor de combate por turnos: 1vs1 con equipo de 6, cambios, solo Ki
-// (sin PP), 4 ataques equipados + ultimate repetible por personaje,
-// transformaciones.
+// (sin PP), 4 ataques equipados + ultimate repetible con Ki ≥80%,
+// transformaciones: máximo 1 por equipo y turno, encadenables entre turnos.
 //
 // Profundidad táctica (v15):
 // - Ventaja de tipo fuerte y visible (×1,65 / ×0,6) con daño estimado.
@@ -11,38 +11,44 @@
 // - Esquiva por Velocidad, estados (quemadura y parálisis), combos que
 //   suben el daño y la probabilidad de crítico, críticos que se explican.
 // - Jefes con fases: a 2/3 y 1/3 de Vida se limpian estados, suben stats
-//   y en la última fase el Ki al máximo deja su ultimate listo otra vez.
+//   y en la última fase el Ki se les pone al máximo (ultimate listo).
 // - IA que lee el combate: remata, castiga al expuesto, no spamea físicos
 //   contra la guardia, cambia por tipo, se cura, defiende el ultimate rival.
 import {
   getCard, statsAt, learnedMoves, defaultEquipped, ultimateMove, typeMultiplier,
-  ULTIMATE_KI_RATIO,
   type CardDef, type MoveDef,
 } from "./catalog";
 
 export interface FighterInput {
   cardId: string; level: number; rarityTier?: number; equipped?: string[];
   displayName?: string; boss?: boolean;
+  /** Rival anónimo de historia: se muestra displayName, no el catálogo. */
+  anonymous?: boolean;
+  /** Techo de transformación en este combate (id de carta): la historia lo
+   *  usa para el techo de cada saga/capítulo (p. ej. en la Saga 1 Aka y
+   *  Kaito no pasan del Kaio-ken y nunca usan el Potencial desatado). */
+  transformCap?: string;
 }
 export type StatusKind = "quemadura" | "paralisis";
 export interface Fighter {
   cardId: string; level: number; rarityTier: number; displayName: string;
   hp: number; maxHp: number; ki: number; maxKi: number;
   equipped: string[];
-  /** Legado de combates guardados con la regla antigua (1 ultimate por
-   *  personaje): ya no limita nada; el ultimate es repetible con Ki ≥80%. */
+  /** Legado de estados antiguos; el ultimate es repetible y ya no limita. */
   ultimateUsed: boolean;
   atkStage: number; defStage: number; spdStage: number;
   stunned: boolean; transformed: boolean; fainted: boolean;
-  /** Último turno en que se transformó: máximo una transformación por
-   *  turno, pero la cadena de formas puede seguir en turnos sucesivos. */
-  lastTransformTurn?: number;
   // v15
   status: StatusKind | null; statusTurns: number;
   combo: number; guard: boolean; exposedTurns: number;
   boss: boolean; phase: number;
+  transformCap?: string; anonymous?: boolean;
 }
-export interface TeamState { fighters: Fighter[]; active: number; ultimateUsed?: boolean }
+export interface TeamState {
+  fighters: Fighter[]; active: number; ultimateUsed?: boolean;
+  /** Legado de estados antiguos; ya no limita (1 por turno, encadenable). */
+  transformUsed?: boolean;
+}
 export type BattleEventKind =
   | "fisico" | "ki" | "apoyo" | "ultimate" | "charge" | "transform" | "switch"
   | "heal" | "buff" | "debuff" | "faint" | "miss" | "stun"
@@ -81,22 +87,23 @@ function makeFighter(input: FighterInput): Fighter {
     displayName: input.displayName ?? card.name,
     hp: stats.hp, maxHp: stats.hp, ki: Math.round(stats.kiMax * 0.45), maxKi: stats.kiMax,
     equipped: equipped.slice(0, 4), ultimateUsed: false,
-    atkStage: 0, defStage: 0, spdStage: 0, stunned: false, transformed: false, fainted: false, lastTransformTurn: -1,
+    atkStage: 0, defStage: 0, spdStage: 0, stunned: false, transformed: false, fainted: false,
     status: null, statusTurns: 0, combo: 0, guard: false, exposedTurns: 0,
-    boss: !!input.boss, phase: 1,
+    boss: !!input.boss, phase: 1, transformCap: input.transformCap, anonymous: !!input.anonymous,
   };
 }
 
 /** Estados guardados antes de v15 no traen los campos nuevos: se completan. */
 export function normalizeState(s: BattleState): BattleState {
   for (const team of [s.a, s.b]) {
+    // Estados antiguos: transformUsed ya no limita nada (regla nueva:
+    // máximo 1 transformación por equipo y turno, encadenable entre turnos).
     for (const f of team.fighters) {
+      // El ultimate vuelve a ser repetible al llegar el Ki al 80%: un estado
+      // guardado con ultimateUsed=true no debe seguir bloqueándolo.
+      f.ultimateUsed = false;
       f.status ??= null; f.statusTurns ??= 0; f.combo ??= 0;
       f.guard ??= false; f.exposedTurns ??= 0; f.boss ??= false; f.phase ??= 1;
-      // Combates guardados con la regla antigua (una transformación por
-      // combate): si ya se transformó, la cadena se reanuda el turno
-      // siguiente, no en este mismo turno al recargar.
-      f.lastTransformTurn ??= f.transformed ? s.turn : -1;
     }
   }
   s.memory ??= {};
@@ -126,6 +133,7 @@ export function activeFighter(team: TeamState): Fighter {
 }
 export function fighterCard(f: Fighter): CardDef { return getCard(f.cardId); }
 export function fighterName(f: Fighter): string {
+  if (f.anonymous) return f.displayName;
   const c = fighterCard(f);
   // Solo el protagonista usa nombre personalizado; el resto sigue el catálogo
   // (así un renombrado como Androide Perfecto se aplica también a PvP antiguos).
@@ -136,18 +144,27 @@ export function equippedMoves(f: Fighter): MoveDef[] {
   const learned = learnedMoves(fighterCard(f), f.level);
   return f.equipped.map((id) => learned.find((m) => m.id === id)).filter((m): m is MoveDef => !!m);
 }
-/** Transformación en combate: exige presión (Vida ≤55%) o Ki casi lleno
- *  (≥85%). Máximo una por turno, pero encadenable en turnos sucesivos
- *  mientras la nueva forma tenga `transformTo` y se cumpla la puerta. */
-export function canTransform(f: Fighter, turn: number): boolean {
+export function canTransform(f: Fighter, _team?: TeamState): boolean {
   const c = fighterCard(f);
-  return !!c.transformTo && (f.lastTransformTurn ?? -1) < turn
-    && (f.hp <= f.maxHp * 0.55 || f.ki >= f.maxKi * 0.85);
+  if (!c.transformTo) return false;
+  // Techo de forma del combate (historia): no se pasa de transformCap, y si
+  // el techo no está en la cadena de transformación, no se transforma.
+  if (f.transformCap) {
+    if (f.cardId === f.transformCap) return false;
+    let id: string | undefined = c.transformTo;
+    while (id && id !== f.transformCap) id = getCard(id).transformTo;
+    if (!id) return false;
+  }
+  // Máximo 1 transformación por equipo y turno (cada lado elige una acción
+  // por turno) y encadenable: en turnos siguientes puede seguir subiendo de
+  // forma si la nueva carta tiene transformTo y reúne Ki o presión.
+  return f.hp <= f.maxHp * 0.55 || f.ki >= f.maxKi * 0.85;
 }
-/** Ultimate repetible: sin límite por personaje ni por combate; solo exige
- *  el Ki casi lleno (≥80% del máximo). Al lanzarlo el Ki queda a 0 y el
- *  luchador expuesto, así que para repetirlo hay que volver a cargar Ki
- *  hasta el 80%. Sin ese Ki no se lanza ni se consume. */
+
+/** El ultimate (tipo Ataque Z) se suelta con el Ki al 80% o más y es
+ *  repetible: en cuanto el Ki vuelve a llegar al 80% se puede usar otra
+ *  vez. Al usarlo consume todo el Ki y deja expuesto. */
+export const ULTIMATE_KI_RATIO = 0.8;
 export function canUltimate(f: Fighter): boolean {
   return f.ki >= f.maxKi * ULTIMATE_KI_RATIO;
 }
@@ -226,34 +243,38 @@ function doSwitch(s: BattleState, side: "a" | "b", index: number) {
 
 function doTransform(s: BattleState, f: Fighter, side: "a" | "b") {
   const card = fighterCard(f);
-  if (!card.transformTo || !canTransform(f, s.turn)) return;
+  if (!card.transformTo) return;
   const hpRatio = f.hp / f.maxHp;
   const kiRatio = f.ki / f.maxKi;
-  // Ataques equipados compatibles: los ids son por carta (`<carta>-m<nivel>`),
-  // así que se conserva la elección por nivel de aprendizaje en la nueva
-  // forma y solo se rellena con los por defecto si falta algún hueco.
-  const equippedLevels = f.equipped
-    .map((id) => /-m(\d+)$/.exec(id)?.[1])
-    .filter((lvl): lvl is string => lvl !== undefined)
-    .map(Number);
+  // Ataques elegidos antes de transformarse: se conservan en su hueco si la
+  // nueva forma también puede usarlos (mismo nombre entre sus ataques
+  // aprendidos a este nivel); solo los huecos se rellenan por defecto.
+  const previousMoves = equippedMoves(f).slice(0, 4);
   f.cardId = card.transformTo;
   f.transformed = true;
-  f.lastTransformTurn = s.turn;
   f.exposedTurns = 0;
   const stats = statsAt(fighterCard(f), f.level, f.rarityTier ?? 0);
   f.maxHp = stats.hp; f.hp = Math.max(1, Math.round(stats.hp * hpRatio));
   f.maxKi = stats.kiMax; f.ki = Math.round(stats.kiMax * Math.min(1, kiRatio + 0.25));
   const learned = learnedMoves(fighterCard(f), f.level);
-  const kept = [...new Set(equippedLevels
-    .map((lvl) => learned.find((m) => m.learnLevel === lvl)?.id)
-    .filter((id): id is string => id !== undefined))].slice(0, 4);
-  for (const id of defaultEquipped(fighterCard(f), f.level)) {
-    if (kept.length >= 4) break;
-    if (!kept.includes(id)) kept.push(id);
+  const used = new Set<string>();
+  const kept: (string | null)[] = previousMoves.map((move) => {
+    const id = learned.find((m) => m.name === move.name)?.id ?? null;
+    if (!id || used.has(id)) return null;
+    used.add(id);
+    return id;
+  });
+  const defaults = defaultEquipped(fighterCard(f), f.level)
+    .filter((id) => !used.has(id));
+  const equipped = kept.map((id) => id ?? defaults.shift() ?? null)
+    .filter((id): id is string => !!id);
+  for (const id of defaults) {
+    if (equipped.length >= Math.min(4, learned.length)) break;
+    equipped.push(id);
   }
-  f.equipped = kept;
+  f.equipped = equipped.slice(0, 4);
   pushEvent(s, { side, kind: "transform", note: "¡Transformación!" });
-  s.log.push(`¡${fighterName(f)} se transforma en combate! Su poder se dispara y deja de estar expuesto.`);
+  s.log.push(`¡${fighterName(f)} se transforma en combate! Su poder se dispara, deja de estar expuesto y conserva sus ataques compatibles.`);
 }
 
 /** Fases de jefe: a 2/3 y 1/3 de Vida. Devuelve true si cambió de fase. */
@@ -278,7 +299,7 @@ function checkBossPhase(s: BattleState, team: TeamState): boolean {
     f.spdStage = Math.min(3, f.spdStage + 1);
     f.ki = f.maxKi;
     pushEvent(s, { side, kind: "phase", note: "¡FASE FINAL!" });
-    s.log.push(`⚠ ¡FASE FINAL de ${fighterName(f)}! Defensa y Velocidad suben y Ki al máximo: su ULTIMATE está listo otra vez. ¡Acaba con él ya!`);
+    s.log.push(`⚠ ¡FASE FINAL de ${fighterName(f)}! Defensa y Velocidad suben y el Ki se pone al máximo: su ULTIMATE está listo. ¡Acaba con él ya!`);
   }
   return changed;
 }
@@ -357,6 +378,7 @@ function doAttack(s: BattleState, atkTeam: TeamState, defTeam: TeamState, move: 
       atk.exposedTurns = Math.max(atk.exposedTurns, 2);
     }
   } else {
+    // Repetible: consume todo el Ki y expone; podrá repetirlo al volver al 80%.
     atk.ki = 0;
     atk.exposedTurns = Math.max(atk.exposedTurns, 2);
   }
@@ -559,7 +581,7 @@ export function resolveRound(s: BattleState, choiceA: Choice, choiceB: Choice): 
     else if (c.kind === "transform") {
       // La puerta de transformación (Vida/Ki) se exige en el motor, no solo
       // en la interfaz: una elección forjada no transforma antes de tiempo.
-      if (canTransform(f, s.turn)) doTransform(s, f, side);
+      if (canTransform(f, s[side])) doTransform(s, f, side);
       else s.log.push(`${fighterName(f)} intenta transformarse, pero aún no reúne el Ki ni la presión necesarios.`);
     }
     else if (c.kind === "guard") {
@@ -587,13 +609,10 @@ export function resolveRound(s: BattleState, choiceA: Choice, choiceB: Choice): 
     const fighter = activeFighter(team);
     if (fighter.fainted) continue;
     if (c.kind === "ultimate") {
-      // Ultimate repetible: no hay límite por personaje; la única puerta es
-      // el Ki. Puerta de Ki en el motor (no solo en la UI): sin el Ki
-      // casi lleno no se lanza y no se consume; el turno se pierde.
+      // Repetible con el Ki al 80% o más; sin ese Ki no hay ultimate
+      // (no se consume nada).
       if (!canUltimate(fighter)) {
-        const pct = Math.round((fighter.ki / Math.max(1, fighter.maxKi)) * 100);
-        pushEvent(s, { side, kind: "charge", note: "Ki insuficiente" });
-        s.log.push(`★ ${fighterName(fighter)} intenta su ultimate, pero necesita el Ki casi lleno (≥${Math.round(ULTIMATE_KI_RATIO * 100)}%) y solo tiene el ${pct}%. Carga Ki antes de lanzarlo; no se consume.`);
+        s.log.push(`${fighterName(fighter)} intenta su ultimate, pero necesita el Ki al 80% (${fighter.ki}/${fighter.maxKi}).`);
         continue;
       }
       // La parálisis puede frenarlo sin consumirlo (se comprueba en doAttack
@@ -659,10 +678,10 @@ export function aiChoice(s: BattleState, side: "a" | "b", difficulty: Difficulty
   }
 
   // Transformarse cuando puede
-  if (canTransform(me, s.turn) && Math.random() < (difficulty === "normal" ? 0.6 : 0.95)) return { kind: "transform" };
+  if (canTransform(me, team) && Math.random() < (difficulty === "normal" ? 0.6 : 0.95)) return { kind: "transform" };
 
-  // Ultimate con cabeza: remata, castiga al expuesto o se lo juega al límite.
-  // La IA respeta la misma puerta de Ki que el jugador (≥80%).
+  // Ultimate con cabeza (Ki ≥80%, repetible): remata, castiga al expuesto
+  // o se lo juega al límite.
   if (canUltimate(me)) {
     const ultEst = estimateDamage(me, enemy, ultimateMove(fighterCard(me)));
     const foeGuarding = foeGuardedLast && smart;
@@ -707,6 +726,13 @@ export function aiChoice(s: BattleState, side: "a" | "b", difficulty: Difficulty
   // Cargar con cabeza: Ki bajo, Vida sana y el rival no está a punto de rematar.
   if (me.ki < me.maxKi * 0.28 && myHp > 0.62 && !canFinish && Math.random() < 0.55) {
     return { kind: "charge" };
+  }
+  // Cerca del 80% de Ki y el ultimate remataría: cargar el último tramo
+  // (o defender si está tocado) en vez de gastar el Ki en un ataque.
+  if (smart && !canUltimate(me) && me.ki >= me.maxKi * 0.5 && !canFinish
+    && estimateDamage(me, enemy, ultimateMove(fighterCard(me))).max >= enemy.hp
+    && Math.random() < 0.7) {
+    return myHp < 0.35 ? { kind: "guard" } : { kind: "charge" };
   }
 
   // Apoyo con intención: si el rival se refugia en guardia, bajarle stats;

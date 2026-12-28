@@ -1,36 +1,19 @@
 import { defineAction, z, type ActionsModule, type Ctx } from "@hatch/space-sdk";
-import { and, asc, desc, eq, gte, ne, sql } from "drizzle-orm";
+import { and, asc, desc, eq, isNull, ne, sql, type SQL } from "drizzle-orm";
+import type { BatchItem } from "drizzle-orm/batch";
 import * as schema from "./schema";
 import {
-  BANNERS, CARDS, CARD_MAP, RARITY_ORDER, RARITY_XP_PER_DUPE, defaultEquipped, getCard, isArtPending,
+  BANNERS, CARDS, CARD_MAP, RARITY_ORDER, RARITY_XP_PER_DUPE, defaultEquipped, getCard,
   learnedMoves, learnset, maxRarityTier, rarityTierForXp, seasonKey, xpForLevel,
   type Rarity,
 } from "./catalog";
-import { CHAPTERS } from "./story";
+import { CHAPTERS, type StoryFighter } from "./story";
 import {
   aiChoice, createBattle, resolveRound,
   type BattleState, type Choice, type Difficulty, type FighterInput,
 } from "./engine";
 
 type Db = ReturnType<Ctx["db"]>;
-
-/** Atomicidad con la API real del SDK: no hay `transaction` (D1 rechaza
- *  BEGIN/SAVEPOINT), pero `db.batch([...])` ejecuta el conjunto de
- *  escrituras de forma atómica (todo o nada). Cobro y concesión van en el
- *  mismo batch: o se aplican ambos o ninguno, también ante reintentos.
- *
- *  Guarda CAS dentro del batch: batch no aborta si un UPDATE condicional
- *  toca 0 filas, así que la primera escritura lleva una guarda
- *  `case when <condición> then <valor> else null end` sobre una columna
- *  NOT NULL. Si la condición ya no se cumple (saldo insuficiente, combate
- *  ya cerrado por otra petición, carta tocada en paralelo), el NULL viola
- *  el NOT NULL y el batch entero se revierte: ni cobro sin concesión ni
- *  concesión sin cobro. El error se captura y se traduce a un mensaje
- *  jugable o a un reintento con estado fresco. */
-async function runBatch(db: Db, statements: unknown[]): Promise<void> {
-  if (statements.length === 0) return;
-  await db.batch(statements as unknown as Parameters<Db["batch"]>[0]);
-}
 
 function viewerKey(ctx: Ctx): { key: string; name: string | null; canWrite: boolean } {
   const v = ctx.viewer;
@@ -52,12 +35,6 @@ function viewerKey(ctx: Ctx): { key: string; name: string | null; canWrite: bool
 // Cartas sin diseño retiradas momentáneamente del catálogo: sus filas se
 // conservan en la DB (progreso intacto) pero no se muestran ni juegan.
 function inCatalog(cardId: string): boolean { return CARD_MAP.has(cardId); }
-/** Jugable en superficies nuevas: en catálogo y sin arte pendiente. La
- *  colección y los combates ya empezados no se tocan (ver ART_PENDING_IDS). */
-function playableCard(cardId: string): boolean { return inCatalog(cardId) && !isArtPending(cardId); }
-function requirePlayable(cardId: string) {
-  if (isArtPending(cardId)) throw new Error("Esa carta tiene el arte pendiente de corrección y no es jugable todavía. No se te ha cobrado nada.");
-}
 function requireCatalog(cardId: string) {
   if (!inCatalog(cardId)) throw new Error("Esa carta está retirada momentáneamente hasta que tenga su diseño.");
 }
@@ -100,70 +77,111 @@ async function ensureProfile(ctx: Ctx) {
   return profile;
 }
 
-/** Escritura de concesión de carta (upsert atómico) lista para meter en un
- *  batch junto al cobro que la paga. Si ya la tienes, el duplicado suma XP
- *  de rareza una sola vez aunque lleguen dos concesiones en paralelo. */
-function grantCardStatement(db: Db, profileId: string, cardId: string, startLevel = 1) {
+// ---- Recompensas transaccionales e idempotentes ----
+// Cada operación que cobra o paga se aplica en UNA transacción (db.batch)
+// guardada por un reclamo en reward_claims: pending -> spent -> done.
+// - El primer statement inserta el reclamo (si ya existe, no hace nada).
+// - El segundo lo pasa a "spent" solo si se cumple la condición de cobro o
+//   de derecho (saldo suficiente, combate terminado, héroe sin crear…).
+// - Todos los efectos van guardados por exists(reclamo en "spent"): si la
+//   condición no se cumplió, o el reclamo ya estaba "done" (reintento), no
+//   se aplica ningún efecto. Nada de cobrar sin entregar ni pagar dos veces.
+// - El último statement marca el reclamo "done" con el resultado guardado,
+//   así un reintento con la misma clave devuelve el mismo resultado.
+type Stmt = BatchItem<"sqlite">;
+
+async function runBatch(db: Db, stmts: Stmt[]): Promise<unknown[]> {
+  const [first, ...rest] = stmts;
+  if (!first) return [];
+  return db.batch([first, ...rest]) as Promise<unknown[]>;
+}
+function claimGuard(claimId: string, status: string): SQL {
+  return sql`exists (select 1 from reward_claims where id = ${claimId} and status = ${status})`;
+}
+function claimInsert(db: Db, claimId: string, payload: string): Stmt {
+  return db.insert(schema.rewardClaims)
+    .values({ id: claimId, status: "pending", payload })
+    .onConflictDoNothing();
+}
+/** pending -> spent solo si `condition` se cumple en la misma transacción. */
+function claimSpend(db: Db, claimId: string, payload: string, condition: SQL): Stmt {
+  return db.update(schema.rewardClaims).set({ status: "spent", payload })
+    .where(and(
+      eq(schema.rewardClaims.id, claimId),
+      eq(schema.rewardClaims.status, "pending"),
+      condition,
+    )).returning({ id: schema.rewardClaims.id });
+}
+function claimDone(db: Db, claimId: string): Stmt {
+  return db.update(schema.rewardClaims).set({ status: "done" })
+    .where(and(eq(schema.rewardClaims.id, claimId), eq(schema.rewardClaims.status, "spent")))
+    .returning({ id: schema.rewardClaims.id });
+}
+async function readClaim(db: Db, claimId: string) {
+  return (await db.select().from(schema.rewardClaims)
+    .where(eq(schema.rewardClaims.id, claimId)).limit(1))[0];
+}
+const rowsOf = (result: unknown): unknown[] => (Array.isArray(result) ? result : []);
+
+/** Concesión de carta como statement guardado por el reclamo: si ya la
+ *  tienes, el duplicado suma XP de rareza (upsert atómico relativo). */
+function grantCardStmt(
+  db: Db, claimId: string, profileId: string, cardId: string, startLevel = 1,
+): Stmt {
   const card = getCard(cardId);
   const equipped = defaultEquipped(card, startLevel);
   const forgotten = learnedMoves(card, startLevel).map((m) => m.id).filter((id) => !equipped.includes(id));
   const maxTier = maxRarityTier(card);
-  return db.insert(schema.ownedCards).values({
-    profileId, cardId, level: startLevel,
-    equipped: JSON.stringify(equipped), forgotten: JSON.stringify(forgotten),
-  }).onConflictDoUpdate({
-    target: [schema.ownedCards.profileId, schema.ownedCards.cardId],
-    set: {
-      dupes: sql`${schema.ownedCards.dupes} + 1`,
-      rarityXp: sql`${schema.ownedCards.rarityXp} + ${RARITY_XP_PER_DUPE}`,
-      rarityTier: sql`min(${maxTier}, case
-        when ${schema.ownedCards.rarityXp} + ${RARITY_XP_PER_DUPE} >= 1350 then 6
-        when ${schema.ownedCards.rarityXp} + ${RARITY_XP_PER_DUPE} >= 1000 then 5
-        when ${schema.ownedCards.rarityXp} + ${RARITY_XP_PER_DUPE} >= 700 then 4
-        when ${schema.ownedCards.rarityXp} + ${RARITY_XP_PER_DUPE} >= 450 then 3
-        when ${schema.ownedCards.rarityXp} + ${RARITY_XP_PER_DUPE} >= 250 then 2
-        when ${schema.ownedCards.rarityXp} + ${RARITY_XP_PER_DUPE} >= 100 then 1
-        else 0 end)`,
-      version: sql`${schema.ownedCards.version} + 1`,
-    },
-  });
+  return db.run(sql`
+    insert into owned_cards
+      (profile_id, card_id, level, xp, dupes, rarity_xp, rarity_tier, equipped, forgotten, pending_learn, version, created_at)
+    select ${profileId}, ${cardId}, ${startLevel}, 0, 0, 0, 0,
+      ${JSON.stringify(equipped)}, ${JSON.stringify(forgotten)}, '[]', 0, ${Date.now()}
+    where ${claimGuard(claimId, "spent")}
+    on conflict(profile_id, card_id) do update set
+      dupes = owned_cards.dupes + 1,
+      rarity_xp = owned_cards.rarity_xp + ${RARITY_XP_PER_DUPE},
+      rarity_tier = min(${maxTier}, case
+        when owned_cards.rarity_xp + ${RARITY_XP_PER_DUPE} >= 1350 then 6
+        when owned_cards.rarity_xp + ${RARITY_XP_PER_DUPE} >= 1000 then 5
+        when owned_cards.rarity_xp + ${RARITY_XP_PER_DUPE} >= 700 then 4
+        when owned_cards.rarity_xp + ${RARITY_XP_PER_DUPE} >= 450 then 3
+        when owned_cards.rarity_xp + ${RARITY_XP_PER_DUPE} >= 250 then 2
+        when owned_cards.rarity_xp + ${RARITY_XP_PER_DUPE} >= 100 then 1
+        else 0 end),
+      version = owned_cards.version + 1`);
 }
 
-type OwnedSnapshot = Map<string, { dupes: number; rarityXp: number; rarityTier: number }>;
-async function ownedSnapshot(db: Db, profileId: string): Promise<OwnedSnapshot> {
-  const rows = await db.select().from(schema.ownedCards).where(eq(schema.ownedCards.profileId, profileId));
-  return new Map(rows.map((r) => [r.cardId, { dupes: r.dupes, rarityXp: r.rarityXp, rarityTier: r.rarityTier }]));
-}
-/** Resultado de conceder una carta calculado sobre la foto de la colección,
- *  para poder anunciar isNew/duplicado sin esperar a leer tras el batch.
- *  Muta la foto: conceder la misma carta dos veces en un batch cuenta bien.
- *  En paralelo con otra concesión de la misma carta el anuncio puede ir un
- *  duplicado por detrás; la colección en DB siempre queda exacta. */
-function simulateGrant(owned: OwnedSnapshot, cardId: string) {
-  const prev = owned.get(cardId);
+/** Resultado previsto de conceder una carta, simulando sobre la colección
+ *  leída (para mostrar nueva/duplicado sin esperar a la transacción). */
+function grantPreview(
+  sim: Map<string, { dupes: number; rarityXp: number; rarityTier: number }>,
+  cardId: string,
+): { isNew: boolean; dupes: number; rarityTier: number; rarityTierUp: boolean } {
+  const card = getCard(cardId);
+  const maxTier = maxRarityTier(card);
+  const prev = sim.get(cardId);
   if (!prev) {
-    owned.set(cardId, { dupes: 0, rarityXp: 0, rarityTier: 0 });
+    sim.set(cardId, { dupes: 0, rarityXp: 0, rarityTier: 0 });
     return { isNew: true, dupes: 0, rarityTier: 0, rarityTierUp: false };
   }
   const rarityXp = prev.rarityXp + RARITY_XP_PER_DUPE;
-  const rarityTier = Math.min(maxRarityTier(getCard(cardId)), rarityTierForXp(rarityXp));
+  const rarityTier = Math.min(maxTier, rarityTierForXp(rarityXp));
   const next = { dupes: prev.dupes + 1, rarityXp, rarityTier };
-  owned.set(cardId, next);
+  sim.set(cardId, next);
   return { isNew: false, dupes: next.dupes, rarityTier, rarityTierUp: rarityTier > prev.rarityTier };
 }
 
-async function grantCard(db: Db, profileId: string, cardId: string, startLevel = 1): Promise<{ isNew: boolean; dupes: number; rarityTier: number; rarityTierUp: boolean }> {
-  requirePlayable(cardId); // ninguna obtención nueva de cartas con arte pendiente
-  const owned = await ownedSnapshot(db, profileId);
-  const result = simulateGrant(owned, cardId);
-  await grantCardStatement(db, profileId, cardId, startLevel);
-  return result;
-}
-
 type OwnedRow = typeof schema.ownedCards.$inferSelect;
-/** Plan de XP sobre una fila leída: nivel/XP/equipados resultantes y qué se
- *  aprendió. Puro: la escritura va aparte para poder meterla en un batch. */
-function xpPlan(row: OwnedRow, xp: number) {
+interface XpResult {
+  level: number; xp: number; equipped: string[]; forgotten: string[]; pending: string[];
+  leveled: { cardId: string; from: number; to: number }[];
+  autoLearned: { cardId: string; moveId: string }[];
+}
+/** Calcula el efecto de ganar XP sobre una carta (nivel, ataques aprendidos
+ *  tipo Pokémon: auto-equipados si hay hueco, pendientes si ya tiene 4). */
+function computeXp(row: OwnedRow, xp: number): XpResult | null {
+  if (row.level >= 200) return null;
   const card = getCard(row.cardId);
   let equipped = JSON.parse(row.equipped) as string[];
   let forgotten = JSON.parse(row.forgotten) as string[];
@@ -175,31 +193,66 @@ function xpPlan(row: OwnedRow, xp: number) {
   let level = row.level; let cur = row.xp + xp;
   while (level < 200 && cur >= xpForLevel(level)) { cur -= xpForLevel(level); level += 1; }
   if (level >= 200) { level = 200; cur = 0; }
-  const learnedNow: string[] = [];
+  const autoLearned: { cardId: string; moveId: string }[] = [];
   if (level > row.level) {
-    // Ataques aprendidos al subir: si hay hueco se equipan solos;
-    // si ya tiene 4, quedan pendientes de elegir sustituir u olvidar.
     const newMoves = learnset(card).filter((m) => m.learnLevel > row.level && m.learnLevel <= level);
     for (const m of newMoves) {
       if (equipped.includes(m.id) || pending.includes(m.id)) continue;
-      if (equipped.length < 4) { equipped.push(m.id); learnedNow.push(m.id); }
+      if (equipped.length < 4) { equipped.push(m.id); autoLearned.push({ cardId: row.cardId, moveId: m.id }); }
       else pending.push(m.id);
     }
   }
-  return { level, xp: cur, equipped, forgotten, pending, learnedNow };
+  return {
+    level, xp: cur, equipped, forgotten, pending,
+    leveled: level > row.level ? [{ cardId: row.cardId, from: row.level, to: level }] : [],
+    autoLearned,
+  };
 }
-/** Escritura de XP con guarda CAS por versión: si otra petición tocó la
- *  carta desde la lectura, el nivel cae a NULL (NOT NULL) y el batch que la
- *  lleve se revierte entero en vez de pisar el XP ajeno o cobrar sin dar XP. */
-function xpStatement(db: Db, row: OwnedRow, plan: ReturnType<typeof xpPlan>) {
+/** XP como statement guardado por el reclamo y por la versión de la carta:
+ *  si otra petición la tocó a la vez, no pisa nada y el llamador reintenta
+ *  con addXp sobre el estado fresco. */
+function xpStmt(db: Db, claimId: string, row: OwnedRow, result: XpResult): Stmt {
   return db.update(schema.ownedCards).set({
-    level: sql`case when ${schema.ownedCards.version} = ${row.version} then ${plan.level} else null end`,
-    xp: plan.xp,
-    equipped: JSON.stringify(plan.equipped),
-    forgotten: JSON.stringify(plan.forgotten),
-    pendingLearn: JSON.stringify(plan.pending),
-    version: sql`${schema.ownedCards.version} + 1`,
-  }).where(eq(schema.ownedCards.id, row.id));
+    level: result.level, xp: result.xp,
+    equipped: JSON.stringify(result.equipped),
+    forgotten: JSON.stringify(result.forgotten),
+    pendingLearn: JSON.stringify(result.pending),
+    version: row.version + 1,
+  }).where(and(
+    eq(schema.ownedCards.id, row.id),
+    eq(schema.ownedCards.version, row.version),
+    claimGuard(claimId, "spent"),
+  )).returning({ id: schema.ownedCards.id });
+}
+
+async function addXp(db: Db, profileId: string, cardIds: string[], xp: number) {
+  const leveled: { cardId: string; from: number; to: number }[] = [];
+  const autoLearned: { cardId: string; moveId: string }[] = [];
+  for (const cardId of cardIds) {
+    if (!inCatalog(cardId)) continue;
+    // Compare-and-swap por versión: si otra petición tocó la carta a la vez,
+    // se relee y se reaplica sobre el estado fresco (sin perder ni duplicar XP).
+    for (let attempt = 0; attempt < 6; attempt++) {
+      const row = (await db.select().from(schema.ownedCards)
+        .where(and(eq(schema.ownedCards.profileId, profileId), eq(schema.ownedCards.cardId, cardId))).limit(1))[0];
+      if (!row) break;
+      const result = computeXp(row, xp);
+      if (!result) break;
+      const updated = await db.update(schema.ownedCards).set({
+        level: result.level, xp: result.xp,
+        equipped: JSON.stringify(result.equipped),
+        forgotten: JSON.stringify(result.forgotten),
+        pendingLearn: JSON.stringify(result.pending),
+        version: row.version + 1,
+      }).where(and(eq(schema.ownedCards.id, row.id), eq(schema.ownedCards.version, row.version)))
+        .returning({ id: schema.ownedCards.id });
+      if (updated.length === 0) continue;
+      leveled.push(...result.leveled);
+      autoLearned.push(...result.autoLearned);
+      break;
+    }
+  }
+  return { leveled, autoLearned };
 }
 
 async function teamInputs(db: Db, profileId: string, heroName: string | null): Promise<FighterInput[]> {
@@ -207,9 +260,9 @@ async function teamInputs(db: Db, profileId: string, heroName: string | null): P
     .where(eq(schema.teamSlots.profileId, profileId)).orderBy(asc(schema.teamSlots.slot));
   const owned = await db.select().from(schema.ownedCards).where(eq(schema.ownedCards.profileId, profileId));
   const byId = new Map(owned.map((o) => [o.cardId, o]));
-  let ids = slots.map((s) => s.cardId).filter((id) => byId.has(id) && playableCard(id));
+  let ids = slots.map((s) => s.cardId).filter((id) => byId.has(id) && inCatalog(id));
   if (ids.length === 0) {
-    ids = [...owned].filter((o) => playableCard(o.cardId)).sort((a, b) => b.level - a.level).slice(0, 6).map((o) => o.cardId);
+    ids = [...owned].filter((o) => inCatalog(o.cardId)).sort((a, b) => b.level - a.level).slice(0, 6).map((o) => o.cardId);
   }
   return ids.slice(0, 6).map((cardId) => {
     const o = byId.get(cardId)!;
@@ -274,16 +327,16 @@ export const ACHIEVEMENTS = [
  *  declare el cliente. Cualquier combate da zeni y gemas, y rara vez una
  *  Bola de Dragón o un objeto recordador.
  *
- *  Esto solo PLANIFICA: devuelve el objeto de recompensas y las escrituras
- *  que lo aplican, sin ejecutar nada. pveMove las mete en el mismo batch
- *  atómico que marca el combate como terminado y guarda las recompensas,
- *  así que o se cierra el combate con su recompensa o no se cierra: un
- *  fallo o reintento nunca pierde la recompensa ni la paga dos veces.
- *  Los reclamos de avance (capítulo/piso) y el XP llevan guarda CAS con
- *  NULL: si el estado se movió en paralelo, el batch se revierte y
- *  pveMove reintenta con estado fresco. */
-async function planPveRewards(
+ *  Transaccional e idempotente: todo (monedas, avance de historia/torre,
+ *  cartas desbloqueadas, XP del equipo y el resultado guardado en el
+ *  combate) se aplica en un solo batch guardado por el reclamo
+ *  `pve:<battleId>`. Si la petición se repite o el proceso muere a mitad,
+ *  el reclamo impide pagar dos veces y la siguiente llamada devuelve el
+ *  resultado ya guardado; si murió antes del batch, se recalcula y se
+ *  aplica entonces. */
+async function grantPveRewards(
   db: Db,
+  battleId: number,
   profile: typeof schema.profiles.$inferSelect,
   mode: "story" | "training" | "tower",
   chapterId: number | undefined,
@@ -291,40 +344,41 @@ async function planPveRewards(
   won: boolean,
   teamCardIds: string[],
 ) {
-  const ownedRows = await db.select().from(schema.ownedCards).where(eq(schema.ownedCards.profileId, profile.id));
-  const ownedById = new Map(ownedRows.map((o) => [o.cardId, o]));
-  const snapshot: OwnedSnapshot = new Map(ownedRows.map((o) => [o.cardId, { dupes: o.dupes, rarityXp: o.rarityXp, rarityTier: o.rarityTier }]));
+  const claimId = `pve:${battleId}`;
+  const existing = await readClaim(db, claimId);
+  if (existing?.status === "done" && existing.payload) {
+    return JSON.parse(existing.payload) as PveRewards;
+  }
+  const owned = await db.select().from(schema.ownedCards).where(eq(schema.ownedCards.profileId, profile.id));
+  const ownedById = new Map(owned.map((o) => [o.cardId, o]));
   const team = teamCardIds.filter((id) => ownedById.has(id) && inCatalog(id));
-  const statements: unknown[] = [];
   let zeni = 0; let stones = 0; let xp = 0; let reminderBonus = 0;
   let ballChance = won ? 0.08 : 0.03;
   const grantedCards: string[] = [];
   let dupeCard: string | null = null;
-  const grant = (cardId: string, startLevel: number) => {
-    if (isArtPending(cardId)) return { isNew: false, dupes: 0, rarityTier: 0, rarityTierUp: false };
-    const g = simulateGrant(snapshot, cardId);
-    statements.push(grantCardStatement(db, profile.id, cardId, startLevel));
-    return g;
-  };
+  const grantStmts: Stmt[] = [];
+  const progressStmts: Stmt[] = [];
   if (mode === "story") {
     const chapter = CHAPTERS.find((c) => c.id === chapterId);
     if (!chapter) throw new Error("Capítulo desconocido.");
     xp = won ? 260 + chapter.id * 130 : 90 + chapter.id * 30;
     ballChance = won ? 0.10 : 0.04;
-    // Primera vez: el avance se reclama con guarda CAS; si otra petición ya
-    // lo reclamó, el batch se revierte y el reintento lo trata como repetición.
     const firstClear = won && profile.storyChapter === chapter.id - 1;
     if (firstClear) {
-      statements.push(db.update(schema.profiles).set({
-        storyChapter: sql`case when ${schema.profiles.storyChapter} = ${chapter.id - 1} then ${chapter.id} else null end`,
-        updatedAt: new Date(),
-      }).where(eq(schema.profiles.id, profile.id)));
       zeni = chapter.rewardZeni * 3; stones = chapter.rewardStones * 4;
       reminderBonus += 1;
+      // El avance se reclama condicionalmente dentro de la transacción.
+      progressStmts.push(db.update(schema.profiles)
+        .set({ storyChapter: chapter.id, updatedAt: new Date() })
+        .where(and(
+          eq(schema.profiles.id, profile.id),
+          eq(schema.profiles.storyChapter, chapter.id - 1),
+          claimGuard(claimId, "spent"),
+        )));
       // Las cartas creadas por nosotros se desbloquean en la historia
       for (const cardId of chapter.grantCards) {
-        const g = grant(cardId, Math.max(5, chapter.id * 4));
-        if (g.isNew) grantedCards.push(cardId); else dupeCard = cardId;
+        grantStmts.push(grantCardStmt(db, claimId, profile.id, cardId, Math.max(5, chapter.id * 4)));
+        if (!ownedById.has(cardId)) grantedCards.push(cardId); else dupeCard = cardId;
       }
     } else if (won) {
       zeni = Math.round(chapter.rewardZeni * 0.8);
@@ -334,12 +388,12 @@ async function planPveRewards(
       const missing = chapter.grantCards.filter((id) => !ownedById.has(id));
       if (missing.length) {
         for (const cardId of missing) {
-          grant(cardId, Math.max(5, chapter.id * 4));
+          grantStmts.push(grantCardStmt(db, claimId, profile.id, cardId, Math.max(5, chapter.id * 4)));
           grantedCards.push(cardId);
         }
       } else if (chapter.grantCards.length) {
         dupeCard = chapter.grantCards[Math.floor(Math.random() * chapter.grantCards.length)] ?? null;
-        if (dupeCard) grant(dupeCard, 1);
+        if (dupeCard) grantStmts.push(grantCardStmt(db, claimId, profile.id, dupeCard, 1));
       }
     } else {
       zeni = 600 + chapter.id * 150; stones = 8;
@@ -359,36 +413,157 @@ async function planPveRewards(
     stones = won ? (floor % 5 === 0 ? 60 : 20) : 6;
     ballChance = won ? 0.09 : 0.03;
     if (won) {
-      // Subir de piso se reclama con guarda CAS: un mismo piso no sube dos veces.
-      statements.push(db.update(schema.profiles).set({
-        towerFloor: sql`case when ${schema.profiles.towerFloor} = ${floor} then ${floor + 1} else null end`,
-        updatedAt: new Date(),
-      }).where(eq(schema.profiles.id, profile.id)));
+      // Subir de piso se reclama condicionalmente: un mismo piso no sube dos veces.
+      progressStmts.push(db.update(schema.profiles)
+        .set({ towerFloor: floor + 1, updatedAt: new Date() })
+        .where(and(
+          eq(schema.profiles.id, profile.id),
+          eq(schema.profiles.towerFloor, floor),
+          claimGuard(claimId, "spent"),
+        )));
     }
   }
   const dragonBall = Math.random() < ballChance;
   const reminder = Math.random() < (won ? 0.05 : 0.02);
   if (reminder) reminderBonus += 1;
-  statements.push(db.update(schema.profiles).set({
-    zeni: sql`${schema.profiles.zeni} + ${zeni}`,
-    stones: sql`${schema.profiles.stones} + ${stones}`,
-    dragonBalls: sql`${schema.profiles.dragonBalls} + ${dragonBall ? 1 : 0}`,
-    moveReminders: sql`${schema.profiles.moveReminders} + ${reminderBonus}`,
-    updatedAt: new Date(),
-  }).where(eq(schema.profiles.id, profile.id)));
-  const leveled: { cardId: string; from: number; to: number }[] = [];
-  const autoLearned: { cardId: string; moveId: string }[] = [];
+  // XP del equipo calculada sobre las filas leídas; cada statement lleva
+  // CAS por versión dentro de la transacción.
+  const xpStmts: Stmt[] = [];
+  const xpCards: string[] = [];
+  const leveled: PveRewards["leveled"] = [];
+  const autoLearned: PveRewards["autoLearned"] = [];
   for (const cardId of team) {
-    const row = ownedById.get(cardId)!;
-    if (row.level >= 200) continue;
-    const plan = xpPlan(row, xp);
-    statements.push(xpStatement(db, row, plan));
-    if (plan.level > row.level) leveled.push({ cardId, from: row.level, to: plan.level });
-    for (const moveId of plan.learnedNow) autoLearned.push({ cardId, moveId });
+    const row = ownedById.get(cardId);
+    if (!row) continue;
+    const result = computeXp(row, xp);
+    if (!result) continue;
+    xpStmts.push(xpStmt(db, claimId, row, result));
+    xpCards.push(cardId);
+    leveled.push(...result.leveled);
+    autoLearned.push(...result.autoLearned);
   }
-  const rewards = { won, zeni, stones, xp, dragonBall, reminder, grantedCards, dupeCard, leveled, autoLearned };
-  return { rewards, statements };
+  const rewards: PveRewards = {
+    won, zeni, stones, xp, dragonBall, reminder, grantedCards, dupeCard, leveled, autoLearned,
+  };
+  const payload = JSON.stringify(rewards);
+  const stmts: Stmt[] = [
+    claimInsert(db, claimId, payload),
+    // Solo se paga si el combate está terminado en la DB (lo marcó el CAS
+    // de pveMove) y el reclamo aún no se había gastado.
+    claimSpend(db, claimId, payload, sql`exists (
+      select 1 from pve_battles where id = ${battleId} and status = 'finished')`),
+    db.update(schema.profiles).set({
+      zeni: sql`${schema.profiles.zeni} + ${zeni}`,
+      stones: sql`${schema.profiles.stones} + ${stones}`,
+      dragonBalls: sql`${schema.profiles.dragonBalls} + ${dragonBall ? 1 : 0}`,
+      moveReminders: sql`${schema.profiles.moveReminders} + ${reminderBonus}`,
+      updatedAt: new Date(),
+    }).where(and(eq(schema.profiles.id, profile.id), claimGuard(claimId, "spent"))),
+    ...progressStmts,
+    ...grantStmts,
+    ...xpStmts,
+    db.update(schema.pveBattles).set({ rewards: payload })
+      .where(and(eq(schema.pveBattles.id, battleId), claimGuard(claimId, "spent"))),
+    claimDone(db, claimId),
+  ];
+  const results = await runBatch(db, stmts);
+  if (rowsOf(results[1]).length === 0) {
+    // Otra petición ya pagó (o el combate no está terminado): se devuelve
+    // el resultado guardado sin volver a pagar.
+    const claim = await readClaim(db, claimId);
+    if (claim?.status === "done" && claim.payload) {
+      return JSON.parse(claim.payload) as PveRewards;
+    }
+    throw new Error("Las recompensas de este combate aún no se pueden conceder.");
+  }
+  // XP que no entró por un cambio concurrente de la carta: se reaplica
+  // sobre el estado fresco (el resto ya quedó pagado una sola vez).
+  const xpOffset = 3 + progressStmts.length + grantStmts.length;
+  const missed = xpCards.filter((_, i) => rowsOf(results[xpOffset + i]).length === 0);
+  if (missed.length) {
+    const retry = await addXp(db, profile.id, missed, xp);
+    rewards.leveled = [...leveled.filter((l) => !missed.includes(l.cardId)), ...retry.leveled];
+    rewards.autoLearned = [...autoLearned.filter((l) => !missed.includes(l.cardId)), ...retry.autoLearned];
+    await db.update(schema.rewardClaims).set({ payload: JSON.stringify(rewards) })
+      .where(and(eq(schema.rewardClaims.id, claimId), eq(schema.rewardClaims.status, "done")));
+    await db.update(schema.pveBattles).set({ rewards: JSON.stringify(rewards) })
+      .where(eq(schema.pveBattles.id, battleId));
+  }
+  return rewards;
 }
+
+interface PveRewards {
+  won: boolean; zeni: number; stones: number; xp: number;
+  dragonBall: boolean; reminder: boolean;
+  grantedCards: string[]; dupeCard: string | null;
+  leveled: { cardId: string; from: number; to: number }[];
+  autoLearned: { cardId: string; moveId: string }[];
+}
+
+const STARTER_TEAM = ["hero-base", "aka", "kaito"];
+
+/** Equipo inicial garantizado: si el jugador no tiene ninguna carta (p. ej.
+ *  una partida antigua donde renombrar fijó el nombre sin crear el héroe),
+ *  se le entrega el equipo inicial una sola vez, en una transacción. */
+async function ensureStarterTeam(db: Db, profileId: string) {
+  const owned = await db.select({ id: schema.ownedCards.id }).from(schema.ownedCards)
+    .where(eq(schema.ownedCards.profileId, profileId)).limit(1);
+  if (owned.length > 0) return;
+  const claimId = `starter:${profileId}`;
+  await runBatch(db, [
+    claimInsert(db, claimId, "{}"),
+    // Solo si sigue sin ninguna carta dentro de la transacción.
+    claimSpend(db, claimId, "{}", sql`not exists (
+      select 1 from owned_cards where profile_id = ${profileId})`),
+    ...STARTER_TEAM.map((cardId) => grantCardStmt(db, claimId, profileId, cardId, 5)),
+    ...STARTER_TEAM.map((cardId, slot) => db.run(sql`
+      insert into team_slots (profile_id, slot, card_id)
+      select ${profileId}, ${slot}, ${cardId}
+      where ${claimGuard(claimId, "spent")}
+      on conflict(profile_id, slot) do nothing`)),
+    claimDone(db, claimId),
+  ]);
+}
+
+/** Crea el héroe (nombre + moneda inicial + equipo) en una transacción
+ *  idempotente; si ya existía, solo garantiza el equipo inicial. */
+async function createHeroOnce(
+  db: Db, profile: typeof schema.profiles.$inferSelect, name: string,
+) {
+  if (profile.heroName) {
+    await ensureStarterTeam(db, profile.id);
+    return;
+  }
+  const claimId = `create-hero:${profile.id}`;
+  const results = await runBatch(db, [
+    claimInsert(db, claimId, "{}"),
+    // Solo quien crea el héroe por primera vez cobra la moneda inicial.
+    claimSpend(db, claimId, "{}", sql`exists (
+      select 1 from profiles where id = ${profile.id} and hero_name is null)`),
+    db.update(schema.profiles).set({
+      heroName: name,
+      zeni: sql`${schema.profiles.zeni} + 500000`,
+      stones: sql`${schema.profiles.stones} + 3000`,
+      updatedAt: new Date(),
+    }).where(and(
+      eq(schema.profiles.id, profile.id),
+      isNull(schema.profiles.heroName),
+      claimGuard(claimId, "spent"),
+    )),
+    ...STARTER_TEAM.map((cardId) => grantCardStmt(db, claimId, profile.id, cardId, 5)),
+    ...STARTER_TEAM.map((cardId, slot) => db.run(sql`
+      insert into team_slots (profile_id, slot, card_id)
+      select ${profile.id}, ${slot}, ${cardId}
+      where ${claimGuard(claimId, "spent")}
+      on conflict(profile_id, slot) do nothing`)),
+    claimDone(db, claimId),
+  ]);
+  if (rowsOf(results[1]).length === 0) {
+    // Otra petición creó el héroe a la vez (o ya existía): equipo garantizado.
+    await ensureStarterTeam(db, profile.id);
+  }
+}
+
 
 export const Actions = {
   getState: defineAction({
@@ -411,7 +586,7 @@ export const Actions = {
     }),
     async handler(ctx) {
       const db = ctx.db<typeof schema>();
-      const profile = await ensureProfile(ctx);
+      let profile = await ensureProfile(ctx);
       const owned = (await db.select().from(schema.ownedCards).where(eq(schema.ownedCards.profileId, profile.id)))
         .filter((o) => inCatalog(o.cardId));
       const slots = await db.select().from(schema.teamSlots)
@@ -420,6 +595,14 @@ export const Actions = {
       const battles = await db.select().from(schema.pvpBattles)
         .orderBy(desc(schema.pvpBattles.id)).limit(30);
       const mine = battles.find((b) => b.aProfile === profile.id || b.bProfile === profile.id);
+      // Si un combate ranked terminó pero su resultado no llegó a pagarse
+      // (proceso muerto a mitad), se completa ahora: el reclamo impide
+      // pagarlo dos veces.
+      if (mine?.status === "finished" && mine.winnerProfile && viewerKey(ctx).canWrite) {
+        await applyRankedResult(db, mine.id, mine.aProfile, mine.bProfile, mine.winnerProfile);
+        profile = (await db.select().from(schema.profiles)
+          .where(eq(schema.profiles.id, profile.id)).limit(1))[0] ?? profile;
+      }
       let pvp = null;
       const mineState = mine ? JSON.parse(mine.state) as BattleState : null;
       const minePlayable = !!mineState && [...mineState.a.fighters, ...mineState.b.fighters].every((f) => inCatalog(f.cardId));
@@ -449,7 +632,7 @@ export const Actions = {
           forgotten: JSON.parse(o.forgotten) as string[],
           pendingLearn: JSON.parse(o.pendingLearn) as string[],
         })),
-        team: slots.map((s) => s.cardId).filter(playableCard),
+        team: slots.map((s) => s.cardId).filter(inCatalog),
         inQueue: queue.length > 0,
         pvp,
         leaderboard: top.filter((p) => p.heroName).map((p) => ({
@@ -468,60 +651,30 @@ export const Actions = {
       const db = ctx.db<typeof schema>();
       requireWrite(ctx);
       const profile = await ensureProfile(ctx);
-      // Equipo inicial ya entregado: marcador __starter_v1, o partida anterior
-      // a este arreglo con nombre y cartas. Ojo: nombre puesto con renameHero
-      // pero sin cartas NO cuenta como creado: crear debe entregar igualmente
-      // las 3 cartas iniciales y la moneda (antes esa partida quedaba vacía).
-      const claimed = JSON.parse(profile.achievements) as string[];
-      if (claimed.includes("__starter_v1")) return { ok: true };
-      if (profile.heroName) {
-        const owned = await db.select().from(schema.ownedCards)
-          .where(eq(schema.ownedCards.profileId, profile.id)).limit(1);
-        if (owned.length > 0) return { ok: true };
-      }
-      // Nombre + moneda + marcador + cartas + equipo en un batch atómico.
-      // La guarda CAS sobre el marcador impide entregar dos veces en
-      // paralelo: si otra petición ya lo reclamó, el batch se revierte.
-      const team = ["hero-base", "aka", "kaito"];
-      try {
-        await runBatch(db, [
-          db.update(schema.profiles).set({
-            heroName: args.name,
-            zeni: sql`case when not exists (select 1 from json_each(${schema.profiles.achievements}) where value = '__starter_v1') then ${schema.profiles.zeni} + 500000 else null end`,
-            stones: sql`${schema.profiles.stones} + 3000`,
-            achievements: sql`json_insert(${schema.profiles.achievements}, '$[#]', '__starter_v1')`,
-            updatedAt: new Date(),
-          }).where(eq(schema.profiles.id, profile.id)),
-          ...team.map((cardId) => grantCardStatement(db, profile.id, cardId, 5)),
-          ...team.map((cardId, i) => db.insert(schema.teamSlots)
-            .values({ profileId: profile.id, slot: i, cardId }).onConflictDoNothing()),
-        ]);
-      } catch {
-        // Otra petición entregó el equipo inicial a la vez: ya está creado.
-        const fresh = (await db.select().from(schema.profiles)
-          .where(eq(schema.profiles.id, profile.id)).limit(1))[0];
-        if (fresh && (JSON.parse(fresh.achievements) as string[]).includes("__starter_v1")) {
-          return { ok: true };
-        }
-        throw new Error("No se pudo crear el protagonista. Inténtalo de nuevo.");
-      }
+      await createHeroOnce(db, profile, args.name);
       ctx.invalidateQueries();
       return { ok: true };
     },
   }),
 
   renameHero: defineAction({
-    description: "Cambia el nombre del protagonista.",
+    description: "Cambia el nombre del protagonista (si aún no tiene héroe, lo crea con su equipo inicial).",
     request: z.object({ name: z.string().trim().min(2).max(18) }),
     response: z.object({ ok: z.boolean() }),
     async handler(ctx, args) {
       const db = ctx.db<typeof schema>();
       requireWrite(ctx);
       const profile = await ensureProfile(ctx);
-      // Renombrar antes de crear no bloquea la creación: createHero entrega
-      // el equipo inicial aunque ya haya nombre (ver createHero).
-      await db.update(schema.profiles).set({ heroName: args.name, updatedAt: new Date() })
-        .where(eq(schema.profiles.id, profile.id));
+      if (!profile.heroName) {
+        // Renombrar sin héroe creado equivale a crearlo: nunca puede dejar
+        // al jugador con nombre pero sin equipo inicial ni moneda.
+        await createHeroOnce(db, profile, args.name);
+      } else {
+        await db.update(schema.profiles).set({ heroName: args.name, updatedAt: new Date() })
+          .where(eq(schema.profiles.id, profile.id));
+        // Partidas antiguas que quedaron sin equipo inicial se reparan aquí.
+        await ensureStarterTeam(db, profile.id);
+      }
       ctx.invalidateQueries();
       return { ok: true };
     },
@@ -537,11 +690,13 @@ export const Actions = {
       const profile = await ensureProfile(ctx);
       const owned = await db.select().from(schema.ownedCards).where(eq(schema.ownedCards.profileId, profile.id));
       const ownedIds = new Set(owned.map((o) => o.cardId));
-      const ids = [...new Set(args.cardIds)].filter((id) => ownedIds.has(id) && playableCard(id)).slice(0, 6);
-      await db.delete(schema.teamSlots).where(eq(schema.teamSlots.profileId, profile.id));
-      for (let i = 0; i < ids.length; i++) {
-        await db.insert(schema.teamSlots).values({ profileId: profile.id, slot: i, cardId: ids[i]! });
-      }
+      const ids = [...new Set(args.cardIds)].filter((id) => ownedIds.has(id) && inCatalog(id)).slice(0, 6);
+      // Borrar e insertar en una transacción: nunca queda medio equipo.
+      await runBatch(db, [
+        db.delete(schema.teamSlots).where(eq(schema.teamSlots.profileId, profile.id)),
+        ...ids.map((cardId, slot) => db.insert(schema.teamSlots)
+          .values({ profileId: profile.id, slot, cardId })),
+      ]);
       ctx.invalidateQueries();
       return { ok: true };
     },
@@ -576,12 +731,16 @@ export const Actions = {
       } else {
         if (!forgotten.includes(args.moveId)) forgotten.push(args.moveId);
       }
-      await db.update(schema.ownedCards).set({
+      const applied = await db.update(schema.ownedCards).set({
         equipped: JSON.stringify(equipped),
         forgotten: JSON.stringify(forgotten),
         pendingLearn: JSON.stringify(pending),
         version: sql`${schema.ownedCards.version} + 1`,
-      }).where(eq(schema.ownedCards.id, row.id));
+      }).where(and(
+        eq(schema.ownedCards.id, row.id),
+        eq(schema.ownedCards.version, row.version),
+      )).returning({ id: schema.ownedCards.id });
+      if (applied.length === 0) throw new Error("La carta cambió a la vez. Recarga e inténtalo de nuevo.");
       ctx.invalidateQueries();
       return { ok: true };
     },
@@ -592,6 +751,7 @@ export const Actions = {
     request: z.object({
       cardId: z.string(), moveId: z.string(),
       replaceMoveId: z.string().nullable(),
+      idempotencyKey: z.string().trim().min(8).max(64).optional(),
     }),
     response: z.object({ ok: z.boolean() }),
     async handler(ctx, args) {
@@ -599,8 +759,9 @@ export const Actions = {
       requireWrite(ctx);
       const profile = await ensureProfile(ctx);
       requireCatalog(args.cardId);
-      requirePlayable(args.cardId);
-      if (profile.moveReminders < 1) throw new Error("No tienes objetos recordadores. Se consiguen en la historia y rara vez en combates.");
+      const claimId = `remind:${profile.id}:${args.idempotencyKey ?? crypto.randomUUID()}`;
+      const existing = await readClaim(db, claimId);
+      if (existing?.status === "done") return { ok: true };
       const row = (await db.select().from(schema.ownedCards)
         .where(and(eq(schema.ownedCards.profileId, profile.id), eq(schema.ownedCards.cardId, args.cardId))).limit(1))[0];
       if (!row) throw new Error("No tienes esa carta.");
@@ -617,24 +778,63 @@ export const Actions = {
         equipped = equipped.map((id) => (id === args.replaceMoveId ? args.moveId : id));
         forgotten.push(args.replaceMoveId);
       }
-      const spent = await db.update(schema.profiles).set({
-        moveReminders: sql`${schema.profiles.moveReminders} - 1`, updatedAt: new Date(),
-      }).where(and(eq(schema.profiles.id, profile.id), gte(schema.profiles.moveReminders, 1)))
-        .returning({ id: schema.profiles.id });
-      if (spent.length === 0) throw new Error("No tienes objetos recordadores. Se consiguen en la historia y rara vez en combates.");
-      await db.update(schema.ownedCards).set({
-        equipped: JSON.stringify(equipped),
-        forgotten: JSON.stringify(forgotten),
-        version: sql`${schema.ownedCards.version} + 1`,
-      }).where(eq(schema.ownedCards.id, row.id));
+      // Cobro del objeto y cambio de ataques en una sola transacción: si no
+      // hay objeto, no se toca la carta; si se repite, no se cobra dos veces.
+      const results = await runBatch(db, [
+        claimInsert(db, claimId, "{}"),
+        claimSpend(db, claimId, "{}", sql`exists (
+          select 1 from profiles where id = ${profile.id} and move_reminders >= 1)`),
+        db.update(schema.profiles).set({
+          moveReminders: sql`${schema.profiles.moveReminders} - 1`, updatedAt: new Date(),
+        }).where(and(eq(schema.profiles.id, profile.id), claimGuard(claimId, "spent"))),
+        db.update(schema.ownedCards).set({
+          equipped: JSON.stringify(equipped),
+          forgotten: JSON.stringify(forgotten),
+          version: row.version + 1,
+        }).where(and(
+          eq(schema.ownedCards.id, row.id),
+          eq(schema.ownedCards.version, row.version),
+          claimGuard(claimId, "spent"),
+        )).returning({ id: schema.ownedCards.id }),
+        claimDone(db, claimId),
+      ]);
+      if (rowsOf(results[1]).length === 0) {
+        const claim = await readClaim(db, claimId);
+        if (claim?.status === "done") return { ok: true };
+        throw new Error("No tienes objetos recordadores. Se consiguen en la historia y rara vez en combates.");
+      }
+      if (rowsOf(results[3]).length === 0) {
+        // La carta cambió a la vez y el objeto ya se cobró: se reaplica el
+        // cambio sobre el estado fresco sin volver a cobrar.
+        const fresh = (await db.select().from(schema.ownedCards)
+          .where(eq(schema.ownedCards.id, row.id)).limit(1))[0];
+        if (fresh && (JSON.parse(fresh.forgotten) as string[]).includes(args.moveId)) {
+          let eq2 = JSON.parse(fresh.equipped) as string[];
+          let fg2 = (JSON.parse(fresh.forgotten) as string[]).filter((id) => id !== args.moveId);
+          if (eq2.length < 4) eq2.push(args.moveId);
+          else if (args.replaceMoveId && eq2.includes(args.replaceMoveId)) {
+            eq2 = eq2.map((id) => (id === args.replaceMoveId ? args.moveId : id));
+            fg2.push(args.replaceMoveId);
+          } else {
+            fg2.push(args.moveId);
+          }
+          await db.update(schema.ownedCards).set({
+            equipped: JSON.stringify(eq2), forgotten: JSON.stringify(fg2),
+            version: sql`${schema.ownedCards.version} + 1`,
+          }).where(eq(schema.ownedCards.id, row.id));
+        }
+      }
       ctx.invalidateQueries();
       return { ok: true };
     },
   }),
 
   trainCard: defineAction({
-    description: "Entrena una carta gastando zeni para ganar experiencia.",
-    request: z.object({ cardId: z.string(), sessions: z.number().int().min(1).max(20) }),
+    description: "Entrena una carta que posees gastando zeni para ganar experiencia.",
+    request: z.object({
+      cardId: z.string(), sessions: z.number().int().min(1).max(20),
+      idempotencyKey: z.string().trim().min(8).max(64).optional(),
+    }),
     response: z.object({
       ok: z.boolean(),
       leveled: z.array(z.object({ cardId: z.string(), from: z.number(), to: z.number() })),
@@ -645,47 +845,64 @@ export const Actions = {
       requireWrite(ctx);
       const profile = await ensureProfile(ctx);
       requireCatalog(args.cardId);
-      requirePlayable(args.cardId);
-      const cost = args.sessions * 800;
-      // Propiedad ANTES de cobrar: entrenar una carta que no tienes (o ya al
-      // nivel máximo) no gasta ni un zeni. Cobro y XP van en el mismo batch
-      // atómico, con guarda CAS de saldo y de versión de la carta.
-      for (let attempt = 0; attempt < 4; attempt++) {
-        const row = (await db.select().from(schema.ownedCards)
-          .where(and(eq(schema.ownedCards.profileId, profile.id), eq(schema.ownedCards.cardId, args.cardId))).limit(1))[0];
-        if (!row) throw new Error("No tienes esa carta: solo puedes entrenar cartas de tu colección.");
-        if (row.level >= 200) throw new Error("Esa carta ya está al nivel máximo (200): no se gasta zeni en entrenarla.");
-        const freshProfile = (await db.select().from(schema.profiles)
-          .where(eq(schema.profiles.id, profile.id)).limit(1))[0] ?? profile;
-        if (freshProfile.zeni < cost) throw new Error("No tienes zeni suficiente. El zeni solo se gasta entrenando y se gana en cualquier combate.");
-        const plan = xpPlan(row, args.sessions * 420);
-        try {
-          await runBatch(db, [
-            db.update(schema.profiles).set({
-              zeni: sql`case when ${schema.profiles.zeni} >= ${cost} then ${schema.profiles.zeni} - ${cost} else null end`,
-              updatedAt: new Date(),
-            }).where(eq(schema.profiles.id, profile.id)),
-            xpStatement(db, row, plan),
-          ]);
-        } catch {
-          // Saldo o carta movidos en paralelo: el batch se revirtió entero
-          // (sin cobro) y se reintenta con estado fresco.
-          continue;
-        }
-        ctx.invalidateQueries();
-        return {
-          ok: true,
-          leveled: plan.level > row.level ? [{ cardId: args.cardId, from: row.level, to: plan.level }] : [],
-          autoLearned: plan.learnedNow.map((moveId) => ({ cardId: args.cardId, moveId })),
+      const claimId = `train:${profile.id}:${args.idempotencyKey ?? crypto.randomUUID()}`;
+      const existing = await readClaim(db, claimId);
+      if (existing?.status === "done" && existing.payload) {
+        const saved = JSON.parse(existing.payload) as {
+          leveled: { cardId: string; from: number; to: number }[];
+          autoLearned: { cardId: string; moveId: string }[];
         };
+        return { ok: true, ...saved };
       }
-      throw new Error("Tu partida se actualizó a la vez que el entrenamiento. Inténtalo de nuevo: no se te ha cobrado nada.");
+      // Propiedad (y nivel) ANTES de cobrar: entrenar una carta que no
+      // tienes, o ya al nivel máximo, no cuesta ni un zeni.
+      const row = (await db.select().from(schema.ownedCards)
+        .where(and(eq(schema.ownedCards.profileId, profile.id), eq(schema.ownedCards.cardId, args.cardId))).limit(1))[0];
+      if (!row) throw new Error("No tienes esa carta: solo puedes entrenar cartas de tu colección.");
+      const xp = args.sessions * 420;
+      const result = computeXp(row, xp);
+      if (!result) throw new Error("Esa carta ya está al nivel máximo (200).");
+      const cost = args.sessions * 800;
+      const payload = JSON.stringify({ leveled: result.leveled, autoLearned: result.autoLearned });
+      // Cobro y XP en una sola transacción guardada por el reclamo.
+      const results = await runBatch(db, [
+        claimInsert(db, claimId, payload),
+        claimSpend(db, claimId, payload, sql`exists (
+          select 1 from profiles where id = ${profile.id} and zeni >= ${cost})`),
+        db.update(schema.profiles).set({
+          zeni: sql`${schema.profiles.zeni} - ${cost}`, updatedAt: new Date(),
+        }).where(and(eq(schema.profiles.id, profile.id), claimGuard(claimId, "spent"))),
+        xpStmt(db, claimId, row, result),
+        claimDone(db, claimId),
+      ]);
+      if (rowsOf(results[1]).length === 0) {
+        const claim = await readClaim(db, claimId);
+        if (claim?.status === "done" && claim.payload) {
+          return { ok: true, ...JSON.parse(claim.payload) };
+        }
+        throw new Error("No tienes zeni suficiente. El zeni solo se gasta entrenando y se gana en cualquier combate.");
+      }
+      let { leveled, autoLearned } = result;
+      if (rowsOf(results[3]).length === 0) {
+        // La carta cambió a la vez: el cobro ya es firme, la XP se reaplica
+        // sobre el estado fresco sin volver a cobrar.
+        const retry = await addXp(db, profile.id, [args.cardId], xp);
+        leveled = retry.leveled; autoLearned = retry.autoLearned;
+        await db.update(schema.rewardClaims)
+          .set({ payload: JSON.stringify({ leveled, autoLearned }) })
+          .where(and(eq(schema.rewardClaims.id, claimId), eq(schema.rewardClaims.status, "done")));
+      }
+      ctx.invalidateQueries();
+      return { ok: true, leveled, autoLearned };
     },
   }),
 
   summon: defineAction({
     description: "Invocación con gemas en un banner (solo personajes originales de Dragon Ball) o invocación especial de Shenron con 7 Bolas de Dragón.",
-    request: z.object({ bannerId: z.string(), count: z.union([z.literal(1), z.literal(10)]) }),
+    request: z.object({
+      bannerId: z.string(), count: z.union([z.literal(1), z.literal(10)]),
+      idempotencyKey: z.string().trim().min(8).max(64).optional(),
+    }),
     response: z.object({
       results: z.array(z.object({
         cardId: z.string(), isNew: z.boolean(), dupes: z.number(),
@@ -697,113 +914,146 @@ export const Actions = {
       const db = ctx.db<typeof schema>();
       requireWrite(ctx);
       const profile = await ensureProfile(ctx);
-      // Cobro y concesión siempre en el mismo batch atómico: ni cobrar sin
-      // conceder ni conceder sin cobrar, tampoco si la petición se reintenta
-      // tras un fallo (el batch o se aplicó entero o no se aplicó).
-      const freshBalances = async () => {
-        const fresh = (await db.select().from(schema.profiles)
-          .where(eq(schema.profiles.id, profile.id)).limit(1))[0];
-        return {
-          stonesLeft: fresh?.stones ?? profile.stones,
-          dragonBallsLeft: fresh?.dragonBalls ?? profile.dragonBalls,
-        };
+      type SummonResult = {
+        cardId: string; isNew: boolean; dupes: number;
+        rarityTier: number; rarityTierUp: boolean;
+      };
+      type SummonPayload = { results: SummonResult[]; stonesLeft: number; dragonBallsLeft: number };
+      const claimId = `summon:${profile.id}:${args.idempotencyKey ?? crypto.randomUUID()}`;
+      const existing = await readClaim(db, claimId);
+      if (existing?.status === "done" && existing.payload) {
+        return JSON.parse(existing.payload) as SummonPayload;
+      }
+      const owned = await db.select().from(schema.ownedCards)
+        .where(eq(schema.ownedCards.profileId, profile.id));
+      const sim = new Map(owned.map((o) => [o.cardId, {
+        dupes: o.dupes, rarityXp: o.rarityXp, rarityTier: o.rarityTier,
+      }]));
+      // Cobro y entrega de cartas en una sola transacción guardada por el
+      // reclamo: si el saldo no alcanza no se entrega nada, y un reintento
+      // con la misma clave devuelve el mismo resultado sin cobrar otra vez.
+      const applySummon = async (
+        cardIds: string[],
+        spendCondition: SQL,
+        spendStmt: Stmt,
+        payload: SummonPayload,
+      ): Promise<boolean> => {
+        const payloadJson = JSON.stringify(payload);
+        const results = await runBatch(db, [
+          claimInsert(db, claimId, payloadJson),
+          claimSpend(db, claimId, payloadJson, spendCondition),
+          spendStmt,
+          ...cardIds.map((cardId) => grantCardStmt(db, claimId, profile.id, cardId, 1)),
+          claimDone(db, claimId),
+        ]);
+        return rowsOf(results[1]).length > 0;
       };
       // Invocación especial: 7 Bolas de Dragón -> Shenron concede una
-      // carta original LR o Divina garantizada (35% Divina, 65% LR).
+      // carta original LR o Divina garantizada.
       if (args.bannerId === "shenron") {
         if (profile.dragonBalls < 7) {
           throw new Error(`Necesitas las 7 Bolas de Dragón para invocar a Shenron. Tienes ${profile.dragonBalls}. Se consiguen rara vez en cualquier combate.`);
         }
-        const pool = CARDS.filter((c) => c.origin === "real" && c.obtain === "gacha" && !isArtPending(c.id)
+        const pool = CARDS.filter((c) => c.origin === "real" && c.obtain === "gacha"
           && (c.rarity === "LR" || c.rarity === "DIVINA"));
         const divina = pool.filter((c) => c.rarity === "DIVINA");
         const lr = pool.filter((c) => c.rarity === "LR");
         const candidates = Math.random() < 0.35 && divina.length ? divina : lr;
         const cardId = candidates[Math.floor(Math.random() * candidates.length)]!.id;
-        const owned = await ownedSnapshot(db, profile.id);
-        const g = simulateGrant(owned, cardId);
-        try {
-          await runBatch(db, [
-            db.update(schema.profiles).set({
-              dragonBalls: sql`case when ${schema.profiles.dragonBalls} >= 7 then ${schema.profiles.dragonBalls} - 7 else null end`,
-              updatedAt: new Date(),
-            }).where(eq(schema.profiles.id, profile.id)),
-            grantCardStatement(db, profile.id, cardId, 1),
-          ]);
-        } catch {
+        const payload: SummonPayload = {
+          results: [{ cardId, ...grantPreview(sim, cardId) }],
+          stonesLeft: profile.stones,
+          dragonBallsLeft: profile.dragonBalls - 7,
+        };
+        const applied = await applySummon(
+          [cardId],
+          sql`exists (select 1 from profiles where id = ${profile.id} and dragon_balls >= 7)`,
+          db.update(schema.profiles).set({
+            dragonBalls: sql`${schema.profiles.dragonBalls} - 7`, updatedAt: new Date(),
+          }).where(and(eq(schema.profiles.id, profile.id), claimGuard(claimId, "spent"))),
+          payload,
+        );
+        if (!applied) {
+          const claim = await readClaim(db, claimId);
+          if (claim?.status === "done" && claim.payload) {
+            return JSON.parse(claim.payload) as SummonPayload;
+          }
           throw new Error("Necesitas las 7 Bolas de Dragón para invocar a Shenron. Se consiguen rara vez en cualquier combate.");
         }
         ctx.invalidateQueries();
-        return {
-          results: [{ cardId, isNew: g.isNew, dupes: g.dupes, rarityTier: g.rarityTier, rarityTierUp: g.rarityTierUp }],
-          ...(await freshBalances()),
-        };
+        return payload;
       }
       const banner = BANNERS.find((b) => b.id === args.bannerId);
       if (!banner) throw new Error("Banner desconocido.");
       const cost = args.count === 10 ? banner.cost10 : banner.cost1;
-      if (profile.stones < cost) throw new Error("No tienes gemas suficientes. Las gemas se ganan en cualquier combate.");
       const pool = CARDS.filter(banner.pool);
-      // Tasas anunciadas = efectivas: cada rareza anunciada debe existir en
-      // el pool. Sin fallback silencioso a otra rareza (eso falseaba las
-      // tasas del banner Leyendas con N/R inexistentes): si falta, se falla
-      // ANTES de cobrar.
-      for (const [rarity] of banner.rates) {
-        if (!pool.some((c) => c.rarity === rarity)) {
-          throw new Error(`El banner ${banner.name} anuncia rareza ${rarity} pero no tiene cartas de esa rareza. No se te ha cobrado nada.`);
-        }
-      }
       const rollRarity = (): Rarity => {
         const total = banner.rates.reduce((sum, [, w]) => sum + w, 0);
         let r = Math.random() * total;
         for (const [rarity, w] of banner.rates) { r -= w; if (r <= 0) return rarity; }
-        return banner.rates[banner.rates.length - 1]![0];
+        return "SR";
       };
       const pick = (rarity: Rarity): string => {
-        const candidates = pool.filter((c) => c.rarity === rarity);
+        let candidates = pool.filter((c) => c.rarity === rarity);
+        if (candidates.length === 0) {
+          const idx = RARITY_ORDER.indexOf(rarity);
+          for (let d = 1; d < RARITY_ORDER.length && candidates.length === 0; d++) {
+            candidates = pool.filter((c) => c.rarity === RARITY_ORDER[idx - d] || c.rarity === RARITY_ORDER[idx + d]);
+          }
+        }
         return candidates[Math.floor(Math.random() * candidates.length)]!.id;
       };
-      const cardIds: string[] = [];
-      for (let i = 0; i < args.count; i++) cardIds.push(pick(rollRarity()));
-      if (args.count === 10 && !cardIds.some((id) => RARITY_ORDER.indexOf(getCard(id).rarity) >= RARITY_ORDER.indexOf("SR"))) {
-        cardIds[9] = pick("SR");
-      }
-      // Pity visible: SSR o mejor garantizado cada 30 tiradas sin SSR+.
-      // Si en esta tanda hubo reinicio (SSR+ o garantía), el contador queda
-      // en las tiradas desde el reinicio; si no, suma en relativo para no
-      // pisar una invocación en paralelo.
-      let pity = profile.summonPity;
-      let pityReset = false;
-      for (let i = 0; i < cardIds.length; i++) {
-        pity += 1;
-        const tier = RARITY_ORDER.indexOf(getCard(cardIds[i]!).rarity);
-        if (tier >= RARITY_ORDER.indexOf("SSR")) { pity = 0; pityReset = true; }
-        else if (pity >= 30) { cardIds[i] = pick(Math.random() < 0.25 ? "UR" : "SSR"); pity = 0; pityReset = true; }
-      }
-      const owned = await ownedSnapshot(db, profile.id);
-      const results = cardIds.map((cardId) => {
-        const g = simulateGrant(owned, cardId);
-        return { cardId, isNew: g.isNew, dupes: g.dupes, rarityTier: g.rarityTier, rarityTierUp: g.rarityTierUp };
-      });
-      try {
-        await runBatch(db, [
+      // El pity se reclama junto al gasto dentro de la transacción: dos
+      // summons en paralelo no pueden gastar el mismo pity garantizado; el
+      // que pierde relee el contador fresco y vuelve a tirar con él.
+      for (let attempt = 0; attempt < 6; attempt++) {
+        const fresh = attempt === 0 ? profile
+          : (await db.select().from(schema.profiles).where(eq(schema.profiles.id, profile.id)).limit(1))[0] ?? profile;
+        if (fresh.stones < cost) throw new Error("No tienes gemas suficientes. Las gemas se ganan en cualquier combate.");
+        const cardIds: string[] = [];
+        for (let i = 0; i < args.count; i++) cardIds.push(pick(rollRarity()));
+        if (args.count === 10 && !cardIds.some((id) => RARITY_ORDER.indexOf(getCard(id).rarity) >= RARITY_ORDER.indexOf("SR"))) {
+          cardIds[9] = pick("SR");
+        }
+        // Pity visible: SSR o mejor garantizado cada 30 tiradas sin SSR+
+        let pity = fresh.summonPity;
+        for (let i = 0; i < cardIds.length; i++) {
+          pity += 1;
+          const tier = RARITY_ORDER.indexOf(getCard(cardIds[i]!).rarity);
+          if (tier >= RARITY_ORDER.indexOf("SSR")) pity = 0;
+          else if (pity >= 30) { cardIds[i] = pick(Math.random() < 0.25 ? "UR" : "SSR"); pity = 0; }
+        }
+        const simAttempt = new Map([...sim].map(([k, v]) => [k, { ...v }]));
+        const payload: SummonPayload = {
+          results: cardIds.map((cardId) => ({ cardId, ...grantPreview(simAttempt, cardId) })),
+          stonesLeft: fresh.stones - cost,
+          dragonBallsLeft: fresh.dragonBalls,
+        };
+        const applied = await applySummon(
+          cardIds,
+          sql`exists (select 1 from profiles where id = ${profile.id}
+            and stones >= ${cost} and summon_pity = ${fresh.summonPity})`,
           db.update(schema.profiles).set({
-            stones: sql`case when ${schema.profiles.stones} >= ${cost} then ${schema.profiles.stones} - ${cost} else null end`,
-            summonPity: pityReset ? pity : sql`${schema.profiles.summonPity} + ${args.count}`,
-            updatedAt: new Date(),
-          }).where(eq(schema.profiles.id, profile.id)),
-          ...cardIds.map((cardId) => grantCardStatement(db, profile.id, cardId, 1)),
-        ]);
-      } catch {
-        throw new Error("No tienes gemas suficientes. Las gemas se ganan en cualquier combate.");
+            stones: sql`${schema.profiles.stones} - ${cost}`, summonPity: pity, updatedAt: new Date(),
+          }).where(and(eq(schema.profiles.id, profile.id), claimGuard(claimId, "spent"))),
+          payload,
+        );
+        if (applied) {
+          ctx.invalidateQueries();
+          return payload;
+        }
+        const claim = await readClaim(db, claimId);
+        if (claim?.status === "done" && claim.payload) {
+          return JSON.parse(claim.payload) as SummonPayload;
+        }
+        // Saldo o pity cambiaron en paralelo: reintentar con datos frescos.
       }
-      ctx.invalidateQueries();
-      return { results, ...(await freshBalances()) };
+      throw new Error("Otra invocación se cruzó con la tuya. Inténtalo de nuevo.");
     },
   }),
 
   startPveBattle: defineAction({
-    description: "Crea en el servidor un combate PvE (historia, entrenamiento o torre): el servidor elige rivales y dificultad según tu progreso y guarda el estado; las recompensas solo se dan al resolverlo aquí.",
+    description: "Crea en el servidor un combate PvE (historia con el equipo fijo pertinente de cada capítulo, nunca tu mazo; entrenamiento o torre con tu equipo): el servidor elige rivales y dificultad según tu progreso y guarda el estado; las recompensas solo se dan al resolverlo aquí.",
     request: z.object({
       mode: z.enum(["story", "training", "tower"]),
       chapterId: z.number().int().optional(),
@@ -815,13 +1065,24 @@ export const Actions = {
       requireWrite(ctx);
       const profile = await ensureProfile(ctx);
       if (!profile.heroName) throw new Error("Primero crea tu protagonista.");
-      const playerTeam = await teamInputs(db, profile.id, profile.heroName);
-      if (playerTeam.length === 0) throw new Error("Necesitas al menos una carta en tu equipo.");
+      // Historia: equipo fijo pertinente del capítulo, nunca el mazo del
+      // jugador (ni sus niveles ni sus ataques equipados). Entrenamiento y
+      // torre sí usan el equipo del jugador.
+      let playerTeam: FighterInput[] = [];
+      if (args.mode !== "story") {
+        playerTeam = await teamInputs(db, profile.id, profile.heroName);
+        if (playerTeam.length === 0) {
+          // Partida antigua sin equipo inicial: se entrega y se reintenta.
+          await ensureStarterTeam(db, profile.id);
+          playerTeam = await teamInputs(db, profile.id, profile.heroName);
+        }
+        if (playerTeam.length === 0) throw new Error("Necesitas al menos una carta en tu equipo.");
+      }
       let enemyTeam: FighterInput[] = [];
       let difficulty: Difficulty = "normal";
       let chapterId: number | null = null;
       const shuffledReal = (maxPower: number) => CARDS
-        .filter((c) => c.origin === "real" && c.power <= maxPower && playableCard(c.id))
+        .filter((c) => c.origin === "real" && c.power <= maxPower && inCatalog(c.id))
         .sort(() => Math.random() - 0.5);
       if (args.mode === "story") {
         const chapter = CHAPTERS.find((c) => c.id === args.chapterId);
@@ -830,8 +1091,18 @@ export const Actions = {
           throw new Error("Ese capítulo aún no está desbloqueado: supera antes el anterior.");
         }
         chapterId = chapter.id;
-        difficulty = chapter.id < 6 ? "normal" : chapter.id < 13 ? "dificil" : "extremo";
-        enemyTeam = chapter.enemies.filter((e) => playableCard(e.cardId)).map((e) => ({ cardId: e.cardId, level: e.level, boss: e.boss }));
+        difficulty = chapter.id < 6 ? "normal" : chapter.id < 21 ? "dificil" : "extremo";
+        const storyFighter = (f: StoryFighter): FighterInput => {
+          requireCatalog(f.cardId);
+          const card = getCard(f.cardId);
+          return {
+            cardId: f.cardId, level: f.level, boss: f.boss, transformCap: f.transformCap,
+            anonymous: !!f.displayLabel,
+            displayName: f.displayLabel ?? (card.name === "{hero}" ? profile.heroName! : card.name),
+          };
+        };
+        playerTeam = chapter.team.map(storyFighter);
+        enemyTeam = chapter.enemies.map(storyFighter);
       } else if (args.mode === "training") {
         difficulty = args.difficulty ?? "normal";
         const spec = {
@@ -858,16 +1129,20 @@ export const Actions = {
         }));
       }
       if (enemyTeam.length === 0) throw new Error("No se pudieron generar rivales para este combate.");
-      // Un solo combate PvE activo por jugador: empezar otro abandona el anterior.
-      await db.delete(schema.pveBattles)
-        .where(and(eq(schema.pveBattles.profileId, profile.id), eq(schema.pveBattles.status, "active")));
+      // Un solo combate PvE activo por jugador: empezar otro abandona el
+      // anterior, en la misma transacción que crea el nuevo.
       const state = createBattle(playerTeam, enemyTeam);
       try {
-        const inserted = await db.insert(schema.pveBattles).values({
-          profileId: profile.id, mode: args.mode, chapterId, difficulty,
-          state: JSON.stringify(state),
-          team: JSON.stringify(playerTeam.map((f) => f.cardId)),
-        }).returning();
+        const batchResults = await runBatch(db, [
+          db.delete(schema.pveBattles)
+            .where(and(eq(schema.pveBattles.profileId, profile.id), eq(schema.pveBattles.status, "active"))),
+          db.insert(schema.pveBattles).values({
+            profileId: profile.id, mode: args.mode, chapterId, difficulty,
+            state: JSON.stringify(state),
+            team: JSON.stringify(playerTeam.map((f) => f.cardId)),
+          }).returning(),
+        ]);
+        const inserted = rowsOf(batchResults[1]) as { id: number }[];
         ctx.invalidateQueries();
         return { battleId: inserted[0]!.id, stateJson: JSON.stringify(state) };
       } catch {
@@ -899,80 +1174,79 @@ export const Actions = {
     async handler(ctx, args) {
       const db = ctx.db<typeof schema>();
       requireWrite(ctx);
-      // Reintentos con estado fresco si el batch final se revierte por una
-      // guarda CAS (otra petición cerró el combate, o el avance/XP se movió
-      // en paralelo). El combate nunca queda «terminado sin recompensa»:
-      // cierre, recompensas guardadas y concesión son un solo batch.
-      for (let attempt = 0; attempt < 4; attempt++) {
-        const profile = await ensureProfile(ctx);
-        const battle = (await db.select().from(schema.pveBattles)
-          .where(eq(schema.pveBattles.id, args.battleId)).limit(1))[0];
-        if (!battle || battle.profileId !== profile.id) throw new Error("Ese combate no es tuyo.");
-        if (battle.status !== "active") {
-          // Ya resuelto: se devuelve el resultado guardado, sin volver a pagar.
-          return {
-            stateJson: battle.state,
-            rewards: battle.rewards ? JSON.parse(battle.rewards) : null,
-          };
+      const profile = await ensureProfile(ctx);
+      const battle = (await db.select().from(schema.pveBattles)
+        .where(eq(schema.pveBattles.id, args.battleId)).limit(1))[0];
+      if (!battle || battle.profileId !== profile.id) throw new Error("Ese combate no es tuyo.");
+      if (battle.status !== "active") {
+        // Ya resuelto: se devuelve el resultado guardado, sin volver a pagar.
+        // Si el proceso murió entre terminar el combate y pagar, el reclamo
+        // de recompensas permite completar el pago ahora, una sola vez.
+        let rewards = battle.rewards ? JSON.parse(battle.rewards) : null;
+        if (!rewards) {
+          const finalState = JSON.parse(battle.state) as BattleState;
+          if (finalState.winner) {
+            rewards = await grantPveRewards(
+              db, battle.id, profile, battle.mode as "story" | "training" | "tower",
+              battle.chapterId ?? undefined, battle.difficulty as Difficulty,
+              finalState.winner === "a", JSON.parse(battle.team) as string[],
+            );
+          }
         }
-        const state = JSON.parse(battle.state) as BattleState;
-        const difficulty = battle.difficulty as Difficulty;
-        if (state.pendingSwitch === "a") {
-          resolveRound(state, args.choice as Choice, args.choice as Choice);
-        } else {
-          resolveRound(state, args.choice as Choice, aiChoice(state, "b", difficulty));
+        return { stateJson: battle.state, rewards };
+      }
+      const state = JSON.parse(battle.state) as BattleState;
+      const difficulty = battle.difficulty as Difficulty;
+      if (state.pendingSwitch === "a") {
+        resolveRound(state, args.choice as Choice, args.choice as Choice);
+      } else {
+        resolveRound(state, args.choice as Choice, aiChoice(state, "b", difficulty));
+      }
+      let guard = 0;
+      while (state.pendingSwitch === "b" && !state.winner && guard++ < 4) {
+        const c = aiChoice(state, "b", difficulty);
+        resolveRound(state, c, c);
+      }
+      // Compare-and-swap por versión: un turno (y su recompensa final) solo
+      // lo aplica una petición; la duplicada en paralelo recibe el estado
+      // ya resuelto sin volver a resolver ni a pagar.
+      const applied = await db.update(schema.pveBattles).set({
+        state: JSON.stringify(state),
+        status: state.winner ? "finished" : "active",
+        version: battle.version + 1,
+        updatedAt: new Date(),
+      }).where(and(
+        eq(schema.pveBattles.id, battle.id),
+        eq(schema.pveBattles.version, battle.version),
+        eq(schema.pveBattles.status, "active"),
+      )).returning({ id: schema.pveBattles.id });
+      if (applied.length === 0) {
+        const fresh = (await db.select().from(schema.pveBattles)
+          .where(eq(schema.pveBattles.id, battle.id)).limit(1))[0];
+        if (!fresh) throw new Error("Ese combate ya no existe.");
+        // La petición que ganó el CAS paga; si aún no lo hizo, el reclamo
+        // hace que este intento complete el pago sin duplicarlo.
+        let rewards = fresh.rewards ? JSON.parse(fresh.rewards) : null;
+        const freshState = JSON.parse(fresh.state) as BattleState;
+        if (!rewards && fresh.status === "finished" && freshState.winner) {
+          rewards = await grantPveRewards(
+            db, fresh.id, profile, fresh.mode as "story" | "training" | "tower",
+            fresh.chapterId ?? undefined, fresh.difficulty as Difficulty,
+            freshState.winner === "a", JSON.parse(fresh.team) as string[],
+          );
         }
-        let guard = 0;
-        while (state.pendingSwitch === "b" && !state.winner && guard++ < 4) {
-          const c = aiChoice(state, "b", difficulty);
-          resolveRound(state, c, c);
-        }
-        if (!state.winner) {
-          // Turno normal: compare-and-swap por versión; la petición duplicada
-          // en paralelo recibe el estado ya resuelto sin resolver dos veces.
-          const applied = await db.update(schema.pveBattles).set({
-            state: JSON.stringify(state),
-            version: battle.version + 1,
-            updatedAt: new Date(),
-          }).where(and(
-            eq(schema.pveBattles.id, battle.id),
-            eq(schema.pveBattles.version, battle.version),
-            eq(schema.pveBattles.status, "active"),
-          )).returning({ id: schema.pveBattles.id });
-          if (applied.length === 0) continue;
-          ctx.invalidateQueries();
-          return { stateJson: JSON.stringify(state), rewards: null };
-        }
-        const plan = await planPveRewards(
-          db, profile, battle.mode as "story" | "training" | "tower",
+        return { stateJson: fresh.state, rewards };
+      }
+      let rewards = null;
+      if (state.winner) {
+        rewards = await grantPveRewards(
+          db, battle.id, profile, battle.mode as "story" | "training" | "tower",
           battle.chapterId ?? undefined, difficulty, state.winner === "a",
           JSON.parse(battle.team) as string[],
         );
-        try {
-          await runBatch(db, [
-            // Guarda: el combate sigue activo en la versión leída. Si otra
-            // petición ya lo cerró (o lo abandonó), zeni cae a NULL y todo
-            // el batch —cierre y recompensas— se revierte.
-            db.update(schema.profiles).set({
-              zeni: sql`case when exists (select 1 from ${schema.pveBattles} where ${schema.pveBattles.id} = ${battle.id} and ${schema.pveBattles.version} = ${battle.version} and ${schema.pveBattles.status} = 'active') then ${schema.profiles.zeni} else null end`,
-              updatedAt: new Date(),
-            }).where(eq(schema.profiles.id, profile.id)),
-            db.update(schema.pveBattles).set({
-              state: JSON.stringify(state),
-              status: "finished",
-              rewards: JSON.stringify(plan.rewards),
-              version: battle.version + 1,
-              updatedAt: new Date(),
-            }).where(eq(schema.pveBattles.id, battle.id)),
-            ...plan.statements,
-          ]);
-        } catch {
-          continue; // reintento: o ya está cerrado con su recompensa, o se replantea
-        }
-        ctx.invalidateQueries();
-        return { stateJson: JSON.stringify(state), rewards: plan.rewards };
       }
-      throw new Error("El combate se actualizó a la vez que tu movimiento. Recarga e inténtalo de nuevo: tu recompensa no se pierde.");
+      ctx.invalidateQueries();
+      return { stateJson: JSON.stringify(state), rewards };
     },
   }),
 
@@ -1038,10 +1312,13 @@ export const Actions = {
         return { matched: false, battleId: null };
       }
       const state = createBattle(teamA, teamB);
-      const inserted = await db.insert(schema.pvpBattles).values({
-        aProfile: rival.profileId, bProfile: profile.id, state: JSON.stringify(state),
-      }).returning();
-      await db.delete(schema.pvpQueue).where(eq(schema.pvpQueue.profileId, profile.id));
+      const batchResults = await runBatch(db, [
+        db.insert(schema.pvpBattles).values({
+          aProfile: rival.profileId, bProfile: profile.id, state: JSON.stringify(state),
+        }).returning(),
+        db.delete(schema.pvpQueue).where(eq(schema.pvpQueue.profileId, profile.id)),
+      ]);
+      const inserted = rowsOf(batchResults[0]) as { id: number }[];
       ctx.invalidateQueries();
       return { matched: true, battleId: inserted[0]!.id };
     },
@@ -1094,20 +1371,12 @@ export const Actions = {
           resolveRound(state, JSON.parse(moveA) as Choice, JSON.parse(moveB) as Choice);
           resolved = true; moveA = null; moveB = null;
         }
-        if (state.winner) {
-          // Cierre + ranked en un batch atómico: si el rival cerró a la vez,
-          // la guarda CAS revierte y se reintenta con estado fresco.
-          const winnerProfile = state.winner === "a" ? battle.aProfile : battle.bProfile;
-          try {
-            await finishPvpBattle(db, battle, state, winnerProfile);
-          } catch {
-            continue;
-          }
-          ctx.invalidateQueries();
-          return { resolved, finished: true };
-        }
+        const status = state.winner ? "finished" : battle.status;
+        const winnerProfile = state.winner
+          ? (state.winner === "a" ? battle.aProfile : battle.bProfile)
+          : battle.winnerProfile;
         const applied = await db.update(schema.pvpBattles).set({
-          state: JSON.stringify(state), moveA, moveB,
+          state: JSON.stringify(state), moveA, moveB, status, winnerProfile,
           version: battle.version + 1, updatedAt: new Date(),
         }).where(and(
           eq(schema.pvpBattles.id, battle.id),
@@ -1115,8 +1384,11 @@ export const Actions = {
           eq(schema.pvpBattles.status, "active"),
         )).returning({ id: schema.pvpBattles.id });
         if (applied.length === 0) continue;
+        if (state.winner && winnerProfile) {
+          await applyRankedResult(db, battle.id, battle.aProfile, battle.bProfile, winnerProfile);
+        }
         ctx.invalidateQueries();
-        return { resolved, finished: false };
+        return { resolved, finished: status === "finished" };
       }
       throw new Error("El combate se actualizó a la vez que tu movimiento. Recarga e inténtalo de nuevo.");
     },
@@ -1138,14 +1410,16 @@ export const Actions = {
       const state = JSON.parse(battle.state) as BattleState;
       state.winner = winnerProfile === battle.aProfile ? "a" : "b";
       state.log.push("Un jugador abandona el combate.");
-      try {
-        await finishPvpBattle(db, battle, state, winnerProfile);
-      } catch {
-        // Ya lo cerró otra petición (con su ranked aplicado una sola vez).
-        const fresh = (await db.select().from(schema.pvpBattles)
-          .where(eq(schema.pvpBattles.id, battle.id)).limit(1))[0];
-        if (!fresh || fresh.status !== "active") return { ok: true };
-        throw new Error("El combate se actualizó a la vez. Recarga e inténtalo de nuevo.");
+      const applied = await db.update(schema.pvpBattles).set({
+        state: JSON.stringify(state), status: "finished", winnerProfile,
+        version: battle.version + 1, updatedAt: new Date(),
+      }).where(and(
+        eq(schema.pvpBattles.id, battle.id),
+        eq(schema.pvpBattles.version, battle.version),
+        eq(schema.pvpBattles.status, "active"),
+      )).returning({ id: schema.pvpBattles.id });
+      if (applied.length > 0) {
+        await applyRankedResult(db, battle.id, battle.aProfile, battle.bProfile, winnerProfile);
       }
       ctx.invalidateQueries();
       return { ok: true };
@@ -1180,11 +1454,16 @@ export const Actions = {
       }
       state.winner = side;
       state.log.push("Victoria reclamada por inactividad del rival.");
-      try {
-        await finishPvpBattle(db, battle, state, profile.id);
-      } catch {
-        throw new Error("Combate no activo.");
-      }
+      const applied = await db.update(schema.pvpBattles).set({
+        state: JSON.stringify(state), status: "finished", winnerProfile: profile.id,
+        version: battle.version + 1, updatedAt: new Date(),
+      }).where(and(
+        eq(schema.pvpBattles.id, battle.id),
+        eq(schema.pvpBattles.version, battle.version),
+        eq(schema.pvpBattles.status, "active"),
+      )).returning({ id: schema.pvpBattles.id });
+      if (applied.length === 0) throw new Error("Combate no activo.");
+      await applyRankedResult(db, battle.id, battle.aProfile, battle.bProfile, profile.id);
       ctx.invalidateQueries();
       return { ok: true };
     },
@@ -1260,43 +1539,73 @@ export const Actions = {
       const profile = await ensureProfile(ctx);
       const claimed = JSON.parse(profile.achievements) as string[];
       if (claimed.includes("__reset_v13")) return { ok: true, alreadyDone: true };
-      await db.delete(schema.ownedCards).where(eq(schema.ownedCards.profileId, profile.id));
-      await db.delete(schema.teamSlots).where(eq(schema.teamSlots.profileId, profile.id));
-      await db.delete(schema.pvpQueue).where(eq(schema.pvpQueue.profileId, profile.id));
-      await db.delete(schema.pveBattles).where(eq(schema.pveBattles.profileId, profile.id));
-      await db.update(schema.profiles).set({
-        heroName: args.heroName, zeni: 500000, stones: 3000, dragonBalls: 0, moveReminders: 5,
-        storyChapter: 0, towerFloor: 1, rankedPoints: 1000, wins: 0, losses: 0,
-        summonPity: 0, lastDaily: "", achievements: JSON.stringify(["__reset_v13", "__starter_v1"]),
-        updatedAt: new Date(),
-      }).where(eq(schema.profiles.id, profile.id));
-      for (const cardId of ["hero-base", "aka", "kaito"]) await grantCard(db, profile.id, cardId, 5);
-      const team = ["hero-base", "aka", "kaito"];
-      for (let i = 0; i < team.length; i++) {
-        await db.insert(schema.teamSlots).values({ profileId: profile.id, slot: i, cardId: team[i]! });
-      }
+      // Borrado, saldos y equipo inicial en una sola transacción guardada
+      // por el reclamo: o se reinicia todo o no se toca nada, una sola vez.
+      const claimId = `reset-v13:${profile.id}`;
+      const guard = claimGuard(claimId, "spent");
+      const results = await runBatch(db, [
+        claimInsert(db, claimId, "{}"),
+        claimSpend(db, claimId, "{}", sql`exists (
+          select 1 from profiles where id = ${profile.id}
+            and not exists (select 1 from json_each(profiles.achievements)
+              where value = '__reset_v13'))`),
+        db.delete(schema.ownedCards)
+          .where(and(eq(schema.ownedCards.profileId, profile.id), guard)),
+        db.delete(schema.teamSlots)
+          .where(and(eq(schema.teamSlots.profileId, profile.id), guard)),
+        db.delete(schema.pvpQueue)
+          .where(and(eq(schema.pvpQueue.profileId, profile.id), guard)),
+        db.delete(schema.pveBattles)
+          .where(and(eq(schema.pveBattles.profileId, profile.id), guard)),
+        db.update(schema.profiles).set({
+          heroName: args.heroName, zeni: 500000, stones: 3000, dragonBalls: 0, moveReminders: 5,
+          storyChapter: 0, towerFloor: 1, rankedPoints: 1000, wins: 0, losses: 0,
+          summonPity: 0, lastDaily: "", achievements: JSON.stringify(["__reset_v13"]),
+          updatedAt: new Date(),
+        }).where(and(eq(schema.profiles.id, profile.id), guard)),
+        ...STARTER_TEAM.map((cardId) => grantCardStmt(db, claimId, profile.id, cardId, 5)),
+        ...STARTER_TEAM.map((cardId, slot) => db.run(sql`
+          insert into team_slots (profile_id, slot, card_id)
+          select ${profile.id}, ${slot}, ${cardId}
+          where ${claimGuard(claimId, "spent")}
+          on conflict(profile_id, slot) do nothing`)),
+        claimDone(db, claimId),
+      ]);
+      if (rowsOf(results[1]).length === 0) return { ok: true, alreadyDone: true };
       ctx.invalidateQueries();
       return { ok: true, alreadyDone: false };
     },
   }),
 } satisfies ActionsModule;
 
-/** Escrituras del resultado ranked para meter en el mismo batch atómico que
- *  cierra el PvP: o se cierra el combate con su Elo/recompensas o no se
- *  cierra. Los saldos se suman en relativo; el delta Elo se calcula sobre
- *  la foto leída (en paralelo con otro ranked puede ir un paso por detrás,
- *  pero nunca se paga dos veces el mismo combate: la guarda CAS del cierre
- *  revierte el batch duplicado). */
-async function rankedStatements(db: Db, aId: string, bId: string, winnerId: string): Promise<unknown[]> {
+/** Resultado ranked transaccional e idempotente: puntos, victorias/
+ *  derrotas y monedas de ambos jugadores se aplican en un solo batch
+ *  guardado por el reclamo `pvp-ranked:<battleId>`, solo si el combate
+ *  está terminado con ese ganador. Repetirlo no paga dos veces; si el
+ *  proceso murió entre cerrar el combate y pagar, la siguiente llamada
+ *  (movimiento, abandono, reclamo o carga del estado) lo completa. */
+async function applyRankedResult(
+  db: Db, battleId: number, aId: string, bId: string, winnerId: string,
+) {
+  const claimId = `pvp-ranked:${battleId}`;
+  const existing = await readClaim(db, claimId);
+  if (existing?.status === "done") return;
   const a = (await db.select().from(schema.profiles).where(eq(schema.profiles.id, aId)).limit(1))[0];
   const b = (await db.select().from(schema.profiles).where(eq(schema.profiles.id, bId)).limit(1))[0];
-  if (!a || !b) return [];
+  if (!a || !b) return;
   const expectedA = 1 / (1 + Math.pow(10, (b.rankedPoints - a.rankedPoints) / 400));
   const scoreA = winnerId === aId ? 1 : 0;
   const delta = Math.round(32 * (scoreA - expectedA));
   const ballA = Math.random() < (scoreA === 1 ? 0.10 : 0.03) ? 1 : 0;
   const ballB = Math.random() < (scoreA === 0 ? 0.10 : 0.03) ? 1 : 0;
-  return [
+  const payload = JSON.stringify({ delta, winnerId });
+  // Incrementos relativos dentro de la transacción: un gasto o recompensa
+  // en paralelo no se pisa, y el reclamo impide aplicar el resultado dos veces.
+  await runBatch(db, [
+    claimInsert(db, claimId, payload),
+    claimSpend(db, claimId, payload, sql`exists (
+      select 1 from pvp_battles
+      where id = ${battleId} and status = 'finished' and winner_profile = ${winnerId})`),
     db.update(schema.profiles).set({
       rankedPoints: sql`max(0, ${schema.profiles.rankedPoints} + ${delta})`,
       wins: sql`${schema.profiles.wins} + ${scoreA === 1 ? 1 : 0}`,
@@ -1305,7 +1614,7 @@ async function rankedStatements(db: Db, aId: string, bId: string, winnerId: stri
       zeni: sql`${schema.profiles.zeni} + ${scoreA === 1 ? 2500 : 800}`,
       dragonBalls: sql`${schema.profiles.dragonBalls} + ${ballA}`,
       updatedAt: new Date(),
-    }).where(eq(schema.profiles.id, aId)),
+    }).where(and(eq(schema.profiles.id, aId), claimGuard(claimId, "spent"))),
     db.update(schema.profiles).set({
       rankedPoints: sql`max(0, ${schema.profiles.rankedPoints} + ${-delta})`,
       wins: sql`${schema.profiles.wins} + ${scoreA === 0 ? 1 : 0}`,
@@ -1314,30 +1623,7 @@ async function rankedStatements(db: Db, aId: string, bId: string, winnerId: stri
       zeni: sql`${schema.profiles.zeni} + ${scoreA === 0 ? 2500 : 800}`,
       dragonBalls: sql`${schema.profiles.dragonBalls} + ${ballB}`,
       updatedAt: new Date(),
-    }).where(eq(schema.profiles.id, bId)),
-  ];
-}
-
-/** Cierre PvP + ranked en un batch atómico con guarda CAS: si otra petición
- *  ya cerró el combate (versión/estado movidos), el batch se revierte y el
- *  ranked no se aplica dos veces. Lanza si la guarda no se cumple. */
-async function finishPvpBattle(
-  db: Db,
-  battle: typeof schema.pvpBattles.$inferSelect,
-  state: BattleState,
-  winnerProfile: string,
-) {
-  const ranked = await rankedStatements(db, battle.aProfile, battle.bProfile, winnerProfile);
-  await runBatch(db, [
-    db.update(schema.profiles).set({
-      zeni: sql`case when exists (select 1 from ${schema.pvpBattles} where ${schema.pvpBattles.id} = ${battle.id} and ${schema.pvpBattles.version} = ${battle.version} and ${schema.pvpBattles.status} = 'active') then ${schema.profiles.zeni} else null end`,
-      updatedAt: new Date(),
-    }).where(eq(schema.profiles.id, battle.aProfile)),
-    db.update(schema.pvpBattles).set({
-      state: JSON.stringify(state), moveA: null, moveB: null,
-      status: "finished", winnerProfile,
-      version: battle.version + 1, updatedAt: new Date(),
-    }).where(eq(schema.pvpBattles.id, battle.id)),
-    ...ranked,
+    }).where(and(eq(schema.profiles.id, bId), claimGuard(claimId, "spent"))),
+    claimDone(db, claimId),
   ]);
 }

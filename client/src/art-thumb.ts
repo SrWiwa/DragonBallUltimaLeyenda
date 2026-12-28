@@ -190,6 +190,9 @@ import a186 from "./assets/thumb/real/broly-super-ssj.webp";
 import a187 from "./assets/thumb/real/broly-super-legendary.webp";
 import a188 from "./assets/thumb/orig/protagonista-ssj4.webp";
 import a189 from "./assets/thumb/orig/protagonista-ssj4-limit-breaker.webp";
+import a190 from "./assets/thumb/real/janemba-base.webp";
+import a191 from "./assets/thumb/real/zamasu-base.webp";
+import a192 from "./assets/thumb/real/goku-black-base.webp";
 
 export const ART_THUMB: Record<string, string> = {
   "orig/protagonista-base": a0,
@@ -382,4 +385,7 @@ export const ART_THUMB: Record<string, string> = {
   "real/broly-super-legendary": a187,
   "orig/protagonista-ssj4": a188,
   "orig/protagonista-ssj4-limit-breaker": a189,
+  "real/janemba-base": a190,
+  "real/zamasu-base": a191,
+  "real/goku-black-base": a192,
 };

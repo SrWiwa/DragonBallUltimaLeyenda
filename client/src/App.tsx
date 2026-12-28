@@ -10,10 +10,10 @@ import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
 import type { Actions } from "../../server/src/actions";
 import {
   BANNERS, CARDS, RARITY_ORDER, RARITY_TIER_XP, RARITY_XP_PER_DUPE, effectiveRarity,
-  getCard, isArtPending, learnset, leagueFor, maxRarityTier, statsAt, xpForLevel,
+  getCard, learnset, leagueFor, maxRarityTier, statsAt, ultimateMove, xpForLevel,
   type CardDef, type Rarity,
 } from "../../server/src/catalog";
-import { CHAPTERS, type Chapter, type SceneId } from "../../server/src/story";
+import { CHAPTERS, SAGA1_TOTAL, type Chapter, type SceneId, type StoryFighter } from "../../server/src/story";
 import type { BattleState, Choice, Difficulty, FighterInput } from "../../server/src/engine";
 import { Arena, PvEBattle, type PveRewards } from "./Battle";
 import { music } from "./music";
@@ -26,6 +26,7 @@ const FIELDS = actionFields<typeof Actions>();
 
 type State = ApiResponse<typeof api, "getState">;
 type Owned = State["owned"][number];
+const storyFighterLabel = (f: StoryFighter, heroName: string | null) => f.displayLabel ?? cardName(getCard(f.cardId), heroName);
 type Tab = "inicio" | "historia" | "coleccion" | "invocar" | "entrenar" | "online";
 
 interface BattleSession {
@@ -67,8 +68,8 @@ export function App() {
     invalidate();
     const heroName = stateQ.data?.profile.heroName ?? null;
     const lines: string[] = [];
-    lines.push(r.won ? "¡Victoria!" : "Derrota. Aun así, tu equipo ha aprendido de la pelea.");
-    lines.push(`+${r.xp} XP para tu equipo`, `+${r.zeni.toLocaleString("es")} zeni`, `+${r.stones} gemas`);
+    lines.push(r.won ? "¡Victoria!" : "Derrota. Aun así, se aprende de la pelea.");
+    lines.push(`+${r.xp} XP`, `+${r.zeni.toLocaleString("es")} zeni`, `+${r.stones} gemas`);
     if (r.dragonBall) lines.push("¡Has encontrado una Bola de Dragón! El Radar Dragón la marca.");
     if (r.reminder) lines.push("Has conseguido un objeto recordador para recuperar ataques olvidados.");
     for (const l of r.leveled) lines.push(`${cardName(getCard(l.cardId), heroName)} sube del nivel ${l.from} al ${l.to}.`);
@@ -133,7 +134,7 @@ export function App() {
   }
 
   if (battle) {
-    if (playerTeam.length === 0) {
+    if (battle.mode !== "story" && playerTeam.length === 0) {
       return (
         <div className="p-6 text-center">
           <p className="font-bold">Necesitas al menos una carta en tu equipo.</p>
@@ -398,7 +399,7 @@ function HomeTab({ data, go, startBattle, openZoom, openInfo }: {
       <section className="grid grid-cols-4 gap-2 text-center">
         {[
           [`${data.owned.length}`, "Cartas"],
-          [`${data.profile.storyChapter}/${CHAPTERS.length}`, "Capítulos"],
+          [`${Math.min(data.profile.storyChapter, SAGA1_TOTAL)}/${SAGA1_TOTAL}`, "Saga 1"],
           [`Piso ${data.profile.towerFloor}`, "Torre"],
           [`${data.profile.rankedPoints}`, `Ranked · ${leagueFor(data.profile.rankedPoints)}`],
         ].map(([v, l]) => (
@@ -425,8 +426,8 @@ function HomeTab({ data, go, startBattle, openZoom, openInfo }: {
         </section>
       ) : (
         <section className="rounded-3xl bg-gradient-to-r from-orange-600/80 to-fuchsia-700/70 p-4">
-          <h2 className="font-display text-3xl text-white">Historia completada</h2>
-          <p className="font-semibold text-white/85">Las realidades siguen conectadas. Repite capítulos por duplicados, sube la torre y defiende tu liga online.</p>
+          <h2 className="font-display text-3xl text-white">Saga 1 completada</h2>
+          <p className="font-semibold text-white/85">Has cerrado los {SAGA1_TOTAL} capítulos de la Saga 1. Daikon se ha retirado… de momento. Repite capítulos, sube la torre y defiende tu liga online.</p>
         </section>
       )}
 
@@ -509,6 +510,8 @@ function MangaReader({ chapter, phase, data, onClose, onFight }: {
   const speakerName = panel.speakerLabel
     ?? (speakerCard ? cardName(speakerCard, heroName) : null);
   const speakerIdx = panel.speaker ? panel.art.indexOf(panel.speaker) : -1;
+  const flashback = panel.flashback ?? chapter.flashback ?? false;
+  const fightPanel = panel.mood === "accion" || panel.mood === "impacto";
   const tailSide = speakerIdx <= 0 ? "left" : speakerIdx >= panel.art.length - 1 ? "right" : "center";
 
   const next = () => { if (!last) setIdx(idx + 1); };
@@ -533,7 +536,7 @@ function MangaReader({ chapter, phase, data, onClose, onFight }: {
     }
     if (panel.kind === "grito") {
       return (
-        <div className="relative mx-auto max-w-[94%] bg-yellow-200 px-9 py-6 text-center shadow-[6px_6px_0_rgba(0,0,0,.8)]"
+        <div className="anim-pop relative mx-auto max-w-[94%] bg-yellow-200 px-9 py-6 text-center shadow-[6px_6px_0_rgba(0,0,0,.8)]"
           style={{ clipPath: "polygon(50% 0%, 61% 12%, 78% 4%, 82% 20%, 98% 18%, 94% 36%, 100% 50%, 93% 63%, 99% 80%, 83% 80%, 79% 97%, 63% 88%, 50% 100%, 38% 88%, 22% 97%, 18% 80%, 2% 82%, 7% 64%, 0% 50%, 7% 36%, 2% 19%, 18% 20%, 22% 3%, 38% 12%)" }}>
           {speakerName && <p className="text-[11px] font-black uppercase tracking-wide text-red-800">{speakerName}</p>}
           <p className="font-display text-[22px] leading-tight text-neutral-900">{text}</p>
@@ -580,6 +583,7 @@ function MangaReader({ chapter, phase, data, onClose, onFight }: {
             Cap. {chapter.id} · {chapter.title}
             <span className="ml-2 text-sm text-yellow-200">{chapter.sceneName}</span>
             {phase === "after" && <span className="ml-2 rounded-full bg-emerald-600 px-2 py-px align-middle text-xs font-black text-white">DESENLACE</span>}
+            {flashback && <span className="ml-2 rounded-full bg-neutral-200 px-2 py-px align-middle text-xs font-black text-neutral-900">FLASHBACK</span>}
           </p>
           <button type="button" onClick={onClose} aria-label="Cerrar el manga"
             className="flex shrink-0 items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-sm font-bold text-white ring-1 ring-white/30">
@@ -606,7 +610,7 @@ function MangaReader({ chapter, phase, data, onClose, onFight }: {
           }}>
           <img src={SCENES[scene].img} alt="" aria-hidden draggable={false}
             className="absolute inset-0 h-full w-full scale-110 object-cover"
-            style={{ filter: `${SCENES[scene].filter} ${MOOD_FILTER[panel.mood] ?? ""}` }} />
+            style={{ filter: `${SCENES[scene].filter} ${MOOD_FILTER[panel.mood] ?? ""}${flashback ? " grayscale(1) contrast(1.15)" : ""}` }} />
           {/* Trama manga */}
           <div aria-hidden className="absolute inset-0" style={{
             backgroundImage: "radial-gradient(rgba(0,0,0,.3) 1px, transparent 1.4px)",
@@ -624,14 +628,16 @@ function MangaReader({ chapter, phase, data, onClose, onFight }: {
 
           {/* Personajes en color sobre el fondo en blanco y negro */}
           {panel.art.length > 0 && (
-            <div className="absolute inset-x-1 bottom-0 flex h-[74%] items-end justify-center">
+            <div className="absolute inset-x-1 bottom-0 flex h-[74%] items-end justify-center"
+              style={flashback ? { filter: "grayscale(1) contrast(1.12)" } : undefined}>
               {panel.art.map((cardId, i) => {
                 const card = getCard(cardId);
                 const width = panel.art.length === 1 ? "64%" : panel.art.length === 2 ? "50%" : panel.art.length === 3 ? "36%" : "28%";
                 const flip = panel.art.length > 1 && i === panel.art.length - 1;
                 return (
                   <div key={`${cardId}-${i}`} className="relative h-full shrink-0" style={{ width, zIndex: i }}>
-                    <div className="h-full" style={flip ? { transform: "scaleX(-1)" } : undefined}>
+                    <div className={`h-full ${panel.mood === "impacto" ? "anim-hit" : panel.mood === "accion" ? (i % 2 ? "anim-lunge-l" : "anim-lunge-r") : panel.mood === "epico" ? "anim-aura" : ""}`}
+                      style={flip ? { transform: "scaleX(-1)" } : undefined}>
                       <CharacterArt card={card} heroName={heroName} showLabel={false}
                         className="h-full w-full [&_img]:drop-shadow-[3px_3px_0_rgba(0,0,0,.85)]" />
                     </div>
@@ -643,7 +649,7 @@ function MangaReader({ chapter, phase, data, onClose, onFight }: {
 
           {/* Onomatopeya */}
           {panel.sfx && (
-            <span aria-hidden className="font-display absolute right-3 top-[38%] z-20 -rotate-6 text-5xl"
+            <span aria-hidden className={`font-display absolute right-3 top-[38%] z-20 -rotate-6 text-5xl ${fightPanel ? "anim-pop" : ""}`}
               style={{ color: accent, WebkitTextStroke: "2px #000", textShadow: "4px 4px 0 #000" }}>
               {panel.sfx}
             </span>
@@ -673,7 +679,7 @@ function MangaReader({ chapter, phase, data, onClose, onFight }: {
                 Siguiente <ChevronRight size={19} />
               </button>
             ) : phase === "pre" ? (
-              <button type="button" onClick={onFight} aria-label="Luchar con mi equipo"
+              <button type="button" onClick={onFight} aria-label="Luchar con el equipo fijo del capítulo"
                 className="anim-aura flex flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-orange-500 to-red-600 py-3 text-lg font-bold text-white">
                 <Swords size={20} /> ¡A luchar!
               </button>
@@ -687,8 +693,10 @@ function MangaReader({ chapter, phase, data, onClose, onFight }: {
           {phase === "pre" ? (
             <>
               <p className="mt-2 text-center text-sm font-bold text-white/90">
-                Rivales: {chapter.enemies.map((e) => `${cardName(getCard(e.cardId), heroName)} Nv ${e.level}${e.boss ? " · JEFE" : ""}`).join(" · ")}
-                {" "}· Primera vez: {chapter.rewardStones} gemas · {chapter.rewardZeni.toLocaleString("es")} zeni
+                Equipo fijo del capítulo: {chapter.team.map((f) => `${storyFighterLabel(f, heroName)} Nv ${f.level}`).join(" · ")}
+                <br />
+                Rivales: {chapter.enemies.map((e) => `${storyFighterLabel(e, heroName)} Nv ${e.level}${e.boss ? " · JEFE" : ""}`).join(" · ")}
+                {" "}· Primera vez: {chapter.rewardStones * 4} gemas · {(chapter.rewardZeni * 3).toLocaleString("es")} zeni
                 {chapter.grantText ? ` · ${chapter.grantText}` : ""}
               </p>
               {!last && (
@@ -718,10 +726,12 @@ function Story({ data, readChapter, openZoom, openInfo }: {
   const ownedMap = new Map(data.owned.map((o) => [o.cardId, o]));
   return (
     <div className="space-y-3">
-      <h1 className="font-display text-3xl text-orange-300">Historia</h1>
+      <h1 className="font-display text-3xl text-orange-300">Historia · Saga 1</h1>
       <p className="font-semibold text-[var(--dim)]">
-        Daikon rompió las realidades. Lee el manga viñeta a viñeta, lucha y desbloquea
-        cartas exclusivas: solo se consiguen aquí, nunca en summons.
+        Daikon rompió las realidades. La Saga 1 completa tiene {SAGA1_TOTAL} capítulos y
+        1.186 viñetas. Lee el manga viñeta a viñeta y lucha con
+        el equipo fijo pertinente de cada capítulo, nunca con tu mazo. Las cartas creadas
+        solo se desbloquean aquí, nunca en summons.
       </p>
       {CHAPTERS.map((ch) => {
         const done = data.profile.storyChapter >= ch.id;
@@ -740,7 +750,10 @@ function Story({ data, readChapter, openZoom, openInfo }: {
                     {fillHero(ch.synopsis, heroName)}
                   </p>
                   <p className="text-sm font-semibold leading-snug text-white/85">
-                    {ch.sceneName} · {ch.narrative.length + ch.after.length} viñetas · Rivales: {ch.enemies.map((e) => `${cardName(getCard(e.cardId), heroName)} Nv ${e.level}${e.boss ? " (JEFE)" : ""}`).join(" · ")}
+                    {ch.sceneName} · {ch.narrative.length + ch.after.length} viñetas
+                    {ch.flashback ? " · Flashback" : ""}
+                    <br />Equipo fijo: {ch.team.map((f) => `${storyFighterLabel(f, heroName)} Nv ${f.level}`).join(" · ")}
+                    <br />Rivales: {ch.enemies.map((e) => `${storyFighterLabel(e, heroName)} Nv ${e.level}${e.boss ? " (JEFE)" : ""}`).join(" · ")}
                   </p>
                 </div>
               </div>
@@ -749,6 +762,7 @@ function Story({ data, readChapter, openZoom, openInfo }: {
                 className="mt-2.5 w-full rounded-2xl bg-white px-4 py-2.5 font-display text-base tracking-wide text-orange-700 disabled:opacity-50">
                 {unlocked ? (done ? "Repetir capítulo" : "Leer viñetas y luchar") : "Bloqueado"}
               </button>
+              {ch.grantCards.length > 0 && (
               <div className="mt-2.5 flex flex-wrap items-center gap-2 pb-1">
                 <span className="shrink-0 text-xs font-bold text-yellow-200">Desbloquea:</span>
                 {ch.grantCards.map((id) => {
@@ -762,10 +776,26 @@ function Story({ data, readChapter, openZoom, openInfo }: {
                   );
                 })}
               </div>
+              )}
             </div>
           </section>
         );
       })}
+      {CHAPTERS.length < SAGA1_TOTAL && (
+      <section aria-label="Capítulos próximos de la Saga 1" className="rounded-3xl bg-[var(--surface)] p-4 ring-1 ring-white/10">
+        <h2 className="font-display text-xl text-orange-300">Saga 1 continúa</h2>
+        <p className="font-semibold text-[var(--dim)]">
+          Capítulos {CHAPTERS.length + 1}-{SAGA1_TOTAL}: próximamente, en las siguientes tandas.
+        </p>
+        <div className="mt-2 flex flex-wrap gap-1.5" aria-hidden>
+          {Array.from({ length: SAGA1_TOTAL - CHAPTERS.length }, (_, i) => (
+            <span key={i} className="flex h-9 w-9 items-center justify-center rounded-full bg-white/8 font-display text-sm text-white/55 ring-1 ring-white/15">
+              {CHAPTERS.length + i + 1}
+            </span>
+          ))}
+        </div>
+      </section>
+      )}
     </div>
   );
 }
@@ -789,7 +819,6 @@ function Collection({ data, invalidate, setNotice, openZoom, openInfo }: {
   const team = data.team.filter((id) => ownedMap.has(id));
   const toggleTeam = (cardId: string) => {
     if (team.includes(cardId)) setTeam.mutate(team.filter((id) => id !== cardId));
-    else if (isArtPending(cardId)) setNotice("Esa carta tiene el arte pendiente de corrección: no puede entrar en el equipo hasta que llegue el arte bueno.");
     else if (team.length >= 6) setNotice("El equipo ya tiene 6 cartas. Quita una antes de añadir otra.");
     else setTeam.mutate([...team, cardId]);
   };
@@ -842,7 +871,7 @@ function Collection({ data, invalidate, setNotice, openZoom, openInfo }: {
           <select value={rarity} onChange={(e) => setRarity(e.target.value as Rarity | "")} aria-label="Filtrar por rareza"
             className="rounded-2xl bg-[var(--surface)] px-3 py-2 font-bold ring-1 ring-white/15">
             <option value="">Rareza</option>
-            {RARITY_ORDER.filter((r) => r !== "N" && r !== "R").map((r) => <option key={r} value={r}>{r}</option>)}
+            {(["SR", "SSR", "UR", "LR", "DIVINA"] as Rarity[]).map((r) => <option key={r} value={r}>{r}</option>)}
           </select>
           <select value={type} onChange={(e) => setType(e.target.value)} aria-label="Filtrar por tipo"
             className="rounded-2xl bg-[var(--surface)] px-3 py-2 font-bold ring-1 ring-white/15">
@@ -853,8 +882,9 @@ function Collection({ data, invalidate, setNotice, openZoom, openInfo }: {
             className="rounded-2xl bg-[var(--surface)] px-3 py-2 font-bold ring-1 ring-white/15">
             <option value="">Categoría</option>
             {[["saiyan", "Saiyan"], ["divino", "Poder divino"], ["namekiano", "Namekiano"], ["androide", "Androide"],
-              ["demonio", "Reino Demoníaco"], ["majin", "Majin"], ["humano", "Terrícola"], ["fusion", "Fusión"], ["freezer", "Raza de Freezer"],
-              ["maligno", "Maligno"], ["guerrero", "Guerrero"]].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+              ["raza-freezer", "Raza de Freezer"], ["demonio", "Reino Demoníaco"], ["majin", "Majin"],
+              ["humano", "Terrícola"], ["fusion", "Fusión"], ["maligno", "Maligno"],
+              ["guerrero", "Guerrero"]].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
           <button type="button" onClick={() => setOnlyOwned(!onlyOwned)} aria-pressed={onlyOwned}
             className={`rounded-2xl px-3 py-2 font-bold ring-1 ring-white/15 ${onlyOwned ? "bg-orange-600 text-white" : "bg-[var(--surface)]"}`}>
@@ -875,7 +905,7 @@ function Collection({ data, invalidate, setNotice, openZoom, openInfo }: {
                 <CardTile card={c} heroName={heroName} level={o?.level} owned={!!o} dupes={o?.dupes}
                   rarityTier={o?.rarityTier} pending={(o?.pendingLearn.length ?? 0) > 0} small
                   onClick={() => openZoom(c)} onInfo={() => openInfo(c)} />
-                {o && !team.includes(c.id) && !isArtPending(c.id) && (
+                {o && !team.includes(c.id) && (
                   <button type="button" onClick={() => toggleTeam(c.id)} aria-label={`Añadir a ${cardName(c, heroName)} al equipo`}
                     className="absolute -right-1 -top-1 z-30 flex h-7 w-7 items-center justify-center rounded-full bg-emerald-600 font-bold text-white shadow">+</button>
                 )}
@@ -909,7 +939,7 @@ function CardDetail({ card, owned, data, invalidate, setNotice, onClose, openZoo
   const stats = statsAt(card, level, rarityTier);
   const [remindTarget, setRemindTarget] = useState<string | null>(null);
   const train = useMutation({
-    mutationFn: (sessions: number) => api.trainCard({ cardId: card.id, sessions }),
+    mutationFn: (sessions: number) => api.trainCard({ cardId: card.id, sessions, idempotencyKey: crypto.randomUUID() }),
     onSuccess: (r) => {
       invalidate();
       if (r.autoLearned.length) {
@@ -920,7 +950,7 @@ function CardDetail({ card, owned, data, invalidate, setNotice, onClose, openZoo
   });
   const remind = useMutation({
     mutationFn: (args: { moveId: string; replaceMoveId: string | null }) =>
-      api.remindMove({ cardId: card.id, moveId: args.moveId, replaceMoveId: args.replaceMoveId }),
+      api.remindMove({ cardId: card.id, moveId: args.moveId, replaceMoveId: args.replaceMoveId, idempotencyKey: crypto.randomUUID() }),
     onSuccess: () => { setRemindTarget(null); invalidate(); },
     onError: (e) => setNotice(String(e)),
   });
@@ -964,7 +994,6 @@ function CardDetail({ card, owned, data, invalidate, setNotice, onClose, openZoo
                 <span aria-hidden>{"★".repeat(RARITY_STYLE[eff].stars)}</span>
               </span>
               {card.transformTo && <span className="rounded bg-yellow-600 px-2 py-0.5 text-xs font-bold text-white">Se transforma en combate</span>}
-              {isArtPending(card.id) && <span className="rounded bg-red-700 px-2 py-0.5 text-xs font-bold text-white">Arte pendiente · no jugable ni obtenible hasta el arte bueno</span>}
             </p>
             {owned ? (
               <>
@@ -997,7 +1026,7 @@ function CardDetail({ card, owned, data, invalidate, setNotice, onClose, openZoo
                 </p>
               ))}
             </div>
-            <p className="text-sm font-semibold">★ Ultimate: <span className="text-fuchsia-300">{card.ultimate}</span> (repetible con el Ki al 80% o más; al lanzarlo quedas sin Ki y expuesto)</p>
+            <p className="text-sm font-semibold">★ Ultimate: <span className="text-fuchsia-300">{ultimateMove(card).name}</span> (con el Ki al 80% o más, repetible al volver el Ki al 80%)</p>
           </div>
         </div>
 
@@ -1189,7 +1218,7 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
   const [idx, setIdx] = useState(0);
   const [shenron, setShenron] = useState(false);
   const summon = useMutation({
-    mutationFn: (args: { bannerId: string; count: 1 | 10 }) => api.summon(args),
+    mutationFn: (args: { bannerId: string; count: 1 | 10 }) => api.summon({ ...args, idempotencyKey: crypto.randomUUID() }),
     onSuccess: (r, args) => {
       setShenron(args.bannerId === "shenron");
       setResults(r.results);
@@ -1211,8 +1240,7 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
       <p className="font-semibold text-[var(--dim)]">
         Tienes <strong className="text-white">{data.profile.stones} gemas</strong>. En summons salen
         los personajes de Dragon Ball; las cartas de la historia se desbloquean jugando la historia.
-        Rarezas en summons: SR → SSR → UR → LR → Divina (no hay cartas N ni R en los banners).
-        Los duplicados se consumen al instante
+        Rarezas: SR → SSR → UR → LR → Divina. Los duplicados se consumen al instante
         y se convierten en XP de rareza: nunca quedan duplicados en tu colección.
       </p>
       <RewardsPanel data={data} invalidate={invalidate} setNotice={setNotice} />
@@ -1231,7 +1259,7 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
             </div>
             <p className="font-semibold text-white/92 drop-shadow-[0_2px_2px_rgba(0,0,0,.85)]">
               Reúne las 7 Bolas de Dragón (caen rara vez en cualquier combate) y Shenron te concederá
-              una carta LR o Divina garantizada (35% Divina · 65% LR).
+              una carta LR o Divina garantizada.
             </p>
             <button type="button" disabled={summon.isPending || balls < 7}
               onClick={() => summon.mutate({ bannerId: "shenron", count: 1 })}
@@ -1262,7 +1290,7 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
               Invocar x10 · <Gem size={16} /> {b.cost10}
             </button>
           </div>
-          <p className="mt-1.5 text-xs font-semibold text-[var(--dim)]">Tasas por tirada, tal cual salen. Pity: SSR o mejor garantizado cada 30 tiradas sin SSR+ (llevas {data.profile.summonPity}/30). La multi x10 garantiza al menos un SR y sale más barata que 10 tiradas sueltas. Revelación carta a carta.</p>
+          <p className="mt-1.5 text-xs font-semibold text-[var(--dim)]">La multi x10 garantiza al menos un SR y sale más barata que 10 tiradas sueltas. Revelación carta a carta.</p>
         </section>
       ))}
 
@@ -1370,7 +1398,7 @@ function Training({ data, startBattle }: { data: State; startBattle: (b: BattleS
     { id: "facil", label: "Fácil", desc: "Rivales aleatorios por debajo de tu nivel. Para calentar.", levelDelta: -4, count: 3, maxPower: 140, xp: 300, gems: 2, zeni: 900, ball: "3%", scene: "paramo" },
     { id: "normal", label: "Normal", desc: "Rivales aleatorios a tu nivel, distintos en cada intento.", levelDelta: 0, count: 4, maxPower: 185, xp: 540, gems: 4, zeni: 1620, ball: "5%", scene: "namek" },
     { id: "dificil", label: "Difícil", desc: "Rivales aleatorios por encima y con estrategia: cambios y transformaciones.", levelDelta: 6, count: 5, maxPower: 230, xp: 960, gems: 7, zeni: 2880, ball: "8%", scene: "laboratorio" },
-    { id: "extremo", label: "Extremo", desc: "Equipo completo aleatorio, cambios tácticos y ultimates repetibles para rematar.", levelDelta: 12, count: 6, maxPower: 999, xp: 1650, gems: 12, zeni: 4950, ball: "12%", scene: "vacio" },
+    { id: "extremo", label: "Extremo", desc: "Equipo completo aleatorio, cambios tácticos y ultimates al 80% de Ki para rematar.", levelDelta: 12, count: 6, maxPower: 999, xp: 1650, gems: 12, zeni: 4950, ball: "12%", scene: "vacio" },
   ];
   return (
     <div className="space-y-4">
@@ -1417,7 +1445,7 @@ function Training({ data, startBattle }: { data: State; startBattle: (b: BattleS
       </div>
       <p className="text-sm font-semibold text-[var(--dim)]">
         Consejo: los ataques solo cuestan Ki, sin PP. Carga Ki para los caros, cambia ante tipos
-        desfavorables y carga Ki hasta el 80% para lanzar el ultimate; es repetible, pero te deja sin Ki y expuesto.
+        desfavorables y suelta el ultimate con el Ki al 80% para rematar: es repetible al volver el Ki al 80%.
       </p>
     </div>
   );

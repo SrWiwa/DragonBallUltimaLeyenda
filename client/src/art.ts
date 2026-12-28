@@ -1,5 +1,5 @@
-// Diseños cerrados recortados a transparencia
-// y centrados: 61 creados + 129 reales. Solo cartas con diseño entran en el juego;
+// Diseños cerrados de Jesús (fondo verde con aura) recortados a transparencia
+// y centrados: 61 creados + 132 reales. Solo cartas con diseño entran en el juego;
 // las demás se retiran momentáneamente del catálogo (ver server/src/catalog.ts).
 import a0 from "./assets/orig/protagonista-base.webp";
 import a1 from "./assets/orig/protagonista-ssj.webp";
@@ -191,6 +191,9 @@ import a186 from "./assets/real/broly-super-ssj.webp";
 import a187 from "./assets/real/broly-super-legendary.webp";
 import a188 from "./assets/orig/protagonista-ssj4.webp";
 import a189 from "./assets/orig/protagonista-ssj4-limit-breaker.webp";
+import a190 from "./assets/real/janemba-base.webp";
+import a191 from "./assets/real/zamasu-base.webp";
+import a192 from "./assets/real/goku-black-base.webp";
 
 export const ART: Record<string, string> = {
   "orig/protagonista-base": a0,
@@ -383,4 +386,7 @@ export const ART: Record<string, string> = {
   "real/broly-super-legendary": a187,
   "orig/protagonista-ssj4": a188,
   "orig/protagonista-ssj4-limit-breaker": a189,
+  "real/janemba-base": a190,
+  "real/zamasu-base": a191,
+  "real/goku-black-base": a192,
 };

@@ -58,6 +58,16 @@ export const pveBattles = sqliteTable("pve_battles", {
   updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
 });
 
+// Reclamos de recompensa: cada operación que paga (recompensas PvE, ranked,
+// summons, entrenamiento…) se aplica una sola vez y en una sola transacción
+// (batch) guardada por su reclamo: pending -> spent -> done.
+export const rewardClaims = sqliteTable("reward_claims", {
+  id: text("id").primaryKey(),
+  status: text("status").notNull().default("pending"),
+  payload: text("payload"),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+});
+
 export const pvpQueue = sqliteTable("pvp_queue", {
   profileId: text("profile_id").primaryKey(),
   joinedAt: integer("joined_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),

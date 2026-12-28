@@ -1,5 +1,5 @@
 import { Brain, Crosshair, Flame, Info, Shield, Wind, X } from "lucide-react";
-import { effectiveRarity, isArtPending, type CardDef, type CardType, type Rarity } from "../../server/src/catalog";
+import { effectiveRarity, type CardDef, type CardType, type Rarity } from "../../server/src/catalog";
 import type { SceneId } from "../../server/src/story";
 import { ART } from "./art";
 import { ART_THUMB } from "./art-thumb";
@@ -31,9 +31,9 @@ export function SceneBg({ scene, blur = true }: { scene: SceneId; blur?: boolean
   );
 }
 
-// ── Cartas con los diseños cerrados ──────────────────────────────────────
-// Solo entran cartas con diseño (61 originales + 129 reales): personaje
-// recortado, centrado sobre fondo de energía según tipo, marco según
+// ── Cartas con los diseños cerrados de Jesús ─────────────────────────────
+// Solo entran cartas con diseño (59 creadas + 80 reales): personaje recortado
+// del fondo verde, centrado sobre fondo de energía según tipo, marco según
 // rareza y placa con nombre/forma. Sin cartas placeholder.
 export const RARITY_STYLE: Record<Rarity, { text: string; label: string; stars: number }> = {
   N:      { text: "text-slate-200",   label: "N",      stars: 1 },
@@ -55,11 +55,6 @@ const TYPE_BG: Record<CardType, string> = {
   INT: "radial-gradient(120% 90% at 50% 0%, #ddd6fe 0%, #7c3aed 42%, #2e1065 100%)",
   PHY: "radial-gradient(120% 90% at 50% 0%, #fde68a 0%, #d97706 42%, #451a03 100%)",
 };
-export const RARITY_FRAME: Record<Rarity, string> = {
-  N: "ring-slate-300/70", R: "ring-sky-300/80", SR: "ring-emerald-300/90",
-  SSR: "ring-violet-300", UR: "ring-orange-300", LR: "ring-yellow-300",
-  DIVINA: "ring-fuchsia-300",
-};
 export const TYPE_LABEL: Record<CardType, string> = {
   STR: "Fuerza", AGL: "Agilidad", TEQ: "Técnica", INT: "Inteligencia", PHY: "Físico",
 };
@@ -71,32 +66,35 @@ const CATEGORIES: Record<string, Category> = {
   divino:    { id: "divino",    label: "Poder divino",    bolt: "#e9d5ff" },
   namekiano: { id: "namekiano", label: "Namekiano",       bolt: "#86efac" },
   androide:  { id: "androide",  label: "Androide",        bolt: "#67e8f9" },
+  razaFreezer: { id: "raza-freezer", label: "Raza de Freezer", bolt: "#d8b4fe" },
   demonio:   { id: "demonio",   label: "Reino Demoníaco", bolt: "#f9a8d4" },
   majin:     { id: "majin",     label: "Majin",           bolt: "#fbcfe8" },
   humano:    { id: "humano",    label: "Terrícola",       bolt: "#fdba74" },
   fusion:    { id: "fusion",    label: "Fusión",          bolt: "#5eead4" },
-  freezer:   { id: "freezer",   label: "Raza de Freezer", bolt: "#c4b5fd" },
   maligno:   { id: "maligno",   label: "Maligno",         bolt: "#fca5a5" },
   guerrero:  { id: "guerrero",  label: "Guerrero",        bolt: "#bfdbfe" },
 };
 export function cardCategory(card: CardDef): Category {
   const id = card.id; const form = card.form;
-  // Linaje antes que bando: un namekiano oscuro es Namekiano, un Majin
-  // oscuro es Majin y la raza de Freezer no es «Guerrero» genérico.
-  if (/Fusión/.test(form) || ["gogeta", "gogeta-ssj", "gogeta-blue", "vegetto", "vegetto-ssj", "vegetto-blue", "kefla", "kefla-ssj2", "darkarak", "lapis-rudo"].includes(id))
+  if (/Fusión/.test(form) || ["gogeta", "gogeta-ssj", "gogeta-blue", "vegetto", "kefla", "kefla-ssj2", "darkarak", "lapis-rudo"].includes(id))
     return CATEGORIES.fusion!;
+  // Linaje antes que Maligno: Freezer, Cooler y Glacier son Raza de Freezer
+  // en todas sus formas; Darko y Narak son Namekiano aunque sean oscuros.
+  if (["freezer", "cooler", "glacier"].some((p) => id.startsWith(p)))
+    return CATEGORIES.razaFreezer!;
+  if (id === "darko" || id === "narak") return CATEGORIES.namekiano!;
+  if (id === "c17" || id.startsWith("super-c17")) return CATEGORIES.androide!;
+  if (/Maligno|maligno|Corrupto|oscuro|Black/.test(form) || id.startsWith("daikon") ||
+      ["zuke", "korn", "nasu", "cellion", "hatchi", "morgana", "baby", "super-baby"].some((p) => id.startsWith(p)) ||
+      ["cell-base", "cell", "moro", "moro-androide", "moro-merus", "gas", "gas-full", "gas-esqueletico", "zamasu", "goku-black"].includes(id))
+    return CATEGORIES.maligno!;
   if (/Dios|Ángel|Hakaishin|Ultra|Beast|divina|Destrucción|Purificado|Rey de Todo/.test(form) ||
       ["zeno", "whis", "vados", "merus", "biru", "biru-destruccion", "nailo-dios", "shin-adulto"].includes(id))
     return CATEGORIES.divino!;
-  if (["nailo", "piccolo", "darko", "narak"].some((p) => id.startsWith(p))) return CATEGORIES.namekiano!;
-  if (["c17", "c18", "lapis", "rudo"].some((p) => id.startsWith(p))) return CATEGORIES.androide!;
+  if (["nailo", "piccolo"].some((p) => id.startsWith(p))) return CATEGORIES.namekiano!;
+  if (["lapis", "rudo", "c18"].some((p) => id.startsWith(p))) return CATEGORIES.androide!;
+  if (["gomahra", "gomah", "tamagami", "glorio", "panzy", "arinsu", "degesu", "janemba"].some((p) => id.startsWith(p))) return CATEGORIES.demonio!;
   if (["buu", "buu-flaco", "super-buu", "kid-buu", "bujin", "majuub", "majin-kuu", "majin-duu"].includes(id)) return CATEGORIES.majin!;
-  if (["glacier", "freezer", "cooler"].some((p) => id.startsWith(p))) return CATEGORIES.freezer!;
-  if (/Maligno|maligno|Corrupto|oscuro|Black/.test(form) || id.startsWith("daikon") ||
-      ["zuke", "korn", "nasu", "cellion", "hatchi", "morgana", "baby", "super-baby", "super-c17"].some((p) => id.startsWith(p)) ||
-      ["cell-base", "cell", "moro", "moro-androide", "moro-merus", "gas", "gas-full", "gas-esqueletico"].includes(id))
-    return CATEGORIES.maligno!;
-  if (["gomahra", "gomah", "tamagami", "glorio", "panzy", "arinsu", "degesu"].some((p) => id.startsWith(p))) return CATEGORIES.demonio!;
   if (["aka", "kaito", "krilin", "tenshinhan", "pan", "uub"].some((p) => id.startsWith(p))) return CATEGORIES.humano!;
   if (["hero-", "goku", "vegeta", "gohan", "goten", "trunks", "bardock", "cabba", "caulifla", "kale", "broly"]
         .some((p) => id.startsWith(p))) return CATEGORIES.saiyan!;
@@ -300,14 +298,8 @@ export function CardTile({ card, heroName, level, owned = true, dupes = 0, rarit
           <TypeEmblem type={card.type} size={small ? 22 : 36} />
           <RarityBadge rarity={eff} tier={rarityTier} size={small ? 9 : 15} />
         </div>
-        {(dupes > 0 || pending || isArtPending(card.id)) && (
+        {(dupes > 0 || pending) && (
           <div className="absolute left-1.5 top-[24%] z-20 flex flex-col items-start gap-1">
-            {isArtPending(card.id) && (
-              <span className="rounded-md bg-red-700 px-1.5 py-0.5 text-[10px] font-bold text-white ring-1 ring-red-200/60"
-                title="Arte pendiente de corrección: no jugable ni obtenible hasta que llegue el arte bueno">
-                Arte pendiente
-              </span>
-            )}
             {dupes > 0 && (
               <span className="rounded-md bg-black/65 px-1.5 py-0.5 text-[10px] font-bold text-yellow-200 ring-1 ring-yellow-200/50"
                 title="Duplicados convertidos en XP de rareza">
@@ -338,7 +330,7 @@ export function CardTile({ card, heroName, level, owned = true, dupes = 0, rarit
         </div>
         {onClick && (
           <button type="button" onClick={onClick}
-            aria-label={`Ver ampliada: ${name} ${card.form}, tipo ${card.type} ${TYPE_LABEL[card.type]}, raza ${cat.label}, rareza ${eff}${level ? `, nivel ${level}` : ""}${owned ? "" : ", no conseguida"}${isArtPending(card.id) ? ", arte pendiente, no jugable" : ""}`}
+            aria-label={`Ver ampliada: ${name} ${card.form}, tipo ${card.type} ${TYPE_LABEL[card.type]}, raza ${cat.label}, rareza ${eff}${level ? `, nivel ${level}` : ""}${owned ? "" : ", no conseguida"}`}
             className="absolute inset-0 z-30 rounded-[16px] transition-transform active:scale-[.97]" />
         )}
         {onInfo && (

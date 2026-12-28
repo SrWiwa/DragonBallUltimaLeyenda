@@ -245,8 +245,8 @@ function planPveRewards(
   const leveled: PveRewards["leveled"] = [];
   const autoLearned: PveRewards["autoLearned"] = [];
   for (const cardId of team) {
-    const row = save.owned[cardId]!;
-    if (row.level >= 200) continue;
+    const row = save.owned[cardId];
+    if (!row || row.level >= 200) continue; // equipo fijo de historia puede no ser tuyo
     const r = applyXp(row, xp);
     if (r.to > r.from) leveled.push({ cardId, from: r.from, to: r.to });
     for (const moveId of r.learnedNow) autoLearned.push({ cardId, moveId });
@@ -470,8 +470,7 @@ export const api = {
   }) {
     const save = load();
     if (!save.profile.heroName) throw new Error("Primero crea tu protagonista.");
-    const playerTeam = teamInputs(save);
-    if (playerTeam.length === 0) throw new Error("Necesitas al menos una carta en tu equipo.");
+    let playerTeam = teamInputs(save);
     let enemyTeam: FighterInput[] = [];
     let difficulty: Difficulty = "normal";
     let chapterId: number | null = null;
@@ -483,8 +482,18 @@ export const api = {
       }
       chapterId = chapter.id;
       difficulty = chapter.id < 6 ? "normal" : chapter.id < 13 ? "dificil" : "extremo";
-      enemyTeam = chapter.enemies.filter((e) => playableCard(e.cardId))
-        .map((e) => ({ cardId: e.cardId, level: e.level, boss: e.boss }));
+      // Equipo fijo pertinente del capítulo, nunca el mazo del jugador,
+      // con techo de transformación de saga/capítulo.
+      const storyFighter = (f: (typeof chapter.team)[number]): FighterInput => {
+        const card = getCard(f.cardId);
+        return {
+          cardId: f.cardId, level: f.level, boss: f.boss, transformCap: f.transformCap,
+          anonymous: !!f.displayLabel,
+          displayName: f.displayLabel ?? (card.name === "{hero}" ? (save.profile.heroName ?? "Protagonista") : card.name),
+        };
+      };
+      playerTeam = chapter.team.map(storyFighter);
+      enemyTeam = chapter.enemies.filter((e) => playableCard(e.cardId)).map(storyFighter);
     } else if (args.mode === "training") {
       difficulty = args.difficulty ?? "normal";
       const spec = {
@@ -510,6 +519,7 @@ export const api = {
         boss: floor >= 5 && i === count - 1,
       }));
     }
+    if (playerTeam.length === 0) throw new Error("Necesitas al menos una carta en tu equipo.");
     if (enemyTeam.length === 0) throw new Error("No se pudieron generar rivales para este combate.");
     const state = createBattle(playerTeam, enemyTeam);
     const id = save.nextBattleId++;

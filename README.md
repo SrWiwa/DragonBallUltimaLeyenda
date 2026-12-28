@@ -1,6 +1,6 @@
 # Dragon Ball: La Última Leyenda
 
-RPG de batallas por turnos estilo Pokémon ambientado en Dragon Ball: equipo de 6, combate 1 vs 1 con cambios, historia original manga de 18 capítulos, 190 cartas por forma (61 originales + 129 reales), summons gacha con pity y Shenron, entrenamiento/torre contra IA y PvP ranked asíncrono con ligas y temporada mensual. Servidor autoritativo: PvE y PvP se resuelven en servidor.
+RPG de batallas por turnos estilo Pokémon ambientado en Dragon Ball: equipo de 6, combate 1 vs 1 con cambios, Saga 1 completa: historia original manga de 30 capítulos y 1.186 viñetas con equipo fijo pertinente por capítulo (nunca el mazo del jugador), Guerreros Z de otras realidades implicados, flashbacks en blanco y negro y viñetas animadas en peleas; 193 cartas por forma (61 originales + 132 reales, incluidos Janemba, Zamasu y Goku Black), summons gacha con pity y Shenron, entrenamiento/torre contra IA y PvP ranked asíncrono con ligas y temporada mensual. Servidor autoritativo: PvE y PvP se resuelven en servidor.
 
 > Proyecto fan sin ánimo de lucro. Dragon Ball y sus personajes pertenecen a sus respectivos titulares; este repositorio no está afiliado ni respaldado por ellos.
 
@@ -43,13 +43,31 @@ Tal cual no funciona en un hosting genérico. Hace falta:
 
 ## Estructura
 
-- `client/src/` — UI React: `App.tsx` (pantallas), `Battle.tsx` (combate), `ui.tsx` (carta/categorías), `art.ts`/`art-thumb.ts` (mapas de arte), `music.ts` (WebAudio), `assets/` (190 artes recortados + 190 miniaturas + 4 escenas).
-- `server/src/` — `actions.ts` (19 acciones autoritativas), `catalog.ts` (190 cartas), `story.ts` (18 capítulos, 316 viñetas), `engine.ts` (motor + IA), `schema.ts` (6 tablas).
+- `client/src/` — UI React: `App.tsx` (pantallas), `Battle.tsx` (combate), `ui.tsx` (carta/categorías), `art.ts`/`art-thumb.ts` (mapas de arte), `music.ts` (WebAudio), `assets/` (193 artes recortados + 193 miniaturas + 4 escenas).
+- `server/src/` — `actions.ts` (19 acciones autoritativas), `catalog.ts` (193 cartas), `story.ts` + `story-saga1-late.ts` (Saga 1: 30 capítulos, 1.186 viñetas), `engine.ts` (motor + IA), `schema.ts` (6 tablas).
 - `drizzle/` — migraciones SQL.
 - `DISENO.md` — diseño original (en parte desactualizado: hoy solo Ki, sin PP; sin cartas del Dragon Ball clásico).
 - `artes-sueltos/` — nota de equivalencia de los artes sueltos con fondo verde; no se duplican en el repo.
 
 Equivalencia de arte: `baby-ape.webp` (suelto, fondo verde) es el mismo arte que `baby-ozaru-dorado.webp` (código, recortado con transparencia y renombrado). No es arte distinto ni carta extra.
+
+## Saga 1 (export v7, aceptada por Jesus el 2026-12-28)
+
+Historia reescrita completa: 30 capítulos / 1.186 viñetas, equipo fijo
+pertinente, relleno explicativo y flashbacks del protagonista, de Daikon
+y de sus hijos (Zuke, Korn y Nasu con arcos propios), villanos reales de
+otras realidades como ayudantes de los villanos creados y techo de saga:
+Arcamus SSJ2 (cap. 6), SSJ3 sin dominar (cap. 21), SSJ4 en el clímax
+(concedido en el cap. 29) y Limit Breaker solo como destello final, sin
+carta; Aka y Kaito solo Kaio-ken en la Saga 1; Daikon repelido, no
+derrotado, con la Saga 2 abierta. Restos aceptados por Jesus tal cual:
+la fusión Lapis-Rudo se narra en el cap. 22 sin carta ni equipo, el SSJ4
+se concede en el cap. 29 y la distribución de viñetas de los caps. 21-30
+hereda la de la tanda anterior con el total exacto de 1.186.
+
+Web jugable sin servidor en GitHub Pages (`docs/`, fuente en `web/`):
+https://srwiwa.github.io/DragonBallUltimaLeyenda/ — partida en
+`localStorage`, torneo contra IA local etiquetado como tal.
 
 ## Auditoría 2026-12-28 y arreglos aplicados
 
