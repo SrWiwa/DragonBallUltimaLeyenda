@@ -1,6 +1,6 @@
 # Dragon Ball: La Última Leyenda
 
-RPG de batallas por turnos estilo Pokémon ambientado en Dragon Ball: equipo de 6, combate 1 vs 1 con cambios, Saga 1 completa: historia original manga de 30 capítulos y 1.186 viñetas con equipo fijo pertinente por capítulo (nunca el mazo del jugador), Guerreros Z de otras realidades implicados, flashbacks en blanco y negro y viñetas animadas en peleas; 193 cartas por forma (61 originales + 132 reales, incluidos Janemba, Zamasu y Goku Black), summons gacha con pity y Shenron, entrenamiento/torre contra IA y PvP ranked asíncrono con ligas y temporada mensual. Servidor autoritativo: PvE y PvP se resuelven en servidor.
+RPG de batallas por turnos estilo Pokémon ambientado en Dragon Ball: equipo de 6, combate 1 vs 1 con cambios, Saga 1 completa: historia original manga de 42 capítulos y 1.474 viñetas (30 de combate con equipo fijo pertinente por capítulo, nunca el mazo del jugador, y 12 sin combate de solo historia/diálogos estilo DB Legends intercalados y de epílogo), Guerreros Z de otras realidades implicados, flashbacks en blanco y negro y viñetas animadas en peleas; 193 cartas por forma (61 originales + 132 reales, incluidos Janemba, Zamasu y Goku Black), summons gacha con pity y Shenron, entrenamiento/torre contra IA y PvP ranked asíncrono con ligas y temporada mensual. Servidor autoritativo: PvE y PvP se resuelven en servidor.
 
 > Proyecto fan sin ánimo de lucro. Dragon Ball y sus personajes pertenecen a sus respectivos titulares; este repositorio no está afiliado ni respaldado por ellos.
 
@@ -34,7 +34,7 @@ No hay rutas locales de ninguna máquina en el repo.
 
 Tal cual no funciona en un hosting genérico. Hace falta:
 
-1. Backend propio para las 19 acciones (p. ej. Bun/Hono + SQLite/libSQL con Drizzle) sustituyendo `defineAction`/`Ctx`/`ctx.db`/`ctx.viewer`/`invalidateQueries`, con auth propia o modo invitado local.
+1. Backend propio para las 20 acciones (p. ej. Bun/Hono + SQLite/libSQL con Drizzle) sustituyendo `defineAction`/`Ctx`/`ctx.db`/`ctx.viewer`/`invalidateQueries`, con auth propia o modo invitado local.
 2. Cliente RPC propio en `client/src/api.ts` sustituyendo `createActionClient`, y `QueryClient` normal en `main.tsx`.
 3. Build de cliente con Vite o Bun + plugin Tailwind 4 sustituyendo `buildClient()` del SDK.
 4. `lucide-react` desde npm (ya corregido); el SDK de Space es dependencia opcional vendorizable (`vendor/README.md`) o se elimina al adaptar.
@@ -44,26 +44,31 @@ Tal cual no funciona en un hosting genérico. Hace falta:
 ## Estructura
 
 - `client/src/` — UI React: `App.tsx` (pantallas), `Battle.tsx` (combate), `ui.tsx` (carta/categorías), `art.ts`/`art-thumb.ts` (mapas de arte), `music.ts` (WebAudio), `assets/` (193 artes recortados + 193 miniaturas + 4 escenas).
-- `server/src/` — `actions.ts` (19 acciones autoritativas), `catalog.ts` (193 cartas), `story.ts` + `story-saga1-late.ts` (Saga 1: 30 capítulos, 1.186 viñetas), `engine.ts` (motor + IA), `schema.ts` (6 tablas).
+- `server/src/` — `actions.ts` (20 acciones autoritativas), `catalog.ts` (193 cartas), `story.ts` + `story-saga1-late.ts` + `story-saga1-dialogue.ts` + `story-saga1-epilogue.ts` (Saga 1: 42 capítulos, 1.474 viñetas; 30 de combate + 12 sin combate), `engine.ts` (motor + IA), `schema.ts` (6 tablas).
 - `drizzle/` — migraciones SQL.
 - `DISENO.md` — diseño original (en parte desactualizado: hoy solo Ki, sin PP; sin cartas del Dragon Ball clásico).
 - `artes-sueltos/` — nota de equivalencia de los artes sueltos con fondo verde; no se duplican en el repo.
 
 Equivalencia de arte: `baby-ape.webp` (suelto, fondo verde) es el mismo arte que `baby-ozaru-dorado.webp` (código, recortado con transparencia y renombrado). No es arte distinto ni carta extra.
 
-## Saga 1 (export v7, aceptada por Jesus el 2026-12-28)
+## Saga 1 (aceptada por Jesus el 2026-12-28; capítulos sin combate añadidos el mismo día)
 
-Historia reescrita completa: 30 capítulos / 1.186 viñetas, equipo fijo
+Historia reescrita completa: 42 capítulos / 1.474 viñetas (30 de combate
+con 1.186 viñetas y 12 sin combate de solo diálogos estilo DB Legends:
+9 intercalados entre combates y 3 de epílogo tras el clímax), equipo fijo
 pertinente, relleno explicativo y flashbacks del protagonista, de Daikon
 y de sus hijos (Zuke, Korn y Nasu con arcos propios), villanos reales de
 otras realidades como ayudantes de los villanos creados y techo de saga:
-Arcamus SSJ2 (cap. 6), SSJ3 sin dominar (cap. 21), SSJ4 en el clímax
-(concedido en el cap. 29) y Limit Breaker solo como destello final, sin
+Arcamus SSJ2 (cap. 8 de la numeración completa), SSJ3 sin dominar
+(cap. 28), SSJ4 en el clímax (concedido en el cap. 38) y Limit Breaker solo como destello final, sin
 carta; Aka y Kaito solo Kaio-ken en la Saga 1; Daikon repelido, no
 derrotado, con la Saga 2 abierta. Restos aceptados por Jesus tal cual:
-la fusión Lapis-Rudo se narra en el cap. 22 sin carta ni equipo, el SSJ4
-se concede en el cap. 29 y la distribución de viñetas de los caps. 21-30
-hereda la de la tanda anterior con el total exacto de 1.186.
+la fusión Lapis-Rudo se narra en el cap. 29 sin carta ni equipo y el SSJ4
+se concede en el cap. 38. Los capítulos sin combate se completan leyendo
+(acción `completeStoryChapter`, recompensa una sola vez) y no tienen
+equipo ni rivales. Cargar Ki, cubrirse, transformarse y el ultimate no
+restan Vida (0 Vida; el ultimate consume Ki): cada evento de combate
+atribuye el daño a su fuente y la barra de Vida avanza evento a evento.
 
 Web jugable sin servidor en GitHub Pages (`docs/`, fuente en `web/`):
 https://srwiwa.github.io/DragonBallUltimaLeyenda/ — partida en

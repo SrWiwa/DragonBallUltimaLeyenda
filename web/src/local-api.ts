@@ -198,7 +198,8 @@ function planPveRewards(
   if (mode === "story") {
     const chapter = CHAPTERS.find((c) => c.id === chapterId);
     if (!chapter) throw new Error("Capítulo desconocido.");
-    xp = won ? 260 + chapter.id * 130 : 90 + chapter.id * 30;
+    const rewardId = chapter.originalId ?? chapter.id;
+    xp = won ? 260 + rewardId * 130 : 90 + rewardId * 30;
     ballChance = won ? 0.10 : 0.04;
     const firstClear = won && p.storyChapter === chapter.id - 1;
     if (firstClear) {
@@ -206,21 +207,21 @@ function planPveRewards(
       zeni = chapter.rewardZeni * 3; stones = chapter.rewardStones * 4;
       reminderBonus += 1;
       for (const cardId of chapter.grantCards) {
-        const g = grant(cardId, Math.max(5, chapter.id * 4));
+        const g = grant(cardId, Math.max(5, rewardId * 4));
         if (g.isNew) grantedCards.push(cardId); else dupeCard = cardId;
       }
     } else if (won) {
       zeni = Math.round(chapter.rewardZeni * 0.8);
-      stones = 15 + chapter.id * 2;
+      stones = 15 + rewardId * 2;
       const missing = chapter.grantCards.filter((id) => !save.owned[id]);
       if (missing.length) {
-        for (const cardId of missing) { grant(cardId, Math.max(5, chapter.id * 4)); grantedCards.push(cardId); }
+        for (const cardId of missing) { grant(cardId, Math.max(5, rewardId * 4)); grantedCards.push(cardId); }
       } else if (chapter.grantCards.length) {
         dupeCard = chapter.grantCards[Math.floor(Math.random() * chapter.grantCards.length)] ?? null;
         if (dupeCard) grant(dupeCard, 1);
       }
     } else {
-      zeni = 600 + chapter.id * 150; stones = 8;
+      zeni = 600 + rewardId * 150; stones = 8;
     }
   } else if (mode === "training") {
     const mult = { facil: 1, normal: 1.8, dificil: 3.2, extremo: 5.5 }[difficulty];
@@ -465,6 +466,24 @@ export const api = {
     return { results, stonesLeft: p.stones, dragonBallsLeft: p.dragonBalls };
   },
 
+  async completeStoryChapter(args: { chapterId: number }) {
+    const save = load();
+    if (!save.profile.heroName) throw new Error("Primero crea tu protagonista.");
+    const chapter = CHAPTERS.find((c) => c.id === args.chapterId);
+    if (!chapter || !chapter.noBattle) throw new Error("Ese capítulo no es un capítulo de diálogo.");
+    if (save.profile.storyChapter >= chapter.id) {
+      return { ok: true, firstClear: false, zeni: 0, stones: 0 };
+    }
+    if (save.profile.storyChapter !== chapter.id - 1) {
+      throw new Error("Ese capítulo aún no está desbloqueado: supera antes el anterior.");
+    }
+    save.profile.storyChapter = chapter.id;
+    save.profile.zeni += chapter.rewardZeni;
+    save.profile.stones += chapter.rewardStones;
+    store(save);
+    return { ok: true, firstClear: true, zeni: chapter.rewardZeni, stones: chapter.rewardStones };
+  },
+
   async startPveBattle(args: {
     mode: "story" | "training" | "tower"; chapterId?: number; difficulty?: Difficulty;
   }) {
@@ -477,11 +496,14 @@ export const api = {
     if (args.mode === "story") {
       const chapter = CHAPTERS.find((c) => c.id === args.chapterId);
       if (!chapter) throw new Error("Capítulo desconocido.");
+      if (chapter.noBattle) {
+        throw new Error("Ese capítulo es de solo historia y diálogos: no tiene combate.");
+      }
       if (chapter.id > save.profile.storyChapter + 1) {
         throw new Error("Ese capítulo aún no está desbloqueado: supera antes el anterior.");
       }
       chapterId = chapter.id;
-      difficulty = chapter.id < 6 ? "normal" : chapter.id < 13 ? "dificil" : "extremo";
+      difficulty = (chapter.originalId ?? chapter.id) < 6 ? "normal" : (chapter.originalId ?? chapter.id) < 21 ? "dificil" : "extremo";
       // Equipo fijo pertinente del capítulo, nunca el mazo del jugador,
       // con techo de transformación de saga/capítulo.
       const storyFighter = (f: (typeof chapter.team)[number]): FighterInput => {

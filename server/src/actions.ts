@@ -361,7 +361,8 @@ async function grantPveRewards(
   if (mode === "story") {
     const chapter = CHAPTERS.find((c) => c.id === chapterId);
     if (!chapter) throw new Error("Capítulo desconocido.");
-    xp = won ? 260 + chapter.id * 130 : 90 + chapter.id * 30;
+    const rewardId = chapter.originalId ?? chapter.id;
+    xp = won ? 260 + rewardId * 130 : 90 + rewardId * 30;
     ballChance = won ? 0.10 : 0.04;
     const firstClear = won && profile.storyChapter === chapter.id - 1;
     if (firstClear) {
@@ -377,18 +378,18 @@ async function grantPveRewards(
         )));
       // Las cartas creadas por nosotros se desbloquean en la historia
       for (const cardId of chapter.grantCards) {
-        grantStmts.push(grantCardStmt(db, claimId, profile.id, cardId, Math.max(5, chapter.id * 4)));
+        grantStmts.push(grantCardStmt(db, claimId, profile.id, cardId, Math.max(5, rewardId * 4)));
         if (!ownedById.has(cardId)) grantedCards.push(cardId); else dupeCard = cardId;
       }
     } else if (won) {
       zeni = Math.round(chapter.rewardZeni * 0.8);
-      stones = 15 + chapter.id * 2;
+      stones = 15 + rewardId * 2;
       // Cartas del capítulo que aún no tengas se desbloquean; si ya
       // las tienes todas, una al azar llega como duplicado (XP de rareza)
       const missing = chapter.grantCards.filter((id) => !ownedById.has(id));
       if (missing.length) {
         for (const cardId of missing) {
-          grantStmts.push(grantCardStmt(db, claimId, profile.id, cardId, Math.max(5, chapter.id * 4)));
+          grantStmts.push(grantCardStmt(db, claimId, profile.id, cardId, Math.max(5, rewardId * 4)));
           grantedCards.push(cardId);
         }
       } else if (chapter.grantCards.length) {
@@ -396,7 +397,7 @@ async function grantPveRewards(
         if (dupeCard) grantStmts.push(grantCardStmt(db, claimId, profile.id, dupeCard, 1));
       }
     } else {
-      zeni = 600 + chapter.id * 150; stones = 8;
+      zeni = 600 + rewardId * 150; stones = 8;
     }
   } else if (mode === "training") {
     const mult = { facil: 1, normal: 1.8, dificil: 3.2, extremo: 5.5 }[difficulty];
@@ -1052,6 +1053,59 @@ export const Actions = {
     },
   }),
 
+  completeStoryChapter: defineAction({
+    description: "Completa un capítulo de historia sin combate (solo diálogos): avanza el progreso y paga su recompensa una sola vez.",
+    request: z.object({ chapterId: z.number().int() }),
+    response: z.object({ ok: z.boolean(), firstClear: z.boolean(), zeni: z.number(), stones: z.number() }),
+    async handler(ctx, args) {
+      const db = ctx.db<typeof schema>();
+      requireWrite(ctx);
+      const profile = await ensureProfile(ctx);
+      if (!profile.heroName) throw new Error("Primero crea tu protagonista.");
+      const chapter = CHAPTERS.find((c) => c.id === args.chapterId);
+      if (!chapter || !chapter.noBattle) throw new Error("Ese capítulo no es un capítulo de diálogo.");
+      if (profile.storyChapter >= chapter.id) {
+        return { ok: true, firstClear: false, zeni: 0, stones: 0 };
+      }
+      if (profile.storyChapter !== chapter.id - 1) {
+        throw new Error("Ese capítulo aún no está desbloqueado: supera antes el anterior.");
+      }
+      const claimId = `story-dialogue:${profile.id}:${chapter.id}`;
+      const existing = await readClaim(db, claimId);
+      if (existing?.status === "done" && existing.payload) {
+        return JSON.parse(existing.payload) as { ok: boolean; firstClear: boolean; zeni: number; stones: number };
+      }
+      const result = { ok: true, firstClear: true, zeni: chapter.rewardZeni, stones: chapter.rewardStones };
+      const payload = JSON.stringify(result);
+      const results = await runBatch(db, [
+        claimInsert(db, claimId, payload),
+        claimSpend(db, claimId, payload, sql`exists (
+          select 1 from profiles where id = ${profile.id} and story_chapter = ${chapter.id - 1})`),
+        db.update(schema.profiles).set({
+          storyChapter: chapter.id,
+          zeni: sql`${schema.profiles.zeni} + ${chapter.rewardZeni}`,
+          stones: sql`${schema.profiles.stones} + ${chapter.rewardStones}`,
+          updatedAt: new Date(),
+        }).where(and(eq(schema.profiles.id, profile.id), claimGuard(claimId, "spent"))),
+        claimDone(db, claimId),
+      ]);
+      if (rowsOf(results[1]).length === 0) {
+        const claim = await readClaim(db, claimId);
+        if (claim?.status === "done" && claim.payload) {
+          return JSON.parse(claim.payload) as typeof result;
+        }
+        const fresh = (await db.select().from(schema.profiles)
+          .where(eq(schema.profiles.id, profile.id)).limit(1))[0];
+        if (fresh && fresh.storyChapter >= chapter.id) {
+          return { ok: true, firstClear: false, zeni: 0, stones: 0 };
+        }
+        throw new Error("No se pudo completar el capítulo. Inténtalo de nuevo.");
+      }
+      ctx.invalidateQueries();
+      return result;
+    },
+  }),
+
   startPveBattle: defineAction({
     description: "Crea en el servidor un combate PvE (historia con el equipo fijo pertinente de cada capítulo, nunca tu mazo; entrenamiento o torre con tu equipo): el servidor elige rivales y dificultad según tu progreso y guarda el estado; las recompensas solo se dan al resolverlo aquí.",
     request: z.object({
@@ -1087,11 +1141,14 @@ export const Actions = {
       if (args.mode === "story") {
         const chapter = CHAPTERS.find((c) => c.id === args.chapterId);
         if (!chapter) throw new Error("Capítulo desconocido.");
+        if (chapter.noBattle) {
+          throw new Error("Ese capítulo es de solo historia y diálogos: no tiene combate.");
+        }
         if (chapter.id > profile.storyChapter + 1) {
           throw new Error("Ese capítulo aún no está desbloqueado: supera antes el anterior.");
         }
         chapterId = chapter.id;
-        difficulty = chapter.id < 6 ? "normal" : chapter.id < 21 ? "dificil" : "extremo";
+        difficulty = (chapter.originalId ?? chapter.id) < 6 ? "normal" : (chapter.originalId ?? chapter.id) < 21 ? "dificil" : "extremo";
         const storyFighter = (f: StoryFighter): FighterInput => {
           requireCatalog(f.cardId);
           const card = getCard(f.cardId);

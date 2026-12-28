@@ -1,8 +1,9 @@
-// Saga 1, capítulos 11-30 (cierre completo de la saga).
+// Saga 1, capítulos de combate 11-30 (numeración original previa a
+// intercalar los capítulos sin combate de story-saga1-dialogue.ts).
 // Equipo fijo pertinente por combate, nunca el mazo del jugador.
 // Viñetas exactas: 36/38/38/34/38/36/38/34/44/46 (11-20) y
 // 40/40/42/40/42/44/42/40/44/42 (21-30). Con los capítulos 1-10, la
-// Saga 1 suma 30 capítulos y 1.186 viñetas.
+// Con los capítulos sin combate, la Saga 1 suma 42 capítulos y 1.474 viñetas.
 // Aka y Kaito solo usan el Kaio-ken en toda la saga. El protagonista sigue
 // SSJ2 → SSJ3 sin dominar → SSJ4 en el clímax → Limit Breaker como destello
 // final, sin camino ni destello divino. Daikon solo usa sus formas Freezer

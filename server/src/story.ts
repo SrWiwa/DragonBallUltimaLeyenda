@@ -3,13 +3,17 @@
 // escenas desarrolladas, Guerreros Z dialogando entre ellos y al menos un
 // 40% de escenas sin combate (comidas, familia, torneos en paz, flashbacks).
 //
-// SAGA 1 COMPLETA: 30 capítulos y 1.186 viñetas (1-10 aquí; 11-30 en
-// story-saga1-late.ts).
+// SAGA 1 COMPLETA: 42 capítulos y 1.474 viñetas: 30 capítulos de combate
+// (1-10 aquí; 11-30 en story-saga1-late.ts) y 12 capítulos sin combate de
+// solo historia/diálogos estilo DB Legends, intercalados en
+// story-saga1-dialogue.ts y story-saga1-epilogue.ts para dar aire a
+// relaciones y consecuencias.
 // Cada combate de historia usa un EQUIPO FIJO pertinente para ese capítulo,
-// nunca el mazo del jugador.
+// nunca el mazo del jugador. Todo personaje que lucha está integrado en el
+// guion y la narrativa de su capítulo.
 //
 // Ruta y techo de la Saga 1 (confirmado por Jesús):
-// - Protagonista: SSJ2 (cap. 6) → SSJ3 sin dominar → SSJ4 en el clímax →
+// - Protagonista: SSJ2 → SSJ3 sin dominar → SSJ4 en el clímax →
 //   Limit Breaker como destello final. SSJ4/Limit Breaker van ANTES que lo
 //   divino: Dios, Blue, Ultra Instinto y Ultra Ego quedan para sagas
 //   futuras, sin destello divino en la Saga 1.
@@ -17,11 +21,10 @@
 //   esta saga, sin Potencial desatado (su transformCap lo impide en combate
 //   y esa carta no se desbloquea aquí).
 //
-// Villanos reales ayudantes cerrados por Jesús: Cell con Cellion (caps. 1 y 10),
-// Freezer/Cooler (caps. 10-12), Kid Buu/Super Buu (caps. 6 y 16), Baby Vegeta/
-// Super C17 (caps. 15 y 24), Zamasu/Goku Black con Morgana (caps. 13 y 21),
-// Janemba desatado por Gomahra en el Reino Demoníaco (cap. 21), Broly usado
-// por Korn (cap. 13) y Moro/Gas insinuados (cap. 29). Daikon solo usa sus formas Freezer y Cell
+// Villanos reales ayudantes cerrados por Jesús: Cell con Cellion, Freezer/
+// Cooler, Kid Buu/Super Buu, Baby Vegeta/Super C17, Zamasu/Goku Black con
+// Morgana, Janemba desatado por Gomahra en el Reino Demoníaco, Broly usado
+// por Korn y Moro/Gas insinuados. Daikon solo usa sus formas Freezer y Cell
 // en esta saga; es repelido y se retira para la Saga 2.
 //
 // Reglas de narración de Jesús:
@@ -30,6 +33,8 @@
 // - Torneos en paz, sin villanos.
 // - El protagonista lleva el nombre que elige el jugador: {hero}.
 import { CHAPTERS_11_30 } from "./story-saga1-late";
+import { DIALOGUE_INSERTS } from "./story-saga1-dialogue";
+import { EPILOGUE_INSERTS } from "./story-saga1-epilogue";
 export type SceneId = "ciudad" | "paramo" | "namek" | "torneo" | "laboratorio" | "demonio" | "bills" | "vacio";
 export type PanelKind = "narracion" | "dialogo" | "pensamiento" | "grito";
 export type PanelMood = "calma" | "tension" | "accion" | "impacto" | "triste" | "epico";
@@ -64,12 +69,18 @@ export interface Chapter {
   rewardStones: number; rewardZeni: number; grantCard?: string; grantText?: string;
   grantCards: string[];
   after: StoryPanel[];
+  /** Capítulo de solo historia/diálogos, sin combate (estilo DB Legends). */
+  noBattle?: boolean;
+  /** Numeración original 1-30 de los capítulos de combate, para recompensas/dificultad estables al intercalar diálogos. */
+  originalId?: number;
   /** Capítulo entero en flashback (blanco y negro), salvo viñetas marcadas. */
   flashback?: boolean;
 }
 
-/** La Saga 1 completa tiene 30 capítulos y 1.186 viñetas. */
-export const SAGA1_TOTAL = 30;
+/** La Saga 1 completa tiene 42 capítulos y 1.474 viñetas. */
+export const SAGA1_TOTAL = 42;
+export const SAGA1_PANELS = 1474;
+export const SAGA1_DIALOGUE_CHAPTERS = 12;
 
 interface Opts { art?: string[]; mood?: PanelMood; sfx?: string; scene?: SceneId; label?: string; fb?: boolean }
 const n = (text: string, o: Opts = {}): StoryPanel => ({
@@ -686,4 +697,37 @@ const CHAPTERS_1_10: Chapter[] = [
   },
 ];
 
-export const CHAPTERS: Chapter[] = [...CHAPTERS_1_10, ...CHAPTERS_11_30];
+const COMBAT_CHAPTERS: Chapter[] = [...CHAPTERS_1_10, ...CHAPTERS_11_30];
+
+/** Intercala los capítulos sin combate tras el capítulo de combate indicado
+ *  (`after` usa la numeración original 1-30) y renumera la saga completa
+ *  1-42 en orden de lectura. Los equipos fijos no cambian. */
+export const CHAPTERS: Chapter[] = (() => {
+  const merged: Chapter[] = [];
+  for (const chapter of COMBAT_CHAPTERS) {
+    merged.push(chapter);
+    for (const insert of [...DIALOGUE_INSERTS, ...EPILOGUE_INSERTS].filter((d) => d.after === chapter.id)) {
+      merged.push({
+        id: 0,
+        title: insert.title,
+        synopsis: insert.synopsis,
+        scene: insert.scene,
+        sceneName: insert.sceneName,
+        narrative: [...insert.narrative, ...(insert.afterPanels ?? [])],
+        team: [],
+        enemies: [],
+        rewardStones: insert.rewardStones ?? 5,
+        rewardZeni: insert.rewardZeni ?? 1000,
+        grantCards: [],
+        after: [],
+        flashback: insert.flashback,
+        noBattle: true,
+      });
+    }
+  }
+  return merged.map((chapter, index) => ({
+    ...chapter,
+    id: index + 1,
+    originalId: chapter.noBattle ? undefined : chapter.id,
+  }));
+})();

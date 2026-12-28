@@ -34,7 +34,7 @@ function write(p, text) {
 }
 
 // Lógica pura compartida, tal cual.
-for (const f of ["catalog.ts", "story.ts", "story-saga1-late.ts", "engine.ts"]) {
+for (const f of ["catalog.ts", "story.ts", "story-saga1-late.ts", "story-saga1-dialogue.ts", "story-saga1-epilogue.ts", "engine.ts"]) {
   cpSync(join(root, "server/src", f), join(src, "server", f));
 }
 // API local (misma superficie que las acciones del Space).
@@ -232,7 +232,7 @@ writeFileSync(join(docs, "index.html"), `<!doctype html>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Dragon Ball: La Última Leyenda — RPG de batallas por turnos jugable en el navegador. Saga 1 completa: historia manga de 30 capítulos y 1.186 viñetas, 193 cartas, summons y torneo contra IA local. Tu partida se guarda en este navegador." />
+    <meta name="description" content="Dragon Ball: La Última Leyenda — RPG de batallas por turnos jugable en el navegador. Saga 1 completa: historia manga de 42 capítulos y 1.474 viñetas, con capítulos sin combate de solo diálogos, 193 cartas, summons y torneo contra IA local. Tu partida se guarda en este navegador." />
     <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

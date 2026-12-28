@@ -13,7 +13,7 @@ import {
   getCard, learnset, leagueFor, maxRarityTier, statsAt, ultimateMove, xpForLevel,
   type CardDef, type Rarity,
 } from "../../server/src/catalog";
-import { CHAPTERS, SAGA1_TOTAL, type Chapter, type SceneId, type StoryFighter } from "../../server/src/story";
+import { CHAPTERS, SAGA1_PANELS, SAGA1_TOTAL, type Chapter, type SceneId, type StoryFighter } from "../../server/src/story";
 import type { BattleState, Choice, Difficulty, FighterInput } from "../../server/src/engine";
 import { Arena, PvEBattle, type PveRewards } from "./Battle";
 import { music } from "./music";
@@ -122,8 +122,22 @@ export function App() {
           if (manga.phase === "after") setResultMsg(manga.rewardLines ?? []);
           setManga(null);
         }}
-        onFight={() => {
+        onFight={async () => {
           const ch = manga.chapter;
+          if (ch.noBattle) {
+            try {
+              const r = await api.completeStoryChapter({ chapterId: ch.id });
+              invalidate();
+              setManga(null);
+              setResultMsg(r.firstClear
+                ? [`Capítulo de diálogo completado: ${ch.title}`, `+${r.zeni.toLocaleString("es")} zeni`, `+${r.stones} gemas`]
+                : [`Capítulo de diálogo releído: ${ch.title}`]);
+            } catch (e) {
+              setNotice(String(e));
+              setManga(null);
+            }
+            return;
+          }
           setManga(null);
           setBattle({
             title: `Cap. ${ch.id} · ${ch.title} — ${ch.sceneName}`, mode: "story", chapter: ch, scene: ch.scene,
@@ -420,7 +434,7 @@ function HomeTab({ data, go, startBattle, openZoom, openInfo }: {
             <h2 className="font-display text-3xl text-white drop-shadow-[0_2px_3px_rgba(0,0,0,.85)]">{nextChapter.title}</h2>
             <button type="button" onClick={() => go("historia")}
               className="mt-2 flex items-center gap-1.5 rounded-2xl bg-white px-5 py-2.5 font-bold text-orange-700">
-              <BookOpen size={18} /> Leer viñetas y luchar
+              <BookOpen size={18} /> {nextChapter.noBattle ? "Leer capítulo de diálogo" : "Leer viñetas y luchar"}
             </button>
           </div>
         </section>
@@ -583,6 +597,7 @@ function MangaReader({ chapter, phase, data, onClose, onFight }: {
             Cap. {chapter.id} · {chapter.title}
             <span className="ml-2 text-sm text-yellow-200">{chapter.sceneName}</span>
             {phase === "after" && <span className="ml-2 rounded-full bg-emerald-600 px-2 py-px align-middle text-xs font-black text-white">DESENLACE</span>}
+            {chapter.noBattle && <span className="ml-2 rounded-full bg-sky-600 px-2 py-px align-middle text-xs font-black text-white">SIN COMBATE</span>}
             {flashback && <span className="ml-2 rounded-full bg-neutral-200 px-2 py-px align-middle text-xs font-black text-neutral-900">FLASHBACK</span>}
           </p>
           <button type="button" onClick={onClose} aria-label="Cerrar el manga"
@@ -679,9 +694,9 @@ function MangaReader({ chapter, phase, data, onClose, onFight }: {
                 Siguiente <ChevronRight size={19} />
               </button>
             ) : phase === "pre" ? (
-              <button type="button" onClick={onFight} aria-label="Luchar con el equipo fijo del capítulo"
+              <button type="button" onClick={onFight} aria-label={chapter.noBattle ? "Completar capítulo de diálogo" : "Luchar con el equipo fijo del capítulo"}
                 className="anim-aura flex flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-orange-500 to-red-600 py-3 text-lg font-bold text-white">
-                <Swords size={20} /> ¡A luchar!
+                {chapter.noBattle ? <><BookOpen size={20} /> Completar capítulo</> : <><Swords size={20} /> ¡A luchar!</>}
               </button>
             ) : (
               <button type="button" onClick={onClose} aria-label="Ver recompensas"
@@ -693,13 +708,19 @@ function MangaReader({ chapter, phase, data, onClose, onFight }: {
           {phase === "pre" ? (
             <>
               <p className="mt-2 text-center text-sm font-bold text-white/90">
-                Equipo fijo del capítulo: {chapter.team.map((f) => `${storyFighterLabel(f, heroName)} Nv ${f.level}`).join(" · ")}
-                <br />
-                Rivales: {chapter.enemies.map((e) => `${storyFighterLabel(e, heroName)} Nv ${e.level}${e.boss ? " · JEFE" : ""}`).join(" · ")}
-                {" "}· Primera vez: {chapter.rewardStones * 4} gemas · {(chapter.rewardZeni * 3).toLocaleString("es")} zeni
-                {chapter.grantText ? ` · ${chapter.grantText}` : ""}
+                {chapter.noBattle ? (
+                  <>Capítulo sin combate: solo historia y diálogos · Primera vez: {chapter.rewardStones} gemas · {chapter.rewardZeni.toLocaleString("es")} zeni</>
+                ) : (
+                  <>
+                    Equipo fijo del capítulo: {chapter.team.map((f) => `${storyFighterLabel(f, heroName)} Nv ${f.level}`).join(" · ")}
+                    <br />
+                    Rivales: {chapter.enemies.map((e) => `${storyFighterLabel(e, heroName)} Nv ${e.level}${e.boss ? " · JEFE" : ""}`).join(" · ")}
+                    {" "}· Primera vez: {chapter.rewardStones * 4} gemas · {(chapter.rewardZeni * 3).toLocaleString("es")} zeni
+                    {chapter.grantText ? ` · ${chapter.grantText}` : ""}
+                  </>
+                )}
               </p>
-              {!last && (
+              {!last && !chapter.noBattle && (
                 <button type="button" onClick={onFight}
                   className="mx-auto mt-1 block text-sm font-bold text-white/60 underline">
                   Saltar viñetas e ir al combate
@@ -729,9 +750,9 @@ function Story({ data, readChapter, openZoom, openInfo }: {
       <h1 className="font-display text-3xl text-orange-300">Historia · Saga 1</h1>
       <p className="font-semibold text-[var(--dim)]">
         Daikon rompió las realidades. La Saga 1 completa tiene {SAGA1_TOTAL} capítulos y
-        1.186 viñetas. Lee el manga viñeta a viñeta y lucha con
-        el equipo fijo pertinente de cada capítulo, nunca con tu mazo. Las cartas creadas
-        solo se desbloquean aquí, nunca en summons.
+        {SAGA1_PANELS.toLocaleString("es")} viñetas, incluidos capítulos sin combate de solo
+        historia y diálogos. En los combates luchas con el equipo fijo pertinente de cada
+        capítulo, nunca con tu mazo. Las cartas creadas solo se desbloquean aquí, nunca en summons.
       </p>
       {CHAPTERS.map((ch) => {
         const done = data.profile.storyChapter >= ch.id;
@@ -752,15 +773,21 @@ function Story({ data, readChapter, openZoom, openInfo }: {
                   <p className="text-sm font-semibold leading-snug text-white/85">
                     {ch.sceneName} · {ch.narrative.length + ch.after.length} viñetas
                     {ch.flashback ? " · Flashback" : ""}
-                    <br />Equipo fijo: {ch.team.map((f) => `${storyFighterLabel(f, heroName)} Nv ${f.level}`).join(" · ")}
-                    <br />Rivales: {ch.enemies.map((e) => `${storyFighterLabel(e, heroName)} Nv ${e.level}${e.boss ? " (JEFE)" : ""}`).join(" · ")}
+                    {ch.noBattle ? (
+                      <><br />Capítulo sin combate · Solo historia y diálogos</>
+                    ) : (
+                      <>
+                        <br />Equipo fijo: {ch.team.map((f) => `${storyFighterLabel(f, heroName)} Nv ${f.level}`).join(" · ")}
+                        <br />Rivales: {ch.enemies.map((e) => `${storyFighterLabel(e, heroName)} Nv ${e.level}${e.boss ? " (JEFE)" : ""}`).join(" · ")}
+                      </>
+                    )}
                   </p>
                 </div>
               </div>
               <button type="button" disabled={!unlocked} onClick={() => readChapter(ch)}
-                aria-label={`Leer viñetas y luchar en el capítulo ${ch.id}: ${ch.title}${done ? ", completado" : unlocked ? "" : ", bloqueado"}`}
+                aria-label={`${ch.noBattle ? "Leer capítulo de diálogo" : "Leer viñetas y luchar"} en el capítulo ${ch.id}: ${ch.title}${done ? ", completado" : unlocked ? "" : ", bloqueado"}`}
                 className="mt-2.5 w-full rounded-2xl bg-white px-4 py-2.5 font-display text-base tracking-wide text-orange-700 disabled:opacity-50">
-                {unlocked ? (done ? "Repetir capítulo" : "Leer viñetas y luchar") : "Bloqueado"}
+                {unlocked ? (done ? "Repetir capítulo" : ch.noBattle ? "Leer capítulo de diálogo" : "Leer viñetas y luchar") : "Bloqueado"}
               </button>
               {ch.grantCards.length > 0 && (
               <div className="mt-2.5 flex flex-wrap items-center gap-2 pb-1">
