@@ -60,6 +60,14 @@ export interface BattleEvent {
   note?: string;
   /** Multiplicador de tipo del golpe, para mostrar «¡Muy eficaz!». */
   mult?: number;
+  /** Vida de los activos justo DESPUÉS de este evento. La interfaz anima
+   *  los eventos uno a uno sobre el estado final del turno: sin esta foto,
+   *  la barra ya mostraba el daño rival mientras aún se veía cargar Ki,
+   *  defender, transformarse o lanzar el ultimate, y parecía que esas
+   *  acciones costaban Vida. No cuestan: solo daña el rival/estado. */
+  vitals?: Record<"a" | "b", { hp: number; maxHp: number }>;
+  /** Líneas de registro visibles hasta este evento (inclusive). */
+  logUpTo?: number;
 }
 export interface BattleState {
   a: TeamState; b: TeamState; turn: number; log: string[];
@@ -220,7 +228,13 @@ export function estimateDamage(atk: Fighter, def: Fighter, move: MoveDef): {
   return { min, max, mult, canKo: min >= def.hp };
 }
 
-function pushEvent(s: BattleState, e: BattleEvent) { (s.events ??= []).push(e); }
+function pushEvent(s: BattleState, e: BattleEvent) {
+  const a = activeFighter(s.a); const b = activeFighter(s.b);
+  e.vitals = { a: { hp: a.hp, maxHp: a.maxHp }, b: { hp: b.hp, maxHp: b.maxHp } };
+  // El evento se registra justo antes de su línea de registro.
+  e.logUpTo = s.log.length + 1;
+  (s.events ??= []).push(e);
+}
 function sideOf(s: BattleState, team: TeamState): "a" | "b" { return team === s.a ? "a" : "b"; }
 const otherSide = (side: "a" | "b"): "a" | "b" => side === "a" ? "b" : "a";
 
@@ -274,7 +288,7 @@ function doTransform(s: BattleState, f: Fighter, side: "a" | "b") {
   }
   f.equipped = equipped.slice(0, 4);
   pushEvent(s, { side, kind: "transform", note: "¡Transformación!" });
-  s.log.push(`¡${fighterName(f)} se transforma en combate! Su poder se dispara, deja de estar expuesto y conserva sus ataques compatibles.`);
+  s.log.push(`¡${fighterName(f)} se transforma en combate! Transformarse no resta Vida (conserva su % de Vida): su poder se dispara, deja de estar expuesto y conserva sus ataques compatibles.`);
 }
 
 /** Fases de jefe: a 2/3 y 1/3 de Vida. Devuelve true si cambió de fase. */
@@ -491,7 +505,7 @@ function doAttack(s: BattleState, atkTeam: TeamState, defTeam: TeamState, move: 
   if (exposed) reasons.push("estaba expuesto (+35%)");
   if (def.guard) reasons.push("la guardia reduce el daño");
   if (atk.combo >= 3) reasons.push(`combo ×${atk.combo} (+${Math.min(5, atk.combo - 1) * 6}%)`);
-  if (isUltimate) reasons.push(`${fighterName(atk)} queda sin Ki y expuesto`);
+  if (isUltimate) reasons.push(`el ultimate no cuesta Vida: ${fighterName(atk)} queda sin Ki y expuesto al golpe rival`);
   else if (isBigSpend(atk, move)) reasons.push(`${fighterName(atk)} queda expuesto por gastar tanto Ki`);
 
   pushEvent(s, {
@@ -589,12 +603,12 @@ export function resolveRound(s: BattleState, choiceA: Choice, choiceB: Choice): 
       f.exposedTurns = 0;
       gainKi(f, 0.18);
       pushEvent(s, { side, kind: "guard", note: "🛡 Guardia" });
-      s.log.push(`🛡 ${fighterName(f)} se pone en guardia: menos daño, puede esquivar y contraatacar, y recupera Ki.`);
+      s.log.push(`🛡 ${fighterName(f)} se pone en guardia: defender no resta Vida; solo reduce el golpe rival, puede esquivar y contraatacar, y recupera Ki.`);
     } else if (c.kind === "charge") {
       gainKi(f, 0.45);
       f.exposedTurns = Math.max(f.exposedTurns, 2);
       pushEvent(s, { side, kind: "charge", note: "¡Expuesto!" });
-      s.log.push(`⚡ ${fighterName(f)} carga Ki a lo bestia… pero queda EXPUESTO: el próximo golpe dolerá mucho más.`);
+      s.log.push(`⚡ ${fighterName(f)} carga Ki a lo bestia: cargar no resta Vida, pero queda EXPUESTO y el próximo golpe rival dolerá mucho más.`);
     }
   }
   const attackers = (["a", "b"] as const).filter((side) => {

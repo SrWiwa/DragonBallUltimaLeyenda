@@ -144,8 +144,19 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fxKey]);
 
-  const fx = fxIdx >= 0 ? events[fxIdx] : undefined;
-  const animating = fxIdx >= 0;
+  // Antes de que arranque la animación de un turno nuevo, mostrar ya el
+  // primer evento: si no, un fotograma enseñaba la Vida final del turno
+  // (con el daño rival ya restado) sobre tu acción de cargar/defender/etc.
+  const pendingFx = seenTurn.current !== fxKey && events.length > 0;
+  const displayFxIdx = pendingFx ? 0 : fxIdx;
+  const fx = displayFxIdx >= 0 ? events[displayFxIdx] : undefined;
+  const animating = displayFxIdx >= 0;
+  // Vida mostrada = foto tras el evento en pantalla, no la final del turno.
+  const shownFighter = (fighter: Fighter, side: "a" | "b"): Fighter => {
+    const v = fx?.vitals?.[side];
+    return v ? { ...fighter, hp: v.hp, maxHp: v.maxHp } : fighter;
+  };
+  const shownLog = fx?.logUpTo !== undefined ? state.log.slice(0, fx.logUpTo) : state.log;
   const mustSwitch = state.pendingSwitch === mySide;
   const canAct = !!onChoice && !state.winner && !busy && !waitingText && !animating;
   const moves = equippedMoves(myFighter);
@@ -262,7 +273,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
         <div className="relative h-[min(50dvh,500px)] min-h-[372px]">
           {/* Rival: grande arriba a la derecha; su HUD, esquina opuesta */}
           <div className="absolute left-2 top-2 z-20 w-full">
-            <Plate fighter={foeFighter} team={foe} align="left" />
+            <Plate fighter={shownFighter(foeFighter, foeSide)} team={foe} align="left" />
           </div>
           <div className="absolute right-0 top-[7%] z-10 h-[60%] w-[54%]">
             <div className="relative h-full">
@@ -284,7 +295,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
             <div className="mx-auto -mt-2 h-4 w-3/5 rounded-[50%] bg-black/55 blur-[4px]" aria-hidden />
           </div>
           <div className="absolute bottom-2 right-2 z-20 w-full">
-            <Plate fighter={myFighter} team={me} align="right" />
+            <Plate fighter={shownFighter(myFighter, mySide)} team={me} align="right" />
           </div>
           {/* Proyectil de Ki */}
           {fx && (fx.kind === "ki" || fx.kind === "ultimate") && (
@@ -338,15 +349,15 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
 
       <div className="space-y-0.5 rounded-2xl bg-black/55 px-3 py-2 ring-1 ring-white/10"
         aria-live="polite" aria-label="Registro de combate">
-        {[...state.log].slice(-4).map((line, i, arr) => (
-          <p key={`${state.log.length}-${i}`} className={i === arr.length - 1 ? "text-[15px] font-bold leading-snug text-white" : "text-[13px] font-semibold leading-snug text-white/50"}>{line}</p>
+        {[...shownLog].slice(-4).map((line, i, arr) => (
+          <p key={`${shownLog.length}-${i}`} className={i === arr.length - 1 ? "text-[15px] font-bold leading-snug text-white" : "text-[13px] font-semibold leading-snug text-white/50"}>{line}</p>
         ))}
         <details className="pt-1">
           <summary className="cursor-pointer text-xs font-black text-sky-300">Cómo ganar con estrategia</summary>
           <p className="pt-1 text-xs font-semibold leading-relaxed text-white/75">
             Rueda de tipos: STR vence a PHY · PHY a INT · INT a TEQ · TEQ a AGL · AGL a STR
             (ventaja ×1,65, desventaja ×0,6: cambiar de luchador importa).
-            Cargar Ki da mucho Ki pero te deja <b>expuesto</b> (+35% de daño recibido y más críticos);
+            Cargar Ki, defender, transformarte y el ultimate <b>no cuestan Vida</b>: si tu Vida baja ese turno es por el ataque rival (o una quemadura). Cargar Ki da mucho Ki pero te deja <b>expuesto</b> (+35% de daño recibido y más críticos);
             gastar un ataque caro o el ultimate también expone. El <b>ultimate</b> se suelta con
             el Ki al 80% o más y es <b>repetible</b>: al volver el Ki al 80% puedes usarlo otra vez,
             pero te deja sin Ki y expuesto. La <b>transformación</b> es máximo 1 por turno, se
