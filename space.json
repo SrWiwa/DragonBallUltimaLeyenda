@@ -1,0 +1,8 @@
+{
+  "description": "Juego de batallas por turnos estilo Pokémon ambientado en Dragon Ball con historia original, equipo de 6, summons gacha, entrenamiento contra IA y online.",
+  "entry": "client/dist/index.html",
+  "name": "Dragon Ball: La Última Leyenda",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "dragon-ball-la-ultima-leyenda"
+}

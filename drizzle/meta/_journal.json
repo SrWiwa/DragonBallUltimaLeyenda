@@ -1,0 +1,48 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1798427954985,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1798427954985,
+      "tag": "0002_game_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798430229105,
+      "tag": "0003_dragon_balls_rarity_learn",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798467257172,
+      "tag": "0004_economia_generosa_pity_diarias_logros",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798473734845,
+      "tag": "0005_pve_battles_server_sessions",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1798474200000,
+      "tag": "0006_atomic_battle_and_card_versions",
+      "breakpoints": true
+    }
+  ]
+}

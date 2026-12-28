@@ -1,1 +1,99 @@
-# DragonBallUltimaLeyenda
+# Dragon Ball: La Última Leyenda
+
+RPG de batallas por turnos estilo Pokémon ambientado en Dragon Ball: equipo de 6, combate 1 vs 1 con cambios, historia original manga de 18 capítulos, 190 cartas por forma (61 originales + 129 reales), summons gacha con pity y Shenron, entrenamiento/torre contra IA y PvP ranked asíncrono con ligas y temporada mensual. Servidor autoritativo: PvE y PvP se resuelven en servidor.
+
+> Proyecto fan sin ánimo de lucro. Dragon Ball y sus personajes pertenecen a sus respectivos titulares; este repositorio no está afiliado ni respaldado por ellos.
+
+## Estado
+
+Código fuente del Space jugable (TypeScript + React + Bun + Drizzle/SQLite). La lógica pura (`server/src/catalog.ts`, `story.ts`, `engine.ts`) es portable; el resto está acoplado al runtime de Space (`@hatch/space-sdk`): acciones, identidad, base de datos gestionada y build de cliente.
+
+## Ejecutarlo
+
+### En su Space (vía actual)
+
+El juego se ejecuta en su Space: entrada `client/dist/index.html` tras compilar, acciones en `server/src/actions.ts`, migraciones en `drizzle/`.
+
+Al clonar desde GitHub, primero restaura los artes WebP (viajan en
+`art-base64/` porque la subida se hizo por snapshot UTF-8):
+
+```bash
+bun scripts/restore-art.mjs   # o: bun run restore-art
+bun install
+bun run typecheck
+bun run build
+```
+
+`@hatch/space-sdk` no está en npm: va como dependencia opcional
+`file:./vendor/space-sdk.tgz` (ver `vendor/README.md`). Sin ese fichero,
+`bun install` funciona y el código se puede auditar, pero el typecheck y el
+build necesitan el SDK del runtime de Space. `lucide-react` sí viene de npm.
+No hay rutas locales de ninguna máquina en el repo.
+
+### Fuera de Space (pendiente de adaptación)
+
+Tal cual no funciona en un hosting genérico. Hace falta:
+
+1. Backend propio para las 19 acciones (p. ej. Bun/Hono + SQLite/libSQL con Drizzle) sustituyendo `defineAction`/`Ctx`/`ctx.db`/`ctx.viewer`/`invalidateQueries`, con auth propia o modo invitado local.
+2. Cliente RPC propio en `client/src/api.ts` sustituyendo `createActionClient`, y `QueryClient` normal en `main.tsx`.
+3. Build de cliente con Vite o Bun + plugin Tailwind 4 sustituyendo `buildClient()` del SDK.
+4. `lucide-react` desde npm (ya corregido); el SDK de Space es dependencia opcional vendorizable (`vendor/README.md`) o se elimina al adaptar.
+5. Fuentes Bangers/Rajdhani autoalojadas en vez de Google Fonts.
+6. Regenerar `bun.lock` tras la adaptación (el original contenía rutas locales y no se incluye).
+
+## Estructura
+
+- `client/src/` — UI React: `App.tsx` (pantallas), `Battle.tsx` (combate), `ui.tsx` (carta/categorías), `art.ts`/`art-thumb.ts` (mapas de arte), `music.ts` (WebAudio), `assets/` (190 artes recortados + 190 miniaturas + 4 escenas).
+- `server/src/` — `actions.ts` (19 acciones autoritativas), `catalog.ts` (190 cartas), `story.ts` (18 capítulos, 316 viñetas), `engine.ts` (motor + IA), `schema.ts` (6 tablas).
+- `drizzle/` — migraciones SQL.
+- `DISENO.md` — diseño original (en parte desactualizado: hoy solo Ki, sin PP; sin cartas del Dragon Ball clásico).
+- `artes-sueltos/` — nota de equivalencia de los artes sueltos con fondo verde; no se duplican en el repo.
+
+Equivalencia de arte: `baby-ape.webp` (suelto, fondo verde) es el mismo arte que `baby-ozaru-dorado.webp` (código, recortado con transparencia y renombrado). No es arte distinto ni carta extra.
+
+## Auditoría 2026-12-28 y arreglos aplicados
+
+Arreglos de código/datos aplicados tras la auditoría (sin tocar artes):
+
+- **Banner Leyendas**: tasas anunciadas = efectivas (SR 80% · SSR 12,5% ·
+  UR 5% · LR 2% · DIVINA 0,5%); no hay cartas N/R en el pool y ya no se
+  anuncian. Banner Divino exacto (SR 30 · SSR 34 · UR 22 · LR 11 ·
+  DIVINA 3). Pity (SSR+ cada 30) y Shenron (35% Divina · 65% LR) se
+  anuncian en la UI. Sin fallback silencioso de rareza: si una rareza
+  anunciada no existiera en el pool, la invocación falla antes de cobrar.
+- **Migración 0006** registrada en `drizzle/meta/_journal.json` (idx 5):
+  añade las columnas `version` y el índice de un PvE activo que el código usa.
+- **`trainCard`** exige propiedad (y nivel <200) antes de cobrar zeni.
+- **`renameHero` antes de `createHero`** ya no deja la partida vacía:
+  crear entrega igualmente las 3 cartas iniciales y la moneda, una sola vez
+  (marcador `__starter_v1`).
+- **Cobro y concesión atómicos** con `db.batch` del SDK (no hay
+  `transaction`: D1 la rechaza; `batch` es la vía atómica documentada).
+  Summon/Shenron, entrenamiento, equipo inicial, cierre PvE con sus
+  recompensas y cierre PvP con su ranked van en un solo batch con guardas
+  CAS: un fallo o reintento ni cobra sin conceder, ni concede sin cobrar,
+  ni paga dos veces. Límite conocido: el delta Elo y el anuncio
+  nueva/duplicado se calculan sobre la foto leída; en paralelo pueden ir
+  un paso por detrás, pero saldos y colección quedan exactos.
+- **Ultimate** exige Ki ≥80% (constante única motor/IA/UI); con el 45%
+  inicial no sale en el turno 1. Al lanzarlo, Ki a 0 y expuesto.
+- **Transformación** encadenable: máximo una por turno, la cadena de formas
+  sigue en turnos sucesivos si se cumple la puerta (Vida ≤55% o Ki ≥85%),
+  conservando los ataques equipados por nivel de aprendizaje.
+- **Categorías**: C17 Androide, Gogeta/Vegetto (también SSJ/Blue) Fusión,
+  Bujin Majin, Darko/Narak Namekiano y raza de Freezer (Glacier/Freezer/
+  Cooler) con su filtro.
+- **Nombres de ataque** únicos por carta: sin repetidos ni
+  «perfeccionado perfeccionado» (solo cambian nombres derivados; ids y
+  partidas intactos).
+- **Arte pendiente** (`ART_PENDING_IDS` en `catalog.ts`): `buu-flaco` y
+  `baby` quedan fuera de banners/Shenron, equipos de IA, obtención nueva y
+  equipos nuevos hasta que llegue su arte bueno. No se borran de la
+  colección de quien ya las tenga y un combate ya empezado puede
+  terminarse. La cadena Baby Vegeta/Super Baby/Super Baby 2/Ozaru y
+  `c17-super` (arte C17 guardabosques correcto) sí son jugables.
+
+Los 12 artes dudosos de la auditoría quedaron validados tal cual por Jesus
+(«son reales, no tengas duda»), sin cambios ni exclusión. Pendiente fuera
+de código: arte bueno de `buu-flaco` y `baby` (sin diseños inventados), y
+la prueba real de juego tras estos arreglos.

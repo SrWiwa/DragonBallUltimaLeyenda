@@ -1,0 +1,11 @@
+node_modules/
+client/dist/
+server/dist/
+.env
+.env.*
+*.db
+*.sqlite*
+.DS_Store
+.bun-cache/
+*.tsbuildinfo
+vendor/*.tgz

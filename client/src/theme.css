@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Rajdhani:wght@500;600;700&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px; --text-xs--line-height: 16px;
+  --text-sm: 14px; --text-sm--line-height: 20px;
+  --text-base: 16px; --text-base--line-height: 24px;
+  --text-lg: 18px; --text-lg--line-height: 28px;
+  --text-xl: 20px; --text-xl--line-height: 28px;
+  --text-2xl: 24px; --text-2xl--line-height: 32px;
+  --text-3xl: 30px; --text-3xl--line-height: 36px;
+  --text-4xl: 36px; --text-4xl--line-height: 40px;
+  --text-5xl: 48px; --text-5xl--line-height: 52px;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #070b1e;
+  --surface: #121a3d;
+  --surface2: #1e2750;
+  --text: #f5f1e8;
+  --dim: #a7aed6;
+  --border: #2e3a75;
+  --accent: #ff7a1a;
+  --on-accent: #ffffff;
+  --radius: 14px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+body {
+  font-family: "Rajdhani", system-ui, sans-serif;
+  /* Fondo Dragon Ball: cielo de energía azul, auras naranja/dorada,
+     líneas de velocidad y partículas de Ki */
+  background:
+    radial-gradient(circle 2px at 12% 18%, rgba(255,220,150,.9) 98%, transparent),
+    radial-gradient(circle 1.6px at 86% 12%, rgba(165,220,255,.9) 98%, transparent),
+    radial-gradient(circle 2.4px at 72% 64%, rgba(255,180,90,.75) 98%, transparent),
+    radial-gradient(circle 1.5px at 24% 78%, rgba(165,220,255,.8) 98%, transparent),
+    radial-gradient(circle 1.8px at 94% 42%, rgba(255,220,150,.8) 98%, transparent),
+    repeating-conic-gradient(from -90deg at 50% 118%, rgba(120,190,255,.055) 0deg 3deg, transparent 3deg 11deg),
+    radial-gradient(950px 540px at 82% -12%, rgba(46,166,255,.34), transparent 62%),
+    radial-gradient(760px 560px at -12% 26%, rgba(255,122,26,.26), transparent 62%),
+    radial-gradient(680px 480px at 108% 88%, rgba(250,204,21,.14), transparent 60%),
+    linear-gradient(180deg, #0a1233 0%, #070b1e 46%, #0d0a24 100%);
+  background-attachment: fixed;
+  color: var(--text);
+}
+.font-display { font-family: "Bangers", "Rajdhani", sans-serif; letter-spacing: .04em; }
+
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(7px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(4px)} }
+@keyframes pop-in { from{transform:scale(.82);opacity:0} to{transform:scale(1);opacity:1} }
+@keyframes aura { 0%,100%{filter:drop-shadow(0 0 6px rgba(255,201,60,.55))} 50%{filter:drop-shadow(0 0 20px rgba(255,122,26,.95))} }
+@keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+@keyframes lunge-r { 0%{transform:translate(0,0)} 35%{transform:translate(52px,-26px) scale(1.06)} 55%{transform:translate(58px,-28px) scale(1.06)} 100%{transform:translate(0,0)} }
+@keyframes lunge-l { 0%{transform:translate(0,0)} 35%{transform:translate(-52px,22px) scale(1.06)} 55%{transform:translate(-58px,24px) scale(1.06)} 100%{transform:translate(0,0)} }
+@keyframes hit-flash { 0%,100%{filter:none} 25%{filter:brightness(2.4) saturate(.2)} 50%{filter:brightness(.6) sepia(1) hue-rotate(-40deg)} }
+@keyframes blast-to-foe { 0%{transform:translate(0,0) scale(.5);opacity:0} 15%{opacity:1} 85%{opacity:1} 100%{transform:translate(42vw,-110px) scale(1.7);opacity:0} }
+@keyframes blast-to-me { 0%{transform:translate(0,0) scale(.5);opacity:0} 15%{opacity:1} 85%{opacity:1} 100%{transform:translate(-42vw,100px) scale(1.7);opacity:0} }
+@keyframes dmg-float { 0%{transform:translateY(6px) scale(.7);opacity:0} 20%{opacity:1;transform:translateY(-4px) scale(1.25)} 100%{transform:translateY(-52px) scale(1);opacity:0} }
+@keyframes heal-float { 0%{transform:translateY(10px);opacity:0} 25%{opacity:1} 100%{transform:translateY(-46px);opacity:0} }
+@keyframes charge-ring { 0%{transform:scale(.55);opacity:.95} 100%{transform:scale(1.5);opacity:0} }
+@keyframes transform-flash { 0%{filter:brightness(1)} 30%{filter:brightness(3.2) saturate(.3)} 55%{filter:brightness(1.6)} 100%{filter:brightness(1)} }
+@keyframes switch-in { from{transform:translateY(46px) scale(.8);opacity:0} to{transform:translateY(0) scale(1);opacity:1} }
+@keyframes switch-in-foe { from{transform:translateY(-36px) scale(.8);opacity:0} to{transform:translateY(0) scale(1);opacity:1} }
+@keyframes faint-fall { 0%{transform:translateY(0) rotate(0);opacity:1} 100%{transform:translateY(26px) rotate(-7deg);opacity:.45;filter:grayscale(1)} }
+@keyframes ult-zoom { 0%{transform:scale(1)} 40%{transform:scale(1.14)} 100%{transform:scale(1.05)} }
+@keyframes screen-shake { 0%,100%{transform:translate(0,0)} 20%{transform:translate(-5px,3px)} 40%{transform:translate(5px,-3px)} 60%{transform:translate(-4px,-2px)} 80%{transform:translate(4px,2px)} }
+@keyframes radar-sweep { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+@keyframes radar-blip { 0%,100%{opacity:.25;transform:scale(.8)} 50%{opacity:1;transform:scale(1.35)} }
+@keyframes summon-charge { 0%{transform:scale(.6) rotate(0deg);opacity:.6} 50%{transform:scale(1.15) rotate(180deg);opacity:1} 100%{transform:scale(.6) rotate(360deg);opacity:.6} }
+@keyframes card-reveal { 0%{transform:rotateY(90deg) scale(.8);opacity:0} 60%{transform:rotateY(-12deg) scale(1.05);opacity:1} 100%{transform:rotateY(0) scale(1);opacity:1} }
+@keyframes shine-sweep { 0%{transform:translateX(-130%) skewX(-18deg)} 100%{transform:translateX(240%) skewX(-18deg)} }
+@keyframes buff-up { 0%{transform:translateY(14px);opacity:0} 30%{opacity:1} 100%{transform:translateY(-40px);opacity:0} }
+@keyframes debuff-down { 0%{transform:translateY(-14px);opacity:0} 30%{opacity:1} 100%{transform:translateY(34px);opacity:0} }
+@keyframes manga-in { from{transform:translateX(34px) rotate(.6deg);opacity:0} to{transform:translateX(0) rotate(0);opacity:1} }
+@keyframes lightning { 0%,100%{opacity:0} 12%{opacity:1} 24%{opacity:.15} 38%{opacity:1} 55%{opacity:0} }
+@keyframes vs-pulse { 0%,100%{transform:scale(1) rotate(-3deg)} 50%{transform:scale(1.12) rotate(3deg)} }
+.anim-shake { animation: shake .45s ease; }
+.anim-pop { animation: pop-in .35s ease both; }
+.anim-aura { animation: aura 1.6s ease-in-out infinite; }
+.anim-floaty { animation: floaty 3s ease-in-out infinite; }
+.anim-lunge-r { animation: lunge-r .62s ease both; }
+.anim-lunge-l { animation: lunge-l .62s ease both; }
+.anim-hit { animation: shake .45s ease, hit-flash .45s ease; }
+.anim-blast-foe { animation: blast-to-foe .62s ease-in both; }
+.anim-blast-me { animation: blast-to-me .62s ease-in both; }
+.anim-dmg { animation: dmg-float .95s ease-out both; }
+.anim-heal { animation: heal-float 1s ease-out both; }
+.anim-charge-ring { animation: charge-ring .8s ease-out both; }
+.anim-transform { animation: transform-flash .85s ease both; }
+.anim-switch-in { animation: switch-in .5s ease both; }
+.anim-switch-in-foe { animation: switch-in-foe .5s ease both; }
+.anim-faint { animation: faint-fall .8s ease both; }
+.anim-ult-zoom { animation: ult-zoom .9s ease both; }
+.anim-screen-shake { animation: screen-shake .5s ease; }
+.anim-radar-sweep { animation: radar-sweep 3.2s linear infinite; }
+.anim-radar-blip { animation: radar-blip 1.4s ease-in-out infinite; }
+.anim-summon-charge { animation: summon-charge 1.1s ease-in-out infinite; }
+.anim-card-reveal { animation: card-reveal .65s ease both; }
+.anim-shine { animation: shine-sweep 1.15s ease .25s both; }
+.anim-buff { animation: buff-up .95s ease-out both; }
+.anim-debuff { animation: debuff-down .95s ease-out both; }
+.anim-manga { animation: manga-in .4s ease both; }
+.anim-lightning { animation: lightning 1.2s ease both; }
+.anim-vs { animation: vs-pulse 1.6s ease-in-out infinite; }
+.flip-x { transform: scaleX(-1); }
+@media (prefers-reduced-motion: reduce) {
+  [class*="anim-"], .card-holo { animation: none !important; }
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}
+
+/* ── Cartas épicas: holográfico, brillo y partículas por rareza ── */
+@keyframes holo-shift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+@keyframes shine-loop { 0%{transform:translateX(-160%) skewX(-18deg)} 55%{transform:translateX(280%) skewX(-18deg)} 100%{transform:translateX(280%) skewX(-18deg)} }
+@keyframes particle-rise { 0%{transform:translateY(12px);opacity:0} 25%{opacity:1} 100%{transform:translateY(-46px);opacity:0} }
+@keyframes emblem-glow { 0%,100%{filter:drop-shadow(0 0 4px var(--glow,rgba(255,200,80,.7)))} 50%{filter:drop-shadow(0 0 11px var(--glow,rgba(255,200,80,.95)))} }
+@keyframes ki-aura-pulse { 0%,100%{opacity:.55;transform:scale(1)} 50%{opacity:.95;transform:scale(1.07)} }
+@keyframes vs-burst { 0%,100%{transform:scale(1) rotate(-4deg)} 50%{transform:scale(1.1) rotate(3deg)} }
+.card-holo {
+  background: linear-gradient(115deg, transparent 20%, rgba(255,0,128,.28) 36%, rgba(255,220,0,.32) 48%, rgba(0,255,220,.28) 60%, rgba(120,80,255,.3) 72%, transparent 88%);
+  background-size: 260% 260%;
+  mix-blend-mode: overlay;
+  animation: holo-shift 5s ease-in-out infinite;
+}
+.anim-shine-loop { animation: shine-loop 3.4s ease-in-out infinite; will-change: transform; }
+.anim-particle { animation: particle-rise 2.6s ease-in infinite both; will-change: transform, opacity; }
+.perspective-card { perspective: 900px; }
+.anim-ki-aura { animation: ki-aura-pulse 2.4s ease-in-out infinite; }
+.anim-vs-burst { animation: vs-burst 1.8s ease-in-out infinite; }
+.epic-name { text-shadow: 0 2px 0 rgba(0,0,0,.85), 0 0 14px rgba(0,0,0,.55), 2px 2px 0 rgba(0,0,0,.45); }
+.dmg-text { -webkit-text-stroke: 1.5px rgba(0,0,0,.75); text-shadow: 0 3px 0 rgba(0,0,0,.8), 0 0 18px rgba(255,140,0,.65); }
+
+/* ── Animaciones épicas de combate ── */
+@keyframes impact-burst { 0%{transform:scale(.3) rotate(0deg);opacity:1} 100%{transform:scale(1.9) rotate(38deg);opacity:0} }
+@keyframes speed-lines { 0%{opacity:0;transform:scale(1.25)} 25%{opacity:.85} 100%{opacity:0;transform:scale(.92)} }
+@keyframes aura-flames { 0%{transform:translateY(14%) scaleY(.82);opacity:.55} 50%{transform:translateY(0) scaleY(1.12);opacity:1} 100%{transform:translateY(10%) scaleY(.9);opacity:.7} }
+@keyframes flash-out { 0%{opacity:0} 18%{opacity:.95} 100%{opacity:0} }
+@keyframes ki-particle-up { 0%{transform:translateY(30px) scale(.6);opacity:0} 30%{opacity:1} 100%{transform:translateY(-120px) scale(1.15);opacity:0} }
+@keyframes beam-glow { 0%{opacity:0;transform:scaleX(.2)} 30%{opacity:1} 100%{opacity:0;transform:scaleX(1)} }
+.anim-impact { animation: impact-burst .5s ease-out both; }
+.anim-speed-lines { animation: speed-lines .55s ease-out both; }
+.anim-aura-flames { animation: aura-flames .5s ease-in-out infinite alternate; }
+.anim-flash { animation: flash-out .8s ease-out both; }
+.anim-ki-particle { animation: ki-particle-up .85s ease-out both; }
+.anim-beam { animation: beam-glow .6s ease-out both; transform-origin: left center; }

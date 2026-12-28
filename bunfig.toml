@@ -1,0 +1,9 @@
+[install]
+linker = "hoisted"
+auto = "disable"
+saveTextLockfile = true
+
+# Caché de instalación propia del proyecto (no compartida con otros).
+[install.cache]
+dir = ".bun-cache"
+disable = false
