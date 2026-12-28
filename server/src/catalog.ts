@@ -236,19 +236,13 @@ export function getCard(id: string): CardDef {
 
 export const RARITY_ORDER: Rarity[] = ["N", "R", "SR", "SSR", "UR", "LR", "DIVINA"];
 
-/** Cartas con arte pendiente de corrección: su arte actual no representa
- *  bien al personaje, así que quedan FUERA de toda superficie jugable hasta
- *  que llegue el arte bueno — fuera de banners/Shenron, de equipos de IA
- *  (historia/entrenamiento/torre), de cualquier obtención nueva y de los
- *  equipos nuevos del jugador. No se borran del catálogo ni de la colección
- *  de quien ya las tenga (progreso intacto, visibles como «arte pendiente»),
- *  y un combate ya empezado con ellas puede terminarse. Al llegar el arte
- *  correcto basta quitar el id de esta lista.
- *  - buu-flaco: el arte es Super Buu, no el Buu flaco gris.
- *  - baby: falta la forma criatura de Baby (la cadena Baby Vegeta / Super
- *    Baby / Super Baby 2 / Ozaru sí es jugable).
- *  c17-super NO está aquí: su arte en el juego ya es C17 guardabosques. */
-export const ART_PENDING_IDS: ReadonlySet<string> = new Set(["buu-flaco", "baby"]);
+/** Sin cartas con arte pendiente: verificación visual confirmó que el arte
+ *  en juego de c17-super (C17 guardabosques), buu-flaco (Buu flaco musculoso
+ *  con capa de Super, distinto de super-buu) y baby (Baby criatura
+ *  pre-Vegeta) es correcto; el error era de mapeo con los artes sueltos.
+ *  Las tres son jugables sin cambios. El mecanismo queda vacío por si una
+ *  futura carta necesitara retirarse de superficies jugables. */
+export const ART_PENDING_IDS: ReadonlySet<string> = new Set();
 export function isArtPending(cardId: string): boolean { return ART_PENDING_IDS.has(cardId); }
 export const TYPE_BEATS: Record<CardType, CardType> = {
   STR: "PHY", PHY: "INT", INT: "TEQ", TEQ: "AGL", AGL: "STR",

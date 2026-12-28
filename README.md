@@ -86,14 +86,12 @@ Arreglos de código/datos aplicados tras la auditoría (sin tocar artes):
 - **Nombres de ataque** únicos por carta: sin repetidos ni
   «perfeccionado perfeccionado» (solo cambian nombres derivados; ids y
   partidas intactos).
-- **Arte pendiente** (`ART_PENDING_IDS` en `catalog.ts`): `buu-flaco` y
-  `baby` quedan fuera de banners/Shenron, equipos de IA, obtención nueva y
-  equipos nuevos hasta que llegue su arte bueno. No se borran de la
-  colección de quien ya las tenga y un combate ya empezado puede
-  terminarse. La cadena Baby Vegeta/Super Baby/Super Baby 2/Ozaru y
-  `c17-super` (arte C17 guardabosques correcto) sí son jugables.
+- **Artes verificados**: `c17-super` (C17 guardabosques), `buu-flaco`
+  (Buu flaco musculoso con capa de Super, distinto de `super-buu`) y
+  `baby` (Baby criatura pre-Vegeta) tienen el arte correcto en el juego y
+  son jugables sin cambios; el error de auditoría era de mapeo con los
+  artes sueltos. `ART_PENDING_IDS` queda vacío.
 
 Los 12 artes dudosos de la auditoría quedaron validados tal cual por Jesus
 («son reales, no tengas duda»), sin cambios ni exclusión. Pendiente fuera
-de código: arte bueno de `buu-flaco` y `baby` (sin diseños inventados), y
-la prueba real de juego tras estos arreglos.
+de código: la prueba real de juego tras estos arreglos.
