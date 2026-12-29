@@ -16,6 +16,9 @@ export interface CardDef {
   id: string; name: string; form: string; rarity: Rarity; type: CardType;
   art: string; power: number; archetype: Archetype;
   signature: string; ultimate: string;
+  /** Linaje de formas (qué carta es la forma siguiente): solo datos de
+   *  colección/narrativa. En combate no transforma a nadie: cada forma es
+   *  una carta aparte. */
   transformTo?: string; obtain: "gacha" | "story" | "starter";
   origin: "original" | "real";
 }

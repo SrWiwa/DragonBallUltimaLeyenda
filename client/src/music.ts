@@ -249,7 +249,7 @@ class MusicEngine {
         auraSwell(t, 0.7, 0.16);
         this.tone(220, t, 0.7, "triangle", 0.12, { slideTo: 880, bus });
         break;
-      case "transform": // transformación SSJ completa
+      case "storyEvent": // evento guionizado de historia: transformación/fusión narrativa
         auraSwell(t, 0.85, 0.26);
         this.tone(160, t, 0.85, "sawtooth", 0.13, { slideTo: 1320, cutoff: 3600, bus });
         this.noise(t + 0.7, 0.5, 0.2, 1800, { slideTo: 5000, q: 2, bus });

@@ -16,7 +16,7 @@ import {
   aiChoice, createBattle, resolveRound,
   type BattleState, type Choice, type Difficulty, type FighterInput,
 } from "./server/engine";
-import { CHAPTERS, chapterById, type StoryFighter } from "./server/story";
+import { CHAPTERS, STORY_BATTLE_EVENTS, chapterById, type StoryFighter } from "./server/story";
 import {
   MISSIONS, allMissionStates, missionById, missionClaimId, missionProgressValue,
   missionReward, missionState, type MissionProgress,
@@ -28,7 +28,7 @@ const SAGA1_MARKER = "__saga1_v1";
 function storyFighterInput(save: Save, f: StoryFighter): FighterInput {
   const card = getCard(f.cardId);
   return {
-    cardId: f.cardId, level: f.level, boss: f.boss, transformCap: f.transformCap,
+    cardId: f.cardId, level: f.level, boss: f.boss,
     displayName: f.displayLabel
       ?? (card.name === "{hero}" ? (save.profile.heroName ?? "Protagonista") : undefined),
     anonymous: !!f.displayLabel,
@@ -746,7 +746,10 @@ export const api = {
     }
     if (playerTeam.length === 0) throw new Error("Necesitas al menos una carta en tu equipo.");
     if (enemyTeam.length === 0) throw new Error("No se pudieron generar rivales para este combate.");
-    const state = createBattle(playerTeam, enemyTeam);
+    // Eventos guionizados SOLO en batallas de historia con capítulo.
+    const state = createBattle(playerTeam, enemyTeam, undefined,
+      args.mode === "story" && chapterId !== null
+        ? STORY_BATTLE_EVENTS[chapterId] : undefined);
     const id = save.nextBattleId++;
     save.pve = {
       id, mode: args.mode, chapterId, difficulty, state,

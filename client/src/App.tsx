@@ -20,6 +20,7 @@ import { SAGA1_DIALOGUE } from "../../server/src/story-saga1-dialogue";
 import { allMissionStates } from "../../server/src/missions";
 import type { BattleState, Choice, Difficulty, FighterInput } from "../../server/src/engine";
 import { Arena, PvEBattle, type PveRewards } from "./Battle";
+import { MangaReader } from "./MangaReader";
 import { music } from "./music";
 import {
   CardTile, CardZoom, CharacterArt, DragonBallIcon, DragonRadar, Modal, RARITY_STYLE, RarityBadge, SCENES, SceneBg,
@@ -643,7 +644,7 @@ function StoryTab({ data, startBattle, invalidate, setNotice, onResult, openZoom
   const gender = data.profile.heroGender ?? "chico";
   const progress = Math.min(CHAPTERS.length, Math.max(0, data.profile.storyChapter));
   const [selectedId, setSelectedId] = useState<number | null>(null);
-  const [sceneIdx, setSceneIdx] = useState(0);
+  const [reachedEnd, setReachedEnd] = useState(false);
   const selected = selectedId !== null
     ? CHAPTERS.find((c) => c.id === selectedId) ?? null : null;
   const complete = useMutation({
@@ -674,13 +675,12 @@ function StoryTab({ data, startBattle, invalidate, setNotice, onResult, openZoom
 
   if (selected) {
     const scenes = SAGA1_DIALOGUE[selected.id] ?? [];
-    const scene = scenes[Math.min(sceneIdx, Math.max(0, scenes.length - 1))];
     const done = selected.id <= progress;
-    const isLastScene = sceneIdx >= scenes.length - 1;
+    const isLastScene = reachedEnd;
     const render = (text: string) => renderStoryText(text, heroName, gender);
     return (
       <div className="space-y-4">
-        <button type="button" onClick={() => { setSelectedId(null); setSceneIdx(0); }}
+        <button type="button" onClick={() => { setSelectedId(null); setReachedEnd(false); }}
           className="flex items-center gap-1 font-bold text-sky-300">
           <ChevronLeft size={18} /> Todos los capítulos
         </button>
@@ -718,63 +718,10 @@ function StoryTab({ data, startBattle, invalidate, setNotice, onResult, openZoom
           </div>
         </section>
 
-        {scene && (
-          <section className="space-y-3 rounded-3xl bg-[var(--surface)] p-4 ring-1 ring-white/10"
-            aria-label={`Escena ${sceneIdx + 1} de ${scenes.length}`}>
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="font-display text-2xl text-orange-300">
-                {scene.title || `Escena ${sceneIdx + 1}`}
-              </h2>
-              <span className="shrink-0 text-sm font-bold text-[var(--dim)]">
-                Escena {sceneIdx + 1}/{scenes.length}
-              </span>
-            </div>
-            <div className="h-2 overflow-hidden rounded-full bg-black/60 ring-1 ring-white/20">
-              <div className="h-full bg-gradient-to-r from-orange-500 to-yellow-300 transition-all"
-                style={{ width: `${((sceneIdx + 1) / Math.max(1, scenes.length)) * 100}%` }} />
-            </div>
-            <div className="space-y-3">
-              {scene.lines.map((line, i) => {
-                const speaker = render(line.speaker);
-                if (line.speaker === "Narración") {
-                  return (
-                    <p key={i} className="rounded-2xl bg-black/35 p-3 font-semibold italic leading-6 text-white/88 ring-1 ring-white/10">
-                      {render(line.text)}
-                    </p>
-                  );
-                }
-                return (
-                  <div key={i} className="flex items-end gap-3">
-                    {line.art && (
-                      <CharacterArt card={getCard(line.art)} heroName={heroName}
-                        displayName={speaker} showLabel={false}
-                        className="h-28 w-20 shrink-0 min-[420px]:h-32 min-[420px]:w-24" />
-                    )}
-                    <div className="min-w-0 flex-1 rounded-2xl bg-[var(--surface2)] p-3 ring-1 ring-white/10">
-                      <p className="font-display text-lg leading-5 text-yellow-200">{speaker}</p>
-                      {line.note && (
-                        <p className="text-sm font-semibold italic text-[var(--dim)]">({render(line.note)})</p>
-                      )}
-                      <p className="font-semibold leading-6">{render(line.text)}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-            <div className="flex gap-2">
-              <button type="button" disabled={sceneIdx === 0}
-                onClick={() => setSceneIdx(Math.max(0, sceneIdx - 1))}
-                className="flex items-center gap-1 rounded-2xl bg-white/10 px-4 py-3 font-bold ring-1 ring-white/20 disabled:opacity-40">
-                <ChevronLeft size={18} /> Escena anterior
-              </button>
-              {!isLastScene && (
-                <button type="button" onClick={() => setSceneIdx(sceneIdx + 1)}
-                  className="flex flex-1 items-center justify-center gap-1 rounded-2xl bg-[var(--accent)] px-4 py-3 font-bold text-white">
-                  Siguiente escena <ChevronRight size={18} />
-                </button>
-              )}
-            </div>
-          </section>
+        {scenes.length > 0 && (
+          <MangaReader key={selected.id} chapterId={selected.id} scene={selected.scene}
+            scenes={scenes} heroName={heroName} gender={gender}
+            onReachEnd={setReachedEnd} />
         )}
 
         {isLastScene && (
@@ -783,7 +730,7 @@ function StoryTab({ data, startBattle, invalidate, setNotice, onResult, openZoom
               done ? (
                 <>
                   <p className="font-semibold">Capítulo ya completado. Puedes releerlo cuando quieras.</p>
-                  <button type="button" onClick={() => { setSelectedId(null); setSceneIdx(0); }}
+                  <button type="button" onClick={() => { setSelectedId(null); setReachedEnd(false); }}
                     className="w-full rounded-2xl bg-[var(--accent)] py-3.5 font-bold text-white">
                     Volver a los capítulos
                   </button>
@@ -873,7 +820,7 @@ function StoryTab({ data, startBattle, invalidate, setNotice, onResult, openZoom
               const unlocked = chapter.id <= progress + 1;
               return (
                 <button key={chapter.id} type="button" disabled={!unlocked}
-                  onClick={() => { setSelectedId(chapter.id); setSceneIdx(0); }}
+                  onClick={() => { setSelectedId(chapter.id); setReachedEnd(false); }}
                   aria-label={unlocked
                     ? `${done ? "Releer" : "Jugar"} capítulo ${chapter.id}: ${chapter.title}`
                     : `Capítulo ${chapter.id} bloqueado: ${chapter.title}. Completa antes el capítulo ${progress + 1}`}
@@ -1117,7 +1064,7 @@ function CardDetail({ card, owned, data, invalidate, setNotice, onClose, openZoo
                 role="img" aria-label={`${RARITY_STYLE[eff].stars} estrellas`}>
                 <span aria-hidden>{"★".repeat(RARITY_STYLE[eff].stars)}</span>
               </span>
-              {card.transformTo && <span className="rounded bg-yellow-600 px-2 py-0.5 text-xs font-bold text-white">Se transforma en combate</span>}
+              {card.transformTo && <span className="rounded bg-yellow-600 px-2 py-0.5 text-xs font-bold text-white">Forma siguiente: carta aparte</span>}
             </p>
             {owned ? (
               <>
@@ -1585,7 +1532,7 @@ function Training({ data, startBattle }: { data: State; startBattle: (b: BattleS
   }[] = [
     { id: "facil", label: "Fácil", desc: "Rivales aleatorios un poco por debajo de tu nivel. Para calentar.", levelDelta: -2, count: 3, maxPower: 140, xp: 300, gems: 2, zeni: 900, ball: "3%", scene: "paramo" },
     { id: "normal", label: "Normal", desc: "Rivales aleatorios a tu nivel, distintos en cada intento.", levelDelta: 0, count: 4, maxPower: 185, xp: 540, gems: 4, zeni: 1620, ball: "5%", scene: "namek" },
-    { id: "dificil", label: "Difícil", desc: "Rivales parejos, algo por encima y con estrategia: cambios y transformaciones.", levelDelta: 1, count: 5, maxPower: 230, xp: 960, gems: 7, zeni: 2880, ball: "8%", scene: "laboratorio" },
+    { id: "dificil", label: "Difícil", desc: "Rivales parejos, algo por encima y con estrategia: cambios tácticos y ultimates.", levelDelta: 1, count: 5, maxPower: 230, xp: 960, gems: 7, zeni: 2880, ball: "8%", scene: "laboratorio" },
     { id: "extremo", label: "Extremo", desc: "Equipo completo parejo con jefe, cambios tácticos y ultimates al 80% de Ki para rematar.", levelDelta: 2, count: 6, maxPower: 999, xp: 1650, gems: 12, zeni: 4950, ball: "12%", scene: "vacio" },
   ];
   return (

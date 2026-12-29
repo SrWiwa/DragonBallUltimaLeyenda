@@ -11,7 +11,7 @@ import {
   aiChoice, createBattle, resolveRound,
   type BattleState, type Choice, type Difficulty, type FighterInput,
 } from "./engine";
-import { CHAPTERS, chapterById, type StoryFighter } from "./story";
+import { CHAPTERS, STORY_BATTLE_EVENTS, chapterById, type StoryFighter } from "./story";
 import {
   MISSIONS, allMissionStates, missionById, missionClaimId, missionProgressValue,
   missionReward, missionState, type MissionProgress,
@@ -29,7 +29,7 @@ function hasSaga1Marker(achievementsJson: string): boolean {
 function storyFighterInput(f: StoryFighter, heroName: string | null): FighterInput {
   const card = getCard(f.cardId);
   return {
-    cardId: f.cardId, level: f.level, boss: f.boss, transformCap: f.transformCap,
+    cardId: f.cardId, level: f.level, boss: f.boss,
     displayName: f.displayLabel ?? (card.name === "{hero}" ? (heroName ?? "Protagonista") : undefined),
     anonymous: !!f.displayLabel,
   };
@@ -339,7 +339,8 @@ const choiceSchema = z.union([
   z.object({ kind: z.literal("switch"), index: z.number().int().min(0).max(5) }),
   z.object({ kind: z.literal("charge") }),
   z.object({ kind: z.literal("guard") }),
-  z.object({ kind: z.literal("transform") }),
+  // Sin transformarse ni fusionarse: no son elecciones de combate. Solo un
+  // evento guionizado de historia puede transformar/fusionar a alguien.
 ]);
 
 function missionProgressOf(
@@ -1378,7 +1379,7 @@ export const Actions = {
         difficulty = args.difficulty ?? "normal";
         // Dificultad pareja: nunca enemigos +5/+10 niveles. Normales
         // ±2 como mucho y jefe extremo +3; el reto viene de composición,
-        // tipos, transformaciones y poder de carta acotado a tu equipo.
+        // tipos, estrategia y poder de carta acotado a tu equipo.
         const spec = {
           facil: { levelDelta: -2, count: 3, powerDelta: 0 },
           normal: { levelDelta: 0, count: 4, powerDelta: 20 },
@@ -1419,7 +1420,11 @@ export const Actions = {
       if (enemyTeam.length === 0) throw new Error("No se pudieron generar rivales para este combate.");
       // Un solo combate PvE activo por jugador: empezar otro abandona el
       // anterior, en la misma transacción que crea el nuevo.
-      const state = createBattle(playerTeam, enemyTeam);
+      // Eventos guionizados SOLO en batallas de historia con capítulo:
+      // entrenamiento y torre nunca los reciben.
+      const state = createBattle(playerTeam, enemyTeam, undefined,
+        args.mode === "story" && chapterId !== null
+          ? STORY_BATTLE_EVENTS[chapterId] : undefined);
       try {
         const batchResults = await runBatch(db, [
           db.delete(schema.pveBattles)

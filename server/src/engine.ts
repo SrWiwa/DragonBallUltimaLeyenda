@@ -1,6 +1,15 @@
 // Motor de combate por turnos: 1vs1 con equipo de 6, cambios, solo Ki
-// (sin PP), 4 ataques equipados + ultimate repetible con Ki ≥80%,
-// transformaciones: máximo 1 por equipo y turno, encadenables entre turnos.
+// (sin PP), 4 ataques equipados + ultimate repetible con Ki ≥80%.
+//
+// Regla de Pkm: en combate NO hay transformarse ni fusionarse por decisión
+// del jugador ni de la IA: cada carta lucha en su forma y las formas y
+// fusiones (Vegetto, Gogeta, Shallet, Darkarak, Androide Perfecto, Kefla…)
+// son cartas aparte que se consiguen y se ponen en el equipo. La única
+// excepción es la batalla de HISTORIA cuando el guion lo permite: eventos
+// narrativos definidos en datos (StoryBattleEvent) que transforman o
+// fusionan a un personaje al llegar su turno o umbral de Vida, con
+// animación estilo viñeta. Fuera de historia esos eventos no existen y
+// cualquier elección forjada de transformarse/fusionarse se descarta.
 //
 // Profundidad táctica (v15):
 // - Ventaja de tipo fuerte y visible (×1,65 / ×0,6) con daño estimado.
@@ -24,8 +33,29 @@ export interface FighterInput {
   displayName?: string; boss?: boolean;
   /** Rival anónimo: se muestra displayName, no el catálogo. */
   anonymous?: boolean;
-  /** Techo de transformación en este combate (id de carta). */
-  transformCap?: string;
+}
+
+/** Evento guionizado de batalla de historia: transformación o fusión
+ *  narrativa cuando el guion lo permite. Solo lo inyecta el modo historia
+ *  desde los datos del capítulo; entrenamiento, torre y PvP nunca lo
+ *  reciben, así que allí transformarse/fusionarse es imposible. */
+export interface StoryBattleEvent {
+  id: string;
+  side: "a" | "b";
+  /** Carta que se transforma (o base de la fusión) en ese equipo. */
+  cardId: string;
+  /** Si fusiona, la otra carta del equipo que deja de luchar por separado. */
+  partnerCardId?: string;
+  /** Carta destino: la forma o fusión, que es una carta del catálogo. */
+  toCardId: string;
+  /** Disparador: turno concreto o Vida del personaje por debajo de ratio. */
+  trigger: { type: "turn"; turn: number } | { type: "hpBelow"; ratio: number };
+  /** Rótulo estilo viñeta (¡SUPER SAIYAN!, ¡FUSIÓN!…). */
+  label: string;
+  /** Línea de registro narrativa al dispararse. */
+  text: string;
+  /** El destino entra como jefe (fases) tras el evento. */
+  boss?: boolean;
 }
 export type StatusKind = "quemadura" | "paralisis";
 export interface Fighter {
@@ -35,20 +65,18 @@ export interface Fighter {
   /** Legado de estados antiguos; el ultimate es repetible y ya no limita. */
   ultimateUsed: boolean;
   atkStage: number; defStage: number; spdStage: number;
-  stunned: boolean; transformed: boolean; fainted: boolean;
+  stunned: boolean; fainted: boolean;
   // v15
   status: StatusKind | null; statusTurns: number;
   combo: number; guard: boolean; exposedTurns: number;
   boss: boolean; phase: number;
-  transformCap?: string; anonymous?: boolean;
+  anonymous?: boolean;
 }
 export interface TeamState {
   fighters: Fighter[]; active: number; ultimateUsed?: boolean;
-  /** Legado de estados antiguos; ya no limita (1 por turno, encadenable). */
-  transformUsed?: boolean;
 }
 export type BattleEventKind =
-  | "fisico" | "ki" | "apoyo" | "ultimate" | "charge" | "transform" | "switch"
+  | "fisico" | "ki" | "apoyo" | "ultimate" | "charge" | "switch" | "storyEvent"
   | "heal" | "buff" | "debuff" | "faint" | "miss" | "stun"
   | "guard" | "dodge" | "counter" | "status" | "phase";
 export interface BattleEvent {
@@ -61,16 +89,20 @@ export interface BattleEvent {
   /** Vida de los activos justo DESPUÉS de este evento. La interfaz anima
    *  los eventos uno a uno sobre el estado final del turno: sin esta foto,
    *  la barra ya mostraba el daño rival mientras aún se veía cargar Ki,
-   *  defender, transformarse o lanzar el ultimate, y parecía que esas
-   *  acciones costaban Vida. No cuestan: solo daña el rival/estado. */
+   *  defender o lanzar el ultimate, y parecía que esas acciones costaban
+   *  Vida. No cuestan: solo daña el rival/estado. */
   vitals?: Record<"a" | "b", { hp: number; maxHp: number }>;
   /** Líneas de registro visibles hasta este evento (inclusive). */
   logUpTo?: number;
+  /** Evento de historia: carta antes/después para animar el cambio de arte. */
+  fromCardId?: string; toCardId?: string;
 }
 export interface BattleState {
   a: TeamState; b: TeamState; turn: number; log: string[];
   winner: "a" | "b" | null; pendingSwitch: "a" | "b" | null; rng: number;
   events?: BattleEvent[];
+  /** Eventos guionizados pendientes (solo batallas de historia). */
+  storyEvents?: StoryBattleEvent[];
   /** Última elección de cada lado: la IA la lee para adaptarse. */
   memory?: { a?: string; b?: string };
 }
@@ -79,8 +111,21 @@ export type Choice =
   | { kind: "ultimate" }
   | { kind: "switch"; index: number }
   | { kind: "charge" }
-  | { kind: "guard" }
-  | { kind: "transform" };
+  | { kind: "guard" };
+
+/** Elecciones de partidas antiguas o forjadas (transformarse/fusionarse ya
+ *  no existen como acción): se descartan con gracia como Defender, sin
+ *  romper el combate guardado ni la importación. */
+export function sanitizeChoice(c: unknown): Choice {
+  const kind = (c as { kind?: unknown } | null)?.kind;
+  if (kind === "attack" && typeof (c as { moveId?: unknown }).moveId === "string")
+    return { kind: "attack", moveId: (c as { moveId: string }).moveId };
+  if (kind === "ultimate") return { kind: "ultimate" };
+  if (kind === "switch" && Number.isInteger((c as { index?: unknown }).index))
+    return { kind: "switch", index: (c as { index: number }).index };
+  if (kind === "charge") return { kind: "charge" };
+  return { kind: "guard" };
+}
 
 function makeFighter(input: FighterInput): Fighter {
   const card = getCard(input.cardId);
@@ -93,18 +138,26 @@ function makeFighter(input: FighterInput): Fighter {
     displayName: input.displayName ?? card.name,
     hp: stats.hp, maxHp: stats.hp, ki: Math.round(stats.kiMax * 0.45), maxKi: stats.kiMax,
     equipped: equipped.slice(0, 4), ultimateUsed: false,
-    atkStage: 0, defStage: 0, spdStage: 0, stunned: false, transformed: false, fainted: false,
+    atkStage: 0, defStage: 0, spdStage: 0, stunned: false, fainted: false,
     status: null, statusTurns: 0, combo: 0, guard: false, exposedTurns: 0,
-    boss: !!input.boss, phase: 1, transformCap: input.transformCap, anonymous: !!input.anonymous,
+    boss: !!input.boss, phase: 1, anonymous: !!input.anonymous,
   };
 }
 
 /** Estados guardados antes de v15 no traen los campos nuevos: se completan. */
 export function normalizeState(s: BattleState): BattleState {
   for (const team of [s.a, s.b]) {
-    // Estados antiguos: transformUsed ya no limita nada (regla nueva:
-    // máximo 1 transformación por equipo y turno, encadenable entre turnos).
+    // Legado de cuando transformarse/fusionarse era acción de combate: se
+    // limpian los campos viejos. Si un luchador guardado ya estaba en otra
+    // forma, simplemente sigue luchando como esa carta (cada forma es una
+    // carta aparte) y sus ataques se validan contra esa carta.
+    delete (team as Record<string, unknown>).transformUsed;
     for (const f of team.fighters) {
+      delete (f as Record<string, unknown>).transformed;
+      delete (f as Record<string, unknown>).transformCap;
+      const learned = learnedMoves(fighterCard(f), f.level);
+      f.equipped = (f.equipped ?? []).filter((id) => learned.some((m) => m.id === id));
+      if (f.equipped.length === 0) f.equipped = defaultEquipped(fighterCard(f), f.level);
       // El ultimate vuelve a ser repetible al llegar el Ki al 80%: un estado
       // guardado con ultimateUsed=true no debe seguir bloqueándolo.
       f.ultimateUsed = false;
@@ -113,10 +166,20 @@ export function normalizeState(s: BattleState): BattleState {
     }
   }
   s.memory ??= {};
+  // Eventos y memoria de acciones que ya no existen (transform/fusion).
+  if (s.events) s.events = s.events.filter((e) =>
+    (e.kind as string) !== "transform" && (e.kind as string) !== "fusion");
+  for (const side of ["a", "b"] as const) {
+    if (s.memory[side] === "transform" || s.memory[side] === "fusion")
+      delete s.memory[side];
+  }
   return s;
 }
 
-export function createBattle(teamA: FighterInput[], teamB: FighterInput[], seed = Date.now() % 2147483647): BattleState {
+export function createBattle(
+  teamA: FighterInput[], teamB: FighterInput[], seed = Date.now() % 2147483647,
+  storyEvents?: StoryBattleEvent[],
+): BattleState {
   const b = { fighters: teamB.slice(0, 6).map(makeFighter), active: 0 };
   const boss = b.fighters.find((f) => f.boss);
   return {
@@ -126,6 +189,9 @@ export function createBattle(teamA: FighterInput[], teamB: FighterInput[], seed 
       ? ["¡Comienza el combate!", `⚠ ${fighterName(boss)} es un JEFE: cambiará de fase al perder Vida.`]
       : ["¡Comienza el combate!"],
     winner: null, pendingSwitch: null, events: [], memory: {},
+    // Solo la historia inyecta eventos guionizados; sin ellos, nadie se
+    // transforma ni se fusiona en combate.
+    storyEvents: storyEvents?.length ? [...storyEvents] : undefined,
     rng: Math.abs(seed) || 12345,
   };
 }
@@ -150,23 +216,6 @@ export function equippedMoves(f: Fighter): MoveDef[] {
   const learned = learnedMoves(fighterCard(f), f.level);
   return f.equipped.map((id) => learned.find((m) => m.id === id)).filter((m): m is MoveDef => !!m);
 }
-export function canTransform(f: Fighter, _team?: TeamState): boolean {
-  const c = fighterCard(f);
-  if (!c.transformTo) return false;
-  // Techo de forma del combate (historia): no se pasa de transformCap, y si
-  // el techo no está en la cadena de transformación, no se transforma.
-  if (f.transformCap) {
-    if (f.cardId === f.transformCap) return false;
-    let id: string | undefined = c.transformTo;
-    while (id && id !== f.transformCap) id = getCard(id).transformTo;
-    if (!id) return false;
-  }
-  // Máximo 1 transformación por equipo y turno (cada lado elige una acción
-  // por turno) y encadenable: en turnos siguientes puede seguir subiendo de
-  // forma si la nueva carta tiene transformTo y reúne Ki o presión.
-  return f.hp <= f.maxHp * 0.55 || f.ki >= f.maxKi * 0.85;
-}
-
 /** El ultimate (tipo Ataque Z) se suelta con el Ki al 80% o más y es
  *  repetible: en cuanto el Ki vuelve a llegar al 80% se puede usar otra
  *  vez. Al usarlo consume todo el Ki y deja expuesto. */
@@ -253,18 +302,39 @@ function doSwitch(s: BattleState, side: "a" | "b", index: number) {
   s.log.push(`${fighterName(prev)} se retira. ¡Entra ${fighterName(next)}!${statusNote}`);
 }
 
-function doTransform(s: BattleState, f: Fighter, side: "a" | "b") {
-  const card = fighterCard(f);
-  if (!card.transformTo) return;
-  const hpRatio = f.hp / f.maxHp;
-  const kiRatio = f.ki / f.maxKi;
-  // Ataques elegidos antes de transformarse: se conservan en su hueco si la
-  // nueva forma también puede usarlos (mismo nombre entre sus ataques
-  // aprendidos a este nivel); solo los huecos se rellenan por defecto.
+/** Evento guionizado de historia: el personaje se transforma o se fusiona
+ *  porque el guion lo permite, no por decisión de nadie. Cambia a la carta
+ *  de esa forma/fusión conservando proporción de Vida y Ki, y sus ataques
+ *  compatibles. En fusión, el compañero deja de luchar por separado. */
+function doStoryEvent(s: BattleState, ev: StoryBattleEvent) {
+  const team = s[ev.side];
+  // Si hay réplicas de la misma carta, el evento es del que está en el
+  // campo; si no, del jefe; si no, del primero vivo. Entra al campo como
+  // parte de la escena (la fusión puede venir del banquillo).
+  let idx = team.fighters.findIndex((f, i) =>
+    i === team.active && f.cardId === ev.cardId && !f.fainted);
+  if (idx < 0) idx = team.fighters.findIndex((f) =>
+    f.cardId === ev.cardId && f.boss && !f.fainted);
+  if (idx < 0) idx = team.fighters.findIndex((f) =>
+    f.cardId === ev.cardId && !f.fainted);
+  if (idx < 0) return;
+  const f = team.fighters[idx]!;
+  team.active = idx;
+  const fromCardId = f.cardId;
+  if (ev.partnerCardId) {
+    const partner = team.fighters.find((x) => x.cardId === ev.partnerCardId && !x.fainted && x !== f);
+    if (partner) {
+      partner.fainted = true; partner.hp = 0; partner.combo = 0; partner.guard = false;
+      if (team.fighters[team.active] === partner) team.active = idx;
+    }
+  }
+  const hpRatio = f.hp / Math.max(1, f.maxHp);
+  const kiRatio = f.ki / Math.max(1, f.maxKi);
   const previousMoves = equippedMoves(f).slice(0, 4);
-  f.cardId = card.transformTo;
-  f.transformed = true;
+  f.cardId = ev.toCardId;
   f.exposedTurns = 0;
+  f.status = null; f.statusTurns = 0; f.stunned = false;
+  if (ev.boss) { f.boss = true; f.phase = Math.max(1, f.phase); }
   const stats = statsAt(fighterCard(f), f.level, f.rarityTier ?? 0);
   f.maxHp = stats.hp; f.hp = Math.max(1, Math.round(stats.hp * hpRatio));
   f.maxKi = stats.kiMax; f.ki = Math.round(stats.kiMax * Math.min(1, kiRatio + 0.25));
@@ -285,8 +355,29 @@ function doTransform(s: BattleState, f: Fighter, side: "a" | "b") {
     equipped.push(id);
   }
   f.equipped = equipped.slice(0, 4);
-  pushEvent(s, { side, kind: "transform", note: "¡Transformación!" });
-  s.log.push(`¡${fighterName(f)} se transforma en combate! Transformarse no resta Vida (conserva su % de Vida): su poder se dispara, deja de estar expuesto y conserva sus ataques compatibles.`);
+  pushEvent(s, { side: ev.side, kind: "storyEvent", note: ev.label, fromCardId, toCardId: ev.toCardId });
+  s.log.push(ev.text);
+}
+
+/** Dispara los eventos de historia cuyo disparador ya se cumple y cuyo
+ *  personaje está en el campo. Sin eventos (fuera de historia) no hace nada. */
+function checkStoryEvents(s: BattleState) {
+  if (!s.storyEvents?.length || s.winner) return;
+  for (const ev of [...s.storyEvents]) {
+    const team = s[ev.side];
+    const active = activeFighter(team);
+    // Por turno: basta que el personaje siga vivo en el equipo (entra en
+    // escena). Por umbral de Vida: tiene que ser el que está en el campo.
+    const due = ev.trigger.type === "turn"
+      ? s.turn >= ev.trigger.turn
+        && team.fighters.some((f) => f.cardId === ev.cardId && !f.fainted)
+      : active.cardId === ev.cardId && !active.fainted
+        && active.hp <= active.maxHp * ev.trigger.ratio;
+    if (!due) continue;
+    s.storyEvents = s.storyEvents.filter((x) => x !== ev);
+    doStoryEvent(s, ev);
+  }
+  if (s.storyEvents.length === 0) s.storyEvents = undefined;
 }
 
 /** Fases de jefe: a 2/3 y 1/3 de Vida. Devuelve true si cambió de fase. */
@@ -564,8 +655,12 @@ function endOfRound(s: BattleState) {
 }
 
 /** Resuelve un turno completo con la elección de ambos lados. Muta y devuelve el estado. */
-export function resolveRound(s: BattleState, choiceA: Choice, choiceB: Choice): BattleState {
+export function resolveRound(s: BattleState, rawA: Choice, rawB: Choice): BattleState {
   normalizeState(s);
+  // Transformarse/fusionarse no es una elección: si llega forjada o de una
+  // partida antigua, se descarta (Defender) en servidor y en web.
+  const choiceA = sanitizeChoice(rawA);
+  const choiceB = sanitizeChoice(rawB);
   if (s.winner) return s;
   s.events = [];
   // Cambio forzado tras caída
@@ -585,17 +680,13 @@ export function resolveRound(s: BattleState, choiceA: Choice, choiceB: Choice): 
   }
   const choices: Record<"a" | "b", Choice> = { a: choiceA, b: choiceB };
   s.memory = { a: choiceA.kind, b: choiceB.kind };
+  // Eventos guionizados de historia al empezar el turno (solo historia).
+  checkStoryEvents(s);
   // Posturas y cambios van primero: defender y cargar son decisiones de riesgo.
   for (const side of ["a", "b"] as const) {
     const c = choices[side];
     const f = activeFighter(s[side]);
     if (c.kind === "switch") doSwitch(s, side, c.index);
-    else if (c.kind === "transform") {
-      // La puerta de transformación (Vida/Ki) se exige en el motor, no solo
-      // en la interfaz: una elección forjada no transforma antes de tiempo.
-      if (canTransform(f, s[side])) doTransform(s, f, side);
-      else s.log.push(`${fighterName(f)} intenta transformarse, pero aún no reúne el Ki ni la presión necesarios.`);
-    }
     else if (c.kind === "guard") {
       f.guard = true;
       f.exposedTurns = 0;
@@ -643,6 +734,8 @@ export function resolveRound(s: BattleState, choiceA: Choice, choiceB: Choice): 
       else s.log.push(`${fighterName(fighter)} intenta un ataque que no lleva equipado y pierde el turno.`);
     }
     if (!teamAlive(s[other])) break;
+    // Umbral de Vida de un evento de historia (p. ej. forma perfecta).
+    checkStoryEvents(s);
   }
   endOfRound(s);
   if (s.log.length > 260) s.log = s.log.slice(-260);
@@ -689,9 +782,8 @@ export function aiChoice(s: BattleState, side: "a" | "b", difficulty: Difficulty
     return { kind: "guard" };
   }
 
-  // Transformarse cuando puede
-  if (canTransform(me, team) && Math.random() < (difficulty === "normal" ? 0.6 : 0.95)) return { kind: "transform" };
-
+  // La IA tampoco se transforma ni se fusiona: cada carta lucha en su
+  // forma. Solo un evento guionizado de historia puede cambiarla.
   // Ultimate con cabeza (Ki ≥80%, repetible): remata, castiga al expuesto
   // o se lo juega al límite.
   if (canUltimate(me)) {

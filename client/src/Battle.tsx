@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, Heart, Repeat, Shield, Sparkles, Star, Swords, Zap } from "lucide-react";
 import {
-  activeFighter, canTransform, canUltimate, equippedMoves, estimateDamage, fighterCard, fighterName,
+  activeFighter, canUltimate, equippedMoves, estimateDamage, fighterCard, fighterName,
   isBigSpend, statusChance,
   type BattleEvent, type BattleState, type Choice, type Difficulty, type Fighter, type TeamState,
 } from "../../server/src/engine";
@@ -101,7 +101,7 @@ function Plate({ fighter, team, align }: { fighter: Fighter; team: TeamState; al
 
 // Pausas dramáticas: cada evento dura lo que merece (ultimate y fases, más).
 const FX_MS: Record<string, number> = {
-  ultimate: 1550, phase: 1650, transform: 1450, faint: 1250, counter: 1100,
+  ultimate: 1550, phase: 1650, storyEvent: 1750, faint: 1250, counter: 1100,
   status: 1000, ki: 920, charge: 920, heal: 900, stun: 900, dodge: 860,
   fisico: 840, switch: 820, buff: 800, debuff: 800, miss: 800, guard: 760, apoyo: 800,
 };
@@ -154,7 +154,18 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
   // Vida mostrada = foto tras el evento en pantalla, no la final del turno.
   const shownFighter = (fighter: Fighter, side: "a" | "b"): Fighter => {
     const v = fx?.vitals?.[side];
-    return v ? { ...fighter, hp: v.hp, maxHp: v.maxHp } : fighter;
+    let shown = v ? { ...fighter, hp: v.hp, maxHp: v.maxHp } : fighter;
+    // Evento de historia aún por reproducir: se ve la forma anterior hasta
+    // que la viñeta del evento cambia el arte a la forma/fusión nueva.
+    if (displayFxIdx >= 0) {
+      const upcoming = events.slice(displayFxIdx).find(
+        (e) => e.kind === "storyEvent" && e.side === side && e.fromCardId);
+      const current = events[displayFxIdx];
+      if (upcoming && current !== upcoming && fighter.cardId === upcoming.toCardId) {
+        shown = { ...shown, cardId: upcoming.fromCardId! };
+      }
+    }
+    return shown;
   };
   const shownLog = fx?.logUpTo !== undefined ? state.log.slice(0, fx.logUpTo) : state.log;
   const mustSwitch = state.pendingSwitch === mySide;
@@ -172,7 +183,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
     if (actor) {
       if (fx.kind === "fisico" || fx.kind === "counter") return isFoe ? "anim-lunge-l" : "anim-lunge-r";
       if (fx.kind === "ki" || fx.kind === "ultimate") return "anim-ult-zoom";
-      if (fx.kind === "transform" || fx.kind === "phase") return "anim-transform";
+      if (fx.kind === "storyEvent" || fx.kind === "phase") return "anim-manga-pop";
       if (fx.kind === "switch") return isFoe ? "anim-switch-in-foe" : "anim-switch-in";
       if (fx.kind === "dodge") return isFoe ? "anim-lunge-r" : "anim-lunge-l";
       if (fx.kind === "stun" || fx.kind === "status") return "anim-shake";
@@ -190,7 +201,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
     const target = fx.side !== side;
     return (
       <>
-        {actor && (fx.kind === "charge" || fx.kind === "transform" || fx.kind === "ultimate") && (
+        {actor && (fx.kind === "charge" || fx.kind === "storyEvent" || fx.kind === "ultimate") && (
           <>
             <span className="anim-charge-ring absolute left-1/2 top-1/2 h-36 w-36 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-sky-300/90" aria-hidden />
             <span className="anim-charge-ring absolute left-1/2 top-1/2 h-36 w-36 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-yellow-300/80" style={{ animationDelay: "0.18s" }} aria-hidden />
@@ -224,10 +235,10 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
               style={{ background: "repeating-conic-gradient(from -90deg at 50% 45%, rgba(255,255,255,.35) 0deg 2deg, transparent 2deg 10deg)" }} />
           </>
         )}
-        {actor && (fx.kind === "charge" || fx.kind === "transform" || fx.kind === "ultimate") && (
+        {actor && (fx.kind === "charge" || fx.kind === "storyEvent" || fx.kind === "ultimate") && (
           <>
             <span aria-hidden className="anim-aura-flames absolute bottom-0 left-1/2 z-0 h-[92%] w-[88%] -translate-x-1/2"
-              style={{ background: `radial-gradient(52% 68% at 50% 78%, rgba(255,240,180,.95), ${fx.kind === "transform" ? "rgba(250,204,21,.75)" : "rgba(56,189,248,.7)"} 48%, transparent 74%)`, filter: "blur(7px)", borderRadius: "50% 50% 46% 46% / 62% 62% 34% 34%" }} />
+              style={{ background: `radial-gradient(52% 68% at 50% 78%, rgba(255,240,180,.95), ${fx.kind === "storyEvent" ? "rgba(250,204,21,.8)" : "rgba(56,189,248,.7)"} 48%, transparent 74%)`, filter: "blur(7px)", borderRadius: "50% 50% 46% 46% / 62% 62% 34% 34%" }} />
             {[18, 34, 50, 66, 82].map((x, i) => (
               <span key={x} aria-hidden className="anim-ki-particle absolute bottom-[8%] z-20 rounded-full"
                 style={{ left: `${x}%`, width: 7, height: 7, animationDelay: `${i * 0.11}s`,
@@ -266,8 +277,8 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
       <div className={`relative overflow-hidden rounded-3xl ring-2 ring-white/25 ${fx?.kind === "ultimate" ? "anim-screen-shake" : ""}`}
         style={{ boxShadow: "0 18px 40px rgba(0,0,0,.6)" }}>
         <SceneBg scene={scene} blur={false} />
-        {(fx?.kind === "ultimate" || fx?.kind === "phase") && <div className="absolute inset-0 bg-black/45" aria-hidden />}
-        {(fx?.kind === "transform" || fx?.kind === "ultimate" || fx?.kind === "phase") && (
+        {(fx?.kind === "ultimate" || fx?.kind === "phase" || fx?.kind === "storyEvent") && <div className="absolute inset-0 bg-black/45" aria-hidden />}
+        {(fx?.kind === "storyEvent" || fx?.kind === "ultimate" || fx?.kind === "phase") && (
           <div aria-hidden className="anim-flash pointer-events-none absolute inset-0 z-30 bg-white" />
         )}
         <div className="relative h-[min(50dvh,500px)] min-h-[340px] sm:min-h-[372px] lg:h-[min(58dvh,620px)]">
@@ -277,7 +288,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
           </div>
           <div className="absolute right-0 top-[7%] z-10 h-[60%] w-[54%]">
             <div className="relative h-full">
-              <CharacterArt key={foeFighter.cardId + foe.active} card={fighterCard(foeFighter)}
+              <CharacterArt key={shownFighter(foeFighter, foeSide).cardId + foe.active} card={fighterCard(shownFighter(foeFighter, foeSide))}
                 displayName={fighterName(foeFighter)} rarityTier={foeFighter.rarityTier} showLabel={false}
                 className={`h-full w-full ${fighterAnim(foeSide, true)}`} />
               {fxOverlay(foeSide)}
@@ -287,7 +298,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
           {/* Tu luchador: grande abajo a la izquierda; su HUD, esquina opuesta */}
           <div className="absolute bottom-[3%] left-0 z-10 h-[66%] w-[56%]">
             <div className="relative h-full">
-              <CharacterArt key={myFighter.cardId + me.active} card={fighterCard(myFighter)}
+              <CharacterArt key={shownFighter(myFighter, mySide).cardId + me.active} card={fighterCard(shownFighter(myFighter, mySide))}
                 displayName={fighterName(myFighter)} rarityTier={myFighter.rarityTier} showLabel={false}
                 className={`h-full w-full ${fighterAnim(mySide, false)}`} />
               {fxOverlay(mySide)}
@@ -310,11 +321,11 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
           {/* Banner del momento: movimiento o nota dramática (fase, expuesto…) */}
           {(fx?.moveName || fx?.note) && (
             <div className="anim-pop absolute left-1/2 top-[40%] z-40 max-w-[92%] -translate-x-1/2 rounded-2xl bg-black/78 px-4 py-1.5 text-center ring-2 ring-yellow-300/80">
-              <span className={`font-display leading-tight ${fx.kind === "ultimate" || fx.kind === "phase" ? "text-fuchsia-300" : "text-yellow-200"}`}
-                style={{ fontSize: epicNameSize(fx.kind === "phase" ? (fx.note ?? "") : (fx.moveName ?? fx.note ?? ""), fx.kind === "phase" ? 34 : 26) }}>
-                {fx.kind === "ultimate" ? "★ " : ""}{fx.kind === "phase" ? fx.note : (fx.moveName ?? fx.note)}
+              <span className={`font-display leading-tight ${fx.kind === "ultimate" || fx.kind === "phase" || fx.kind === "storyEvent" ? "text-fuchsia-300" : "text-yellow-200"}`}
+                style={{ fontSize: epicNameSize(fx.kind === "phase" || fx.kind === "storyEvent" ? (fx.note ?? "") : (fx.moveName ?? fx.note ?? ""), fx.kind === "phase" || fx.kind === "storyEvent" ? 38 : 26) }}>
+                {fx.kind === "ultimate" || fx.kind === "storyEvent" ? "★ " : ""}{fx.kind === "phase" || fx.kind === "storyEvent" ? fx.note : (fx.moveName ?? fx.note)}
               </span>
-              {fx.moveName && fx.note && fx.kind !== "phase" && (
+              {fx.moveName && fx.note && fx.kind !== "phase" && fx.kind !== "storyEvent" && (
                 <span className="block text-xs font-black text-white/90">{fx.note}</span>
               )}
             </div>
@@ -357,12 +368,13 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
           <p className="pt-1 text-xs font-semibold leading-relaxed text-white/75">
             Rueda de tipos: STR vence a PHY · PHY a INT · INT a TEQ · TEQ a AGL · AGL a STR
             (ventaja ×1,65, desventaja ×0,6: cambiar de luchador importa).
-            Cargar Ki, defender, transformarte y el ultimate <b>no cuestan Vida</b>: si tu Vida baja ese turno es por el ataque rival (o una quemadura). Cargar Ki da mucho Ki pero te deja <b>expuesto</b> (+35% de daño recibido y más críticos);
+            Cargar Ki, defender y el ultimate <b>no cuestan Vida</b>: si tu Vida baja ese turno es por el ataque rival (o una quemadura). Cargar Ki da mucho Ki pero te deja <b>expuesto</b> (+35% de daño recibido y más críticos);
             gastar un ataque caro o el ultimate también expone. El <b>ultimate</b> se suelta con
             el Ki al 80% o más y es <b>repetible</b>: al volver el Ki al 80% puedes usarlo otra vez,
-            pero te deja sin Ki y expuesto. La <b>transformación</b> es máximo 1 por turno, se
-            puede encadenar en turnos siguientes para seguir subiendo de forma y conserva tus
-            ataques elegidos que la nueva forma pueda usar.
+            pero te deja sin Ki y expuesto. <b>Cada carta lucha en su forma</b>: no hay
+            transformarse ni fusionarse en combate; las formas y fusiones son cartas aparte
+            que se consiguen y se ponen en el equipo. Solo en batallas de historia, cuando el
+            guion lo permite, alguien puede transformarse o fusionarse como evento narrativo.
             <b> Defender</b> reduce el daño, esquiva físicos, bloquea estados y bajadas, recupera Ki
             y puede contraatacar. Los ataques de Ki fuertes pueden <b>quemar</b> y los físicos fuertes
             <b> paralizar</b>. Encadenar golpes sube tu <b>combo</b> (+6% por golpe, hasta +30%);
@@ -479,15 +491,6 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
                       })()}
                 </span>
               </button>
-              {canTransform(myFighter, me) && (
-                <button type="button" onClick={() => choose({ kind: "transform" })} aria-label="Transformarse en combate (máximo 1 por turno, encadenable en turnos siguientes)"
-                  className="anim-aura min-h-[56px] w-full rounded-2xl bg-gradient-to-r from-yellow-500 to-orange-600 p-2.5 text-left font-bold text-white ring-1 ring-yellow-200/70">
-                  <span className="font-display flex items-center gap-1.5 text-xl leading-none">
-                    <Sparkles size={18} /> ¡Transformarse!
-                  </span>
-                  <span className="block text-xs font-semibold text-white/90">Nueva forma y stats · conserva tus ataques compatibles · limpia tu exposición · máximo 1 por turno, encadenable</span>
-                </button>
-              )}
               <div className="grid grid-cols-3 gap-2">
                 <button type="button" onClick={() => choose({ kind: "charge" })}
                   aria-label="Cargar Ki: recuperas mucho Ki pero quedas expuesto"

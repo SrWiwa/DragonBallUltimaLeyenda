@@ -4,7 +4,7 @@
 // dificultad por cálculo contra statsAt, género sin barras, pool del banner
 // y fórmula/migración de misiones. Falla con código 1 si algo no cuadra.
 import { BANNERS, CARDS, CARD_MAP, getCard, statsAt } from "../server/src/catalog.ts";
-import { CHAPTERS, STORY_ARCS, renderStoryText } from "../server/src/story.ts";
+import { CHAPTERS, STORY_ARCS, STORY_BATTLE_EVENTS, renderStoryText } from "../server/src/story.ts";
 import { SAGA1_DIALOGUE } from "../server/src/story-saga1-dialogue.ts";
 import { aiChoice, createBattle, resolveRound } from "../server/src/engine.ts";
 import {
@@ -26,7 +26,6 @@ CHAPTERS.forEach((c, i) => {
   for (const id of c.grantCards) check(CARD_MAP.has(id), `grant inexistente ${id} cap ${c.id}`);
   for (const f of [...c.team, ...c.enemies]) {
     check(CARD_MAP.has(f.cardId), `carta inexistente ${f.cardId} cap ${c.id}`);
-    if (f.transformCap) check(CARD_MAP.has(f.transformCap), `cap inexistente ${f.transformCap}`);
   }
   if (c.noBattle) {
     check(c.enemies.length === 0, `capítulo sin combate con enemigos ${c.id}`);
@@ -64,14 +63,14 @@ CHAPTERS.forEach((c, i) => {
 // juego, 20 semillas por capítulo. Ningún capítulo puede ser imposible.
 for (const c of CHAPTERS.filter((x) => !x.noBattle)) {
   const input = (f) => ({
-    cardId: f.cardId, level: f.level, boss: f.boss, transformCap: f.transformCap,
+    cardId: f.cardId, level: f.level, boss: f.boss,
     displayName: f.displayLabel
       ?? (getCard(f.cardId).name === "{hero}" ? "Protagonista" : undefined),
     anonymous: !!f.displayLabel,
   });
   let wins = 0;
   for (let i = 0; i < 20; i++) {
-    const state = createBattle(c.team.map(input), c.enemies.map(input), 1000 + i * 7919 + c.id);
+    const state = createBattle(c.team.map(input), c.enemies.map(input), 1000 + i * 7919 + c.id, STORY_BATTLE_EVENTS[c.id]);
     for (let turn = 0; turn < 400 && !state.winner; turn++) {
       if (state.pendingSwitch) {
         const side = state.pendingSwitch;
@@ -87,7 +86,9 @@ for (const c of CHAPTERS.filter((x) => !x.noBattle)) {
   check(wins >= 2, `combate cap ${c.id} casi imposible: ${wins}/20 victorias simuladas`);
 }
 
-// Transformaciones del protagonista en su momento, máximo SSJ4 en la saga.
+// Formas del protagonista concedidas en su momento, máximo SSJ4 en la saga.
+// En combate no hay transformarse ni fusionarse por decisión: cada forma es
+// una carta aparte y solo un evento guionizado de historia puede cambiarla.
 const grantChapter = (cardId) => CHAPTERS.find((c) => c.grantCards.includes(cardId))?.id;
 check(grantChapter("hero-ssj") === 12, `hero-ssj en capítulo ${grantChapter("hero-ssj")}`);
 check(grantChapter("hero-ssj2") === 22, `hero-ssj2 en capítulo ${grantChapter("hero-ssj2")}`);
@@ -102,7 +103,6 @@ for (const c of CHAPTERS) {
     if (f.cardId.startsWith("hero-")) {
       check(["hero-base", "hero-ssj", "hero-ssj2", "hero-ssj3", "hero-ssj4"].includes(f.cardId),
         `protagonista pasa de SSJ4 en cap ${c.id}: ${f.cardId}`);
-      check(!!f.transformCap, `protagonista sin techo de forma en cap ${c.id}`);
     }
   }
 }

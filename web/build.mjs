@@ -121,6 +121,12 @@ let battle = read("client/src/Battle.tsx");
 battle = battle.split('"../../server/src/').join('"./server/');
 write("Battle.tsx", battle);
 
+// Lector manga de historia y clasificador de efectos de viñeta.
+let manga = read("client/src/MangaReader.tsx");
+manga = manga.split('"../../server/src/').join('"./server/');
+write("MangaReader.tsx", manga);
+cpSync(join(root, "client/src/story-effects.ts"), join(src, "story-effects.ts"));
+
 // App.tsx: fuera SDK de Space; torneo contra IA local etiquetado como tal.
 let app = read("client/src/App.tsx");
 app = mustReplace(app, 'import { SafeAreaTopScrim, useSpaceViewer } from "@hatch/space-sdk/client";\n', "", "app sdk");
@@ -237,7 +243,7 @@ writeFileSync(join(docs, "index.html"), `<!doctype html>
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <meta name="description" content="Dragon Ball: La Última Leyenda — RPG de batallas por turnos jugable en el navegador. Saga 1 de Morgana con 60 capítulos y diálogos completos, 204 cartas, misiones infinitas, summons (banner Personajes Historia al completar la saga) y torneo contra IA local. Tu partida se guarda en este navegador." />
+    <meta name="description" content="Dragon Ball: La Última Leyenda — RPG de batallas por turnos jugable en el navegador. Saga 1 de Morgana con 60 capítulos leídos en viñetas manga con efectos de pelea, explosiones, técnicas y transformaciones narrativas, 204 cartas (cada forma y fusión es una carta aparte: en combate no hay transformarse ni fusionarse, salvo eventos guionizados de historia), misiones infinitas, summons (banner Personajes Historia al completar la saga) y torneo contra IA local. Tu partida se guarda en este navegador." />
     <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

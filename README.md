@@ -54,7 +54,11 @@ Equivalencia de arte: `baby-ape.webp` (suelto, fondo verde) es el mismo arte que
 ## Historia
 
 Saga 1, la Saga de Morgana: 60 capítulos en 5 arcos de 12, con diálogos
-completos escena a escena, desbloqueo secuencial, combates con equipo fijo
+completos escena a escena leídos en viñetas manga (bocadillos con rabillo,
+cartelas de narración, onomatopeyas y efectos ligeros de pelea, explosión,
+técnica, transformación e impacto, con tono serio en muertes y
+resurrecciones; avance viñeta a viñeta tocando, con anterior/siguiente,
+saltar escena/capítulo y releer), desbloqueo secuencial, combates con equipo fijo
 del capítulo y niveles parejos (enemigos a ±1-2, jefes como máximo +2-3),
 recompensas de gemas/zeni y cartas (SSJ, SSJ2, SSJ3 y SSJ4 del protagonista
 en su momento, aliados clave y Glacier cuando se une). El protagonista es
@@ -101,9 +105,19 @@ Arreglos de código/datos aplicados tras la auditoría (sin tocar artes):
   con el 45% inicial no sale en el turno 1. Al lanzarlo, Ki a 0 y
   expuesto; para repetirlo hay que volver a cargar Ki hasta el 80%.
   Sin Ki suficiente no se lanza ni se consume.
-- **Transformación** encadenable: máximo una por turno, la cadena de formas
-  sigue en turnos sucesivos si se cumple la puerta (Vida ≤55% o Ki ≥85%),
-  conservando los ataques equipados por nivel de aprendizaje.
+- **Sin transformarse ni fusionarse en combate** (decisión de Pkm,
+  2026-12-29): cada carta lucha en su forma y las formas y fusiones
+  (Vegetto, Gogeta, Shallet, Darkarak, Androide Perfecto, Kefla…) son
+  cartas aparte que se consiguen y se ponen en el equipo. Ni el jugador ni
+  la IA tienen esa acción, y una elección forjada se descarta. Solo en
+  batallas de historia, cuando el guion lo permite, un evento narrativo
+  definido en datos (`STORY_BATTLE_EVENTS`) transforma o fusiona a alguien
+  al llegar su turno o umbral de Vida (primer SSJ, SSJ2, SSJ3, SSJ4
+  descontrolado/controlado, fusión de Lapis y Rudo y asimilación de
+  Darkarak, Cellion Perfecto, Gomahra monstruo, Biru purificado), con
+  animación estilo viñeta y cambio a la carta de esa forma/fusión
+  conservando proporción de Vida. En la narrativa de la historia sí hay
+  transformaciones y fusiones como escena.
 - **Categorías**: C17 Androide, Gogeta/Vegetto (también SSJ/Blue) Fusión,
   Bujin Majin, Darko/Narak Namekiano y raza de Freezer (Glacier/Freezer/
   Cooler) con su filtro.

@@ -167,3 +167,32 @@ body {
 .anim-flash { animation: flash-out .8s ease-out both; }
 .anim-ki-particle { animation: ki-particle-up .85s ease-out both; }
 .anim-beam { animation: beam-glow .6s ease-out both; transform-origin: left center; }
+
+/* ── Lector manga de historia: efectos de viñeta (solo narrativa) ──
+   Todas usan prefijo anim- para que prefers-reduced-motion las apague. */
+@keyframes manga-shake { 0%,100%{transform:translate(0,0)} 20%{transform:translate(-6px,2px) rotate(-.6deg)} 40%{transform:translate(6px,-2px) rotate(.6deg)} 60%{transform:translate(-4px,1px)} 80%{transform:translate(3px,-1px)} }
+@keyframes manga-pop { 0%{transform:scale(.82);filter:brightness(3)} 45%{transform:scale(1.07);filter:brightness(1.6)} 100%{transform:scale(1);filter:brightness(1)} }
+@keyframes manga-impact { 0%{transform:scale(.35) rotate(0deg);opacity:1} 100%{transform:scale(1.7) rotate(34deg);opacity:0} }
+@keyframes manga-speed { 0%{opacity:0;transform:scale(1.22)} 30%{opacity:.9} 100%{opacity:0;transform:scale(.94)} }
+@keyframes manga-flash { 0%{opacity:0} 16%{opacity:.92} 100%{opacity:0} }
+@keyframes manga-ring { 0%{transform:translate(-50%,-50%) scale(.35);opacity:.95} 100%{transform:translate(-50%,-50%) scale(2.4);opacity:0} }
+@keyframes manga-particle { 0%{transform:translateY(26px) scale(.6);opacity:0} 30%{opacity:1} 100%{transform:translateY(-130px) scale(1.15);opacity:0} }
+@keyframes manga-smoke { 0%{transform:translateY(14px) scale(.8);opacity:0} 35%{opacity:.75} 100%{transform:translateY(-54px) scale(1.35);opacity:0} }
+@keyframes manga-aura { 0%{transform:translateY(12%) scaleY(.84);opacity:.55} 50%{transform:translateY(0) scaleY(1.1);opacity:1} 100%{transform:translateY(8%) scaleY(.92);opacity:.72} }
+@keyframes manga-beam { 0%{opacity:0;transform:scaleX(.15)} 35%{opacity:1} 100%{opacity:0;transform:scaleX(1)} }
+@keyframes manga-ono { 0%{transform:scale(.4) rotate(-14deg);opacity:0} 45%{transform:scale(1.18) rotate(-4deg);opacity:1} 100%{transform:scale(1) rotate(-6deg);opacity:1} }
+@keyframes manga-label { 0%{transform:translateY(16px) scale(.8) rotate(-4deg);opacity:0} 55%{transform:translateY(0) scale(1.06) rotate(-2deg);opacity:1} 100%{transform:translateY(0) scale(1) rotate(-2deg);opacity:1} }
+.anim-manga-shake { animation: manga-shake .45s ease both; }
+.anim-manga-pop { animation: manga-pop .8s ease both; }
+.anim-manga-impact { animation: manga-impact .55s ease-out both; }
+.anim-manga-speed { animation: manga-speed .6s ease-out both; }
+.anim-manga-flash { animation: manga-flash .8s ease-out both; }
+.anim-manga-ring { animation: manga-ring .85s ease-out both; }
+@keyframes manga-ring-side { 0%{transform:scale(.4);opacity:.95} 100%{transform:scale(1.9);opacity:0} }
+.anim-manga-ring-side { animation: manga-ring-side .85s ease-out both; }
+.anim-manga-particle { animation: manga-particle .95s ease-out both; }
+.anim-manga-smoke { animation: manga-smoke 1.25s ease-out both; }
+.anim-manga-aura { animation: manga-aura .55s ease-in-out infinite alternate; }
+.anim-manga-beam { animation: manga-beam .7s ease-out both; }
+.anim-manga-ono { animation: manga-ono .5s ease-out both; }
+.anim-manga-label { animation: manga-label .55s ease-out both; }
