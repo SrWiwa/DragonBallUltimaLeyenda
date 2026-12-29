@@ -196,7 +196,7 @@ export function App() {
         )}
         {tab === "inicio" && <HomeTab data={data} go={setTab} startBattle={setBattle} openZoom={openZoom} openInfo={setDetail} invalidate={invalidate} setNotice={setNotice} />}
         {tab === "historia" && (
-          <StoryTab data={data} startBattle={setBattle} invalidate={invalidate}
+          <StoryTab data={data} go={setTab} startBattle={setBattle} invalidate={invalidate}
             setNotice={setNotice} onResult={setResultMsg} openZoom={openZoom} />
         )}
         {tab === "coleccion" && (
@@ -323,8 +323,8 @@ function Onboarding({ onDone }: { onDone: () => void }) {
         </div>
         <p className="mt-3 rounded-2xl bg-black/55 p-3 font-semibold leading-6 text-white/92 backdrop-blur-sm">
           {gender === "chica"
-            ? "Eres la hija de Shallot y la nieta de Daikon en otro universo, la última saiyana de tu época tras el exterminio de Glacier; el Shallot y el Giblet que puedas cruzarte son de otro universo y no tuvieron descendencia."
-            : "Eres el hijo de Shallot y el nieto de Daikon en otro universo, el último saiyan de tu época tras el exterminio de Glacier; el Shallot y el Giblet que puedas cruzarte son de otro universo y no tuvieron descendencia."}
+            ? "Eres la última saiyana de tu época tras el exterminio de Glacier. No conoces a tu familia ni tu origen: solo sabes que, si te detectan, vendrán a por ti."
+            : "Eres el último saiyan de tu época tras el exterminio de Glacier. No conoces a tu familia ni tu origen: solo sabes que, si te detectan, vendrán a por ti."}
           {" "}La Saga 1, la Saga de Morgana, te espera en Historia. ¿Cómo te llamas?
         </p>
         <form className="mt-4 w-full max-w-xl space-y-3" onSubmit={(e) => {
@@ -374,20 +374,20 @@ function HomeTab({ data, go, startBattle, openZoom, openInfo, invalidate, setNot
       {/* Banner principal con escenario y radar */}
       <section className="relative overflow-hidden rounded-3xl ring-1 ring-white/20">
         <SceneBg scene="vacio" blur={false} />
-        <div className="relative flex items-end gap-2 p-4">
+        <div className="relative flex items-end gap-2 px-4 pb-4 pt-9">
           <div className="min-w-0 flex-1 pb-1">
             <h1 className="font-display text-4xl leading-9 text-white drop-shadow-[0_3px_3px_rgba(0,0,0,.85)]">{heroName}</h1>
             <p className="font-semibold leading-5 text-white/90 drop-shadow-[0_2px_2px_rgba(0,0,0,.8)]">
               {data.profile.heroGender === "chica"
-                ? "Hija de Shallot y nieta de Daikon en otro universo, la última saiyana de su época."
-                : "Hijo de Shallot y nieto de Daikon en otro universo, el último saiyan de su época."}
+                ? "La última saiyana de su época. Su origen es un misterio incluso para ella."
+                : "El último saiyan de su época. Su origen es un misterio incluso para él."}
             </p>
             <p className="mt-1 text-sm font-bold text-yellow-200 drop-shadow-[0_2px_2px_rgba(0,0,0,.8)]">
               {heroCard.form} · Nv {heroOwned?.level ?? 1}
             </p>
           </div>
           <CharacterArt card={heroCard} heroName={heroName} rarityTier={heroOwned?.rarityTier ?? 0}
-            className="anim-floaty h-40 w-24 shrink-0 min-[420px]:h-44 min-[420px]:w-28 sm:h-52 sm:w-36 lg:h-64 lg:w-44" />
+            className="h-36 w-24 shrink-0 min-[420px]:h-40 min-[420px]:w-28 sm:h-48 sm:w-36 lg:h-60 lg:w-44" />
           <div className="hidden shrink-0 flex-col items-center gap-1 sm:flex">
             <DragonRadar balls={data.profile.dragonBalls} size={104} />
             <span className="text-[11px] font-bold text-white/90">Radar Dragón</span>
@@ -635,8 +635,8 @@ function SaveManager({ invalidate, setNotice }: {
   );
 }
 
-function StoryTab({ data, startBattle, invalidate, setNotice, onResult, openZoom }: {
-  data: State; startBattle: (b: BattleSession) => void; invalidate: () => void;
+function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, openZoom }: {
+  data: State; go: (t: Tab) => void; startBattle: (b: BattleSession) => void; invalidate: () => void;
   setNotice: (s: string) => void; onResult: (lines: string[]) => void;
   openZoom: (c: CardDef) => void;
 }) {
@@ -685,10 +685,25 @@ function StoryTab({ data, startBattle, invalidate, setNotice, onResult, openZoom
     return (
       <div className="fixed inset-0 z-[60] flex flex-col overflow-hidden bg-[#070b1e] px-2 pb-safe pt-safe sm:px-3">
         <div className="mx-auto flex h-full min-h-0 w-full max-w-4xl flex-col gap-2 py-2 lg:max-w-6xl lg:px-3 xl:max-w-7xl">
-        <button type="button" onClick={() => { setSelectedId(null); setReachedEnd(false); }}
-          className="flex shrink-0 items-center gap-1 self-start font-bold text-sky-300">
-          <ChevronLeft size={18} /> Todos los capítulos
-        </button>
+        <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1">
+          <button type="button" onClick={() => { setSelectedId(null); setReachedEnd(false); }}
+            className="flex items-center gap-1 font-bold text-sky-300">
+            <ChevronLeft size={18} /> Todos los capítulos
+          </button>
+          <nav className="flex flex-wrap items-center gap-1" aria-label="Secciones del juego">
+            {([
+              ["inicio", "Inicio", Home], ["coleccion", "Equipo", Layers],
+              ["invocar", "Invocar", Sparkles], ["entrenar", "Entrenar", Dumbbell],
+              ["online", "Ranked", Trophy],
+            ] as [Tab, string, typeof Home][]).map(([id, label, Icon]) => (
+              <button key={id} type="button" aria-label={label}
+                onClick={() => { setSelectedId(null); setReachedEnd(false); go(id); }}
+                className="flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-xs font-bold text-white ring-1 ring-white/20">
+                <Icon size={14} aria-hidden />{label}
+              </button>
+            ))}
+          </nav>
+        </div>
         {scenes.length > 0 && (
           <div className="min-h-0 flex-1">
           <MangaReader key={selected.id} chapterId={selected.id} scene={selected.scene}
@@ -761,8 +776,8 @@ function StoryTab({ data, startBattle, invalidate, setNotice, onResult, openZoom
           </h1>
           <p className="mt-1 font-semibold leading-6 text-white/92">
             {gender === "chica"
-              ? "Eres la hija de Shallot y la nieta de Daikon en otro universo, la última saiyana tras el exterminio de Glacier. Nadie sabe quién eres: solo les resulta familiar tu ki, parecido al de Shallot."
-              : "Eres el hijo de Shallot y el nieto de Daikon en otro universo, el último saiyan tras el exterminio de Glacier. Nadie sabe quién eres: solo les resulta familiar tu ki, parecido al de Shallot."}
+              ? "Eres la última saiyana tras el exterminio de Glacier. Nadie sabe quién eres, ni siquiera tú: solo tu ki les resulta extrañamente familiar."
+              : "Eres el último saiyan tras el exterminio de Glacier. Nadie sabe quién eres, ni siquiera tú: solo tu ki les resulta extrañamente familiar."}
           </p>
           <p className="mt-2 font-bold text-yellow-200">
             Progreso: {progress}/{CHAPTERS.length} capítulos
@@ -792,7 +807,7 @@ function StoryTab({ data, startBattle, invalidate, setNotice, onResult, openZoom
                   onClick={() => { setSelectedId(chapter.id); setReachedEnd(false); }}
                   aria-label={unlocked
                     ? `${done ? "Releer" : "Jugar"} capítulo ${chapter.id}: ${chapter.title}`
-                    : `Capítulo ${chapter.id} bloqueado: ${chapter.title}. Completa antes el capítulo ${progress + 1}`}
+                    : `Capítulo ${chapter.id} bloqueado: ${chapter.title}. Completa antes el capítulo ${chapter.id - 1}`}
                   className={`flex w-full items-center gap-3 rounded-2xl p-3 text-left ring-1 transition ${
                     done ? "bg-emerald-950/55 ring-emerald-400/35"
                       : unlocked ? "bg-[var(--surface)] ring-orange-300/45"
@@ -808,7 +823,7 @@ function StoryTab({ data, startBattle, invalidate, setNotice, onResult, openZoom
                     <span className="block text-sm font-semibold leading-5 text-[var(--dim)]">
                       {chapter.kind} · Nivel recomendado {chapter.level}
                       {chapter.noBattle ? " · Solo historia" : " · Con combate"}
-                      {done ? " · Completado" : unlocked ? " · Disponible" : ` · Bloqueado: completa el ${progress + 1}`}
+                      {done ? " · Completado" : unlocked ? " · Disponible" : ` · Bloqueado: completa el ${chapter.id - 1}`}
                     </span>
                   </span>
                   {unlocked && <ChevronRight className="shrink-0 text-orange-300" size={22} aria-hidden />}
@@ -1020,7 +1035,7 @@ function CardDetail({ card, owned, data, invalidate, setNotice, onClose, openZoo
           <div className="min-w-0 flex-1 space-y-1.5">
             <p className="flex flex-wrap gap-1.5">
               <span className="flex items-center gap-1.5 rounded-full bg-black/45 py-0.5 pl-0.5 pr-2 text-xs font-bold text-white ring-1 ring-white/25">
-                <TypeEmblem type={card.type} size={24} /> {TYPE_LABEL[card.type]}
+                <TypeEmblem type={card.type} size={24} /> {card.type} · {TYPE_LABEL[card.type]} · Poder {card.power}
               </span>
               <span className="rounded bg-black/50 px-2 py-0.5 text-xs font-bold ring-1 ring-white/25" style={{ color: cardCategory(card).bolt }}>
                 {cardCategory(card).label}

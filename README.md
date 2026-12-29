@@ -61,11 +61,10 @@ resurrecciones; avance viñeta a viñeta tocando, con anterior/siguiente,
 saltar escena/capítulo y releer), desbloqueo secuencial, combates con equipo fijo
 del capítulo y niveles parejos (enemigos a ±1-2, jefes como máximo +2-3),
 recompensas de gemas/zeni y cartas (SSJ, SSJ2, SSJ3 y SSJ4 del protagonista
-en su momento, aliados clave y Glacier cuando se une). El protagonista es
-hijo o hija de Shallot y nieto o nieta de Daikon en otro universo; el
-Shallot y el Giblet que aparecen son de otro universo y no tuvieron
-descendencia, y nadie sabe quién es el protagonista, solo que su ki se
-parece al de Shallot. Al completar el capítulo 60 se desbloquea el banner
+en su momento, aliados clave y Glacier cuando se une). El protagonista es el
+último saiyan de su universo tras el exterminio de Glacier y no conoce a
+su familia ni su origen; nadie sabe quién es, solo que su ki resulta
+extrañamente familiar. Al completar el capítulo 60 se desbloquea el banner
 «Personajes Historia» (las 61 cartas creadas) y se muestra «SAGA 2 —
 Continuará...». Las misiones son infinitas y escalonadas, con botón
 «Coger todas las recompensas». Las partidas antiguas sin marca de la Saga 1

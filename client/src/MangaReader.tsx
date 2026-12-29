@@ -45,7 +45,7 @@ function EffectLayers({ effect, side, hasArt }: { effect: StoryEffect; side: "le
         <>
           <span aria-hidden className="anim-manga-speed absolute inset-0 z-[1]"
             style={{ background: "repeating-conic-gradient(from -90deg at 50% 50%, rgba(255,255,255,.38) 0deg 2deg, transparent 2deg 9deg)" }} />
-          <span aria-hidden className="anim-manga-impact absolute top-[38%] z-[2] h-44 w-44 ${charSide}"
+          <span aria-hidden className={`anim-manga-impact absolute top-[38%] z-[2] h-44 w-44 ${charSide}`}
             style={{ background: "repeating-conic-gradient(from 12deg, rgba(255,240,190,.98) 0deg 9deg, transparent 9deg 24deg)", borderRadius: "50%", filter: "drop-shadow(0 0 22px rgba(255,150,0,.95))" }} />
           <span aria-hidden className="anim-manga-flash absolute inset-0 z-[2] bg-white" />
         </>
@@ -55,7 +55,7 @@ function EffectLayers({ effect, side, hasArt }: { effect: StoryEffect; side: "le
         <>
           <span aria-hidden className="anim-manga-flash absolute inset-0 z-[2]"
             style={{ background: `radial-gradient(circle at ${side === "left" ? "26%" : "74%"} 55%, rgba(255,255,230,.98), rgba(255,170,40,.75) 42%, transparent 72%)` }} />
-          <span aria-hidden className="anim-manga-ring absolute top-[45%] z-[2] h-40 w-40 rounded-full border-[6px] border-orange-200/90 ${charSide}"
+          <span aria-hidden className={`anim-manga-ring absolute top-[45%] z-[2] h-40 w-40 rounded-full border-[6px] border-orange-200/90 ${charSide}`}
             style={{ boxShadow: "0 0 34px rgba(255,140,0,.9), inset 0 0 24px rgba(255,140,0,.7)" }} />
           {PARTICLES.map(([x, y, delay, size], i) => (
             <span key={i} aria-hidden className="anim-manga-particle absolute z-[2] rounded-full"
@@ -128,6 +128,34 @@ function EffectLayers({ effect, side, hasArt }: { effect: StoryEffect; side: "le
   }
 }
 
+
+// Narración sin arte: si el texto habla de un personaje, ese personaje se
+// ve en la viñeta (el primero nombrado). Sin personaje nombrado, paisaje.
+const NARRATION_ART: [RegExp, string][] = [
+  [/\{hero\}/, "hero-base"], [/\bAka\b/, "aka"], [/\bKaito\b/, "kaito"],
+  [/\bNailo\b/, "nailo"], [/\bLapis\b/, "lapis"], [/\bRudo\b/, "rudo"],
+  [/\bGlacier\b/, "glacier"], [/\bMorgana\b/, "morgana"],
+  [/\bDaikon\b/, "daikon"], [/\bShallot\b/, "shallot"],
+  [/\bGiblet\b/, "giblet"], [/\bShallet\b/, "shallet"],
+  [/\bBiru\b/, "biru"], [/\bBills\b/, "bills"], [/\bHatchi\b/, "hatchi"],
+  [/\bZuke\b/, "zuke"], [/\bKorn\b/, "korn"], [/\bNasu\b/, "nasu"],
+  [/\bDarkarak\b/, "darkarak"], [/\bDarko\b/, "darko"],
+  [/\bNarak\b/, "narak"], [/\bBujin\b/, "bujin"],
+  [/\bCellion\b/, "cellion"], [/\bGomahra\b/, "gomahra"],
+  [/\bGoku\b/, "goku"], [/\bVegeta\b/, "vegeta"],
+  [/\bPiccolo\b/, "piccolo"], [/\bGohan\b/, "gohan"],
+  [/\bFreezer\b/, "freezer"], [/\bCell\b/, "cell"],
+  [/\bBroly\b/, "broly-super-base"],
+];
+function narrationArt(text: string): string | undefined {
+  let best: { at: number; art: string } | undefined;
+  for (const [re, art] of NARRATION_ART) {
+    const m = re.exec(text);
+    if (m && (!best || m.index < best.at)) best = { at: m.index, art };
+  }
+  return best?.art;
+}
+
 export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReachEnd }: {
   chapterId: number; scene: SceneId; scenes: StoryScene[];
   heroName: string | null; gender: "chico" | "chica";
@@ -144,7 +172,8 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
         }
         out.push({
           sceneIdx, sceneTitle: sc.title, lineIdx,
-          speaker: line.speaker, text: line.text, note: line.note, art: line.art,
+          speaker: line.speaker, text: line.text, note: line.note,
+          art: line.art ?? (line.speaker === "Narración" ? narrationArt(line.text) : undefined),
           effect: classifyStoryLine(line, { chapterId, sceneTitle: sc.title }),
           side: sides.get(line.speaker) ?? "left",
           firstOfScene: lineIdx === 0,
@@ -215,10 +244,10 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
             </p>
           )}
 
-          {/* Onomatopeya en la esquina libre */}
+          {/* Onomatopeya anclada al personaje que actúa */}
           {panel.effect.onomatopoeia && !panel.effect.label && artCard && (
             <p aria-hidden className={`anim-manga-ono font-display absolute bottom-[6%] z-[6] -rotate-6 text-5xl leading-none text-yellow-300 sm:text-6xl ${
-              panel.side === "left" ? "right-[5%]" : "left-[5%]"}`}
+              panel.side === "left" ? "left-[5%]" : "right-[5%]"}`}
               style={{ textShadow: "3px 3px 0 #7c2d12, -2px -2px 0 #000, 0 0 24px rgba(255,150,0,.8)" }}>
               {panel.effect.onomatopoeia}
             </p>

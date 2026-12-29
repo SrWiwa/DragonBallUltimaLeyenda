@@ -224,8 +224,7 @@ export function classifyStoryLine(
 
   // Pelea: acción física narrada o órdenes de combate.
   const fightWords = /(golpe|puno|patada|pelea|peleo|combate|lucha|lucho|ataca|ataco|atacaron|esquiva|esquivo|bloquea|bloqueo|embiste|embistio|zarpazo|disparaba|disparo contra|rugio|contraataca|aguanto el golpe|aguanto el borde|interpus|se interpuso|retrocedio herido|herido por una onda)/.test(text);
-  if (fightWords && (isNarration || /(combate|duelo|pelea|batalla)/.test(scene)
-      || /(golpea|ataca|esquiva|bloquea|barrera|retirada)/.test(text))) {
+  if (fightWords && (isNarration || /(combate|duelo|pelea|batalla)/.test(scene))) {
     const idx = Math.abs(text.length) % PELEA_ONOMATOPEYAS.length;
     return { kind: "pelea", onomatopoeia: PELEA_ONOMATOPEYAS[idx], art: line.art };
   }
