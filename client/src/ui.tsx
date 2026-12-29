@@ -89,24 +89,26 @@ const CATEGORIES: Record<string, Category> = {
 };
 export function cardCategory(card: CardDef): Category {
   const id = card.id; const form = card.form;
-  if (id.startsWith("shallet") || /Fusión/.test(form) || ["gogeta", "gogeta-ssj", "gogeta-blue", "vegetto", "kefla", "kefla-ssj2"].includes(id))
+  if (id.startsWith("shallet") || /Fusión/.test(form) || ["gogeta", "gogeta-ssj", "gogeta-blue", "vegetto", "kefla", "kefla-ssj2", "darkarak", "lapis-rudo"].includes(id))
     return CATEGORIES.fusion!;
-  if (id.startsWith("shallot") || id.startsWith("giblet")) return CATEGORIES.saiyan!;
-  if (["freezer", "cooler"].some((p) => id.startsWith(p)))
+  // Linaje antes que Maligno: Freezer, Cooler y Glacier son Raza de Freezer
+  // en todas sus formas; Darko y Narak son Namekiano aunque sean oscuros.
+  if (["freezer", "cooler", "glacier"].some((p) => id.startsWith(p)))
     return CATEGORIES.razaFreezer!;
+  if (id === "darko" || id === "narak") return CATEGORIES.namekiano!;
   if (id === "c17" || id.startsWith("super-c17")) return CATEGORIES.androide!;
-  if (/Maligno|maligno|Corrupto|oscuro|Black/.test(form) ||
-      ["baby", "super-baby"].some((p) => id.startsWith(p)) ||
+  if (/Maligno|maligno|Corrupto|oscuro|Black/.test(form) || id.startsWith("daikon") ||
+      ["zuke", "korn", "nasu", "cellion", "hatchi", "morgana", "baby", "super-baby"].some((p) => id.startsWith(p)) ||
       ["cell-base", "cell", "moro", "moro-androide", "moro-merus", "gas", "gas-full", "gas-esqueletico", "zamasu", "goku-black"].includes(id))
     return CATEGORIES.maligno!;
   if (/Dios|Ángel|Hakaishin|Ultra|Beast|divina|Destrucción|Purificado|Rey de Todo/.test(form) ||
-      ["zeno", "whis", "vados", "merus", "shin-adulto"].includes(id))
+      ["zeno", "whis", "vados", "merus", "biru", "biru-destruccion", "nailo-dios", "shin-adulto"].includes(id))
     return CATEGORIES.divino!;
-  if (id.startsWith("piccolo")) return CATEGORIES.namekiano!;
-  if (id.startsWith("c18")) return CATEGORIES.androide!;
-  if (["gomah", "tamagami", "glorio", "panzy", "arinsu", "degesu", "janemba"].some((p) => id.startsWith(p))) return CATEGORIES.demonio!;
-  if (["buu", "buu-flaco", "super-buu", "kid-buu", "majuub", "majin-kuu", "majin-duu"].includes(id)) return CATEGORIES.majin!;
-  if (["krilin", "tenshinhan", "pan", "uub"].some((p) => id.startsWith(p))) return CATEGORIES.humano!;
+  if (["nailo", "piccolo"].some((p) => id.startsWith(p))) return CATEGORIES.namekiano!;
+  if (["lapis", "rudo", "c18"].some((p) => id.startsWith(p))) return CATEGORIES.androide!;
+  if (["gomahra", "gomah", "tamagami", "glorio", "panzy", "arinsu", "degesu", "janemba"].some((p) => id.startsWith(p))) return CATEGORIES.demonio!;
+  if (["buu", "buu-flaco", "super-buu", "kid-buu", "bujin", "majuub", "majin-kuu", "majin-duu"].includes(id)) return CATEGORIES.majin!;
+  if (["aka", "kaito", "krilin", "tenshinhan", "pan", "uub"].some((p) => id.startsWith(p))) return CATEGORIES.humano!;
   if (["hero-", "goku", "vegeta", "gohan", "goten", "trunks", "bardock", "cabba", "caulifla", "kale", "broly", "shallot", "giblet"]
         .some((p) => id.startsWith(p))) return CATEGORIES.saiyan!;
   return CATEGORIES.guerrero!;

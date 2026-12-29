@@ -1,9 +1,9 @@
 // Catálogo de cartas, ataques y reglas base. Datos puros: lo usan cliente y servidor.
 // Cartas del juego: las 13 formas del protagonista (chico/chica), las 132
-// reales de Dragon Ball y las 11 de Shallot, Giblet y su fusión Shallet
-// (diseños aprobados por Pkm, obtenibles en summons). Las cartas de la historia anterior se han borrado
-// junto con la historia; las filas de partidas guardadas que las tuvieran se
-// filtran al cargar (inCatalog) y no rompen la partida.
+// reales de Dragon Ball, las 11 de Shallot, Giblet y su fusión Shallet y
+// las 48 cartas creadas de la historia anterior, restauradas tal cual
+// existían antes de borrarse la historia (solo obtain pasa a gacha para
+// que salgan en summons ahora que no hay historia que las desbloquee).
 // C17 Súper usa el recorte limpio del guardabosques (verificado correcto).
 // Buu flaco (el Buu de Super que entrena contra Goku antes del Torneo del
 // Poder) y Baby criatura (antes de apoderarse de Vegeta): diseños ya hechos,
@@ -52,6 +52,59 @@ const LEGENDS: Tuple[] = [
   ["shallot-blue", "Shallot", "Super Saiyan Blue", "LR", "INT", "orig/shallot-blue", 218, "ki", "Kamehameha Blue de Shallot", "Azul absoluto de Shallot"],
   ["shallet", "Shallet", "Fusión", "LR", "STR", "orig/shallet", 232, "fisico", "Puño de la fusión", "Explosión de dos linajes", "shallet-blue-dark"],
   ["shallet-blue-dark", "Shallet", "Blue Dark", "DIVINA", "INT", "orig/shallet-blue-dark", 254, "equilibrado", "Ki Dark divino", "Blue Dark absoluto"],
+];
+
+// Cartas creadas de la historia anterior, restauradas exactamente como
+// existían (ids, stats, rareza, arte y transformaciones); obtain gacha.
+const HISTORIA: Tuple[] = [
+  ["aka", "Aka", "Base", "SR", "TEQ", "orig/aka-base", 98, "veloz", "Trenza al viento", "Onda de quien protege", "aka-kaioken", "gacha"],
+  ["aka-potencial", "Aka", "Potencial desatado", "SSR", "TEQ", "orig/aka-potencial", 126, "ki", "Ki liberado", "Lluvia de energía", undefined, "gacha"],
+  ["aka-kaioken", "Aka", "Kaio-ken", "UR", "STR", "orig/aka-kaioken", 150, "veloz", "Kaio-ken x10", "Golpe carmesí", undefined, "gacha"],
+  ["kaito", "Kaito", "Base", "SR", "PHY", "orig/kaito-base", 98, "equilibrado", "Segunda vida", "Kaio-ken aprendido muerto", "kaito-kaioken", "gacha"],
+  ["kaito-potencial", "Kaito", "Potencial desatado", "SSR", "PHY", "orig/kaito-potencial", 126, "fisico", "Puño de Kaio", "Onda del Otro Mundo", undefined, "gacha"],
+  ["kaito-kaioken", "Kaito", "Kaio-ken", "UR", "STR", "orig/kaito-kaioken", 154, "fisico", "Kaio-ken x20", "En honor a Kaio", undefined, "gacha"],
+  ["nailo", "Nailo", "Base", "SR", "INT", "orig/nailo-base", 100, "apoyo", "Curación namekiana", "Makankosappo joven", "nailo-potencial", "gacha"],
+  ["nailo-potencial", "Nailo", "Potencial desatado", "SSR", "INT", "orig/nailo-potencial", 130, "ki", "Brazo elástico", "Cañón especial", undefined, "gacha"],
+  ["nailo-orange", "Nailo", "Orange", "UR", "PHY", "orig/nailo-orange", 158, "tanque", "Muralla naranja", "Golpe gigante", undefined, "gacha"],
+  ["nailo-dios", "Nailo", "Forma divina", "LR", "TEQ", "orig/nailo-dios", 196, "apoyo", "Bendición de Namek", "Luz de su pueblo", undefined, "gacha"],
+  ["glacier", "Glacier", "Base", "SSR", "INT", "orig/glacier-base", 132, "ki", "Rayo mortal propio", "Supernova contenida", "glacier-final", "gacha"],
+  ["glacier-final", "Glacier", "Forma final", "UR", "INT", "orig/glacier-forma-final", 162, "ki", "Disco cortante", "Planeta que no destruye", undefined, "gacha"],
+  ["glacier-negro", "Glacier", "Cooler", "LR", "STR", "orig/glacier-cooler", 196, "fisico", "Sombra de Cooler", "Eclipse personal", "glacier-dorado", "gacha"],
+  ["glacier-dorado", "Glacier", "Golden Glacier", "LR", "AGL", "orig/glacier-golden-cooler", 216, "veloz", "Brillo rebelde", "Nova dorada", "glacier-black", "gacha"],
+  ["glacier-black", "Glacier", "Black Glacier", "DIVINA", "INT", "orig/glacier-black-cooler", 240, "ki", "Juicio negro", "Fin del linaje tirano", undefined, "gacha"],
+  ["lapis", "Lapis", "Base", "SR", "AGL", "orig/lapis-base", 102, "equilibrado", "Barrera gemela", "Onda infinita", "lapis-super", "gacha"],
+  ["lapis-super", "Lapis", "Súper", "UR", "TEQ", "orig/lapis-super", 160, "equilibrado", "Calma de androide", "Esfera perfecta", undefined, "gacha"],
+  ["rudo", "Rudo", "Base", "SR", "STR", "orig/rudo-base", 102, "fisico", "Puño rebelde", "Ráfaga infinita", "rudo-super", "gacha"],
+  ["rudo-super", "Rudo", "Súper", "UR", "PHY", "orig/rudo-super", 160, "fisico", "Sin frenos", "Golpe de hermano", undefined, "gacha"],
+  ["lapis-rudo", "Androide Perfecto", "Fusión", "LR", "TEQ", "orig/lapis-rudo-fusion", 206, "equilibrado", "No somos un deseo", "Onda de hermanos", undefined, "gacha"],
+  ["biru", "Biru", "Purificado", "UR", "INT", "orig/biru-purificado", 166, "ki", "Hakai elegido", "Destrucción con permiso propio", undefined, "gacha"],
+  ["biru-destruccion", "Biru", "Destrucción", "LR", "STR", "orig/biru-destruccion", 210, "fisico", "Poder de Hakaishin", "Hakai total", undefined, "gacha"],
+  ["biru-corrupto", "Biru", "Corrupto", "UR", "STR", "orig/biru-corrupto", 170, "fisico", "Hakai sin permiso", "Destrucción ciega", undefined, "gacha"],
+  ["cellion", "Cellion", "Base", "SSR", "TEQ", "orig/cellion-base", 130, "equilibrado", "Caza Saiyans", "Absorción aprendida", "cellion-perfecto", "gacha"],
+  ["cellion-perfecto", "Cellion", "Perfecto", "UR", "TEQ", "orig/cellion-perfecto", 164, "equilibrado", "Perfección cazadora", "Kamehameha robado", undefined, "gacha"],
+  ["gomahra", "Gomahra", "Base", "SSR", "INT", "orig/gomahra-base", 128, "ki", "Magia demoníaca", "Trono sin rey", "gomahra-monstruo", "gacha"],
+  ["gomahra-monstruo", "Gomahra", "Transformación", "UR", "PHY", "orig/gomahra-transformacion", 166, "tanque", "Bestia del Reino Demoníaco", "Garra infernal", undefined, "gacha"],
+  ["bujin", "Bujin", "Majin oscuro", "SSR", "AGL", "orig/bujin-base", 134, "veloz", "Goma viviente", "Caos que no se sella", undefined, "gacha"],
+  ["darko", "Darko", "Namekiano oscuro", "SR", "INT", "orig/darko-base", 108, "ki", "Rabia de Namek", "Cañón oscuro", "darkarak", "gacha"],
+  ["narak", "Narak", "Namekiano oscuro", "SR", "PHY", "orig/narak-base", 108, "tanque", "Escudo de su pueblo", "Golpe de renuncia", "darkarak", "gacha"],
+  ["darkarak", "Darkarak", "Fusión", "UR", "INT", "orig/darkarak-fusion", 168, "ki", "Dos nombres, uno", "Makankosappo oscuro", undefined, "gacha"],
+  ["hatchi", "Hatchi", "Tsufur mutante", "SSR", "TEQ", "orig/hatchi-base", 126, "apoyo", "Control tecnológico", "Venganza tsufur", undefined, "gacha"],
+  ["morgana", "Morgana", "Hechicera", "UR", "INT", "orig/morgana-base", 160, "ki", "Magia devuelta", "Hechizo de dos amos", undefined, "gacha"],
+  ["zuke", "Zuke", "Base", "UR", "AGL", "orig/zuke-base", 162, "equilibrado", "Orgullo puro", "Onda del heredero", "zuke-ssj", "gacha"],
+  ["zuke-ssj", "Zuke", "Super Saiyan", "LR", "AGL", "orig/zuke-ssj", 198, "veloz", "Dorado arrogante", "Juicio del puro", undefined, "gacha"],
+  ["zuke-maligno", "Zuke", "SSJ Maligno", "DIVINA", "STR", "orig/zuke-ssj-maligno", 234, "fisico", "Ozaru perfeccionado", "Rugido maligno", undefined, "gacha"],
+  ["korn", "Korn", "Base", "UR", "PHY", "orig/korn-base", 162, "fisico", "Provocación", "Garra que mide", "korn-ssj", "gacha"],
+  ["korn-ssj", "Korn", "Super Saiyan", "LR", "PHY", "orig/korn-ssj", 198, "fisico", "Risa dorada", "Impacto burlón", undefined, "gacha"],
+  ["korn-maligno", "Korn", "SSJ Maligno", "DIVINA", "PHY", "orig/korn-ssj-maligno", 234, "tanque", "Bestia que juega", "Aplastamiento maligno", undefined, "gacha"],
+  ["nasu", "Nasu", "Base", "UR", "INT", "orig/nasu-base", 164, "ki", "Convicción", "Onda de la creyente", "nasu-ssj", "gacha"],
+  ["nasu-ssj", "Nasu", "Super Saiyan", "LR", "INT", "orig/nasu-ssj", 202, "ki", "Fe dorada", "Reescribir el mundo", undefined, "gacha"],
+  ["nasu-maligno", "Nasu", "SSJ Maligno", "DIVINA", "INT", "orig/nasu-ssj-maligno", 238, "ki", "La más peligrosa", "Sentencia maligna", undefined, "gacha"],
+  ["daikon", "Daikon", "Saiyan Maligno", "LR", "STR", "orig/daikon-base", 208, "equilibrado", "Magia prohibida", "Romper realidades", "daikon-freezer", "gacha"],
+  ["daikon-freezer", "Daikon", "ADN Freezer", "LR", "INT", "orig/daikon-freezer", 214, "ki", "Miedo heredado", "Supernova de Daikon", undefined, "gacha"],
+  ["daikon-cell", "Daikon", "ADN Cell", "LR", "TEQ", "orig/daikon-cell", 216, "equilibrado", "Perfección ajena", "Kamehameha de Daikon", undefined, "gacha"],
+  ["daikon-buu", "Daikon", "ADN Buu", "LR", "AGL", "orig/daikon-buu", 216, "veloz", "Caos heredado", "Explosión de Daikon", undefined, "gacha"],
+  ["daikon-moro", "Daikon", "ADN Moro", "DIVINA", "INT", "orig/daikon-moro", 232, "ki", "Hambre de energía", "Devorar el Ki", undefined, "gacha"],
+  ["daikon-final", "Daikon", "Forma Final", "DIVINA", "STR", "orig/daikon-forma-final", 258, "equilibrado", "Todos los monstruos", "Orden de Daikon", undefined, "gacha"],
 ];
 
 const REAL: Tuple[] = [
@@ -203,6 +256,7 @@ function toCard(t: Tuple, origin: "original" | "real"): CardDef {
 export const CARDS: CardDef[] = [
   ...ORIG.map((t) => toCard(t, "original")),
   ...LEGENDS.map((t) => toCard(t, "original")),
+  ...HISTORIA.map((t) => toCard(t, "original")),
   ...REAL.map((t) => toCard(t, "real")),
 ];
 export const CARD_MAP = new Map(CARDS.map((c) => [c.id, c]));
@@ -378,6 +432,26 @@ const FAMILIES: [string, string[]][] = [
   ["shallot", ["Cañón salvaje", "Onda de Shallot", "Trueno de Shallot", "Furia ancestral", "Kamehameha de Shallot", "Cañón salvaje definitivo", "Azul absoluto de Shallot"]],
   ["shallet", ["Puño de la fusión", "Explosión de dos linajes", "Ki Dark divino", "Onda de Shallet", "Blue Dark absoluto", "Puño perfeccionado de Shallet"]],
   // Protagonista
+  ["aka", ["Kaio-ken", "Onda de quien protege", "Kaio-ken x10", "Kamehameha de Aka", "Kaio-ken perfeccionado"]],
+  ["kaito", ["Kaio-ken", "Kamehameha de Kaio", "Kaio-ken x10", "Taiyoken del Otro Mundo", "Kaio-ken x20", "En honor a Kaio"]],
+  ["nailo", ["Makankosappo joven", "Brazo elástico", "Granada infernal joven", "Makankosappo perfeccionado", "Luz de Namek"]],
+  ["glacier", ["Rayo mortal propio", "Disco cortante", "Supernova contenida", "Rayo mortal x10", "Nova de Glacier", "Supernova que no destruye"]],
+  ["lapis-rudo", ["Onda de hermanos", "Barrera gemela", "Onda infinita gemela", "No somos un deseo"]],
+  ["lapis", ["Barrera gemela", "Onda infinita", "Disco de energía", "Barrera perfecta"]],
+  ["rudo", ["Ráfaga infinita", "Barrera gemela", "Puño rebelde", "Ráfaga infinita perfeccionada"]],
+  ["biru", ["Hakai elegido", "Esfera de destrucción", "Hakai perfeccionado", "Destrucción con permiso propio"]],
+  ["cellion", ["Kamehameha robado", "Makankosappo robado", "Taiyoken robado", "Kienzan robado", "Kamehameha perfecto"]],
+  ["gomahra", ["Magia demoníaca", "Garra infernal", "Hechizo del Reino Demoníaco", "Trono sin rey"]],
+  ["bujin", ["Goma viviente", "Convertir en chocolate oscuro", "Explosión de caos", "Caos que no se sella"]],
+  ["darko", ["Makankosappo oscuro", "Onda demoníaca oscura", "Granada infernal oscura"]],
+  ["narak", ["Makankosappo oscuro", "Escudo de su pueblo", "Onda oscura perfeccionada"]],
+  ["darkarak", ["Makankosappo oscuro", "Granada infernal oscura", "Dos nombres, uno", "Makankosappo oscuro definitivo"]],
+  ["hatchi", ["Control tecnológico", "Onda tsufur", "Venganza tsufur", "Control perfeccionado"]],
+  ["morgana", ["Hechizo de Morgana", "Magia devuelta", "Hechizo de dos amos", "Magia definitiva"]],
+  ["zuke", ["Galick Ho maligno", "Onda del heredero", "Final Flash maligno", "Juicio del puro"]],
+  ["korn", ["Big Bang maligno", "Garra que mide", "Galick Ho maligno", "Impacto burlón"]],
+  ["nasu", ["Kamehameha maligno", "Onda de la creyente", "Final Flash maligno", "Reescribir el mundo"]],
+  ["daikon", ["Kamehameha maligno", "Galick Ho maligno", "Supernova de Daikon", "Hakai maligno", "Romper realidades", "Orden de Daikon"]],
   ["hero-", ["Kamehameha heredado", "Galick Ho heredado", "Taiyoken heredado", "Kamehameha instantáneo", "Final Flash heredado", "Big Bang heredado", "Genkidama de dos linajes", "Kamehameha x10 heredado", "Final Kamehameha heredado"]],
 ];
 export function signatureFamily(card: CardDef): string[] {

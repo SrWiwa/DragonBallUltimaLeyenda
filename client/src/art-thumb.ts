@@ -169,6 +169,54 @@ import a213 from "./assets/thumb/orig/shallot-god.webp";
 import a214 from "./assets/thumb/orig/shallot-blue.webp";
 import a215 from "./assets/thumb/orig/shallet.webp";
 import a216 from "./assets/thumb/orig/shallet-blue-dark.webp";
+import a217 from "./assets/thumb/orig/aka-base.webp";
+import a218 from "./assets/thumb/orig/aka-potencial.webp";
+import a219 from "./assets/thumb/orig/aka-kaioken.webp";
+import a220 from "./assets/thumb/orig/kaito-base.webp";
+import a221 from "./assets/thumb/orig/kaito-potencial.webp";
+import a222 from "./assets/thumb/orig/kaito-kaioken.webp";
+import a223 from "./assets/thumb/orig/nailo-base.webp";
+import a224 from "./assets/thumb/orig/nailo-potencial.webp";
+import a225 from "./assets/thumb/orig/nailo-orange.webp";
+import a226 from "./assets/thumb/orig/nailo-dios.webp";
+import a227 from "./assets/thumb/orig/glacier-base.webp";
+import a228 from "./assets/thumb/orig/glacier-forma-final.webp";
+import a229 from "./assets/thumb/orig/glacier-cooler.webp";
+import a230 from "./assets/thumb/orig/glacier-golden-cooler.webp";
+import a231 from "./assets/thumb/orig/glacier-black-cooler.webp";
+import a232 from "./assets/thumb/orig/lapis-base.webp";
+import a233 from "./assets/thumb/orig/lapis-super.webp";
+import a234 from "./assets/thumb/orig/rudo-base.webp";
+import a235 from "./assets/thumb/orig/rudo-super.webp";
+import a236 from "./assets/thumb/orig/lapis-rudo-fusion.webp";
+import a237 from "./assets/thumb/orig/biru-purificado.webp";
+import a238 from "./assets/thumb/orig/biru-destruccion.webp";
+import a239 from "./assets/thumb/orig/biru-corrupto.webp";
+import a240 from "./assets/thumb/orig/cellion-base.webp";
+import a241 from "./assets/thumb/orig/cellion-perfecto.webp";
+import a242 from "./assets/thumb/orig/gomahra-base.webp";
+import a243 from "./assets/thumb/orig/gomahra-transformacion.webp";
+import a244 from "./assets/thumb/orig/bujin-base.webp";
+import a245 from "./assets/thumb/orig/darko-base.webp";
+import a246 from "./assets/thumb/orig/narak-base.webp";
+import a247 from "./assets/thumb/orig/darkarak-fusion.webp";
+import a248 from "./assets/thumb/orig/hatchi-base.webp";
+import a249 from "./assets/thumb/orig/morgana-base.webp";
+import a250 from "./assets/thumb/orig/zuke-base.webp";
+import a251 from "./assets/thumb/orig/zuke-ssj.webp";
+import a252 from "./assets/thumb/orig/zuke-ssj-maligno.webp";
+import a253 from "./assets/thumb/orig/korn-base.webp";
+import a254 from "./assets/thumb/orig/korn-ssj.webp";
+import a255 from "./assets/thumb/orig/korn-ssj-maligno.webp";
+import a256 from "./assets/thumb/orig/nasu-base.webp";
+import a257 from "./assets/thumb/orig/nasu-ssj.webp";
+import a258 from "./assets/thumb/orig/nasu-ssj-maligno.webp";
+import a259 from "./assets/thumb/orig/daikon-base.webp";
+import a260 from "./assets/thumb/orig/daikon-freezer.webp";
+import a261 from "./assets/thumb/orig/daikon-cell.webp";
+import a262 from "./assets/thumb/orig/daikon-buu.webp";
+import a263 from "./assets/thumb/orig/daikon-moro.webp";
+import a264 from "./assets/thumb/orig/daikon-forma-final.webp";
 
 export const ART_THUMB: Record<string, string> = {
   "orig/protagonista-base": a0,
@@ -340,4 +388,52 @@ export const ART_THUMB: Record<string, string> = {
   "orig/shallot-blue": a214,
   "orig/shallet": a215,
   "orig/shallet-blue-dark": a216,
+  "orig/aka-base": a217,
+  "orig/aka-potencial": a218,
+  "orig/aka-kaioken": a219,
+  "orig/kaito-base": a220,
+  "orig/kaito-potencial": a221,
+  "orig/kaito-kaioken": a222,
+  "orig/nailo-base": a223,
+  "orig/nailo-potencial": a224,
+  "orig/nailo-orange": a225,
+  "orig/nailo-dios": a226,
+  "orig/glacier-base": a227,
+  "orig/glacier-forma-final": a228,
+  "orig/glacier-cooler": a229,
+  "orig/glacier-golden-cooler": a230,
+  "orig/glacier-black-cooler": a231,
+  "orig/lapis-base": a232,
+  "orig/lapis-super": a233,
+  "orig/rudo-base": a234,
+  "orig/rudo-super": a235,
+  "orig/lapis-rudo-fusion": a236,
+  "orig/biru-purificado": a237,
+  "orig/biru-destruccion": a238,
+  "orig/biru-corrupto": a239,
+  "orig/cellion-base": a240,
+  "orig/cellion-perfecto": a241,
+  "orig/gomahra-base": a242,
+  "orig/gomahra-transformacion": a243,
+  "orig/bujin-base": a244,
+  "orig/darko-base": a245,
+  "orig/narak-base": a246,
+  "orig/darkarak-fusion": a247,
+  "orig/hatchi-base": a248,
+  "orig/morgana-base": a249,
+  "orig/zuke-base": a250,
+  "orig/zuke-ssj": a251,
+  "orig/zuke-ssj-maligno": a252,
+  "orig/korn-base": a253,
+  "orig/korn-ssj": a254,
+  "orig/korn-ssj-maligno": a255,
+  "orig/nasu-base": a256,
+  "orig/nasu-ssj": a257,
+  "orig/nasu-ssj-maligno": a258,
+  "orig/daikon-base": a259,
+  "orig/daikon-freezer": a260,
+  "orig/daikon-cell": a261,
+  "orig/daikon-buu": a262,
+  "orig/daikon-moro": a263,
+  "orig/daikon-forma-final": a264,
 };

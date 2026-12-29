@@ -46,7 +46,7 @@ cpSync(join(root, "client/src/music.ts"), join(src, "music.ts"));
 function artMap(file, prefix, exportName) {
   const text = read(file);
   const keys = [...text.matchAll(/"([^"]+)":\s*a\d+/g)].map((m) => m[1]);
-  if (keys.length !== 169) throw new Error(`${file}: esperaba 169 artes, hay ${keys.length}`);
+  if (keys.length !== 217) throw new Error(`${file}: esperaba 217 artes, hay ${keys.length}`);
   const entries = keys.map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(`${prefix}${k}.webp`)},`).join("\n");
   return `export const ${exportName}: Record<string, string> = {\n${entries}\n};\n`;
 }
@@ -227,7 +227,7 @@ writeFileSync(join(docs, "index.html"), `<!doctype html>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Dragon Ball: La Última Leyenda — RPG de batallas por turnos jugable en el navegador. Historia en construcción, 156 cartas, summons y torneo contra IA local. Tu partida se guarda en este navegador." />
+    <meta name="description" content="Dragon Ball: La Última Leyenda — RPG de batallas por turnos jugable en el navegador. Historia en construcción, 204 cartas, summons y torneo contra IA local. Tu partida se guarda en este navegador." />
     <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
