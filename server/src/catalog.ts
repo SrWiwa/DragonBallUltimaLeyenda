@@ -701,7 +701,7 @@ export const BANNERS: Banner[] = [
 ];
 
 export function leagueFor(points: number): string {
-  if (points >= 2600) return "Divina";
+  if (points >= 2600) return "Leyenda";
   if (points >= 2200) return "Diamante";
   if (points >= 1850) return "Platino";
   if (points >= 1550) return "Oro";

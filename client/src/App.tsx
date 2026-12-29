@@ -156,7 +156,7 @@ export function App() {
     { id: "coleccion", label: "Equipo", Icon: Layers },
     { id: "invocar", label: "Invocar", Icon: Sparkles },
     { id: "entrenar", label: "Entrenar", Icon: Dumbbell },
-    { id: "online", label: "Online", Icon: Trophy },
+    { id: "online", label: "Ranked", Icon: Trophy },
   ];
   const pendingOwned = data.owned.find((o) => o.pendingLearn.length > 0);
 
@@ -465,7 +465,7 @@ function HomeTab({ data, go, startBattle, openZoom, openInfo, invalidate, setNot
         </button>
         <button type="button" onClick={() => go("online")} className="rounded-3xl bg-[var(--surface)] p-4 text-left ring-1 ring-white/10">
           <Trophy className="text-yellow-300" size={26} aria-hidden />
-          <span className="font-display block text-xl text-white">Online ranked</span>
+          <span className="font-display block text-xl text-white">Ranked Online</span>
           <span className="text-sm font-semibold text-[var(--dim)]">Liga {leagueFor(data.profile.rankedPoints)} · temporada {data.profile.season}</span>
         </button>
         <button type="button" onClick={() => startBattle(towerBattle(data))} className="rounded-3xl bg-[var(--surface)] p-4 text-left ring-1 ring-white/10">
@@ -1568,7 +1568,7 @@ function Online({ data, invalidate, setNotice }: { data: State; invalidate: () =
 
   return (
     <div className="space-y-4">
-      <h1 className="font-display text-3xl text-orange-300">Online ranked</h1>
+      <h1 className="font-display text-3xl text-orange-300">Ranked Online</h1>
       <section className="grid grid-cols-3 gap-2 text-center">
         <div className="rounded-2xl bg-[var(--surface)] p-3 ring-1 ring-white/10"><p className="font-display text-2xl text-orange-300">{leagueFor(data.profile.rankedPoints)}</p><p className="text-xs font-bold text-[var(--dim)]">Liga</p></div>
         <div className="rounded-2xl bg-[var(--surface)] p-3 ring-1 ring-white/10"><p className="font-display text-2xl text-orange-300">{data.profile.rankedPoints}</p><p className="text-xs font-bold text-[var(--dim)]">Puntos · temp. {data.profile.season}</p></div>
@@ -1578,8 +1578,18 @@ function Online({ data, invalidate, setNotice }: { data: State; invalidate: () =
         PvP por turnos contra otras personas con acceso a este espacio, en el Torneo de Artes Marciales.
         Ambos eligen movimiento y el servidor resuelve el turno. Puedes salir y volver: el combate sigue guardado.
         Si el rival no mueve en 24 h, puedes reclamar la victoria. Todo combate da zeni y gemas, y rara vez una Bola de Dragón.
-        Ligas: Novato → Bronce → Plata → Oro → Platino → Diamante → Divina. Cada mes, nueva temporada.
+        Rangos: Novato → Bronce → Plata → Oro → Platino → Diamante → Leyenda. Cada mes, nueva temporada.
       </p>
+
+      <section className="rounded-2xl bg-[var(--surface)] p-3 ring-1 ring-yellow-300/30">
+        <h2 className="font-display text-xl text-yellow-200">Recompensas ranked</h2>
+        <p className="font-semibold leading-6 text-white/90">
+          Victoria: +25 gemas y +2.500 zeni · Derrota: +10 gemas y +800 zeni.
+          Al subir de rango: bonus de gemas y zeni, y desde Oro una Bola de Dragón
+          por hito de rango (tienes {data.profile.dragonBalls}/7). Rivales de nivel
+          parejo a tu equipo y a tu rango.
+        </p>
+      </section>
 
       {pvp && battleState ? (
         <section className="space-y-3 rounded-3xl bg-[var(--surface)] p-3 ring-1 ring-white/10">

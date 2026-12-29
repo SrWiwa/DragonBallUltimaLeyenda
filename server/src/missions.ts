@@ -44,7 +44,7 @@ export const MISSIONS: MissionDef[] = [
     legacy: { "coleccion-25": 1, "coleccion-60": 2, "coleccion-120": 3 },
   },
   {
-    id: "online", label: "Gana combates online / torneo", metric: "wins", unit: "victorias",
+    id: "online", label: "Gana combates Ranked Online", metric: "wins", unit: "victorias",
     goals: [5, 20, 50, 100, 200], goalGrowth: 2,
     stones: [200, 500, 800, 1300, 2100], stonesGrowth: 1.6, zeniPerStone: 120,
     legacy: { "online-5": 1, "online-20": 2 },

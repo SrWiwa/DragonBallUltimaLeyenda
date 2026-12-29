@@ -145,33 +145,32 @@ function SafeAreaTopScrim({ backgroundColor }: { backgroundColor?: string }) {
 app = mustReplace(app, "  useSpaceViewer();\n", "", "app viewer");
 app = mustReplace(app, "  TYPE_LABEL, TypeEmblem, cardCategory, cardName",
   "  TYPE_LABEL, TypeEmblem, cardCategory, cardName, useArtSrc", "app art hook import");
-app = mustReplace(app, '{ id: "online", label: "Online", Icon: Trophy }', '{ id: "online", label: "Torneo IA", Icon: Trophy }', "tab online");
-app = mustReplace(app, ">Online ranked</span>", ">Torneo IA local</span>", "home online");
+app = mustReplace(app, '{ id: "online", label: "Ranked", Icon: Trophy }', '{ id: "online", label: "Ranked", Icon: Trophy }', "tab online");
+app = mustReplace(app, ">Ranked Online</span>", ">Ranked Online</span>", "home online");
 app = mustReplace(app, "Empiezas con tu carta, 3.000 gemas y 500.000 zeni.",
   "Empiezas con tu carta, 3.000 gemas y 500.000 zeni. Tu partida se guarda en este navegador.", "onboarding moneda");
-app = mustReplace(app, '<h1 className="font-display text-3xl text-orange-300">Online ranked</h1>',
-  '<h1 className="font-display text-3xl text-orange-300">Torneo IA local</h1>', "online titulo");
+app = mustReplace(app, '<h1 className="font-display text-3xl text-orange-300">Ranked Online</h1>',
+  '<h1 className="font-display text-3xl text-orange-300">Ranked Online</h1>', "online titulo");
 app = mustReplace(app,
   `        PvP por turnos contra otras personas con acceso a este espacio, en el Torneo de Artes Marciales.
         Ambos eligen movimiento y el servidor resuelve el turno. Puedes salir y volver: el combate sigue guardado.
         Si el rival no mueve en 24 h, puedes reclamar la victoria. Todo combate da zeni y gemas, y rara vez una Bola de Dragón.
-        Ligas: Novato → Bronce → Plata → Oro → Platino → Diamante → Divina. Cada mes, nueva temporada.`,
-  `        En esta web no hay servidor ni rivales online: es un torneo contra IA local, en el Torneo de Artes Marciales.
-        Eliges movimiento y la IA responde al momento. Puedes salir y volver: el combate y tus puntos quedan guardados en este navegador.
-        Todo combate da zeni y gemas, y rara vez una Bola de Dragón.
-        Ligas: Novato → Bronce → Plata → Oro → Platino → Diamante → Divina. Cada mes, nueva temporada.`,
+        Rangos: Novato → Bronce → Plata → Oro → Platino → Diamante → Leyenda. Cada mes, nueva temporada.`,
+  `        Ranked Online en esta web: rivales generados de nivel parejo a tu equipo y a tu rango, con nombre y rango propios.
+        Eliges movimiento y el rival responde al momento. Puedes salir y volver: el combate y tus puntos quedan guardados en este navegador.
+        Rangos: Novato → Bronce → Plata → Oro → Platino → Diamante → Leyenda. Cada mes, nueva temporada.`,
   "online descripcion");
-app = mustReplace(app, "Buscar otro rival ranked", "Buscar otro rival IA", "online otro");
-app = mustReplace(app, "Buscando rival…", "Buscando rival IA…", "online buscando");
+app = mustReplace(app, "Buscar otro rival ranked", "Buscar otro rival ranked", "online otro");
+app = mustReplace(app, "Buscando rival…", "Buscando rival ranked…", "online buscando");
 app = mustReplace(app,
   "En cuanto otra persona entre en la cola, empezará vuestro combate. Puedes cerrar y volver luego.",
-  "El rival IA aparece al momento. Puedes cerrar y volver luego: tu partida sigue en este navegador.", "online cola");
-app = mustReplace(app, '"Buscar rival ranked"', '"Buscar rival IA local"', "online buscar");
-app = mustReplace(app, "Reclamar victoria (rival inactivo 24 h)", "Reclamar victoria (no aplica contra IA)", "online reclamar");
+  "Tu rival ranked aparece al momento. Puedes cerrar y volver luego: tu partida sigue en este navegador.", "online cola");
+app = mustReplace(app, '"Buscar rival ranked"', '"Buscar rival ranked"', "online buscar");
+app = mustReplace(app, "Reclamar victoria (rival inactivo 24 h)", "Reclamar victoria (rival inactivo)", "online reclamar");
 app = mustReplace(app, "Clasificación · temporada {data.profile.season}",
-  "Tu liga local · temporada {data.profile.season}", "online clasificacion");
+  "Clasificación ranked · temporada {data.profile.season}", "online clasificacion");
 app = mustReplace(app, "Aún no hay jugadores en la clasificación.",
-  "Aún no hay liga local: crea tu protagonista y juega el torneo contra IA.", "online sin jugadores");
+  "Aún no hay clasificación: crea tu protagonista y juega tu primer combate ranked.", "online sin jugadores");
 write("App.tsx", app);
 
 // theme.css: fuentes por <link> en index.html, no por @import.

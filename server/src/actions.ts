@@ -4,7 +4,7 @@ import type { BatchItem } from "drizzle-orm/batch";
 import * as schema from "./schema";
 import {
   BANNERS, CARDS, CARD_MAP, RARITY_ORDER, RARITY_XP_PER_DUPE, defaultEquipped, getCard,
-  learnedMoves, learnset, maxRarityTier, rarityTierForXp, seasonKey, xpForLevel,
+  leagueFor, learnedMoves, learnset, maxRarityTier, rarityTierForXp, seasonKey, xpForLevel,
   type Rarity,
 } from "./catalog";
 import {
@@ -2059,8 +2059,14 @@ async function applyRankedResult(
   const expectedA = 1 / (1 + Math.pow(10, (b.rankedPoints - a.rankedPoints) / 400));
   const scoreA = winnerId === aId ? 1 : 0;
   const delta = Math.round(32 * (scoreA - expectedA));
-  const ballA = Math.random() < (scoreA === 1 ? 0.10 : 0.03) ? 1 : 0;
-  const ballB = Math.random() < (scoreA === 0 ? 0.10 : 0.03) ? 1 : 0;
+  const leagueUp = (pts: number, d: number) =>
+    d > 0 && leagueFor(Math.max(0, pts + d)) !== leagueFor(pts);
+  const upA = leagueUp(a.rankedPoints, delta);
+  const upB = leagueUp(b.rankedPoints, -delta);
+  const milestone = (pts: number, d: number) =>
+    ["Oro", "Platino", "Diamante", "Leyenda"].includes(leagueFor(Math.max(0, pts + d)));
+  const ballA = (upA && milestone(a.rankedPoints, delta)) || Math.random() < (scoreA === 1 ? 0.10 : 0.03) ? 1 : 0;
+  const ballB = (upB && milestone(b.rankedPoints, -delta)) || Math.random() < (scoreA === 0 ? 0.10 : 0.03) ? 1 : 0;
   const payload = JSON.stringify({ delta, winnerId });
   // Incrementos relativos dentro de la transacción: un gasto o recompensa
   // en paralelo no se pisa, y el reclamo impide aplicar el resultado dos veces.
@@ -2073,8 +2079,8 @@ async function applyRankedResult(
       rankedPoints: sql`max(0, ${schema.profiles.rankedPoints} + ${delta})`,
       wins: sql`${schema.profiles.wins} + ${scoreA === 1 ? 1 : 0}`,
       losses: sql`${schema.profiles.losses} + ${scoreA === 0 ? 1 : 0}`,
-      stones: sql`${schema.profiles.stones} + ${scoreA === 1 ? 25 : 10}`,
-      zeni: sql`${schema.profiles.zeni} + ${scoreA === 1 ? 2500 : 800}`,
+      stones: sql`${schema.profiles.stones} + ${(scoreA === 1 ? 25 : 10) + (upA ? 50 : 0)}`,
+      zeni: sql`${schema.profiles.zeni} + ${(scoreA === 1 ? 2500 : 800) + (upA ? 5000 : 0)}`,
       dragonBalls: sql`${schema.profiles.dragonBalls} + ${ballA}`,
       updatedAt: new Date(),
     }).where(and(eq(schema.profiles.id, aId), claimGuard(claimId, "spent"))),
@@ -2082,8 +2088,8 @@ async function applyRankedResult(
       rankedPoints: sql`max(0, ${schema.profiles.rankedPoints} + ${-delta})`,
       wins: sql`${schema.profiles.wins} + ${scoreA === 0 ? 1 : 0}`,
       losses: sql`${schema.profiles.losses} + ${scoreA === 1 ? 1 : 0}`,
-      stones: sql`${schema.profiles.stones} + ${scoreA === 0 ? 25 : 10}`,
-      zeni: sql`${schema.profiles.zeni} + ${scoreA === 0 ? 2500 : 800}`,
+      stones: sql`${schema.profiles.stones} + ${(scoreA === 0 ? 25 : 10) + (upB ? 50 : 0)}`,
+      zeni: sql`${schema.profiles.zeni} + ${(scoreA === 0 ? 2500 : 800) + (upB ? 5000 : 0)}`,
       dragonBalls: sql`${schema.profiles.dragonBalls} + ${ballB}`,
       updatedAt: new Date(),
     }).where(and(eq(schema.profiles.id, bId), claimGuard(claimId, "spent"))),

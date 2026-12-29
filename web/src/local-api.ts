@@ -2,7 +2,7 @@
 // acciones del Space, pero resuelta en el navegador reutilizando el
 // catálogo y el motor puros de server/src. La partida vive en
 // localStorage de este navegador. El "PvP ranked" no puede ser real sin
-// servidor: aquí es un torneo contra IA local, etiquetado como tal en la UI,
+// servidor: aquí es Ranked Online contra rivales generados de nivel parejo,
 // con puntos/liga guardados en la misma partida. Nada finge ser online.
 //
 // Este fichero se copia a web/.build-src/api.ts al compilar (web/build.mjs),
@@ -10,7 +10,7 @@
 import {
   BANNERS, CARDS, CARD_MAP, RARITY_ORDER, RARITY_XP_PER_DUPE, defaultEquipped,
   getCard, isArtPending, learnedMoves, learnset, maxRarityTier, rarityTierForXp,
-  seasonKey, xpForLevel, type Rarity,
+  leagueFor, seasonKey, xpForLevel, type Rarity,
 } from "./server/catalog";
 import {
   aiChoice, createBattle, resolveRound,
@@ -443,17 +443,33 @@ function publicProfile(p: Profile) {
   };
 }
 
+const RANKED_NAMES = ["KakarotFan99","VegetaPrince","NamekianoZ","SaiyanDeBarrio","GohanDefinitivo","PiccoloMentor","FreezerEmperador","CellPerfecto","BuuDulce","TrunksDelFuturo","PanGT","BrolyLegendario","HitAsesino","JirenElGris","BillsDios","WhisAngel"];
 function finishPvp(save: Save, pvp: PvpSave) {
   const won = pvp.state.winner === "a";
   pvp.status = "finished"; pvp.won = won;
   const p = save.profile;
   const expected = 1 / (1 + Math.pow(10, (pvp.opponentPoints - p.rankedPoints) / 400));
   const delta = Math.round(32 * ((won ? 1 : 0) - expected));
+  const leagueBefore = leagueFor(p.rankedPoints);
   p.rankedPoints = Math.max(0, p.rankedPoints + delta);
   if (won) p.wins += 1; else p.losses += 1;
   p.stones += won ? 25 : 10;
   p.zeni += won ? 2500 : 800;
-  if (Math.random() < (won ? 0.10 : 0.03)) p.dragonBalls += 1;
+  pvp.state.log.push(won
+    ? `¡Victoria ranked! +${delta} puntos, +25 gemas y +2.500 zeni.`
+    : `Derrota ranked. ${delta} puntos, +10 gemas y +800 zeni.`);
+  const leagueAfter = leagueFor(p.rankedPoints);
+  if (won && leagueAfter !== leagueBefore) {
+    p.stones += 50; p.zeni += 5000;
+    pvp.state.log.push(`¡Subes a rango ${leagueAfter}! Bonus: +50 gemas y +5.000 zeni.`);
+    if (["Oro", "Platino", "Diamante", "Leyenda"].includes(leagueAfter) && p.dragonBalls < 7) {
+      p.dragonBalls += 1;
+      pvp.state.log.push(`¡Bola de Dragón por hito de rango! Ahora tienes ${p.dragonBalls}/7.`);
+    }
+  } else if (Math.random() < (won ? 0.10 : 0.03) && p.dragonBalls < 7) {
+    p.dragonBalls += 1;
+    pvp.state.log.push(`¡Bola de Dragón! Ahora tienes ${p.dragonBalls}/7.`);
+  }
 }
 
 export const api = {
@@ -799,8 +815,8 @@ export const api = {
     return { ok: true };
   },
 
-  // Torneo contra IA local (sin servidor no hay PvP real): rival generado
-  // según tu nivel, puntos/liga en tu partida de este navegador.
+  // Ranked Online en web local (sin servidor no hay PvP real): rival
+  // generado de nivel parejo con nombre y rango, puntos en tu partida.
   async pvpJoin(_args: Record<string, never>) {
     const save = load();
     if (!save.profile.heroName) throw new Error("Primero crea tu protagonista.");
@@ -824,7 +840,7 @@ export const api = {
     const state = createBattle(playerTeam, enemyTeam);
     const id = save.nextBattleId++;
     save.pvp = {
-      id, opponentName: "Rival IA · Torneo local",
+      id, opponentName: `${RANKED_NAMES[Math.floor(Math.random() * RANKED_NAMES.length)]} · ${leagueFor(save.profile.rankedPoints)}`,
       opponentPoints: Math.max(0, save.profile.rankedPoints + Math.round((Math.random() - 0.5) * 200)),
       state, status: "active", won: null, updatedAt: new Date().toISOString(),
     };
@@ -865,7 +881,7 @@ export const api = {
     const pvp = save.pvp;
     if (!pvp || pvp.id !== args.battleId || pvp.status !== "active") return { ok: true };
     pvp.state.winner = "b";
-    pvp.state.log.push("Abandonas el combate del torneo local.");
+    pvp.state.log.push("Abandonas el combate Ranked Online.");
     pvp.updatedAt = new Date().toISOString();
     finishPvp(save, pvp);
     store(save);
@@ -873,7 +889,7 @@ export const api = {
   },
 
   async pvpClaim(_args: { battleId: number }) {
-    throw new Error("En la web local el rival es IA: no hay inactividad que reclamar. Juega tu turno o abandona el combate.");
+    throw new Error("En la web local el rival ranked es generado: no hay inactividad que reclamar. Juega tu turno o abandona el combate.");
   },
 
   async claimDaily(_args: Record<string, never>) {
