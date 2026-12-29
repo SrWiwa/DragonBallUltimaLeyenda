@@ -54,7 +54,7 @@ async function ensureProfile(ctx: Ctx) {
       // escribir nada en la DB ni crearle cuenta a nadie.
       const now = new Date();
       return {
-        id: key, heroName: null, displayName: name, zeni: 0, stones: 0,
+        id: key, heroName: null, heroGender: "chico", displayName: name, zeni: 0, stones: 0,
         storyChapter: 0, towerFloor: 1, rankedPoints: 1000, season: seasonKey(),
         dragonBalls: 0, moveReminders: 0, wins: 0, lastDaily: "", summonPity: 0,
         achievements: "[]", losses: 0, createdAt: now, updatedAt: now,
@@ -276,7 +276,8 @@ async function teamInputs(db: Db, profileId: string, heroName: string | null): P
 }
 
 const profileSchema = z.object({
-  heroName: z.string().nullable(), displayName: z.string().nullable(),
+  heroName: z.string().nullable(), heroGender: z.enum(["chico", "chica"]),
+  displayName: z.string().nullable(),
   zeni: z.number(), stones: z.number(), dragonBalls: z.number(), moveReminders: z.number(),
   storyChapter: z.number(), towerFloor: z.number(),
   rankedPoints: z.number(), season: z.string(), wins: z.number(), losses: z.number(),
@@ -290,7 +291,8 @@ const ownedSchema = z.object({
 
 function publicProfile(p: typeof schema.profiles.$inferSelect) {
   return {
-    heroName: p.heroName, displayName: p.displayName, zeni: p.zeni, stones: p.stones,
+    heroName: p.heroName, heroGender: p.heroGender === "chica" ? "chica" as const : "chico" as const,
+    displayName: p.displayName, zeni: p.zeni, stones: p.stones,
     dragonBalls: p.dragonBalls, moveReminders: p.moveReminders,
     storyChapter: p.storyChapter, towerFloor: p.towerFloor, rankedPoints: p.rankedPoints,
     season: p.season, wins: p.wins, losses: p.losses,
@@ -530,6 +532,7 @@ async function ensureStarterTeam(db: Db, profileId: string) {
  *  idempotente; si ya existía, solo garantiza el equipo inicial. */
 async function createHeroOnce(
   db: Db, profile: typeof schema.profiles.$inferSelect, name: string,
+  gender: "chico" | "chica" = "chico",
 ) {
   if (profile.heroName) {
     await ensureStarterTeam(db, profile.id);
@@ -542,7 +545,7 @@ async function createHeroOnce(
     claimSpend(db, claimId, "{}", sql`exists (
       select 1 from profiles where id = ${profile.id} and hero_name is null)`),
     db.update(schema.profiles).set({
-      heroName: name,
+      heroName: name, heroGender: gender,
       zeni: sql`${schema.profiles.zeni} + 500000`,
       stones: sql`${schema.profiles.stones} + 3000`,
       updatedAt: new Date(),
@@ -645,14 +648,17 @@ export const Actions = {
   }),
 
   createHero: defineAction({
-    description: "Crea el protagonista con el nombre elegido y entrega el equipo inicial.",
-    request: z.object({ name: z.string().trim().min(2).max(18) }),
+    description: "Crea el protagonista (chico o chica) con el nombre elegido y entrega el equipo inicial.",
+    request: z.object({
+      name: z.string().trim().min(2).max(18),
+      gender: z.enum(["chico", "chica"]).default("chico"),
+    }),
     response: z.object({ ok: z.boolean() }),
     async handler(ctx, args) {
       const db = ctx.db<typeof schema>();
       requireWrite(ctx);
       const profile = await ensureProfile(ctx);
-      await createHeroOnce(db, profile, args.name);
+      await createHeroOnce(db, profile, args.name, args.gender);
       ctx.invalidateQueries();
       return { ok: true };
     },

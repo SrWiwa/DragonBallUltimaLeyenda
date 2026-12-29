@@ -46,7 +46,7 @@ cpSync(join(root, "client/src/music.ts"), join(src, "music.ts"));
 function artMap(file, prefix, exportName) {
   const text = read(file);
   const keys = [...text.matchAll(/"([^"]+)":\s*a\d+/g)].map((m) => m[1]);
-  if (keys.length !== 193) throw new Error(`${file}: esperaba 193 artes, hay ${keys.length}`);
+  if (keys.length !== 206) throw new Error(`${file}: esperaba 206 artes, hay ${keys.length}`);
   const entries = keys.map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(`${prefix}${k}.webp`)},`).join("\n");
   return `export const ${exportName}: Record<string, string> = {\n${entries}\n};\n`;
 }
@@ -95,14 +95,14 @@ ui = mustReplace(ui, `export function SceneBg({ scene, blur = true }: { scene: S
 ui = mustReplace(ui, '<img src={s.img} alt=""', '<img src={imgSrc} alt=""', "ui scene img");
 ui = mustReplace(ui, `  const name = displayName ?? cardName(card, heroName ?? null);`,
   `  const name = displayName ?? cardName(card, heroName ?? null);
-  const artSrc = useArtSrc(ART[card.art]!);`, "ui character hook");
-ui = mustReplace(ui, '<img src={ART[card.art]} alt=""', '<img src={artSrc} alt=""', "ui character img");
+  const artSrc = useArtSrc(ART[artKey]!);`, "ui character hook");
+ui = mustReplace(ui, '<img src={ART[artKey]} alt=""', '<img src={artSrc} alt=""', "ui character img");
 ui = mustReplace(ui, `  const corner = "pointer-events-none absolute z-20 h-5 w-5 border-white/80";`,
   `  const corner = "pointer-events-none absolute z-20 h-5 w-5 border-white/80";
-  const thumbSrc = useArtSrc(ART_THUMB[card.art]!);
-  const mainSrc = useArtSrc(full ? ART[card.art]! : ART_THUMB[card.art]!);`, "ui tile hooks");
-ui = mustReplace(ui, '<img src={ART_THUMB[card.art]} alt=""', '<img src={thumbSrc} alt=""', "ui tile thumb");
-ui = mustReplace(ui, '<img src={full ? ART[card.art] : ART_THUMB[card.art]} alt=""', '<img src={mainSrc} alt=""', "ui tile main");
+  const thumbSrc = useArtSrc(ART_THUMB[artKey]!);
+  const mainSrc = useArtSrc(full ? ART[artKey]! : ART_THUMB[artKey]!);`, "ui tile hooks");
+ui = mustReplace(ui, '<img src={ART_THUMB[artKey]} alt=""', '<img src={thumbSrc} alt=""', "ui tile thumb");
+ui = mustReplace(ui, '<img src={full ? ART[artKey] : ART_THUMB[artKey]} alt=""', '<img src={mainSrc} alt=""', "ui tile main");
 ui = mustReplace(ui, 'from "../../server/src/catalog"', 'from "./server/catalog"', "ui catalog");
 ui = mustReplace(ui, 'from "../../server/src/story"', 'from "./server/story"', "ui story");
 for (const scene of ["torneo", "namek", "demonio", "vacio"]) {

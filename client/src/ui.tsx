@@ -5,6 +5,18 @@ import type { SceneId } from "../../server/src/story";
 import { ART } from "./art";
 import { ART_THUMB } from "./art-thumb";
 import torneoImg from "./assets/scenes/torneo.webp";
+
+// Género elegido para el protagonista: cambia solo su arte (las cartas
+// hero-* usan los diseños protagonista-chica-* si se eligió chica).
+export type HeroGender = "chico" | "chica";
+let currentHeroGender: HeroGender = "chico";
+export function setHeroGender(g: HeroGender) { currentHeroGender = g; }
+export function heroArtKey(card: CardDef, gender: HeroGender = currentHeroGender): string {
+  if (gender === "chica" && card.id.startsWith("hero-")) {
+    return card.art.replace("orig/protagonista-", "orig/protagonista-chica-");
+  }
+  return card.art;
+}
 import namekImg from "./assets/scenes/namek.webp";
 import demonioImg from "./assets/scenes/demonio.webp";
 import vacioImg from "./assets/scenes/vacio.webp";
@@ -164,10 +176,11 @@ const PARTICLES: [number, number, number][] = [[14, 72, 0], [26, 82, 0.7], [48, 
 
 // Personaje entero con su diseño cerrado (combate, viñetas, inicio).
 // La imagen se agranda a todo el alto disponible: sin recortes visibles.
-export function CharacterArt({ card, heroName, displayName, rarityTier = 0, className = "", showLabel = true }: {
+export function CharacterArt({ card, heroName, displayName, rarityTier = 0, className = "", showLabel = true, heroGender }: {
   card: CardDef; heroName?: string | null; displayName?: string; rarityTier?: number;
-  className?: string; showLabel?: boolean;
+  className?: string; showLabel?: boolean; heroGender?: HeroGender;
 }) {
+  const artKey = heroArtKey(card, heroGender);
   const eff = effectiveRarity(card, rarityTier);
   const cat = cardCategory(card);
   const name = displayName ?? cardName(card, heroName ?? null);
@@ -178,7 +191,7 @@ export function CharacterArt({ card, heroName, displayName, rarityTier = 0, clas
       <div className="relative flex min-h-0 w-full flex-1 items-end justify-center">
         <span aria-hidden className="anim-ki-aura absolute bottom-[4%] left-1/2 h-[72%] w-[86%] -translate-x-1/2 rounded-[50%]"
           style={{ background: `radial-gradient(50% 50% at 50% 62%, ${RARITY_EPIC[eff].glow}, transparent 72%)` }} />
-        <img src={ART[card.art]} alt="" draggable={false} decoding="async"
+        <img src={ART[artKey]} alt="" draggable={false} decoding="async"
           onLoad={(e) => setLoadedSrc(e.currentTarget.src)}
           className={`relative h-full max-h-full w-full object-contain object-bottom drop-shadow-[0_12px_16px_rgba(0,0,0,.6)] transition-opacity duration-200 ${loadedSrc ? "opacity-100" : "opacity-0"}`} />
       </div>
@@ -250,10 +263,12 @@ export function DragonRadar({ balls, size = 132 }: { balls: number; size?: numbe
 // quedan fuera de la carta), marco por rareza con holográfico y brillos en
 // la carta grande, emblema de tipo y rareza en las esquinas y placa con
 // nombre autoajustable que nunca se trunca. Raza y estrellas: solo en info.
-export function CardTile({ card, heroName, level, owned = true, dupes = 0, rarityTier = 0, onClick, onInfo, small = false, pending = false, full = false }: {
+export function CardTile({ card, heroName, level, owned = true, dupes = 0, rarityTier = 0, onClick, onInfo, small = false, pending = false, full = false, heroGender }: {
   card: CardDef; heroName: string | null; level?: number; owned?: boolean; dupes?: number;
   rarityTier?: number; onClick?: () => void; onInfo?: () => void; small?: boolean; pending?: boolean; full?: boolean;
+  heroGender?: HeroGender;
 }) {
+  const artKey = heroArtKey(card, heroGender);
   const eff = effectiveRarity(card, rarityTier);
   const epic = RARITY_EPIC[eff];
   const cat = cardCategory(card);
@@ -264,7 +279,7 @@ export function CardTile({ card, heroName, level, owned = true, dupes = 0, rarit
       style={{ background: epic.frame, padding: small ? 2.5 : 3.5, boxShadow: `0 12px 26px rgba(0,0,0,.6), 0 0 22px ${epic.glow}` }}>
       <div className="relative h-full w-full overflow-hidden rounded-[16px]" style={{ background: TYPE_BG[card.type] }}>
         {/* Fondo: el propio arte agrandado y difuminado llena toda la carta */}
-        <img src={ART_THUMB[card.art]} alt="" aria-hidden draggable={false} loading="lazy" decoding="async"
+        <img src={ART_THUMB[artKey]} alt="" aria-hidden draggable={false} loading="lazy" decoding="async"
           className="absolute inset-0 h-full w-full scale-[1.35] object-cover object-[50%_22%] opacity-80"
           style={{ filter: "blur(14px) saturate(1.5) brightness(.72)" }} />
         <div aria-hidden className="absolute inset-0" style={{
@@ -275,7 +290,7 @@ export function CardTile({ card, heroName, level, owned = true, dupes = 0, rarit
         }} />
         {/* Personaje agrandado a todo el alto: entero si es alto; si es ancho,
             sangra por los lados y el recorte de la imagen queda fuera */}
-        <img src={full ? ART[card.art] : ART_THUMB[card.art]} alt="" draggable={false} loading="lazy" decoding="async"
+        <img src={full ? ART[artKey] : ART_THUMB[artKey]} alt="" draggable={false} loading="lazy" decoding="async"
           className={`absolute left-1/2 w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_10px_14px_rgba(0,0,0,.6)] ${small ? "bottom-[17%] h-[86%]" : "bottom-[11%] h-[92%]"}`} />
         {/* Efectos animados solo en la carta grande: en miniatura decenas de
             holográficos/brillos/partículas a la vez se veían bugueados */}

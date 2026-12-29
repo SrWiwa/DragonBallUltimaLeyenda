@@ -193,6 +193,19 @@ import a189 from "./assets/thumb/orig/protagonista-ssj4-limit-breaker.webp";
 import a190 from "./assets/thumb/real/janemba-base.webp";
 import a191 from "./assets/thumb/real/zamasu-base.webp";
 import a192 from "./assets/thumb/real/goku-black-base.webp";
+import a193 from "./assets/thumb/orig/protagonista-chica-base.webp";
+import a194 from "./assets/thumb/orig/protagonista-chica-ssj.webp";
+import a195 from "./assets/thumb/orig/protagonista-chica-ssj2.webp";
+import a196 from "./assets/thumb/orig/protagonista-chica-ssj3.webp";
+import a197 from "./assets/thumb/orig/protagonista-chica-ssj4.webp";
+import a198 from "./assets/thumb/orig/protagonista-chica-ssj4-limit-breaker.webp";
+import a199 from "./assets/thumb/orig/protagonista-chica-god.webp";
+import a200 from "./assets/thumb/orig/protagonista-chica-blue.webp";
+import a201 from "./assets/thumb/orig/protagonista-chica-blue-evolution.webp";
+import a202 from "./assets/thumb/orig/protagonista-chica-ultra-instinto-senal.webp";
+import a203 from "./assets/thumb/orig/protagonista-chica-ultra-instinto.webp";
+import a204 from "./assets/thumb/orig/protagonista-chica-ultra-ego.webp";
+import a205 from "./assets/thumb/orig/protagonista-chica-ultra-ego-instinto.webp";
 
 export const ART_THUMB: Record<string, string> = {
   "orig/protagonista-base": a0,
@@ -388,4 +401,17 @@ export const ART_THUMB: Record<string, string> = {
   "real/janemba-base": a190,
   "real/zamasu-base": a191,
   "real/goku-black-base": a192,
+  "orig/protagonista-chica-base": a193,
+  "orig/protagonista-chica-ssj": a194,
+  "orig/protagonista-chica-ssj2": a195,
+  "orig/protagonista-chica-ssj3": a196,
+  "orig/protagonista-chica-ssj4": a197,
+  "orig/protagonista-chica-ssj4-limit-breaker": a198,
+  "orig/protagonista-chica-god": a199,
+  "orig/protagonista-chica-blue": a200,
+  "orig/protagonista-chica-blue-evolution": a201,
+  "orig/protagonista-chica-ultra-instinto-senal": a202,
+  "orig/protagonista-chica-ultra-instinto": a203,
+  "orig/protagonista-chica-ultra-ego": a204,
+  "orig/protagonista-chica-ultra-ego-instinto": a205,
 };

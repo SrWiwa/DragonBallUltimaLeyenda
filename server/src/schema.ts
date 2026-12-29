@@ -3,6 +3,7 @@ import { integer, primaryKey, sqliteTable, text, unique } from "drizzle-orm/sqli
 export const profiles = sqliteTable("profiles", {
   id: text("id").primaryKey(),
   heroName: text("hero_name"),
+  heroGender: text("hero_gender").notNull().default("chico"),
   displayName: text("display_name"),
   zeni: integer("zeni").notNull().default(0),
   stones: integer("stones").notNull().default(0),

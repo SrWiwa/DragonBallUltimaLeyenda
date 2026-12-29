@@ -29,7 +29,7 @@ interface Owned {
   equipped: string[]; forgotten: string[]; pendingLearn: string[];
 }
 interface Profile {
-  heroName: string | null; displayName: string | null;
+  heroName: string | null; heroGender: "chico" | "chica"; displayName: string | null;
   zeni: number; stones: number; dragonBalls: number; moveReminders: number;
   storyChapter: number; towerFloor: number; rankedPoints: number; season: string;
   wins: number; losses: number; summonPity: number; lastDaily: string;
@@ -73,7 +73,7 @@ const ACHIEVEMENTS = [
 function freshSave(): Save {
   return {
     profile: {
-      heroName: null, displayName: null, zeni: 0, stones: 0, dragonBalls: 0,
+      heroName: null, heroGender: "chico", displayName: null, zeni: 0, stones: 0, dragonBalls: 0,
       moveReminders: 0, storyChapter: 0, towerFloor: 1, rankedPoints: 1000,
       season: seasonKey(), wins: 0, losses: 0, summonPity: 0, lastDaily: "",
       achievements: [],
@@ -257,7 +257,8 @@ function planPveRewards(
 
 function publicProfile(p: Profile) {
   return {
-    heroName: p.heroName, displayName: p.displayName, zeni: p.zeni, stones: p.stones,
+    heroName: p.heroName, heroGender: p.heroGender === "chica" ? "chica" as const : "chico" as const,
+    displayName: p.displayName, zeni: p.zeni, stones: p.stones,
     dragonBalls: p.dragonBalls, moveReminders: p.moveReminders,
     storyChapter: p.storyChapter, towerFloor: p.towerFloor,
     rankedPoints: p.rankedPoints, season: p.season, wins: p.wins, losses: p.losses,
@@ -307,7 +308,7 @@ export const api = {
     };
   },
 
-  async createHero(args: { name: string }) {
+  async createHero(args: { name: string; gender?: "chico" | "chica" }) {
     const save = load();
     const name = args.name.trim();
     if (name.length < 2 || name.length > 18) throw new Error("Elige un nombre de 2 a 18 letras.");
@@ -315,6 +316,7 @@ export const api = {
     if (save.profile.heroName && Object.keys(save.owned).length > 0) return { ok: true };
     const team = ["hero-base", "aka", "kaito"];
     save.profile.heroName = name;
+    save.profile.heroGender = args.gender === "chica" ? "chica" : "chico";
     save.profile.zeni += 500000;
     save.profile.stones += 3000;
     save.profile.achievements.push("__starter_v1");
