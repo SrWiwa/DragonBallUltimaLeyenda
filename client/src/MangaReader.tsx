@@ -15,7 +15,7 @@ import { CharacterArt, SceneBg } from "./ui";
 // (todas las animaciones manga usan clases anim-*).
 interface Panel {
   sceneIdx: number; sceneTitle: string; lineIdx: number;
-  speaker: string; text: string; note?: string; art?: string;
+  speaker: string; text: string; note?: string; art?: string; arts?: string[];
   effect: StoryEffect; side: "left" | "right"; firstOfScene: boolean;
 }
 
@@ -172,7 +172,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
         }
         out.push({
           sceneIdx, sceneTitle: sc.title, lineIdx,
-          speaker: line.speaker, text: line.text, note: line.note,
+          speaker: line.speaker, text: line.text, note: line.note, arts: line.arts,
           art: line.art ?? (line.speaker === "Narración" ? narrationArt(line.text) : undefined),
           effect: classifyStoryLine(line, { chapterId, sceneTitle: sc.title }),
           side: sides.get(line.speaker) ?? "left",
@@ -225,8 +225,21 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
         <div key={idx} className="absolute inset-0">
           <EffectLayers effect={panel.effect} side={panel.side} hasArt={!!artCard} />
 
-          {/* Personaje frontal en su lado de la viñeta */}
-          {artCard && (
+          {/* Grupo de personajes nombrados en la narración, todos visibles */}
+          {panel.arts && panel.arts.length > 1 ? (
+            <div className="absolute inset-x-0 bottom-0 z-[3] flex h-[62%] items-end justify-center">
+              {panel.arts.map((id) => {
+                let card = null;
+                try { card = getCard(id); } catch { card = null; }
+                return card ? (
+                  <div key={id} className="h-full w-[36%] max-w-[260px] shrink">
+                    <CharacterArt card={card} heroName={heroName} displayName={card.name}
+                      showLabel={false} className="h-full w-full" />
+                  </div>
+                ) : null;
+              })}
+            </div>
+          ) : artCard && (
             <div className={`absolute bottom-0 z-[3] h-[66%] w-[52%] max-w-[320px] ${
               panel.side === "left" ? "left-0" : "right-0"} ${shake ? "anim-manga-shake" : ""} ${
               panel.effect.kind === "transformacion" ? "anim-manga-pop" : ""}`}>

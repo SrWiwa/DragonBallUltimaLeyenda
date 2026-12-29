@@ -704,14 +704,14 @@ export const BANNERS: Banner[] = [
   },
 ];
 
-export function leagueFor(points: number): string {
+export function leagueFor(points: number, gender?: "chico" | "chica"): string {
   if (points >= 2600) return "Leyenda";
   if (points >= 2200) return "Diamante";
   if (points >= 1850) return "Platino";
   if (points >= 1550) return "Oro";
   if (points >= 1300) return "Plata";
   if (points >= 1100) return "Bronce";
-  return "Novato";
+  return gender === "chica" ? "Novata" : "Novato";
 }
 export function seasonKey(d = new Date()): string {
   return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;

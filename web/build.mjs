@@ -155,10 +155,10 @@ app = mustReplace(app,
   `        PvP por turnos contra otras personas con acceso a este espacio, en el Torneo de Artes Marciales.
         Ambos eligen movimiento y el servidor resuelve el turno. Puedes salir y volver: el combate sigue guardado.
         Si el rival no mueve en 24 h, puedes reclamar la victoria. Todo combate da zeni y gemas, y rara vez una Bola de Dragón.
-        Rangos: Novato → Bronce → Plata → Oro → Platino → Diamante → Leyenda. Cada mes, nueva temporada.`,
+        Rangos: {data.profile.heroGender === "chica" ? "Novata" : "Novato"} → Bronce → Plata → Oro → Platino → Diamante → Leyenda. Cada mes, nueva temporada.`,
   `        Ranked Online en esta web: rivales generados de nivel parejo a tu equipo y a tu rango, con nombre y rango propios.
         Eliges movimiento y el rival responde al momento. Puedes salir y volver: el combate y tus puntos quedan guardados en este navegador.
-        Rangos: Novato → Bronce → Plata → Oro → Platino → Diamante → Leyenda. Cada mes, nueva temporada.`,
+        Rangos: {data.profile.heroGender === "chica" ? "Novata" : "Novato"} → Bronce → Plata → Oro → Platino → Diamante → Leyenda. Cada mes, nueva temporada.`,
   "online descripcion");
 app = mustReplace(app, "Buscar otro rival ranked", "Buscar otro rival ranked", "online otro");
 app = mustReplace(app, "Buscando rival…", "Buscando rival ranked…", "online buscando");
