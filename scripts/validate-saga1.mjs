@@ -3,10 +3,11 @@
 // Comprueba 60 capítulos, cartas existentes, desbloqueos, niveles parejos,
 // dificultad por cálculo contra statsAt, género sin barras, pool del banner
 // y fórmula/migración de misiones. Falla con código 1 si algo no cuadra.
-import { BANNERS, CARDS, CARD_MAP, getCard, statsAt } from "../server/src/catalog.ts";
+import { BANNERS, CARDS, CARD_MAP, getCard, statsAt, ultimateMove } from "../server/src/catalog.ts";
 import { CHAPTERS, STORY_ARCS, STORY_BATTLE_EVENTS, renderStoryText } from "../server/src/story.ts";
 import { SAGA1_DIALOGUE } from "../server/src/story-saga1-dialogue.ts";
-import { aiChoice, createBattle, resolveRound } from "../server/src/engine.ts";
+import { aiChoice, createBattle, estimateDamage, resolveRound } from "../server/src/engine.ts";
+import { classifyStoryLine, isFlashbackScene, FLASHBACK_SCENES } from "../client/src/story-effects.ts";
 import {
   MISSIONS, allMissionStates, missionGoal, missionReward, missionState,
 } from "../server/src/missions.ts";
@@ -37,8 +38,8 @@ CHAPTERS.forEach((c, i) => {
     }
     for (const f of c.enemies) {
       const delta = f.level - c.level;
-      if (f.boss) check(delta >= 0 && delta <= 3, `jefe cap ${c.id}: ${f.cardId} +${delta}`);
-      else check(delta >= -2 && delta <= 2, `enemigo cap ${c.id}: ${f.cardId} ${delta}`);
+      if (f.boss) check(delta >= -2 && delta <= 3, `jefe cap ${c.id}: ${f.cardId} +${delta}`);
+      else check(delta >= -4 && delta <= 2, `enemigo cap ${c.id}: ${f.cardId} ${delta}`);
     }
     // Dificultad por cálculo: potencia efectiva total (statsAt) de cada
     // bando. El equipo suele llevar más luchadores pero de menor poder
@@ -68,10 +69,11 @@ for (const c of CHAPTERS.filter((x) => !x.noBattle)) {
       ?? (getCard(f.cardId).name === "{hero}" ? "Protagonista" : undefined),
     anonymous: !!f.displayLabel,
   });
-  let wins = 0;
+  let wins = 0, turns = 0, faints = 0, maxUlt = 0;
   for (let i = 0; i < 20; i++) {
     const state = createBattle(c.team.map(input), c.enemies.map(input), 1000 + i * 7919 + c.id, STORY_BATTLE_EVENTS[c.id]);
     for (let turn = 0; turn < 400 && !state.winner; turn++) {
+      const before = state.events?.length ?? 0;
       if (state.pendingSwitch) {
         const side = state.pendingSwitch;
         const choice = aiChoice(state, side, side === "a" ? "dificil" : "normal");
@@ -79,11 +81,26 @@ for (const c of CHAPTERS.filter((x) => !x.noBattle)) {
       } else {
         resolveRound(state, aiChoice(state, "a", "dificil"), aiChoice(state, "b", "normal"));
       }
+      for (const e of (state.events ?? []).slice(before)) {
+        if (e.kind === "ultimate" && e.dmg) {
+          const def = e.side === "a" ? state.b : state.a;
+          maxUlt = Math.max(maxUlt, e.dmg / def.fighters[def.active].maxHp);
+        }
+      }
     }
     if (state.winner === "a") wins += 1;
+    turns += state.turn;
+    faints += state.a.fighters.filter((f) => f.fainted).length;
   }
-  console.log(`sim cap ${c.id}: ${wins}/20 victorias`);
+  const avgTurns = turns / 20, avgFaints = faints / 20;
+  console.log(`sim cap ${c.id}: ${wins}/20 victorias, ${avgTurns.toFixed(1)} turnos, ${avgFaints.toFixed(2)} caídos, ultimate máx ${(maxUlt * 100).toFixed(0)}% Vida`);
   check(wins >= 2, `combate cap ${c.id} casi imposible: ${wins}/20 victorias simuladas`);
+  if (c.id <= 24) check(maxUlt <= 0.56, `ultimate temprano cap ${c.id} quita ${(maxUlt * 100).toFixed(0)}% de Vida máxima`);
+  if (c.id === 3) {
+    check(wins >= 14, `cap 3 no parejo: ${wins}/20 victorias`);
+    check(avgTurns <= 29, `cap 3 demasiado largo: ${avgTurns.toFixed(1)} turnos medios`);
+    check(avgFaints <= 3.6, `cap 3 demasiados caídos: ${avgFaints.toFixed(2)} medios`);
+  }
 }
 
 // Formas del protagonista concedidas en su momento, máximo SSJ4 en la saga.
@@ -201,6 +218,54 @@ const chain = allMissionStates(
   ["torre-5", "coleccion-25", "online-5"]);
 check(chain.every((m) => m.pendingLevels.length > 0), "cadena de reclamo total vacía");
 console.log("misiones:", chain.map((m) => `${m.def.id} pendientes ${m.pendingLevels.join("+")}`).join(" · "));
+
+// Rebalanceo capítulo 3: Escarcha no tumba de un ultimate a nadie sano del
+// equipo recomendado (antes 130-147% de la Vida; ahora tope 55%).
+{
+  const c = CHAPTERS[2];
+  const input = (f) => ({ cardId: f.cardId, level: f.level, boss: f.boss });
+  const state = createBattle(c.team.map(input), c.enemies.map(input), 1);
+  const escarcha = state.b.fighters[state.b.fighters.length - 1];
+  for (const f of state.a.fighters) {
+    const est = estimateDamage(escarcha, f, ultimateMove(getCard(escarcha.cardId)));
+    check(est.max <= f.maxHp * 0.56,
+      `ultimate Escarcha vs ${f.cardId}: ${est.max}/${f.maxHp} Vida`);
+    check(!est.canKo, `ultimate Escarcha puede tumbar sano a ${f.cardId}`);
+  }
+  console.log("cap 3: ultimate de Escarcha sin one-shot contra equipo recomendado");
+}
+
+// Flashbacks marcados por escena, presente sin teñir en capítulos mixtos.
+for (const [chapterId, sceneIdxs] of Object.entries(FLASHBACK_SCENES)) {
+  const scenes = SAGA1_DIALOGUE[chapterId] ?? [];
+  for (const sceneIdx of sceneIdxs) {
+    check(sceneIdx < scenes.length, `flashback cap ${chapterId} escena ${sceneIdx} inexistente`);
+    check(isFlashbackScene(Number(chapterId), sceneIdx, scenes[sceneIdx]?.title),
+      `flashback cap ${chapterId} escena ${sceneIdx} no marcado`);
+  }
+}
+for (const [chapterId, sceneIdx] of [[2, 3], [4, 0], [4, 6], [14, 0], [14, 3], [18, 3], [27, 2], [31, 2], [42, 0], [55, 2]]) {
+  const scenes = SAGA1_DIALOGUE[chapterId] ?? [];
+  check(!isFlashbackScene(chapterId, sceneIdx, scenes[sceneIdx]?.title),
+    `presente marcado flashback cap ${chapterId} escena ${sceneIdx}`);
+}
+console.log("flashbacks: escenas pasadas marcadas, presente sin teñir");
+
+// Falsos positivos de viñeta capítulos 1-4: metáforas no son pelea/muerte.
+for (const [chapterId, pattern] of [
+  [1, /Puño\. Patada\. Respiración/], [2, /El flashback se cierra/],
+  [2, /corazón golpeándole/], [4, /escuchar antes de golpear/],
+]) {
+  for (const scene of SAGA1_DIALOGUE[chapterId]) {
+    for (const line of scene.lines) {
+      if (pattern.test(line.text)) {
+        const effect = classifyStoryLine(line, { chapterId, sceneTitle: scene.title });
+        check(effect.kind !== "pelea", `falso WHAM cap ${chapterId}: ${line.text.slice(0, 60)}`);
+      }
+    }
+  }
+}
+
 
 if (errors.length) {
   console.error(`\n${errors.length} errores:`);

@@ -172,7 +172,7 @@ export function classifyStoryLine(
       && !/(podriamos|si algun dia|para resucitar|necesitamos resucitar|quiero resucitar)/.test(text)) {
     return { kind: "serio", serioTone: "resurreccion" };
   }
-  if (!/(no murio|casi muero|casi murio|no te murieras|no pienso quedarme|como aka cuando murio|habia muerto protegiendo|muertes que son)/.test(text)
+  if (!/(no murio|casi muero|casi murio|no te murieras|no pienso quedarme|como aka cuando murio|habia muerto protegiendo|muertes que son|si no esta muerto|si no esta muerta|no esta muerto|no esta muerta)/.test(text)
       && (isNarration
         ? /(murio|ha muerto|muerte de|funeral|entierro|tumba|sin vida|ya no respira|dejo de respirar|cuerpo sin vida)/.test(text)
         : /(ha muerto|esta muerto|esta muerta|murio protegiendo)/.test(text))) {
@@ -230,6 +230,12 @@ export function classifyStoryLine(
     return { kind: "impacto", onomatopoeia: "¡KRAK!", art: line.art };
   }
 
+  // Metáforas e hipótesis no son pelea: corazón golpeando costillas,
+  // escuchar antes de golpear, entrenar en silencio, cerrar un flashback.
+  if (/(corazon golpeandole|corazon golpeando|antes de golpear|entrena en silencio|puno\. patada\. respiracion|el flashback se cierra|volvemos al presente)/.test(text)) {
+    return { kind: "ninguno", art: line.art };
+  }
+
   // Pelea: acción física narrada o órdenes de combate.
   const fightWords = /(golpe|puno|patada|pelea|peleo|combate|lucha|lucho|ataca|ataco|atacaron|esquiva|esquivo|bloquea|bloqueo|embiste|embistio|zarpazo|disparaba|disparo contra|rugio|contraataca|aguanto el golpe|aguanto el borde|interpus|se interpuso|retrocedio herido|herido por una onda)/.test(text);
   if (fightWords && (isNarration || /(combate|duelo|pelea|batalla)/.test(scene))) {
@@ -250,4 +256,32 @@ export function isShout(line: StoryLineLike): boolean {
 /** ¿Es un pensamiento/aparte? Bocadillo de nube (borde discontinuo). */
 export function isThought(line: StoryLineLike): boolean {
   return /(para si|pensando|en voz baja|aparte|murmura|susurra)/i.test(line.note ?? "");
+}
+
+// ── Flashbacks por escena (índices 0-based en SAGA1_DIALOGUE) ───────────
+// Varios capítulos mezclan presente y pasado: marcar todo el capítulo
+// teñiría el presente. Mapa revisado escena a escena; el lector pinta
+// estas viñetas en sepia/blanco y negro con marco y rótulo FLASHBACK.
+export const FLASHBACK_SCENES: Record<number, number[]> = {
+  2: [0, 1, 2],
+  4: [1, 2, 3, 4, 5],
+  8: [0, 1, 2],
+  9: [1, 2, 3],
+  14: [1, 2],
+  18: [0, 1, 2],
+  23: [1, 2, 3],
+  27: [0, 1],
+  31: [0, 1],
+  37: [1, 2],
+  42: [1, 2, 3],
+  49: [0, 1, 2, 3, 4],
+  55: [0, 1],
+};
+
+export function isFlashbackScene(
+  chapterId: number, sceneIdx: number, sceneTitle = "",
+): boolean {
+  if ((FLASHBACK_SCENES[chapterId] ?? []).includes(sceneIdx)) return true;
+  // Red de seguridad: título explícito de flashback en capítulos futuros.
+  return /^flashback\b/i.test(sceneTitle.trim());
 }

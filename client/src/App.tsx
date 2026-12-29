@@ -222,7 +222,11 @@ export function App() {
       {resultMsg && (
         <Modal title="Resultado" onClose={() => setResultMsg(null)}>
           <div className="space-y-2.5">
-            {resultMsg.map((line, i) => <p key={i} className="font-semibold leading-6">{line}</p>)}
+            {resultMsg.map((line, i) => (
+              <p key={i} className={line.startsWith("Nueva carta")
+                ? "rounded-2xl bg-amber-500/25 px-3 py-2 font-black leading-6 text-amber-100 ring-1 ring-amber-300/60"
+                : "font-semibold leading-6"}>{line}</p>
+            ))}
             <button type="button" onClick={() => setResultMsg(null)} className="w-full rounded-2xl bg-[var(--accent)] py-3 font-bold text-white">Seguir</button>
           </div>
         </Modal>
@@ -714,6 +718,15 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
 
         {isLastScene && (
           <section className="max-h-[44dvh] shrink-0 space-y-3 overflow-y-auto rounded-3xl bg-[var(--surface)] p-4 ring-1 ring-yellow-300/30">
+            {!done && (
+              <p className="rounded-2xl bg-amber-500/20 px-3 py-2 font-bold text-amber-100 ring-1 ring-amber-300/40">
+                Recompensa al completar: +{selected.rewardStones} gemas · +{selected.rewardZeni.toLocaleString("es")} zeni
+                {selected.grantCards.length > 0 && (
+                  <> · Nueva carta: {selected.grantCards.map((id) =>
+                    `${cardName(getCard(id), heroName)} · ${getCard(id).form}`).join(", ")}</>
+                )}
+              </p>
+            )}
             {selected.noBattle ? (
               done ? (
                 <>
@@ -732,6 +745,10 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
               )
             ) : (
               <>
+                <p className="font-bold">
+                  Equipo de historia de este capítulo ({selected.team.length}): luchan estos
+                  personajes por guion. Tu equipo propio de Equipo va {data.team.length}/6 y no se toca.
+                </p>
                 <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
                   {selected.team.map((f, i) => (
                     <CardTile key={`t-${i}`} card={getCard(f.cardId)} heroName={heroName}
@@ -896,6 +913,7 @@ function Collection({ data, invalidate, setNotice, openZoom, openInfo }: {
       <section>
         <h1 className="font-display text-3xl text-orange-300">Tu equipo ({team.length}/6)</h1>
         <p className="mb-2 font-semibold text-[var(--dim)]">
+          Este es tu equipo propio para Entrenar y Ranked; en Historia cada capítulo fija su equipo por guion.
           Combate 1 vs 1 con cambios. Toca una carta para verla ampliada y el botón
           <strong className="text-white"> i </strong>para sus ataques y stats. Cada personaje tiene su propio ultimate.
         </p>

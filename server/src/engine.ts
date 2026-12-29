@@ -19,8 +19,9 @@
 //   y bajadas, recupera algo de Ki y puede CONTRAATACAR.
 // - Esquiva por Velocidad, estados (quemadura y parálisis), combos que
 //   suben el daño y la probabilidad de crítico, críticos que se explican.
-// - Jefes con fases: a 2/3 y 1/3 de Vida se limpian estados, suben stats
-//   y en la última fase el Ki se les pone al máximo (ultimate listo).
+// - Jefes con fases: a 2/3 y 1/3 de Vida se limpian estados y suben stats
+//   con moderación; en jefes tempranos la fase no regala ultimate de un
+//   golpe (diagnóstico capítulo 3: niveles parejos también en sensación).
 // - IA que lee el combate: remata, castiga al expuesto, no spamea físicos
 //   contra la guardia, cambia por tipo, se cura, defiende el ultimate rival.
 import {
@@ -248,7 +249,8 @@ export function statusChance(move: MoveDef): { status: StatusKind; chance: numbe
 export function isBigSpend(f: Fighter, move: MoveDef): boolean {
   return move.kiCost >= f.maxKi * 0.3;
 }
-export const comboBonus = (f: Fighter) => 1 + Math.min(5, f.combo ?? 0) * 0.06;
+// Combo acotado: +4% por golpe hasta +20% (antes +30% y bola de nieve).
+export const comboBonus = (f: Fighter) => 1 + Math.min(5, f.combo ?? 0) * 0.04;
 
 function rawDamage(atk: Fighter, def: Fighter, move: MoveDef, variance: number, crit: boolean): number {
   const aStats = effectiveStats(atk);
@@ -256,11 +258,23 @@ function rawDamage(atk: Fighter, def: Fighter, move: MoveDef, variance: number, 
   const atkStat = move.kind === "ki" ? aStats.kiAtk : aStats.atk;
   const defStat = move.kind === "ki" ? dStats.kiDef : dStats.def;
   const typeMult = typeMultiplier(fighterCard(atk).type, fighterCard(def).type);
-  const levelFactor = 0.55 + atk.level / 90;
-  let dmg = (atkStat / Math.max(1, defStat)) * Math.pow(move.power, 0.75) * 20
+  const levelFactor = 0.75 + atk.level / 140; // daño temprano menos esponja: combates parejos sin 30 turnos
+  // El ultimate tiene potencia fija 440 en el catálogo: sin escalar, a
+  // nivel bajo tumba de un golpe a un luchador sano de nivel recomendado
+  // (Escarcha Nv8: 130-147% de la Vida del equipo Nv7). Escala con el
+  // nivel del atacante hasta plena potencia hacia el nivel 37 y, como
+  // red de seguridad, ningún golpe quita más del 55% de la Vida máxima
+  // del defensor: remata a quien ya está herido, no borra a quien está
+  // sano. La guardia sigue reduciendo por debajo de ese tope.
+  const isUltimate = move.power >= 300;
+  const ultimateScale = isUltimate
+    ? Math.max(0.38, Math.min(1, (atk.level + 18) / 55)) : 1;
+  let dmg = (atkStat / Math.max(1, defStat))
+    * Math.pow(move.power * ultimateScale, 0.75) * 20
     * levelFactor * typeMult * variance * comboBonus(atk) * (crit ? 1.6 : 1);
   if ((def.exposedTurns ?? 0) > 0) dmg *= 1.35;
   if (def.guard) dmg *= move.kind === "ki" ? 0.55 : 0.45;
+  dmg = Math.min(dmg, def.maxHp * 0.55);
   return Math.max(1, Math.round(dmg));
 }
 
@@ -390,19 +404,22 @@ function checkBossPhase(s: BattleState, team: TeamState): boolean {
   if (f.phase < 2 && ratio <= 0.66) {
     f.phase = 2; changed = true;
     f.status = null; f.statusTurns = 0; f.stunned = false;
-    f.atkStage = Math.min(3, f.atkStage + 1);
-    gainKi(f, 0.5);
+    if (f.level >= 15) f.atkStage = Math.min(3, f.atkStage + 1);
+    gainKi(f, f.level >= 15 ? 0.5 : 0.3);
     pushEvent(s, { side, kind: "phase", note: "¡FASE 2!" });
-    s.log.push(`⚠ ¡${fighterName(f)} entra en FASE 2! Se limpia los estados, su Ataque sube y recupera Ki.`);
+    s.log.push(`⚠ ¡${fighterName(f)} entra en FASE 2! Se limpia los estados y recupera Ki.`);
   }
   if (f.phase < 3 && ratio <= 0.33) {
     f.phase = 3; changed = true;
     f.status = null; f.statusTurns = 0; f.stunned = false;
-    f.defStage = Math.min(3, f.defStage + 1);
-    f.spdStage = Math.min(3, f.spdStage + 1);
-    f.ki = f.maxKi;
+    if (f.level >= 15) {
+      f.defStage = Math.min(3, f.defStage + 1);
+      f.spdStage = Math.min(3, f.spdStage + 1);
+    }
+    // Ki al umbral del ultimate, no al máximo: hay que ganarse el remate.
+    f.ki = Math.max(f.ki, Math.round(f.maxKi * ULTIMATE_KI_RATIO));
     pushEvent(s, { side, kind: "phase", note: "¡FASE FINAL!" });
-    s.log.push(`⚠ ¡FASE FINAL de ${fighterName(f)}! Defensa y Velocidad suben y el Ki se pone al máximo: su ULTIMATE está listo. ¡Acaba con él ya!`);
+    s.log.push(`⚠ ¡FASE FINAL de ${fighterName(f)}! Se limpia los estados y su Ki llega al umbral del ULTIMATE. ¡Defiende o acaba con él ya!`);
   }
   return changed;
 }
@@ -561,8 +578,8 @@ function doAttack(s: BattleState, atkTeam: TeamState, defTeam: TeamState, move: 
   // El ultimate no se esquiva: hay que aguantarlo en guardia o cambiar.
   if (!isUltimate) {
     const spdDiff = effectiveStats(def).spd - effectiveStats(atk).spd;
-    let dodge = Math.max(0, Math.min(0.18, spdDiff / 500));
-    if (def.guard && move.kind === "fisico") dodge += 0.3;
+    let dodge = Math.max(0, Math.min(0.12, spdDiff / 650));
+    if (def.guard && move.kind === "fisico") dodge += 0.22;
     if (move.kind === "ki") dodge *= 0.5;
     if (dodge > 0 && rand(s) < dodge) {
       atk.combo = 0;
@@ -577,7 +594,7 @@ function doAttack(s: BattleState, atkTeam: TeamState, defTeam: TeamState, move: 
 
   const typeMult = typeMultiplier(fighterCard(atk).type, fighterCard(def).type);
   const exposed = def.exposedTurns > 0;
-  const critChance = 0.07 + Math.min(5, atk.combo) * 0.015
+  const critChance = 0.07 + Math.min(5, atk.combo) * 0.01
     + (exposed ? 0.15 : 0) + (typeMult > 1 ? 0.05 : 0);
   const crit = !def.guard && rand(s) < critChance;
   const variance = 0.86 + rand(s) * 0.28;
@@ -593,7 +610,7 @@ function doAttack(s: BattleState, atkTeam: TeamState, defTeam: TeamState, move: 
   if (typeMult < 1) reasons.push("Poco eficaz… desventaja de tipo ×0,6");
   if (exposed) reasons.push("estaba expuesto (+35%)");
   if (def.guard) reasons.push("la guardia reduce el daño");
-  if (atk.combo >= 3) reasons.push(`combo ×${atk.combo} (+${Math.min(5, atk.combo - 1) * 6}%)`);
+  if (atk.combo >= 3) reasons.push(`combo ×${atk.combo} (+${Math.min(5, atk.combo - 1) * 4}%)`);
   if (isUltimate) reasons.push(`el ultimate no cuesta Vida: ${fighterName(atk)} queda sin Ki y expuesto al golpe rival`);
   else if (isBigSpend(atk, move)) reasons.push(`${fighterName(atk)} queda expuesto por gastar tanto Ki`);
 

@@ -84,7 +84,7 @@ function Plate({ fighter, team, align }: { fighter: Fighter; team: TeamState; al
           )}
           {(fighter.combo ?? 0) >= 2 && (
             <span className="rounded-full bg-fuchsia-700 px-1.5 py-px text-[10px] font-black text-white">
-              Combo ×{fighter.combo} (+{Math.min(5, fighter.combo) * 6}%)
+              Combo ×{fighter.combo} (+{Math.min(5, fighter.combo) * 4}%)
             </span>
           )}
           {(fighter.exposedTurns ?? 0) > 0 && (
@@ -281,7 +281,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
         {(fx?.kind === "storyEvent" || fx?.kind === "ultimate" || fx?.kind === "phase") && (
           <div aria-hidden className="anim-flash pointer-events-none absolute inset-0 z-30 bg-white" />
         )}
-        <div className="relative h-[min(50dvh,500px)] min-h-[340px] sm:min-h-[372px] lg:h-[min(58dvh,620px)]">
+        <div className="relative h-[min(42dvh,500px)] min-h-[300px] sm:min-h-[372px] lg:h-[min(58dvh,620px)]">
           {/* Rival: grande arriba a la derecha; su HUD, esquina opuesta */}
           <div className="absolute left-2 top-2 z-20 w-full">
             <Plate fighter={shownFighter(foeFighter, foeSide)} team={foe} align="left" />
@@ -361,7 +361,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
       <div className="space-y-0.5 rounded-2xl bg-black/55 px-3 py-2 ring-1 ring-white/10"
         aria-live="polite" aria-label="Registro de combate">
         {[...shownLog].slice(-4).map((line, i, arr) => (
-          <p key={`${shownLog.length}-${i}`} className={i === arr.length - 1 ? "text-[15px] font-bold leading-snug text-white" : "text-[13px] font-semibold leading-snug text-white/50"}>{line}</p>
+          <p key={`${shownLog.length}-${i}`} className={`${i < arr.length - 2 ? "hidden sm:block " : ""}${i === arr.length - 1 ? "text-[15px] font-bold leading-snug text-white" : "text-[13px] font-semibold leading-snug text-white/50"}`}>{line}</p>
         ))}
         <details className="pt-1">
           <summary className="cursor-pointer text-xs font-black text-sky-300">Cómo ganar con estrategia</summary>
@@ -377,7 +377,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
             guion lo permite, alguien puede transformarse o fusionarse como evento narrativo.
             <b> Defender</b> reduce el daño, esquiva físicos, bloquea estados y bajadas, recupera Ki
             y puede contraatacar. Los ataques de Ki fuertes pueden <b>quemar</b> y los físicos fuertes
-            <b> paralizar</b>. Encadenar golpes sube tu <b>combo</b> (+6% por golpe, hasta +30%);
+            <b> paralizar</b>. Encadenar golpes sube tu <b>combo</b> (+4% por golpe, hasta +20%);
             fallar o que te esquiven lo rompe. Los jefes cambian de fase al perder Vida.
           </p>
         </details>
@@ -391,7 +391,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
             : canUltimate(foeFighter)
               ? "⚠ Rival con el Ki al 80% o más y el ultimate listo: valora Defender o rematarlo."
               : (myFighter.combo ?? 0) >= 3
-                ? `🔥 Combo ×${myFighter.combo}: sigue pegando para mantener el +${Math.min(5, myFighter.combo) * 6}% (fallar lo rompe).`
+                ? `🔥 Combo ×${myFighter.combo}: sigue pegando para mantener el +${Math.min(5, myFighter.combo) * 4}% (fallar lo rompe).`
                 : null;
         return hint ? (
           <p role="status" className="anim-pop rounded-2xl bg-amber-500/20 px-3 py-2 text-center text-sm font-black text-amber-200 ring-1 ring-amber-300/50">
@@ -433,7 +433,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
                   return (
                     <button key={m.id} type="button" disabled={disabled} onClick={() => choose({ kind: "attack", moveId: m.id })}
                       aria-label={`${m.name}, ${m.kind}, potencia ${m.power || "—"}, cuesta ${m.kiCost} de Ki${m.kind !== "apoyo" ? `, daño aproximado ${est.min} a ${est.max}` : ""}${mult > 1 && m.kind !== "apoyo" ? ", muy eficaz" : mult < 1 && m.kind !== "apoyo" ? ", poco eficaz" : ""}${sc ? `, puede causar ${sc.status}` : ""}${big ? ", te deja expuesto" : ""}${est.canKo ? ", puede rematar" : ""}`}
-                      className="min-h-[86px] rounded-2xl p-2.5 text-left ring-1 ring-white/25 transition active:scale-[.97] disabled:opacity-40"
+                      className="min-h-[72px] sm:min-h-[86px] rounded-2xl p-2.5 text-left ring-1 ring-white/25 transition active:scale-[.97] disabled:opacity-40"
                       style={{ background: grad, boxShadow: "inset 0 2px 4px rgba(255,255,255,.18), 0 6px 14px rgba(0,0,0,.45)" }}>
                       <span className="flex items-start gap-1.5">
                         <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-black/45 ring-1 ring-white/35">

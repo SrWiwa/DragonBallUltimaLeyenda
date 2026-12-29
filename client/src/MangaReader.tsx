@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, FastForward, RotateCcw, SkipForward } from "
 import { getCard } from "../../server/src/catalog";
 import { renderStoryText, type SceneId } from "../../server/src/story";
 import type { StoryScene } from "../../server/src/story-saga1-dialogue";
-import { classifyStoryLine, isShout, isThought, type StoryEffect } from "./story-effects";
+import { classifyStoryLine, isFlashbackScene, isShout, isThought, type StoryEffect } from "./story-effects";
 import { CharacterArt, SceneBg } from "./ui";
 
 // Lector de historia en viñetas manga: una viñeta por réplica, avance
@@ -17,6 +17,7 @@ interface Panel {
   sceneIdx: number; sceneTitle: string; lineIdx: number;
   speaker: string; text: string; note?: string; art?: string; arts?: string[];
   effect: StoryEffect; side: "left" | "right"; firstOfScene: boolean;
+  flashback: boolean; sceneBg: SceneId;
 }
 
 const PARTICLES: [number, number, number, number][] = [
@@ -160,6 +161,35 @@ function narrationArt(text: string): string | undefined {
   return best?.art;
 }
 
+// Correcciones arte/texto capítulos 1-4 (diagnóstico): nombrados visibles,
+// bebé sin protagonista adulto y saiyan de la cápsula con arte existente.
+function narrationOverride(chapterId: number, text: string):
+  { art?: string; arts?: string[]; none?: boolean } | undefined {
+  if (chapterId === 1 && /Silencio\. Aka deja la taza/.test(text)) return { arts: ["aka", "rudo"] };
+  if (chapterId === 2 && /(hangar en llamas|El bebé se calla|Escribe algo en un papel|La cápsula despega)/.test(text)) {
+    return { art: "bardock" };
+  }
+  if (chapterId === 2 && /La cápsula cayó en la Tierra/.test(text)) return { none: true };
+  if (chapterId === 2 && /El flashback se cierra/.test(text)) return { arts: ["hero-base", "shallot"] };
+  if (chapterId === 3 && /Ganaron en cincuenta y un segundos/.test(text)) return { arts: ["hero-base", "lapis"] };
+  if (chapterId === 4 && /El planeta de Kaio del Norte era diminuto/.test(text)) {
+    return { arts: ["kaito", "kaio-del-norte"] };
+  }
+  return undefined;
+}
+
+// Fondo por escena en capítulos mixtos 1-4: el planeta de Kaio no es la
+// ciudad en ruinas y el presente del refugio no es Namek.
+function panelScene(chapterId: number, sceneIdx: number, title: string, fallback: SceneId): SceneId {
+  if (/planeta de Kaio|planeta de Bills/i.test(title)) return "bills";
+  if (chapterId === 4 && [3, 4, 5].includes(sceneIdx)) return "bills";
+  if (chapterId === 4 && [0, 6].includes(sceneIdx)) return "paramo";
+  if (chapterId === 2 && [0, 1].includes(sceneIdx)) return "ciudad";
+  if (chapterId === 2) return "paramo";
+  if (chapterId === 1 || chapterId === 3) return "paramo";
+  return fallback;
+}
+
 export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReachEnd }: {
   chapterId: number; scene: SceneId; scenes: StoryScene[];
   heroName: string | null; gender: "chico" | "chica";
@@ -174,10 +204,17 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
         if (!sides.has(line.speaker)) {
           sides.set(line.speaker, sides.size % 2 === 0 ? "left" : "right");
         }
+        const override = line.speaker === "Narración"
+          ? narrationOverride(chapterId, line.text) : undefined;
         out.push({
           sceneIdx, sceneTitle: sc.title, lineIdx,
-          speaker: line.speaker, text: line.text, note: line.note, arts: line.arts,
-          art: line.art ?? (line.speaker === "Narración" ? narrationArt(line.text) : undefined),
+          speaker: line.speaker, text: line.text, note: line.note,
+          arts: override?.arts ?? line.arts,
+          art: override?.none ? undefined
+            : override?.art ?? line.art
+              ?? (line.speaker === "Narración" && !override?.arts ? narrationArt(line.text) : undefined),
+          flashback: isFlashbackScene(chapterId, sceneIdx, sc.title),
+          sceneBg: panelScene(chapterId, sceneIdx, sc.title, scene),
           effect: classifyStoryLine(line, { chapterId, sceneTitle: sc.title }),
           side: sides.get(line.speaker) ?? "left",
           firstOfScene: lineIdx === 0,
@@ -185,7 +222,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
       });
     });
     return out;
-  }, [chapterId, scenes]);
+  }, [chapterId, scene, scenes]);
 
   const [idx, setIdx] = useState(0);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -213,16 +250,23 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
     <section className="flex h-full min-h-0 flex-col gap-2" aria-label="Lector manga">
       {/* Viñeta: marco manga grueso, fondo fijo, tocar para avanzar */}
       <div ref={panelRef} role="button" tabIndex={0}
-        aria-label={isLast
+        aria-label={`${panel.flashback ? "Flashback. " : ""}${isLast
           ? `Última viñeta. ${speaker}: ${render(panel.text)}`
-          : `Viñeta ${idx + 1} de ${total}. Toca para avanzar. ${speaker}: ${render(panel.text)}`}
+          : `Viñeta ${idx + 1} de ${total}. Toca para avanzar. ${speaker}: ${render(panel.text)}`}`}
         onClick={() => { if (!isLast) go(idx + 1); }}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") { e.preventDefault(); go(idx + 1); }
           if (e.key === "ArrowLeft") { e.preventDefault(); go(idx - 1); }
         }}
-        className="relative min-h-0 w-full flex-1 cursor-pointer touch-manipulation select-none overflow-hidden rounded-[4px] bg-black shadow-[8px_8px_0_rgba(0,0,0,.55)] ring-4 ring-black outline-none focus-visible:ring-orange-400">
-        <SceneBg scene={scene} blur={false} />
+        className={`relative min-h-0 w-full flex-1 cursor-pointer touch-manipulation select-none overflow-hidden rounded-[4px] bg-black shadow-[8px_8px_0_rgba(0,0,0,.55)] ring-4 outline-none focus-visible:ring-orange-400 ${
+          panel.flashback ? "ring-[#4a3418]" : "ring-black"}`}>
+        <div aria-hidden className="absolute inset-0"
+          style={panel.flashback ? { filter: "sepia(.8) grayscale(.45) contrast(1.06) brightness(.9)" } : undefined}>
+          <SceneBg scene={panel.sceneBg} blur={false} />
+        </div>
+        {panel.flashback && (
+          <span aria-hidden className="pointer-events-none absolute inset-0 z-[7] border-[10px] border-[#2b1d0e]/85 shadow-[inset_0_0_70px_rgba(43,29,14,.75)]" />
+        )}
         {/* Trama de puntos manga sobre el fondo (fija, no se mueve) */}
         <span aria-hidden className="absolute inset-0 z-[1] opacity-25"
           style={{ backgroundImage: "radial-gradient(rgba(0,0,0,.55) 1px, transparent 1.4px)", backgroundSize: "7px 7px" }} />
@@ -231,13 +275,15 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
 
           {/* Grupo de personajes nombrados en la narración, todos visibles */}
           {panel.arts && panel.arts.length > 1 ? (
-            <div className="absolute inset-x-0 bottom-0 z-[3] flex h-[62%] items-end justify-center">
+            <div className="absolute inset-x-0 bottom-0 z-[3] flex h-[62%] items-end justify-center"
+              style={panel.flashback ? { filter: "sepia(.55) grayscale(.35) contrast(1.04)" } : undefined}>
               {panel.arts.map((id) => {
                 let card = null;
                 try { card = getCard(id); } catch { card = null; }
                 return card ? (
                   <div key={id} className="h-full w-[36%] max-w-[260px] shrink">
-                    <CharacterArt card={card} heroName={heroName} displayName={card.name}
+                    <CharacterArt card={card} heroName={heroName}
+                      displayName={id.startsWith("hero-") ? (heroName ?? card.name) : card.name}
                       showLabel={true} className="h-full w-full" />
                   </div>
                 ) : null;
@@ -246,7 +292,8 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
           ) : artCard && (
             <div className={`absolute bottom-0 z-[3] h-[66%] w-[52%] max-w-[320px] ${
               panel.side === "left" ? "left-0" : "right-0"} ${shake ? "anim-manga-shake" : ""} ${
-              panel.effect.kind === "transformacion" ? "anim-manga-pop" : ""}`}>
+              panel.effect.kind === "transformacion" ? "anim-manga-pop" : ""}`}
+              style={panel.flashback ? { filter: "sepia(.55) grayscale(.35) contrast(1.04)" } : undefined}>
               <CharacterArt card={artCard} heroName={heroName} displayName={speaker}
                 showLabel={false} className="h-full w-full" />
             </div>
@@ -263,7 +310,8 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
 
           {/* Onomatopeya anclada al personaje que actúa */}
           {panel.effect.onomatopoeia && !panel.effect.label && artCard && (
-            <p aria-hidden className={`anim-manga-ono font-display absolute bottom-[6%] z-[6] -rotate-6 text-5xl leading-none text-yellow-300 sm:text-6xl ${
+            <p aria-hidden className={`anim-manga-ono font-display absolute z-[6] -rotate-6 text-5xl leading-none text-yellow-300 sm:text-6xl ${
+              panel.flashback ? "bottom-[13%]" : "bottom-[6%]"} ${
               panel.side === "left" ? "left-[5%]" : "right-[5%]"}`}
               style={{ textShadow: "3px 3px 0 #7c2d12, -2px -2px 0 #000, 0 0 24px rgba(255,150,0,.8)" }}>
               {panel.effect.onomatopoeia}
@@ -272,7 +320,8 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
 
           {/* Bocadillo / cartela de narración: siempre por encima de efectos */}
           {isNarration ? (
-            <div className={`absolute inset-x-3 z-[8] border-[3px] border-black bg-[#fff8e1] p-3 text-zinc-900 shadow-[5px_5px_0_rgba(0,0,0,.55)] ${
+            <div className={`absolute inset-x-3 z-[8] border-[3px] p-3 text-zinc-900 shadow-[5px_5px_0_rgba(0,0,0,.55)] ${
+              panel.flashback ? "border-[#4a3418] bg-[#f3e2b8]" : "border-black bg-[#fff8e1]"} ${
               "top-3"}`}>
               <p lang="es" className="break-words text-[clamp(13px,2.1dvh,17px)] font-semibold italic leading-[1.35] [hyphens:auto]">
                 {render(panel.text)}
@@ -281,7 +330,8 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
           ) : (
             <div className={`absolute top-3 z-[8] w-fit max-w-[92%] sm:max-w-[72%] ${
               panel.side === "left" ? "left-3" : "right-3"}`}>
-              <div className={`relative bg-white p-3 text-zinc-900 shadow-[5px_5px_0_rgba(0,0,0,.55)] ${
+              <div className={`relative p-3 text-zinc-900 shadow-[5px_5px_0_rgba(0,0,0,.55)] ${
+                panel.flashback ? "bg-[#fff3d6]" : "bg-white"} ${
                 thought ? "rounded-[2rem] border-[3px] border-dashed border-black px-5 py-4"
                 : shout ? "rotate-[-1deg] rounded-[2rem] border-4 border-black px-5 py-4"
                 : "rounded-[2rem] border-[3px] border-black px-5 py-4"}`}>
@@ -296,12 +346,18 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
                   {render(panel.text)}
                 </p>
                 {/* Rabillo hacia el personaje */}
-                <span aria-hidden className="absolute -bottom-[13px] h-6 w-6 rotate-45 border-b-[3px] border-r-[3px] border-black bg-white"
+                <span aria-hidden className={`absolute -bottom-[13px] h-6 w-6 rotate-45 border-b-[3px] border-r-[3px] border-black ${
+                  panel.flashback ? "bg-[#fff3d6]" : "bg-white"}`}
                   style={{ [panel.side === "left" ? "left" : "right"]: "26%" } as React.CSSProperties} />
               </div>
             </div>
           )}
 
+          {panel.flashback && (
+            <span className="font-display absolute bottom-2 left-3 z-[8] -rotate-2 bg-[#2b1d0e] px-2.5 py-1 text-sm tracking-[.22em] text-amber-100 shadow-[3px_3px_0_rgba(0,0,0,.6)] ring-1 ring-amber-200/70">
+              FLASHBACK
+            </span>
+          )}
           {!isLast && (
             <span aria-hidden className="absolute bottom-2 right-3 z-[8] rounded-full bg-black/65 px-2.5 py-0.5 text-xs font-black text-white ring-1 ring-white/40">
               Toca para seguir ▸
