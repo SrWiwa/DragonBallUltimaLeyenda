@@ -1,0 +1,181 @@
+// Validación de la Saga 1 + misiones infinitas + banner Personajes Historia.
+// Uso: bun scripts/validate-saga1.mjs
+// Comprueba 60 capítulos, cartas existentes, desbloqueos, niveles parejos,
+// dificultad por cálculo contra statsAt, género sin barras, pool del banner
+// y fórmula/migración de misiones. Falla con código 1 si algo no cuadra.
+import { BANNERS, CARDS, CARD_MAP, getCard, statsAt } from "../server/src/catalog.ts";
+import { CHAPTERS, STORY_ARCS, renderStoryText } from "../server/src/story.ts";
+import { SAGA1_DIALOGUE } from "../server/src/story-saga1-dialogue.ts";
+import { aiChoice, createBattle, resolveRound } from "../server/src/engine.ts";
+import {
+  MISSIONS, allMissionStates, missionGoal, missionReward, missionState,
+} from "../server/src/missions.ts";
+
+const errors = [];
+const check = (cond, msg) => { if (!cond) errors.push(msg); };
+
+check(CHAPTERS.length === 60, `capítulos: ${CHAPTERS.length} != 60`);
+check(STORY_ARCS.length === 5, "arcos != 5");
+CHAPTERS.forEach((c, i) => {
+  check(c.id === i + 1, `id capítulo ${c.id} fuera de orden`);
+  check(c.arc === Math.floor(i / 12) + 1, `arco capítulo ${c.id}`);
+  check(!!c.title && !!c.synopsis && !!c.kind && c.level > 0, `metadatos capítulo ${c.id}`);
+  const scenes = SAGA1_DIALOGUE[c.id] ?? [];
+  check(scenes.length > 0, `sin escenas capítulo ${c.id}`);
+  check(scenes.every((s) => s.lines.length > 0), `escena vacía capítulo ${c.id}`);
+  for (const id of c.grantCards) check(CARD_MAP.has(id), `grant inexistente ${id} cap ${c.id}`);
+  for (const f of [...c.team, ...c.enemies]) {
+    check(CARD_MAP.has(f.cardId), `carta inexistente ${f.cardId} cap ${c.id}`);
+    if (f.transformCap) check(CARD_MAP.has(f.transformCap), `cap inexistente ${f.transformCap}`);
+  }
+  if (c.noBattle) {
+    check(c.enemies.length === 0, `capítulo sin combate con enemigos ${c.id}`);
+  } else {
+    check(c.team.length >= 2 && c.team.length <= 6, `equipo cap ${c.id}: ${c.team.length}`);
+    check(c.enemies.length >= 2 && c.enemies.length <= 6, `enemigos cap ${c.id}: ${c.enemies.length}`);
+    for (const f of c.team) {
+      check(Math.abs(f.level - c.level) <= 1, `nivel aliado cap ${c.id}: ${f.cardId} ${f.level} vs ${c.level}`);
+    }
+    for (const f of c.enemies) {
+      const delta = f.level - c.level;
+      if (f.boss) check(delta >= 0 && delta <= 3, `jefe cap ${c.id}: ${f.cardId} +${delta}`);
+      else check(delta >= -2 && delta <= 2, `enemigo cap ${c.id}: ${f.cardId} ${delta}`);
+    }
+    // Dificultad por cálculo: potencia efectiva total (statsAt) de cada
+    // bando. El equipo suele llevar más luchadores pero de menor poder
+    // individual que los jefes/réplicas, así que el ratio total sano va
+    // de 0,7 a 2,2; la simulación de abajo comprueba que se puede ganar.
+    const eff = (f) => {
+      const st = statsAt(getCard(f.cardId), f.level);
+      return st.hp / 16 + st.atk + st.def + st.kiAtk + st.kiDef + st.spd;
+    };
+    const teamPower = c.team.reduce((sum, f) => sum + eff(f), 0);
+    const enemyPower = c.enemies.reduce((sum, f) => sum + eff(f), 0);
+    const ratio = teamPower / enemyPower;
+    check(ratio >= 0.7 && ratio <= 2.2,
+      `dificultad cap ${c.id} ${c.title}: ratio equipo/enemigos ${ratio.toFixed(2)}`);
+    console.log(
+      `cap ${String(c.id).padStart(2)} Nv${c.level} equipo ${c.team.length} vs enemigos ${c.enemies.length}`
+      + ` ratio ${ratio.toFixed(2)}`);
+  }
+});
+
+// Simulación de combates: jugador con IA difícil contra IA normal del
+// juego, 20 semillas por capítulo. Ningún capítulo puede ser imposible.
+for (const c of CHAPTERS.filter((x) => !x.noBattle)) {
+  const input = (f) => ({
+    cardId: f.cardId, level: f.level, boss: f.boss, transformCap: f.transformCap,
+    displayName: f.displayLabel
+      ?? (getCard(f.cardId).name === "{hero}" ? "Protagonista" : undefined),
+    anonymous: !!f.displayLabel,
+  });
+  let wins = 0;
+  for (let i = 0; i < 20; i++) {
+    const state = createBattle(c.team.map(input), c.enemies.map(input), 1000 + i * 7919 + c.id);
+    for (let turn = 0; turn < 400 && !state.winner; turn++) {
+      if (state.pendingSwitch) {
+        const side = state.pendingSwitch;
+        const choice = aiChoice(state, side, side === "a" ? "dificil" : "normal");
+        resolveRound(state, choice, choice);
+      } else {
+        resolveRound(state, aiChoice(state, "a", "dificil"), aiChoice(state, "b", "normal"));
+      }
+    }
+    if (state.winner === "a") wins += 1;
+  }
+  console.log(`sim cap ${c.id}: ${wins}/20 victorias`);
+  check(wins >= 2, `combate cap ${c.id} casi imposible: ${wins}/20 victorias simuladas`);
+}
+
+// Transformaciones del protagonista en su momento, máximo SSJ4 en la saga.
+const grantChapter = (cardId) => CHAPTERS.find((c) => c.grantCards.includes(cardId))?.id;
+check(grantChapter("hero-ssj") === 12, `hero-ssj en capítulo ${grantChapter("hero-ssj")}`);
+check(grantChapter("hero-ssj2") === 22, `hero-ssj2 en capítulo ${grantChapter("hero-ssj2")}`);
+check(grantChapter("hero-ssj3") === 30, `hero-ssj3 en capítulo ${grantChapter("hero-ssj3")}`);
+check(grantChapter("hero-ssj4") === 41, `hero-ssj4 en capítulo ${grantChapter("hero-ssj4")}`);
+for (const c of CHAPTERS) {
+  for (const id of c.grantCards) {
+    check(!/^hero-(ssj4-lb|god|blue|ui|ultra|final)/.test(id),
+      `forma divina concedida en la Saga 1: ${id} cap ${c.id}`);
+  }
+  for (const f of c.team) {
+    if (f.cardId.startsWith("hero-")) {
+      check(["hero-base", "hero-ssj", "hero-ssj2", "hero-ssj3", "hero-ssj4"].includes(f.cardId),
+        `protagonista pasa de SSJ4 en cap ${c.id}: ${f.cardId}`);
+      check(!!f.transformCap, `protagonista sin techo de forma en cap ${c.id}`);
+    }
+  }
+}
+// Glacier aliado cuando se une (capítulo 26) y en el equipo desde la patrulla.
+check(CHAPTERS[25].grantCards.includes("glacier"), "Glacier no se concede en el capítulo 26");
+check(CHAPTERS.some((c) => c.id >= 40 && c.team.some((f) => f.cardId.startsWith("glacier"))),
+  "Glacier nunca pelea como aliado");
+
+// Diálogos: arte existente y género sin barras en ambos géneros.
+let lines = 0;
+for (const c of CHAPTERS) {
+  for (const scene of SAGA1_DIALOGUE[c.id]) {
+    for (const line of scene.lines) {
+      lines += 1;
+      if (line.art) check(CARD_MAP.has(line.art), `arte viñeta inexistente ${line.art} cap ${c.id}`);
+      for (const gender of ["chico", "chica"]) {
+        const rendered = renderStoryText(
+          `${line.speaker} ${line.note ?? ""} ${line.text}`, "Arcamus", gender);
+        check(!/\{(hero|art|pron|hijo|nieto|ultimo|cansado|solo|saiyan)\}/.test(rendered),
+          `token sin renderizar cap ${c.id} ${gender}`);
+        check(!/(^|\s)(el\/la|hijo\/a|nieto\/a|último\/a)(\s|$)/.test(rendered),
+          `barra de género cap ${c.id} ${gender}: ${rendered.slice(0, 80)}`);
+      }
+    }
+  }
+}
+console.log(`diálogos: ${lines} réplicas/narraciones en 60 capítulos`);
+check(renderStoryText("{art} {ultimo} {saiyan}, {hijo} de Shallot y {nieto} de Daikon", "A", "chica")
+  === "la última saiyana, hija de Shallot y nieta de Daikon", "render género chica");
+check(renderStoryText("{art} {ultimo} {saiyan}, {hijo} de Shallot y {nieto} de Daikon", "A", "chico")
+  === "el último saiyan, hijo de Shallot y nieto de Daikon", "render género chico");
+
+// Banner Personajes Historia: 59 creadas, protagonista fuera, bloqueado al 60.
+const historia = BANNERS.find((b) => b.id === "personajes-historia");
+check(!!historia, "falta banner personajes-historia");
+check(historia?.name === "Personajes Historia", "nombre del banner");
+check(historia?.lockedUntilStory === 60, "banner no bloqueado hasta el capítulo 60");
+const pool = CARDS.filter(historia.pool);
+check(pool.length === 59, `pool Personajes Historia: ${pool.length} != 59`);
+check(pool.every((c) => c.origin === "original" && !c.id.startsWith("hero-")),
+  "pool Personajes Historia con cartas no creadas o protagonista");
+for (const rarity of historia.rates.map(([r]) => r)) {
+  check(pool.some((c) => c.rarity === rarity), `banner Historia anuncia ${rarity} sin cartas`);
+}
+for (const b of BANNERS.filter((x) => x.id !== "personajes-historia")) {
+  check(CARDS.filter(b.pool).some((c) => c.id === "morgana"),
+    `los creados han salido del banner ${b.id}`);
+}
+console.log(`banner Personajes Historia: ${pool.length} cartas, bloqueado hasta capítulo 60`);
+
+// Misiones infinitas: fórmula creciente y migración de logros antiguos.
+for (const def of MISSIONS) {
+  for (let lvl = 1; lvl < 40; lvl += 1) {
+    check(missionGoal(def, lvl + 1) > missionGoal(def, lvl),
+      `objetivo no crece ${def.id} nivel ${lvl}`);
+    check(missionReward(def, lvl + 1).stones >= missionReward(def, lvl).stones,
+      `recompensa no crece ${def.id} nivel ${lvl}`);
+  }
+}
+const torre = MISSIONS.find((m) => m.id === "torre");
+const migrated = missionState(torre, 30, ["torre-5", "torre-15"]);
+check(migrated.level === 3 && migrated.goal === 25 && migrated.claimable,
+  `migración torre: nivel ${migrated.level} objetivo ${migrated.goal}`);
+check(migrated.pendingLevels.join(",") === "3", "migración torre: pendientes duplicados");
+const chain = allMissionStates(
+  { towerFloor: 101, cards: 130, wins: 55, storyChapter: 60, maxLevel: 60 },
+  ["torre-5", "coleccion-25", "online-5"]);
+check(chain.every((m) => m.pendingLevels.length > 0), "cadena de reclamo total vacía");
+console.log("misiones:", chain.map((m) => `${m.def.id} pendientes ${m.pendingLevels.join("+")}`).join(" · "));
+
+if (errors.length) {
+  console.error(`\n${errors.length} errores:`);
+  for (const e of errors) console.error(" -", e);
+  process.exit(1);
+}
+console.log("\nValidación Saga 1 OK: 60 capítulos, dificultad pareja, banner y misiones correctos.");

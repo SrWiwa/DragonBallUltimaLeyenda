@@ -1,6 +1,6 @@
 # Dragon Ball: La Última Leyenda
 
-RPG de batallas por turnos estilo Pokémon ambientado en Dragon Ball: equipo de 6, combate 1 vs 1 con cambios, elección de protagonista chico/chica, 204 cartas (13 formas del protagonista + 132 reales + 11 de Shallot, Giblet y Shallet + 48 creadas de la historia anterior, restauradas), summons gacha con pity y Shenron, entrenamiento/torre contra IA y PvP ranked asíncrono con ligas y temporada mensual. La historia anterior se ha borrado y la nueva está en construcción. Servidor autoritativo: PvE y PvP se resuelven en servidor.
+RPG de batallas por turnos estilo Pokémon ambientado en Dragon Ball: equipo de 6, combate 1 vs 1 con cambios, elección de protagonista chico/chica, 204 cartas (13 formas del protagonista + 132 reales + 11 de Shallot, Giblet y Shallet + 48 creadas de la historia anterior, restauradas), summons gacha con pity y Shenron, entrenamiento/torre contra IA y PvP ranked asíncrono con ligas y temporada mensual. Saga 1 (Saga de Morgana) completa: 60 capítulos en 5 arcos con diálogos completos escena a escena, combates de niveles parejos y recompensas de cartas; misiones infinitas escalonadas con reclamo total; banner «Personajes Historia» (59 cartas creadas) bloqueado hasta completar la saga. Servidor autoritativo: PvE y PvP se resuelven en servidor.
 
 > Proyecto fan sin ánimo de lucro. Dragon Ball y sus personajes pertenecen a sus respectivos titulares; este repositorio no está afiliado ni respaldado por ellos.
 
@@ -44,7 +44,7 @@ Tal cual no funciona en un hosting genérico. Hace falta:
 ## Estructura
 
 - `client/src/` — UI React: `App.tsx` (pantallas), `Battle.tsx` (combate), `ui.tsx` (carta/categorías), `art.ts`/`art-thumb.ts` (mapas de arte), `music.ts` (WebAudio), `assets/` (artes recortados + miniaturas + 4 escenas).
-- `server/src/` — `actions.ts` (23 acciones autoritativas), `catalog.ts` (204 cartas), `story.ts` (esqueleto vacío: historia en construcción), `engine.ts` (motor + IA), `schema.ts` (6 tablas).
+- `server/src/` — `actions.ts` (23 acciones autoritativas), `catalog.ts` (204 cartas), `story.ts` (Saga 1: 60 capítulos), `story-saga1-dialogue.ts` (diálogos completos), `missions.ts` (misiones infinitas), `engine.ts` (motor + IA), `schema.ts` (6 tablas).
 - `drizzle/` — migraciones SQL.
 - `DISENO.md` — diseño original (en parte desactualizado: hoy solo Ki, sin PP; sin cartas del Dragon Ball clásico).
 - `artes-sueltos/` — nota de equivalencia de los artes sueltos con fondo verde; no se duplican en el repo.
@@ -53,12 +53,20 @@ Equivalencia de arte: `baby-ape.webp` (suelto, fondo verde) es el mismo arte que
 
 ## Historia
 
-La historia anterior (narración, diálogos, capítulos y cartas de la
-historia) se ha borrado para escribir una nueva desde cero. La pestaña
-Historia muestra «Historia en construcción»; colección, combate,
-entrenamiento, torre, summons y online siguen funcionando. Las partidas
-guardadas conservan sus cartas del juego; las cartas de la historia
-borrada se filtran al cargar y no rompen la partida.
+Saga 1, la Saga de Morgana: 60 capítulos en 5 arcos de 12, con diálogos
+completos escena a escena, desbloqueo secuencial, combates con equipo fijo
+del capítulo y niveles parejos (enemigos a ±1-2, jefes como máximo +2-3),
+recompensas de gemas/zeni y cartas (SSJ, SSJ2, SSJ3 y SSJ4 del protagonista
+en su momento, aliados clave y Glacier cuando se une). El protagonista es
+hijo o hija de Shallot y nieto o nieta de Daikon en otro universo; el
+Shallot y el Giblet que aparecen son de otro universo y no tuvieron
+descendencia, y nadie sabe quién es el protagonista, solo que su ki se
+parece al de Shallot. Al completar el capítulo 60 se desbloquea el banner
+«Personajes Historia» (las 59 cartas creadas) y se muestra «SAGA 2 —
+Continuará...». Las misiones son infinitas y escalonadas, con botón
+«Coger todas las recompensas». Las partidas antiguas sin marca de la Saga 1
+empiezan la historia en el capítulo 0 conservando cartas y monedas; los
+logros antiguos cuentan como los primeros niveles de su misión.
 
 Web jugable sin servidor en GitHub Pages (`docs/`, fuente en `web/`):
 https://srwiwa.github.io/DragonBallUltimaLeyenda/ — partida en

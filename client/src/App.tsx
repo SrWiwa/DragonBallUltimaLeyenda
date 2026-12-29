@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { SafeAreaTopScrim, useSpaceViewer } from "@hatch/space-sdk/client";
 import {
-  BookOpen, ChevronLeft, ChevronRight, Download, Dumbbell, Gem, Home, Layers, Sparkles,
+  BookOpen, ChevronLeft, ChevronRight, Download, Dumbbell, Gem, Home, Layers, Lock, Sparkles,
   Swords, Trash2, Trophy, Upload, Volume2, VolumeX, X,
 } from "lucide-react";
 import { api, type ApiResponse } from "./api";
@@ -13,7 +13,11 @@ import {
   getCard, learnset, leagueFor, maxRarityTier, statsAt, ultimateMove, xpForLevel,
   type CardDef, type Rarity,
 } from "../../server/src/catalog";
-import type { SceneId } from "../../server/src/story";
+import {
+  CHAPTERS, STORY_ARCS, renderStoryText, type SceneId,
+} from "../../server/src/story";
+import { SAGA1_DIALOGUE } from "../../server/src/story-saga1-dialogue";
+import { allMissionStates } from "../../server/src/missions";
 import type { BattleState, Choice, Difficulty, FighterInput } from "../../server/src/engine";
 import { Arena, PvEBattle, type PveRewards } from "./Battle";
 import { music } from "./music";
@@ -30,7 +34,7 @@ type Tab = "inicio" | "historia" | "coleccion" | "invocar" | "entrenar" | "onlin
 
 interface BattleSession {
   title: string; difficulty?: Difficulty;
-  mode: "training" | "tower"; scene: SceneId;
+  mode: "story" | "training" | "tower"; scene: SceneId; chapterId?: number;
 }
 interface ZoomState { card: CardDef; level?: number; rarityTier?: number }
 
@@ -76,6 +80,19 @@ export function App() {
       lines.push(`Nueva carta desbloqueada: ${cardName(getCard(id), heroName)} · ${getCard(id).form}`);
     }
     if (r.dupeCard) lines.push(`Duplicado de ${cardName(getCard(r.dupeCard), heroName)}: +${RARITY_XP_PER_DUPE} XP de rareza.`);
+    if (r.chapterId !== undefined) {
+      const chapter = CHAPTERS.find((c) => c.id === r.chapterId);
+      if (r.firstClear && chapter) {
+        lines.push(`¡Capítulo ${chapter.id} completado: ${chapter.title}! Progreso de historia: ${r.storyChapter ?? chapter.id}/${CHAPTERS.length}.`);
+      } else if (chapter) {
+        lines.push(`Capítulo ${chapter.id} repetido: recompensa reducida, sin cartas nuevas.`);
+      }
+      if (r.bannerUnlocked) {
+        lines.push("¡Has completado la Saga 1 entera! Banner «Personajes Historia» desbloqueado en Invocar.");
+        lines.push("SAGA 2 — Continuará...");
+      }
+      setTab("historia");
+    }
     setBattle(null);
     setResultMsg(lines);
   };
@@ -109,7 +126,7 @@ export function App() {
   if (!heroName) return <Onboarding onDone={invalidate} />;
 
   if (battle) {
-    if (playerTeam.length === 0) {
+    if (battle.mode !== "story" && playerTeam.length === 0) {
       return (
         <div className="p-6 text-center">
           <p className="font-bold">Necesitas al menos una carta en tu equipo.</p>
@@ -123,7 +140,7 @@ export function App() {
       <div className="min-h-dvh">
         <SafeAreaTopScrim backgroundColor="var(--bg)" />
         <PvEBattle
-          title={battle.title} scene={battle.scene} mode={battle.mode}
+          title={battle.title} scene={battle.scene} mode={battle.mode} chapterId={battle.chapterId}
           difficulty={battle.mode === "training" ? battle.difficulty : undefined}
           onExit={() => setBattle(null)}
           onFinish={handleRewards}
@@ -177,7 +194,10 @@ export function App() {
           </p>
         )}
         {tab === "inicio" && <HomeTab data={data} go={setTab} startBattle={setBattle} openZoom={openZoom} openInfo={setDetail} invalidate={invalidate} setNotice={setNotice} />}
-        {tab === "historia" && <StoryPlaceholder go={setTab} />}
+        {tab === "historia" && (
+          <StoryTab data={data} startBattle={setBattle} invalidate={invalidate}
+            setNotice={setNotice} onResult={setResultMsg} openZoom={openZoom} />
+        )}
         {tab === "coleccion" && (
           <Collection data={data} invalidate={invalidate} setNotice={setNotice} openZoom={openZoom} openInfo={setDetail} />
         )}
@@ -301,8 +321,10 @@ function Onboarding({ onDone }: { onDone: () => void }) {
           ))}
         </div>
         <p className="mt-3 rounded-2xl bg-black/55 p-3 font-semibold leading-6 text-white/92 backdrop-blur-sm">
-          La historia está en construcción: pronto empezará una leyenda nueva.
-          Mientras tanto, entrena, invoca cartas y sube la torre. ¿Cómo te llamas?
+          {gender === "chica"
+            ? "Eres la hija de Shallot y la nieta de Daikon en otro universo, la última saiyana de tu época tras el exterminio de Glacier; el Shallot y el Giblet que puedas cruzarte son de otro universo y no tuvieron descendencia."
+            : "Eres el hijo de Shallot y el nieto de Daikon en otro universo, el último saiyan de tu época tras el exterminio de Glacier; el Shallot y el Giblet que puedas cruzarte son de otro universo y no tuvieron descendencia."}
+          {" "}La Saga 1, la Saga de Morgana, te espera en Historia. ¿Cómo te llamas?
         </p>
         <form className="mt-4 w-full max-w-xl space-y-3" onSubmit={(e) => {
           e.preventDefault();
@@ -355,7 +377,9 @@ function HomeTab({ data, go, startBattle, openZoom, openInfo, invalidate, setNot
           <div className="min-w-0 flex-1 pb-1">
             <h1 className="font-display text-4xl leading-9 text-white drop-shadow-[0_3px_3px_rgba(0,0,0,.85)]">{heroName}</h1>
             <p className="font-semibold leading-5 text-white/90 drop-shadow-[0_2px_2px_rgba(0,0,0,.8)]">
-              Protagonista de La Última Leyenda. La historia nueva está en construcción.
+              {data.profile.heroGender === "chica"
+                ? "Hija de Shallot y nieta de Daikon en otro universo, la última saiyana de su época."
+                : "Hijo de Shallot y nieto de Daikon en otro universo, el último saiyan de su época."}
             </p>
             <p className="mt-1 text-sm font-bold text-yellow-200 drop-shadow-[0_2px_2px_rgba(0,0,0,.8)]">
               {heroCard.form} · Nv {heroOwned?.level ?? 1}
@@ -385,7 +409,7 @@ function HomeTab({ data, go, startBattle, openZoom, openInfo, invalidate, setNot
       <section className="grid grid-cols-4 gap-2 text-center">
         {[
           [`${data.owned.length}`, "Cartas"],
-          ["—", "Historia"],
+          [`${data.profile.storyChapter}/${CHAPTERS.length}`, "Historia"],
           [`Piso ${data.profile.towerFloor}`, "Torre"],
           [`${data.profile.rankedPoints}`, `Ranked · ${leagueFor(data.profile.rankedPoints)}`],
         ].map(([v, l]) => (
@@ -399,12 +423,16 @@ function HomeTab({ data, go, startBattle, openZoom, openInfo, invalidate, setNot
       <section className="relative overflow-hidden rounded-3xl ring-1 ring-orange-300/40">
         <SceneBg scene="vacio" />
         <div className="relative p-4">
-          <p className="text-sm font-bold uppercase tracking-wide text-white/85">Historia</p>
-          <h2 className="font-display text-3xl text-white drop-shadow-[0_2px_3px_rgba(0,0,0,.85)]">Historia en construcción</h2>
-          <p className="font-semibold text-white/85">Una leyenda nueva está en camino. Mientras tanto, entrena, invoca y sube la torre.</p>
+          <p className="text-sm font-bold uppercase tracking-wide text-white/85">Historia · Saga 1</p>
+          <h2 className="font-display text-3xl text-white drop-shadow-[0_2px_3px_rgba(0,0,0,.85)]">Saga de Morgana</h2>
+          <p className="font-semibold text-white/85">
+            {data.profile.storyChapter >= CHAPTERS.length
+              ? "Saga 1 completada. SAGA 2 — Continuará... Y el banner Personajes Historia está desbloqueado."
+              : `60 capítulos con diálogos completos y combates. Llevas ${data.profile.storyChapter}/${CHAPTERS.length}: sigue donde lo dejaste.`}
+          </p>
           <button type="button" onClick={() => go("historia")}
             className="mt-2 flex items-center gap-1.5 rounded-2xl bg-white px-5 py-2.5 font-bold text-orange-700">
-            <BookOpen size={18} /> Ver historia
+            <BookOpen size={18} /> {data.profile.storyChapter > 0 ? "Seguir la historia" : "Empezar la historia"}
           </button>
         </div>
       </section>
@@ -432,7 +460,7 @@ function HomeTab({ data, go, startBattle, openZoom, openInfo, invalidate, setNot
         <button type="button" onClick={() => go("invocar")} className="rounded-3xl bg-[var(--surface)] p-4 text-left ring-1 ring-white/10">
           <Sparkles className="text-fuchsia-300" size={26} aria-hidden />
           <span className="font-display block text-xl text-white">Invocar</span>
-          <span className="text-sm font-semibold text-[var(--dim)]">{data.profile.stones} gemas · originales hasta Divina</span>
+          <span className="text-sm font-semibold text-[var(--dim)]">{data.profile.stones} gemas · hasta Divina · misiones infinitas</span>
         </button>
         <button type="button" onClick={() => go("online")} className="rounded-3xl bg-[var(--surface)] p-4 text-left ring-1 ring-white/10">
           <Trophy className="text-yellow-300" size={26} aria-hidden />
@@ -606,32 +634,290 @@ function SaveManager({ invalidate, setNotice }: {
   );
 }
 
-function StoryPlaceholder({ go }: { go: (t: Tab) => void }) {
+function StoryTab({ data, startBattle, invalidate, setNotice, onResult, openZoom }: {
+  data: State; startBattle: (b: BattleSession) => void; invalidate: () => void;
+  setNotice: (s: string) => void; onResult: (lines: string[]) => void;
+  openZoom: (c: CardDef) => void;
+}) {
+  const heroName = data.profile.heroName;
+  const gender = data.profile.heroGender ?? "chico";
+  const progress = Math.min(CHAPTERS.length, Math.max(0, data.profile.storyChapter));
+  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [sceneIdx, setSceneIdx] = useState(0);
+  const selected = selectedId !== null
+    ? CHAPTERS.find((c) => c.id === selectedId) ?? null : null;
+  const complete = useMutation({
+    mutationFn: (chapterId: number) => api.completeStoryChapter({ chapterId }),
+    onSuccess: (r, chapterId) => {
+      invalidate();
+      const chapter = CHAPTERS.find((c) => c.id === chapterId);
+      if (!r.firstClear) {
+        setNotice("Ese capítulo ya estaba completado: no se vuelve a pagar la recompensa.");
+        return;
+      }
+      const lines = [
+        `¡Capítulo ${chapterId} completado${chapter ? `: ${chapter.title}` : ""}!`,
+        `+${r.stones} gemas`, `+${r.zeni.toLocaleString("es")} zeni`,
+        ...r.grantedCards.map((id) =>
+          `Nueva carta desbloqueada: ${cardName(getCard(id), heroName)} · ${getCard(id).form}`),
+        `Progreso de historia: ${r.storyChapter}/${CHAPTERS.length}.`,
+      ];
+      if (r.bannerUnlocked) {
+        lines.push("¡Has completado la Saga 1 entera! Banner «Personajes Historia» desbloqueado en Invocar.");
+        lines.push("SAGA 2 — Continuará...");
+      }
+      setSelectedId(null);
+      onResult(lines);
+    },
+    onError: (e) => setNotice(String(e)),
+  });
+
+  if (selected) {
+    const scenes = SAGA1_DIALOGUE[selected.id] ?? [];
+    const scene = scenes[Math.min(sceneIdx, Math.max(0, scenes.length - 1))];
+    const done = selected.id <= progress;
+    const isLastScene = sceneIdx >= scenes.length - 1;
+    const render = (text: string) => renderStoryText(text, heroName, gender);
+    return (
+      <div className="space-y-4">
+        <button type="button" onClick={() => { setSelectedId(null); setSceneIdx(0); }}
+          className="flex items-center gap-1 font-bold text-sky-300">
+          <ChevronLeft size={18} /> Todos los capítulos
+        </button>
+        <section className="relative overflow-hidden rounded-3xl ring-1 ring-orange-300/40">
+          <SceneBg scene={selected.scene} />
+          <div className="relative p-4">
+            <p className="text-sm font-bold uppercase tracking-wide text-white/85">
+              Arco {selected.arc} · {selected.arcTitle} · Capítulo {selected.id}/{CHAPTERS.length}
+            </p>
+            <h1 className="font-display text-4xl leading-9 text-white drop-shadow-[0_3px_3px_rgba(0,0,0,.85)]">
+              {selected.title}
+            </h1>
+            <p className="mt-1 font-bold text-yellow-200">
+              {selected.kind} · Nivel recomendado {selected.level} · {selected.sceneName}
+              {done ? " · Completado" : selected.id === progress + 1 ? " · Siguiente capítulo" : ""}
+            </p>
+            <p className="mt-2 font-semibold leading-6 text-white/92">{render(selected.synopsis)}</p>
+            <p className="mt-2 text-sm font-semibold text-white/85">
+              Personajes: {render(selected.characters)}
+            </p>
+            <p className="mt-1 text-sm font-bold text-emerald-200">
+              Recompensa primera vez: {render(selected.rewardText)} · +{selected.rewardStones} gemas
+              {" "}· +{selected.rewardZeni.toLocaleString("es")} zeni
+            </p>
+            {selected.grantCards.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {selected.grantCards.map((id) => (
+                  <div key={id} className="w-20">
+                    <CardTile card={getCard(id)} heroName={heroName} small
+                      onClick={() => openZoom(getCard(id))} />
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {scene && (
+          <section className="space-y-3 rounded-3xl bg-[var(--surface)] p-4 ring-1 ring-white/10"
+            aria-label={`Escena ${sceneIdx + 1} de ${scenes.length}`}>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-display text-2xl text-orange-300">
+                {scene.title || `Escena ${sceneIdx + 1}`}
+              </h2>
+              <span className="shrink-0 text-sm font-bold text-[var(--dim)]">
+                Escena {sceneIdx + 1}/{scenes.length}
+              </span>
+            </div>
+            <div className="h-2 overflow-hidden rounded-full bg-black/60 ring-1 ring-white/20">
+              <div className="h-full bg-gradient-to-r from-orange-500 to-yellow-300 transition-all"
+                style={{ width: `${((sceneIdx + 1) / Math.max(1, scenes.length)) * 100}%` }} />
+            </div>
+            <div className="space-y-3">
+              {scene.lines.map((line, i) => {
+                const speaker = render(line.speaker);
+                if (line.speaker === "Narración") {
+                  return (
+                    <p key={i} className="rounded-2xl bg-black/35 p-3 font-semibold italic leading-6 text-white/88 ring-1 ring-white/10">
+                      {render(line.text)}
+                    </p>
+                  );
+                }
+                return (
+                  <div key={i} className="flex items-end gap-3">
+                    {line.art && (
+                      <CharacterArt card={getCard(line.art)} heroName={heroName}
+                        displayName={speaker} showLabel={false}
+                        className="h-28 w-20 shrink-0 min-[420px]:h-32 min-[420px]:w-24" />
+                    )}
+                    <div className="min-w-0 flex-1 rounded-2xl bg-[var(--surface2)] p-3 ring-1 ring-white/10">
+                      <p className="font-display text-lg leading-5 text-yellow-200">{speaker}</p>
+                      {line.note && (
+                        <p className="text-sm font-semibold italic text-[var(--dim)]">({render(line.note)})</p>
+                      )}
+                      <p className="font-semibold leading-6">{render(line.text)}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="flex gap-2">
+              <button type="button" disabled={sceneIdx === 0}
+                onClick={() => setSceneIdx(Math.max(0, sceneIdx - 1))}
+                className="flex items-center gap-1 rounded-2xl bg-white/10 px-4 py-3 font-bold ring-1 ring-white/20 disabled:opacity-40">
+                <ChevronLeft size={18} /> Escena anterior
+              </button>
+              {!isLastScene && (
+                <button type="button" onClick={() => setSceneIdx(sceneIdx + 1)}
+                  className="flex flex-1 items-center justify-center gap-1 rounded-2xl bg-[var(--accent)] px-4 py-3 font-bold text-white">
+                  Siguiente escena <ChevronRight size={18} />
+                </button>
+              )}
+            </div>
+          </section>
+        )}
+
+        {isLastScene && (
+          <section className="space-y-3 rounded-3xl bg-[var(--surface)] p-4 ring-1 ring-yellow-300/30">
+            {selected.noBattle ? (
+              done ? (
+                <>
+                  <p className="font-semibold">Capítulo ya completado. Puedes releerlo cuando quieras.</p>
+                  <button type="button" onClick={() => { setSelectedId(null); setSceneIdx(0); }}
+                    className="w-full rounded-2xl bg-[var(--accent)] py-3.5 font-bold text-white">
+                    Volver a los capítulos
+                  </button>
+                </>
+              ) : (
+                <button type="button" disabled={complete.isPending}
+                  onClick={() => complete.mutate(selected.id)}
+                  className="anim-aura w-full rounded-2xl bg-[var(--accent)] py-3.5 text-lg font-bold text-white disabled:opacity-50">
+                  {complete.isPending ? "Completando…" : `Completar capítulo ${selected.id} y recoger recompensas`}
+                </button>
+              )
+            ) : (
+              <>
+                <p className="font-semibold leading-6">
+                  Combate del capítulo con equipo fijo de la historia y niveles parejos
+                  (enemigos a ±1-2, jefe como máximo +2-3).
+                  {selected.battleNote ? ` ${render(selected.battleNote)}` : ""}
+                </p>
+                <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+                  {selected.team.map((f, i) => (
+                    <CardTile key={`t-${i}`} card={getCard(f.cardId)} heroName={heroName}
+                      level={f.level} small onClick={() => openZoom(getCard(f.cardId))} />
+                  ))}
+                </div>
+                <p className="text-sm font-bold text-red-300">
+                  Rivales: {selected.enemies.map((f) =>
+                    `${f.displayLabel ?? cardName(getCard(f.cardId), heroName)} Nv ${f.level}${f.boss ? " (jefe)" : ""}`,
+                  ).join(" · ")}
+                </p>
+                <button type="button"
+                  onClick={() => startBattle({
+                    title: `Capítulo ${selected.id} · ${selected.title}`,
+                    scene: selected.scene, mode: "story", chapterId: selected.id,
+                  })}
+                  className="anim-aura flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-orange-500 to-red-600 py-3.5 text-lg font-bold text-white">
+                  <Swords size={20} /> {done ? "Repetir combate del capítulo" : "Ir al combate del capítulo"}
+                </button>
+                {done && (
+                  <p className="text-sm font-semibold text-[var(--dim)]">
+                    Al repetirlo ganas una parte de gemas, zeni y XP, sin cartas nuevas.
+                  </p>
+                )}
+              </>
+            )}
+          </section>
+        )}
+      </div>
+    );
+  }
+
   return (
-    <div className="space-y-3">
-      <h1 className="font-display text-3xl text-orange-300">Historia</h1>
+    <div className="space-y-5">
       <section className="relative overflow-hidden rounded-3xl ring-1 ring-orange-300/40">
         <SceneBg scene="vacio" />
+        <div className="relative p-4">
+          <p className="text-sm font-bold uppercase tracking-wide text-white/85">Historia · Saga 1</p>
+          <h1 className="font-display text-4xl leading-9 text-white drop-shadow-[0_3px_3px_rgba(0,0,0,.85)]">
+            Saga de Morgana
+          </h1>
+          <p className="mt-1 font-semibold leading-6 text-white/92">
+            {gender === "chica"
+              ? "Eres la hija de Shallot y la nieta de Daikon en otro universo, la última saiyana tras el exterminio de Glacier. Nadie sabe quién eres: solo les resulta familiar tu ki, parecido al de Shallot."
+              : "Eres el hijo de Shallot y el nieto de Daikon en otro universo, el último saiyan tras el exterminio de Glacier. Nadie sabe quién eres: solo les resulta familiar tu ki, parecido al de Shallot."}
+          </p>
+          <p className="mt-2 font-bold text-yellow-200">
+            Progreso: {progress}/{CHAPTERS.length} capítulos
+            {progress >= CHAPTERS.length
+              ? " · Saga 1 completada · Banner Personajes Historia desbloqueado"
+              : ` · Siguiente: capítulo ${progress + 1}`}
+          </p>
+          <div className="mt-2 h-3 overflow-hidden rounded-full bg-black/60 ring-1 ring-white/25">
+            <div className="h-full bg-gradient-to-r from-orange-500 to-yellow-300 transition-all"
+              style={{ width: `${(progress / CHAPTERS.length) * 100}%` }} />
+          </div>
+        </div>
+      </section>
+
+      {STORY_ARCS.map((arc) => (
+        <section key={arc.arc} className="space-y-2">
+          <h2 className="font-display text-2xl text-orange-300">
+            Arco {arc.arc} — {arc.title}
+            <span className="ml-2 text-base text-[var(--dim)]">Capítulos {arc.from}-{arc.to}</span>
+          </h2>
+          <div className="space-y-1.5">
+            {CHAPTERS.filter((c) => c.arc === arc.arc).map((chapter) => {
+              const done = chapter.id <= progress;
+              const unlocked = chapter.id <= progress + 1;
+              return (
+                <button key={chapter.id} type="button" disabled={!unlocked}
+                  onClick={() => { setSelectedId(chapter.id); setSceneIdx(0); }}
+                  aria-label={unlocked
+                    ? `${done ? "Releer" : "Jugar"} capítulo ${chapter.id}: ${chapter.title}`
+                    : `Capítulo ${chapter.id} bloqueado: ${chapter.title}. Completa antes el capítulo ${progress + 1}`}
+                  className={`flex w-full items-center gap-3 rounded-2xl p-3 text-left ring-1 transition ${
+                    done ? "bg-emerald-950/55 ring-emerald-400/35"
+                      : unlocked ? "bg-[var(--surface)] ring-orange-300/45"
+                        : "bg-[var(--surface)] opacity-55 ring-white/10"}`}>
+                  <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-display text-lg ${
+                    done ? "bg-emerald-600 text-white" : unlocked ? "bg-orange-600 text-white" : "bg-white/10"}`}>
+                    {unlocked ? chapter.id : <Lock size={18} aria-hidden />}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-display text-xl leading-5 text-white">
+                      {chapter.id}. {chapter.title}
+                    </span>
+                    <span className="block text-sm font-semibold leading-5 text-[var(--dim)]">
+                      {chapter.kind} · Nivel recomendado {chapter.level}
+                      {chapter.noBattle ? " · Solo historia" : " · Con combate"}
+                      {done ? " · Completado" : unlocked ? " · Disponible" : ` · Bloqueado: completa el ${progress + 1}`}
+                    </span>
+                  </span>
+                  {unlocked && <ChevronRight className="shrink-0 text-orange-300" size={22} aria-hidden />}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+
+      <section className={`relative overflow-hidden rounded-3xl ring-1 ${
+        progress >= CHAPTERS.length ? "ring-yellow-300/70" : "ring-white/15"}`}>
+        <SceneBg scene="vacio" />
         <div className="relative p-5 text-center">
-          <BookOpen className="mx-auto text-yellow-200" size={40} aria-hidden />
-          <h2 className="font-display mt-2 text-3xl text-white drop-shadow-[0_2px_3px_rgba(0,0,0,.85)]">
-            Historia en construcción
+          <p className="text-sm font-bold uppercase tracking-wide text-white/85">
+            {progress >= CHAPTERS.length ? "Saga 1 completada" : "Al completar el capítulo 60"}
+          </p>
+          <h2 className="font-display mt-1 text-4xl text-white drop-shadow-[0_3px_3px_rgba(0,0,0,.85)]">
+            SAGA 2 — Continuará...
           </h2>
           <p className="mx-auto mt-1 max-w-md font-semibold text-white/90">
-            La historia anterior se ha borrado y una leyenda nueva está en camino,
-            con más trasfondo y personajes nuevos. Mientras tanto, tu colección,
-            tus combates y tu equipo siguen como estaban.
+            {progress >= CHAPTERS.length
+              ? "Morgana está sellada y Daikon purificado vive como mentor. La chispa divina sigue dormida… todavía. El banner Personajes Historia ya está desbloqueado en Invocar."
+              : "Termina la Saga de Morgana para desbloquear el banner Personajes Historia y ver qué viene después."}
           </p>
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
-            <button type="button" onClick={() => go("entrenar")}
-              className="rounded-2xl bg-white px-5 py-2.5 font-bold text-orange-700">
-              Entrenar
-            </button>
-            <button type="button" onClick={() => go("invocar")}
-              className="rounded-2xl bg-orange-600 px-5 py-2.5 font-bold text-white">
-              Invocar cartas
-            </button>
-          </div>
         </div>
       </section>
     </div>
@@ -973,15 +1259,6 @@ function CardDetail({ card, owned, data, invalidate, setNotice, onClose, openZoo
 }
 
 
-const ACHIEVEMENT_UI: { id: string; label: string; goal: number; stones: number; metric: string }[] = [
-  { id: "torre-5", label: "Supera el piso 5 de la torre", goal: 6, stones: 150, metric: "tower" },
-  { id: "torre-15", label: "Supera el piso 15 de la torre", goal: 16, stones: 300, metric: "tower" },
-  { id: "coleccion-25", label: "Reúne 25 cartas", goal: 25, stones: 150, metric: "cards" },
-  { id: "coleccion-60", label: "Reúne 60 cartas", goal: 60, stones: 350, metric: "cards" },
-  { id: "coleccion-120", label: "Reúne 120 cartas", goal: 120, stones: 700, metric: "cards" },
-  { id: "online-5", label: "Gana 5 combates online", goal: 5, stones: 200, metric: "wins" },
-  { id: "online-20", label: "Gana 20 combates online", goal: 20, stones: 500, metric: "wins" },
-];
 
 function RewardsPanel({ data, invalidate, setNotice }: {
   data: State; invalidate: () => void; setNotice: (s: string) => void;
@@ -993,13 +1270,33 @@ function RewardsPanel({ data, invalidate, setNotice }: {
   });
   const claim = useMutation({
     mutationFn: (achievementId: string) => api.claimAchievement({ achievementId }),
-    onSuccess: (r) => { invalidate(); setNotice(`¡Logro reclamado! +${r.stones} gemas.`); },
+    onSuccess: (r) => {
+      invalidate();
+      setNotice(`¡Misión reclamada (nivel ${r.level})! +${r.stones} gemas y +${r.zeni.toLocaleString("es")} zeni. Ya está el siguiente nivel, con tu progreso contado.`);
+    },
+    onError: (e) => setNotice(String(e)),
+  });
+  const claimAll = useMutation({
+    mutationFn: () => api.claimAllMissions({}),
+    onSuccess: (r) => {
+      invalidate();
+      setNotice(r.count > 0
+        ? `¡Todas las recompensas cogidas! ${r.count} niveles de misión: +${r.stones} gemas y +${r.zeni.toLocaleString("es")} zeni.`
+        : "No había recompensas pendientes de misiones.");
+    },
     onError: (e) => setNotice(String(e)),
   });
   const pity = data.profile.summonPity;
-  const progress = (metric: string) => metric === "tower" ? data.profile.towerFloor
-    : metric === "wins" ? data.profile.wins
-    : data.owned.length;
+  const missions = allMissionStates({
+    towerFloor: data.profile.towerFloor,
+    cards: data.owned.length,
+    wins: data.profile.wins,
+    storyChapter: data.profile.storyChapter,
+    maxLevel: data.owned.reduce((max, o) => Math.max(max, o.level), 0),
+  }, data.profile.achievements);
+  const pendingCount = missions.reduce((sum, m) => sum + m.pendingLevels.length, 0);
+  const pendingStones = missions.reduce((sum, m) => sum + m.pendingStones, 0);
+  const pendingZeni = missions.reduce((sum, m) => sum + m.pendingZeni, 0);
   return (
     <section className="space-y-3 rounded-3xl bg-[var(--surface)] p-4 ring-1 ring-yellow-300/30">
       <div>
@@ -1016,26 +1313,51 @@ function RewardsPanel({ data, invalidate, setNotice }: {
         className="anim-aura w-full rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 py-3 font-bold text-white disabled:opacity-45">
         {data.profile.dailyAvailable ? "🎁 Recompensa diaria: +60 gemas · +20.000 zeni" : "Recompensa diaria recogida · vuelve mañana"}
       </button>
-      <div className="space-y-1.5">
-        <p className="font-display text-xl text-orange-300">Logros</p>
-        {ACHIEVEMENT_UI.map((a) => {
-          const claimed = data.profile.achievements.includes(a.id);
-          const done = progress(a.metric) >= a.goal;
-          return (
-            <div key={a.id} className="flex items-center justify-between gap-2 rounded-xl bg-[var(--surface2)] px-3 py-2 ring-1 ring-white/10">
-              <span className="text-sm font-bold leading-snug">
-                {a.label} <span className="text-[var(--dim)]">({Math.min(progress(a.metric), a.goal)}/{a.goal})</span>
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="font-display text-xl text-orange-300">Misiones infinitas</p>
+          <span className="text-sm font-bold text-[var(--dim)]">
+            Niveles sin fin: al reclamar uno aparece el siguiente
+          </span>
+        </div>
+        <button type="button" disabled={pendingCount === 0 || claimAll.isPending}
+          onClick={() => claimAll.mutate()}
+          aria-label={pendingCount > 0
+            ? `Coger todas las recompensas: ${pendingCount} niveles, ${pendingStones} gemas y ${pendingZeni} zeni`
+            : "Coger todas las recompensas: no hay ninguna pendiente"}
+          className="anim-aura w-full rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 py-3 font-bold text-white disabled:opacity-45">
+          {claimAll.isPending
+            ? "Cogiendo recompensas…"
+            : pendingCount > 0
+              ? `Coger todas las recompensas (${pendingCount} niveles · +${pendingStones} 💎 · +${pendingZeni.toLocaleString("es")} zeni)`
+              : "Coger todas las recompensas (ninguna pendiente)"}
+        </button>
+        {missions.map((m) => (
+          <div key={m.def.id} className="rounded-xl bg-[var(--surface2)] px-3 py-2.5 ring-1 ring-white/10">
+            <div className="flex items-center justify-between gap-2">
+              <span className="min-w-0 text-sm font-bold leading-snug">
+                {m.def.label} · <span className="text-yellow-200">Nivel {m.level}</span>
+                <span className="block text-[var(--dim)]">
+                  Progreso {Math.min(m.progress, m.goal)}/{m.goal} {m.def.unit}
+                  {" "}· Recompensa +{m.stones} 💎 · +{m.zeni.toLocaleString("es")} zeni
+                  {m.pendingLevels.length > 1
+                    ? ` · y ${m.pendingLevels.length - 1} niveles más en cadena`
+                    : ""}
+                </span>
               </span>
-              {claimed
-                ? <span className="shrink-0 rounded-full bg-emerald-700 px-2.5 py-1 text-xs font-bold text-white">Reclamado</span>
-                : <button type="button" disabled={!done || claim.isPending} onClick={() => claim.mutate(a.id)}
-                    aria-label={`Reclamar logro: ${a.label}, ${a.stones} gemas`}
-                    className="shrink-0 rounded-full bg-orange-600 px-2.5 py-1 text-xs font-bold text-white disabled:opacity-40">
-                    +{a.stones} 💎
-                  </button>}
+              <button type="button" disabled={!m.claimable || claim.isPending}
+                onClick={() => claim.mutate(m.def.id)}
+                aria-label={`Reclamar misión ${m.def.label}, nivel ${m.level}: ${m.stones} gemas y ${m.zeni} zeni`}
+                className="shrink-0 rounded-full bg-orange-600 px-3 py-1.5 text-xs font-bold text-white disabled:opacity-40">
+                {m.claimable ? `Reclamar +${m.stones} 💎` : "En curso"}
+              </button>
             </div>
-          );
-        })}
+            <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-black/60 ring-1 ring-white/15">
+              <div className="h-full bg-gradient-to-r from-emerald-500 to-yellow-300 transition-all"
+                style={{ width: `${Math.min(100, (m.progress / Math.max(1, m.goal)) * 100)}%` }} />
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -1078,7 +1400,8 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
       <h1 className="font-display text-3xl text-orange-300">Invocaciones</h1>
       <p className="font-semibold text-[var(--dim)]">
         Tienes <strong className="text-white">{data.profile.stones} gemas</strong>. En summons salen
-        los personajes de Dragon Ball y también Shallot, Giblet y su fusión Shallet; las formas del protagonista no salen en summons.
+        los personajes de Dragon Ball y todos los personajes creados de la historia (Shallot, Giblet, Shallet, Aka, Glacier, Morgana, Daikon…);
+        las formas del protagonista no salen en summons, se ganan en la Saga 1.
         Rarezas: SR → SSR → UR → LR → Divina. Los duplicados se consumen al instante
         y se convierten en XP de rareza: nunca quedan duplicados en tu colección.
       </p>
@@ -1111,28 +1434,52 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
       </section>
 
       <div className="grid gap-4 lg:grid-cols-2">
-      {BANNERS.map((b) => (
-        <section key={b.id} className="rounded-3xl bg-[var(--surface)] p-4 ring-1 ring-white/10">
-          <h2 className="font-display text-2xl text-white">{b.name}</h2>
+      {BANNERS.map((b) => {
+        const locked = !!b.lockedUntilStory && data.profile.storyChapter < b.lockedUntilStory;
+        return (
+        <section key={b.id} className={`rounded-3xl bg-[var(--surface)] p-4 ring-1 ${locked ? "ring-white/10" : "ring-yellow-300/40"}`}>
+          <h2 className="flex items-center gap-2 font-display text-2xl text-white">
+            {locked && <Lock className="text-yellow-200" size={22} aria-hidden />}{b.name}
+          </h2>
           <p className="font-semibold text-[var(--dim)]">{b.desc}</p>
+          {locked && (
+            <div className="mt-2 rounded-2xl bg-black/40 p-3 ring-1 ring-yellow-300/30">
+              <p className="font-bold text-yellow-200">
+                🔒 Bloqueado: completa la Saga 1 entera (capítulo {b.lockedUntilStory}) para desbloquearlo.
+              </p>
+              <p className="text-sm font-semibold text-white/85">
+                Progreso de historia: {data.profile.storyChapter}/{b.lockedUntilStory} capítulos.
+              </p>
+              <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-black/60 ring-1 ring-white/20">
+                <div className="h-full bg-gradient-to-r from-orange-500 to-yellow-300 transition-all"
+                  style={{ width: `${(data.profile.storyChapter / (b.lockedUntilStory ?? 60)) * 100}%` }} />
+              </div>
+            </div>
+          )}
+          {!locked && b.lockedUntilStory && (
+            <p className="mt-2 font-bold text-emerald-300">
+              ¡Desbloqueado por completar la Saga 1! Solo personajes creados de la historia.
+            </p>
+          )}
           <p className="mt-1 text-sm font-bold text-orange-200">{b.rates.map(([r, w]) => `${r} ${w}%`).join(" · ")}</p>
           <div className="mt-3 grid grid-cols-2 gap-2">
-            <button type="button" disabled={summon.isPending || data.profile.stones < b.cost1}
+            <button type="button" disabled={locked || summon.isPending || data.profile.stones < b.cost1}
               onClick={() => summon.mutate({ bannerId: b.id, count: 1 })}
               aria-label={`Invocar 1 en ${b.name} por ${b.cost1} gemas`}
               className="flex items-center justify-center gap-1.5 rounded-2xl bg-sky-700 py-3 font-bold text-white disabled:opacity-40">
               Invocar x1 · <Gem size={16} /> {b.cost1}
             </button>
-            <button type="button" disabled={summon.isPending || data.profile.stones < b.cost10}
+            <button type="button" disabled={locked || summon.isPending || data.profile.stones < b.cost10}
               onClick={() => summon.mutate({ bannerId: b.id, count: 10 })}
               aria-label={`Invocar 10 en ${b.name} por ${b.cost10} gemas`}
               className="anim-aura flex items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-orange-500 to-fuchsia-600 py-3 font-bold text-white disabled:opacity-40">
               Invocar x10 · <Gem size={16} /> {b.cost10}
             </button>
           </div>
-          <p className="mt-1.5 text-xs font-semibold text-[var(--dim)]">La multi x10 garantiza al menos un SR y sale más barata que 10 tiradas sueltas. Revelación carta a carta.</p>
+          <p className="mt-1.5 text-xs font-semibold text-[var(--dim)]">La multi x10 garantiza al menos un SR y sale más barata que 10 tiradas sueltas. Revelación carta a carta. Pity SSR+ cada 30 tiradas, compartido entre banners.</p>
         </section>
-      ))}
+        );
+      })}
       </div>
 
       {/* Animación de invocación y revelación 1 a 1 */}

@@ -35,7 +35,7 @@ function write(p, text) {
 }
 
 // Lógica pura compartida, tal cual.
-for (const f of ["catalog.ts", "story.ts", "engine.ts"]) {
+for (const f of ["catalog.ts", "story.ts", "story-saga1-dialogue.ts", "missions.ts", "engine.ts"]) {
   cpSync(join(root, "server/src", f), join(src, "server", f));
 }
 // API local (misma superficie que las acciones del Space).
@@ -237,7 +237,7 @@ writeFileSync(join(docs, "index.html"), `<!doctype html>
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <meta name="description" content="Dragon Ball: La Última Leyenda — RPG de batallas por turnos jugable en el navegador. Historia en construcción, 204 cartas, summons y torneo contra IA local. Tu partida se guarda en este navegador." />
+    <meta name="description" content="Dragon Ball: La Última Leyenda — RPG de batallas por turnos jugable en el navegador. Saga 1 de Morgana con 60 capítulos y diálogos completos, 204 cartas, misiones infinitas, summons (banner Personajes Historia al completar la saga) y torneo contra IA local. Tu partida se guarda en este navegador." />
     <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

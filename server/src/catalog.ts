@@ -659,7 +659,12 @@ export function ultimateMove(card: CardDef): MoveDef {
 }
 
 // ---- Banners gacha
-export interface Banner { id: string; name: string; desc: string; cost1: number; cost10: number; pool: (c: CardDef) => boolean; rates: [Rarity, number][] }
+export interface Banner {
+  id: string; name: string; desc: string; cost1: number; cost10: number;
+  pool: (c: CardDef) => boolean; rates: [Rarity, number][];
+  /** Capítulos de historia que hay que completar para desbloquearlo. */
+  lockedUntilStory?: number;
+}
 // El pool real no tiene cartas N ni R (la rareza mínima es SR), así que el
 // banner solo anuncia rarezas que existen, con su probabilidad real por
 // tirada: SR 80% (antes N 26 + R 30 + SR 24 caían todos en SR), SSR 12,5%,
@@ -668,7 +673,11 @@ export interface Banner { id: string; name: string; desc: string; cost1: number;
 const BASE_RATES: [Rarity, number][] = [["SR", 80], ["SSR", 12.5], ["UR", 5], ["LR", 2], ["DIVINA", 0.5]];
 // Summons: personajes de Dragon Ball y Shallot, Giblet y Shallet. Las
 // formas del protagonista no salen en summons (obtain story/starter): se
-// conseguirán con la historia nueva.
+// consiguen con la historia. Los personajes creados salen en los banners
+// generales y, además, en su banner propio «Personajes Historia» (las 48
+// cartas creadas de la historia anterior + las 11 de Shallot, Giblet y
+// Shallet = 59 cartas, protagonista fuera), bloqueado hasta completar la
+// Saga 1 entera (capítulo 60).
 export const BANNERS: Banner[] = [
   {
     id: "leyendas", name: "Leyendas", desc: "Héroes y villanos de Dragon Ball, Shallot, Giblet y Shallet.",
@@ -678,6 +687,13 @@ export const BANNERS: Banner[] = [
     id: "divino", name: "Banner Divino", desc: "Probabilidades altas de UR, LR y rareza Divina.",
     cost1: 6, cost10: 50, pool: (c) => c.obtain === "gacha",
     rates: [["SR", 30], ["SSR", 34], ["UR", 22], ["LR", 11], ["DIVINA", 3]],
+  },
+  {
+    id: "personajes-historia", name: "Personajes Historia",
+    desc: "Solo personajes creados de la historia: Aka, Kaito, Nailo, Glacier, Morgana, Daikon, Shallot, Giblet, Shallet y todos los demás (59 cartas). Se desbloquea al completar la Saga 1 entera.",
+    cost1: 3, cost10: 25,
+    pool: (c) => c.origin === "original" && c.obtain === "gacha",
+    rates: BASE_RATES, lockedUntilStory: 60,
   },
 ];
 

@@ -16,6 +16,24 @@ import {
   aiChoice, createBattle, resolveRound,
   type BattleState, type Choice, type Difficulty, type FighterInput,
 } from "./server/engine";
+import { CHAPTERS, chapterById, type StoryFighter } from "./server/story";
+import {
+  MISSIONS, allMissionStates, missionById, missionClaimId, missionProgressValue,
+  missionReward, missionState, type MissionProgress,
+} from "./server/missions";
+
+/** Marca de progreso de la Saga 1 nueva (ver servidor): sin ella, un
+ *  storyChapter antiguo de la historia borrada se reinicia a 0. */
+const SAGA1_MARKER = "__saga1_v1";
+function storyFighterInput(save: Save, f: StoryFighter): FighterInput {
+  const card = getCard(f.cardId);
+  return {
+    cardId: f.cardId, level: f.level, boss: f.boss, transformCap: f.transformCap,
+    displayName: f.displayLabel
+      ?? (card.name === "{hero}" ? (save.profile.heroName ?? "Protagonista") : undefined),
+    anonymous: !!f.displayLabel,
+  };
+}
 
 export type ApiResponse<T, K extends keyof T> = Awaited<ReturnType<T[K]>>;
 export type ApiRequest<T, K extends keyof T> = Parameters<T[K]>[0];
@@ -52,19 +70,22 @@ export interface PveRewards {
   won: boolean; zeni: number; stones: number; xp: number;
   dragonBall: boolean; reminder: boolean; grantedCards: string[];
   dupeCard: string | null;
+  firstClear?: boolean; chapterId?: number; storyChapter?: number;
+  bannerUnlocked?: boolean;
   leveled: { cardId: string; from: number; to: number }[];
   autoLearned: { cardId: string; moveId: string }[];
 }
 
-const ACHIEVEMENTS = [
-  { id: "torre-5", metric: "tower", goal: 6, stones: 150 },
-  { id: "torre-15", metric: "tower", goal: 16, stones: 300 },
-  { id: "coleccion-25", metric: "cards", goal: 25, stones: 150 },
-  { id: "coleccion-60", metric: "cards", goal: 60, stones: 350 },
-  { id: "coleccion-120", metric: "cards", goal: 120, stones: 700 },
-  { id: "online-5", metric: "wins", goal: 5, stones: 200 },
-  { id: "online-20", metric: "wins", goal: 20, stones: 500 },
-] as const;
+function missionProgressOf(save: Save): MissionProgress {
+  const owned = Object.values(save.owned).filter((o) => inCatalog(o.cardId));
+  return {
+    towerFloor: save.profile.towerFloor,
+    cards: owned.length,
+    wins: save.profile.wins,
+    storyChapter: Math.min(CHAPTERS.length, Math.max(0, save.profile.storyChapter)),
+    maxLevel: owned.reduce((max, o) => Math.max(max, o.level), 0),
+  };
+}
 
 function freshSave(): Save {
   return {
@@ -89,14 +110,21 @@ function load(): Save {
       profile: { ...base.profile, ...(parsed.profile ?? {}) },
       owned: parsed.owned ?? {}, team: parsed.team ?? [],
     };
-    // Migración tras borrar la historia: fuera cartas que ya no existen,
-    // combates guardados con esas cartas y combates de la historia antigua.
-    // El resto de la partida (colección del juego, monedas, equipo) se queda.
+    // Migración Saga 1: fuera cartas que ya no existen y combates con esas
+    // cartas; un progreso de historia sin marca es de la historia borrada
+    // y la saga nueva empieza en 0. El resto de la partida se queda.
+    if (!Array.isArray(save.profile.achievements)) save.profile.achievements = [];
+    if (!save.profile.achievements.includes(SAGA1_MARKER)) save.profile.storyChapter = 0;
+    save.profile.storyChapter = Math.min(
+      CHAPTERS.length, Math.max(0, save.profile.storyChapter || 0));
     for (const id of Object.keys(save.owned)) if (!CARD_MAP.has(id)) delete save.owned[id];
     save.team = save.team.filter((id) => save.owned[id]);
     const battlePlayable = (s: BattleState | undefined) =>
       !!s && [...s.a.fighters, ...s.b.fighters].every((f) => CARD_MAP.has(f.cardId));
-    if (save.pve && (save.pve.mode === "story" || !battlePlayable(save.pve.state))) save.pve = null;
+    if (save.pve && (!battlePlayable(save.pve.state)
+      || (save.pve.mode === "story"
+        && (save.pve.chapterId === null || !chapterById(save.pve.chapterId)
+          || chapterById(save.pve.chapterId)?.noBattle)))) save.pve = null;
     if (save.pvp && !battlePlayable(save.pvp.state)) save.pvp = null;
     if (save.profile.heroName && Object.keys(save.owned).length === 0) {
       grantCard(save, "hero-base", 5);
@@ -173,7 +201,8 @@ function sanitizeImportedSave(raw: unknown): Save {
       stones: clampInt(p.stones, 0, 999_999_999, 0),
       dragonBalls: clampInt(p.dragonBalls, 0, 7, 0),
       moveReminders: clampInt(p.moveReminders, 0, 9_999, 0),
-      storyChapter: clampInt(p.storyChapter, 0, 999, 0),
+      storyChapter: stringList(p.achievements, 10000).includes(SAGA1_MARKER)
+        ? clampInt(p.storyChapter, 0, CHAPTERS.length, 0) : 0,
       towerFloor: clampInt(p.towerFloor, 1, 9_999, 1),
       rankedPoints: clampInt(p.rankedPoints, 0, 99_999, 1000),
       season: typeof p.season === "string" && /^\d{4}-\d{2}$/.test(p.season) ? p.season : seasonKey(),
@@ -181,7 +210,7 @@ function sanitizeImportedSave(raw: unknown): Save {
       losses: clampInt(p.losses, 0, 999_999, 0),
       summonPity: clampInt(p.summonPity, 0, 999, 0),
       lastDaily: typeof p.lastDaily === "string" && /^\d{4}-\d{2}-\d{2}$/.test(p.lastDaily) ? p.lastDaily : "",
-      achievements: stringList(p.achievements, 100),
+      achievements: stringList(p.achievements, 10000),
     },
     owned: {}, team: [], pve: null, pvp: null, nextBattleId: 1,
   };
@@ -229,7 +258,10 @@ function sanitizeImportedSave(raw: unknown): Save {
     && Array.isArray(s.a.fighters) && Array.isArray(s.b.fighters)
     && [...s.a.fighters, ...s.b.fighters].every(
       (f) => isRecord(f) && typeof f.cardId === "string" && CARD_MAP.has(f.cardId));
-  if (isRecord(data.pve) && data.pve.mode !== "story" && battleOk(data.pve.state)) {
+  if (isRecord(data.pve) && battleOk(data.pve.state)
+    && (data.pve.mode !== "story"
+      || (typeof data.pve.chapterId === "number" && !!chapterById(data.pve.chapterId)
+        && !chapterById(data.pve.chapterId)?.noBattle))) {
     save.pve = data.pve as unknown as PveSave;
   }
   if (isRecord(data.pvp) && battleOk(data.pvp.state)) {
@@ -328,6 +360,7 @@ function planPveRewards(
   won: boolean, teamCardIds: string[],
 ): PveRewards {
   const p = save.profile;
+  // XP solo para cartas que ya eran tuyas antes de las concesiones.
   const team = teamCardIds.filter((id) => save.owned[id] && inCatalog(id));
   let zeni = 0; let stones = 0; let xp = 0; let reminderBonus = 0;
   let ballChance = won ? 0.08 : 0.03;
@@ -337,8 +370,28 @@ function planPveRewards(
     if (isArtPending(cardId)) return { isNew: false };
     return grantCard(save, cardId, startLevel);
   };
+  let firstClear = false;
   if (mode === "story") {
-    throw new Error("La historia está en construcción: ese combate ya no existe.");
+    const chapter = chapterId !== undefined ? chapterById(chapterId) : undefined;
+    if (!chapter || chapter.noBattle) {
+      throw new Error("Ese capítulo de historia no tiene combate jugable.");
+    }
+    firstClear = won && chapter.id === p.storyChapter + 1;
+    xp = won ? 250 + chapter.level * 35 : 110 + chapter.level * 10;
+    if (!won) { zeni = 250; stones = 4; }
+    else if (firstClear) {
+      stones = chapter.rewardStones; zeni = chapter.rewardZeni;
+      for (const cardId of chapter.grantCards) {
+        grant(cardId, chapter.level);
+        grantedCards.push(cardId);
+      }
+      p.storyChapter = chapter.id;
+      if (!p.achievements.includes(SAGA1_MARKER)) p.achievements.push(SAGA1_MARKER);
+    } else {
+      stones = Math.ceil(chapter.rewardStones * 0.25);
+      zeni = Math.ceil(chapter.rewardZeni * 0.25);
+      xp = Math.ceil(xp * 0.5);
+    }
   } else if (mode === "training") {
     const mult = { facil: 1, normal: 1.8, dificil: 3.2, extremo: 5.5 }[difficulty];
     xp = Math.round((won ? 300 : 110) * mult);
@@ -368,7 +421,13 @@ function planPveRewards(
     if (r.to > r.from) leveled.push({ cardId, from: r.from, to: r.to });
     for (const moveId of r.learnedNow) autoLearned.push({ cardId, moveId });
   }
-  return { won, zeni, stones, xp, dragonBall, reminder, grantedCards, dupeCard, leveled, autoLearned };
+  return {
+    won, zeni, stones, xp, dragonBall, reminder, grantedCards, dupeCard, leveled, autoLearned,
+    ...(mode === "story" ? {
+      firstClear, chapterId, storyChapter: p.storyChapter,
+      bannerUnlocked: firstClear && chapterId !== undefined && chapterId >= CHAPTERS.length,
+    } : {}),
+  };
 }
 
 function publicProfile(p: Profile) {
@@ -376,7 +435,7 @@ function publicProfile(p: Profile) {
     heroName: p.heroName, heroGender: p.heroGender === "chica" ? "chica" as const : "chico" as const,
     displayName: p.displayName, zeni: p.zeni, stones: p.stones,
     dragonBalls: p.dragonBalls, moveReminders: p.moveReminders,
-    storyChapter: p.storyChapter, towerFloor: p.towerFloor,
+    storyChapter: Math.min(CHAPTERS.length, Math.max(0, p.storyChapter)), towerFloor: p.towerFloor,
     rankedPoints: p.rankedPoints, season: p.season, wins: p.wins, losses: p.losses,
     summonPity: p.summonPity,
     dailyAvailable: p.lastDaily !== new Date().toISOString().slice(0, 10),
@@ -546,6 +605,12 @@ export const api = {
     }
     const banner = BANNERS.find((b) => b.id === args.bannerId);
     if (!banner) throw new Error("Banner desconocido.");
+    if (banner.lockedUntilStory && p.storyChapter < banner.lockedUntilStory) {
+      throw new Error(
+        `El banner ${banner.name} está bloqueado: completa la Saga 1 entera `
+        + `(capítulo ${banner.lockedUntilStory}) para desbloquearlo. `
+        + `Llevas ${p.storyChapter}/${banner.lockedUntilStory} capítulos.`);
+    }
     const cost = args.count === 10 ? banner.cost10 : banner.cost1;
     if (p.stones < cost) throw new Error("No tienes gemas suficientes. Las gemas se ganan en cualquier combate.");
     const pool = CARDS.filter(banner.pool);
@@ -586,8 +651,37 @@ export const api = {
     return { results, stonesLeft: p.stones, dragonBallsLeft: p.dragonBalls };
   },
 
-  async completeStoryChapter(_args: { chapterId: number }) {
-    throw new Error("La historia está en construcción.");
+  async completeStoryChapter(args: { chapterId: number }) {
+    const save = load();
+    const p = save.profile;
+    if (!p.heroName) throw new Error("Primero crea tu protagonista.");
+    const chapter = chapterById(args.chapterId);
+    if (!chapter) throw new Error("Ese capítulo no existe.");
+    if (!chapter.noBattle) {
+      throw new Error("Ese capítulo tiene combate: léelo y gana el combate para completarlo.");
+    }
+    if (chapter.id <= p.storyChapter) {
+      return {
+        ok: true, firstClear: false, zeni: 0, stones: 0, grantedCards: [] as string[],
+        storyChapter: p.storyChapter, bannerUnlocked: false,
+      };
+    }
+    if (chapter.id > p.storyChapter + 1) {
+      throw new Error(
+        `Capítulo bloqueado: la historia se juega en orden. `
+        + `Completa antes el capítulo ${p.storyChapter + 1}.`);
+    }
+    p.zeni += chapter.rewardZeni;
+    p.stones += chapter.rewardStones;
+    p.storyChapter = chapter.id;
+    if (!p.achievements.includes(SAGA1_MARKER)) p.achievements.push(SAGA1_MARKER);
+    for (const cardId of chapter.grantCards) grantCard(save, cardId, chapter.level);
+    store(save);
+    return {
+      ok: true, firstClear: true, zeni: chapter.rewardZeni, stones: chapter.rewardStones,
+      grantedCards: [...chapter.grantCards], storyChapter: chapter.id,
+      bannerUnlocked: chapter.id >= CHAPTERS.length,
+    };
   },
 
   async startPveBattle(args: {
@@ -600,7 +694,18 @@ export const api = {
     let difficulty: Difficulty = "normal";
     let chapterId: number | null = null;
     if (args.mode === "story") {
-      throw new Error("La historia está en construcción.");
+      const chapter = args.chapterId !== undefined ? chapterById(args.chapterId) : undefined;
+      if (!chapter) throw new Error("Ese capítulo no existe.");
+      if (chapter.noBattle) throw new Error("Ese capítulo es solo de historia, sin combate.");
+      if (chapter.id > save.profile.storyChapter + 1) {
+        throw new Error(
+          `Capítulo bloqueado: la historia se juega en orden. `
+          + `Completa antes el capítulo ${save.profile.storyChapter + 1}.`);
+      }
+      playerTeam = chapter.team.map((f) => storyFighterInput(save, f));
+      enemyTeam = chapter.enemies.map((f) => storyFighterInput(save, f));
+      difficulty = "normal";
+      chapterId = chapter.id;
     } else if (args.mode === "training") {
       difficulty = args.difficulty ?? "normal";
       // Dificultad pareja: nunca enemigos +5/+10 niveles (ver servidor).
@@ -782,17 +887,45 @@ export const api = {
   async claimAchievement(args: { achievementId: string }) {
     const save = load();
     const p = save.profile;
-    if (p.achievements.includes(args.achievementId)) throw new Error("Logro ya reclamado.");
-    const def = ACHIEVEMENTS.find((a) => a.id === args.achievementId);
-    if (!def) throw new Error("Logro desconocido.");
-    const progress = def.metric === "tower" ? p.towerFloor
-      : def.metric === "wins" ? p.wins
-      : Object.keys(save.owned).filter(inCatalog).length;
-    if (progress < def.goal) throw new Error("Aún no has conseguido este logro.");
-    p.achievements.push(def.id);
-    p.stones += def.stones;
+    const def = missionById(args.achievementId)
+      ?? MISSIONS.find((m) => args.achievementId in m.legacy);
+    if (!def) throw new Error("Misión desconocida.");
+    const progress = missionProgressValue(def, missionProgressOf(save));
+    const state = missionState(def, progress, p.achievements);
+    if (!state.claimable) {
+      throw new Error(
+        `Aún no has completado el nivel ${state.level} de «${def.label}»: `
+        + `llevas ${Math.min(progress, state.goal)}/${state.goal} ${def.unit}.`);
+    }
+    const claimId = missionClaimId(def.id, state.level);
+    if (p.achievements.includes(claimId)) {
+      throw new Error("Ese nivel de misión ya estaba reclamado.");
+    }
+    p.achievements.push(claimId);
+    p.stones += state.stones;
+    p.zeni += state.zeni;
     store(save);
-    return { stones: def.stones };
+    return { stones: state.stones, zeni: state.zeni, missionId: def.id, level: state.level };
+  },
+
+  async claimAllMissions(_args: Record<string, never>) {
+    const save = load();
+    const p = save.profile;
+    const states = allMissionStates(missionProgressOf(save), p.achievements);
+    const pending = states.flatMap((st) => st.pendingLevels.map((level) => ({
+      missionId: st.def.id, level, ...missionReward(st.def, level),
+    })));
+    if (pending.length === 0) return { stones: 0, zeni: 0, count: 0, missions: [] };
+    for (const entry of pending) {
+      const claimId = missionClaimId(entry.missionId, entry.level);
+      if (!p.achievements.includes(claimId)) p.achievements.push(claimId);
+    }
+    const stones = pending.reduce((sum, e) => sum + e.stones, 0);
+    const zeni = pending.reduce((sum, e) => sum + e.zeni, 0);
+    p.stones += stones;
+    p.zeni += zeni;
+    store(save);
+    return { stones, zeni, count: pending.length, missions: pending };
   },
 
   async exportSave(_args: Record<string, never>) {

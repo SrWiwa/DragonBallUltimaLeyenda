@@ -11,6 +11,29 @@ import {
   aiChoice, createBattle, resolveRound,
   type BattleState, type Choice, type Difficulty, type FighterInput,
 } from "./engine";
+import { CHAPTERS, chapterById, type StoryFighter } from "./story";
+import {
+  MISSIONS, allMissionStates, missionById, missionClaimId, missionProgressValue,
+  missionReward, missionState, type MissionProgress,
+} from "./missions";
+
+/** Marca en achievements de que el progreso de historia es de la Saga 1
+ *  nueva: partidas antiguas (historia borrada) sin marca empiezan en 0. */
+const SAGA1_MARKER = "__saga1_v1";
+function hasSaga1Marker(achievementsJson: string): boolean {
+  try {
+    const list = JSON.parse(achievementsJson) as unknown;
+    return Array.isArray(list) && list.includes(SAGA1_MARKER);
+  } catch { return false; }
+}
+function storyFighterInput(f: StoryFighter, heroName: string | null): FighterInput {
+  const card = getCard(f.cardId);
+  return {
+    cardId: f.cardId, level: f.level, boss: f.boss, transformCap: f.transformCap,
+    displayName: f.displayLabel ?? (card.name === "{hero}" ? (heroName ?? "Protagonista") : undefined),
+    anonymous: !!f.displayLabel,
+  };
+}
 
 type Db = ReturnType<Ctx["db"]>;
 
@@ -72,6 +95,15 @@ async function ensureProfile(ctx: Ctx) {
         .where(and(eq(schema.profiles.id, key), eq(schema.profiles.season, profile.season)));
     }
     profile = { ...profile, season, rankedPoints: points };
+  }
+  // Migración Saga 1: un storyChapter sin marca es de la historia borrada;
+  // la saga nueva empieza en el capítulo 0 sin tocar el resto de la partida.
+  if (profile.storyChapter !== 0 && !hasSaga1Marker(profile.achievements)) {
+    if (canWrite) {
+      await db.update(schema.profiles).set({ storyChapter: 0, updatedAt: new Date() })
+        .where(and(eq(schema.profiles.id, key), eq(schema.profiles.storyChapter, profile.storyChapter)));
+    }
+    profile = { ...profile, storyChapter: 0 };
   }
   return profile;
 }
@@ -293,7 +325,7 @@ function publicProfile(p: typeof schema.profiles.$inferSelect) {
     heroName: p.heroName, heroGender: p.heroGender === "chica" ? "chica" as const : "chico" as const,
     displayName: p.displayName, zeni: p.zeni, stones: p.stones,
     dragonBalls: p.dragonBalls, moveReminders: p.moveReminders,
-    storyChapter: p.storyChapter, towerFloor: p.towerFloor, rankedPoints: p.rankedPoints,
+    storyChapter: Math.min(CHAPTERS.length, Math.max(0, p.storyChapter)), towerFloor: p.towerFloor, rankedPoints: p.rankedPoints,
     season: p.season, wins: p.wins, losses: p.losses,
     summonPity: p.summonPity,
     dailyAvailable: p.lastDaily !== new Date().toISOString().slice(0, 10),
@@ -310,15 +342,19 @@ const choiceSchema = z.union([
   z.object({ kind: z.literal("transform") }),
 ]);
 
-export const ACHIEVEMENTS = [
-  { id: "torre-5", metric: "tower", goal: 6, stones: 150 },
-  { id: "torre-15", metric: "tower", goal: 16, stones: 300 },
-  { id: "coleccion-25", metric: "cards", goal: 25, stones: 150 },
-  { id: "coleccion-60", metric: "cards", goal: 60, stones: 350 },
-  { id: "coleccion-120", metric: "cards", goal: 120, stones: 700 },
-  { id: "online-5", metric: "wins", goal: 5, stones: 200 },
-  { id: "online-20", metric: "wins", goal: 20, stones: 500 },
-] as const;
+function missionProgressOf(
+  profile: typeof schema.profiles.$inferSelect,
+  owned: { cardId: string; level: number }[],
+): MissionProgress {
+  const catalogOwned = owned.filter((o) => inCatalog(o.cardId));
+  return {
+    towerFloor: profile.towerFloor,
+    cards: catalogOwned.length,
+    wins: profile.wins,
+    storyChapter: Math.min(CHAPTERS.length, Math.max(0, profile.storyChapter)),
+    maxLevel: catalogOwned.reduce((max, o) => Math.max(max, o.level), 0),
+  };
+}
 
 /** Recompensas PvE: solo las concede el servidor al resolver un combate
  *  que él mismo creó (startPveBattle/pveMove), nunca un resultado que
@@ -356,10 +392,40 @@ async function grantPveRewards(
   let dupeCard: string | null = null;
   const grantStmts: Stmt[] = [];
   const progressStmts: Stmt[] = [];
+  let firstClear = false;
   if (mode === "story") {
-    // La historia anterior se ha borrado: un combate de historia guardado
-    // de antes ya no puede resolverse ni dar recompensas.
-    throw new Error("La historia está en construcción: ese combate ya no existe.");
+    const chapter = chapterId !== undefined ? chapterById(chapterId) : undefined;
+    if (!chapter || chapter.noBattle) {
+      throw new Error("Ese capítulo de historia no tiene combate jugable.");
+    }
+    // Primera vez: recompensa completa, cartas del capítulo y avance
+    // secuencial. Repetir un capítulo ya completado da una parte y nunca
+    // vuelve a entregar cartas ni a avanzar el progreso.
+    firstClear = won && chapter.id === profile.storyChapter + 1;
+    xp = won ? 250 + chapter.level * 35 : 110 + chapter.level * 10;
+    if (!won) { zeni = 250; stones = 4; }
+    else if (firstClear) {
+      stones = chapter.rewardStones; zeni = chapter.rewardZeni;
+      grantedCards.push(...chapter.grantCards);
+      grantStmts.push(...chapter.grantCards.map(
+        (cardId) => grantCardStmt(db, claimId, profile.id, cardId, chapter.level)));
+      progressStmts.push(db.update(schema.profiles).set({
+        storyChapter: chapter.id,
+        achievements: sql`case when exists (
+            select 1 from json_each(${schema.profiles.achievements}) where value = ${SAGA1_MARKER})
+          then ${schema.profiles.achievements}
+          else json_insert(${schema.profiles.achievements}, '$[#]', ${SAGA1_MARKER}) end`,
+        updatedAt: new Date(),
+      }).where(and(
+        eq(schema.profiles.id, profile.id),
+        eq(schema.profiles.storyChapter, chapter.id - 1),
+        claimGuard(claimId, "spent"),
+      )));
+    } else {
+      stones = Math.ceil(chapter.rewardStones * 0.25);
+      zeni = Math.ceil(chapter.rewardZeni * 0.25);
+      xp = Math.ceil(xp * 0.5);
+    }
   } else if (mode === "training") {
     const mult = { facil: 1, normal: 1.8, dificil: 3.2, extremo: 5.5 }[difficulty];
     xp = Math.round((won ? 300 : 110) * mult);
@@ -406,6 +472,11 @@ async function grantPveRewards(
   }
   const rewards: PveRewards = {
     won, zeni, stones, xp, dragonBall, reminder, grantedCards, dupeCard, leveled, autoLearned,
+    ...(mode === "story" ? {
+      firstClear, chapterId,
+      storyChapter: firstClear && chapterId !== undefined ? chapterId : profile.storyChapter,
+      bannerUnlocked: firstClear && chapterId !== undefined && chapterId >= CHAPTERS.length,
+    } : {}),
   };
   const payload = JSON.stringify(rewards);
   const stmts: Stmt[] = [
@@ -458,6 +529,8 @@ interface PveRewards {
   won: boolean; zeni: number; stones: number; xp: number;
   dragonBall: boolean; reminder: boolean;
   grantedCards: string[]; dupeCard: string | null;
+  firstClear?: boolean; chapterId?: number; storyChapter?: number;
+  bannerUnlocked?: boolean;
   leveled: { cardId: string; from: number; to: number }[];
   autoLearned: { cardId: string; moveId: string }[];
 }
@@ -652,7 +725,8 @@ function sanitizeImportedSave(raw: unknown): SanitizedSave {
       stones: clampInt(p.stones, 0, 999_999_999, 0),
       dragonBalls: clampInt(p.dragonBalls, 0, 7, 0),
       moveReminders: clampInt(p.moveReminders, 0, 9_999, 0),
-      storyChapter: clampInt(p.storyChapter, 0, 999, 0),
+      storyChapter: stringList(p.achievements, 10000).includes(SAGA1_MARKER)
+        ? clampInt(p.storyChapter, 0, CHAPTERS.length, 0) : 0,
       towerFloor: clampInt(p.towerFloor, 1, 9_999, 1),
       rankedPoints: clampInt(p.rankedPoints, 0, 99_999, 1000),
       season: typeof p.season === "string" && /^\d{4}-\d{2}$/.test(p.season) ? p.season : seasonKey(),
@@ -660,7 +734,7 @@ function sanitizeImportedSave(raw: unknown): SanitizedSave {
       losses: clampInt(p.losses, 0, 999_999, 0),
       summonPity: clampInt(p.summonPity, 0, 999, 0),
       lastDaily: typeof p.lastDaily === "string" && /^\d{4}-\d{2}-\d{2}$/.test(p.lastDaily) ? p.lastDaily : "",
-      achievements: stringList(p.achievements, 100),
+      achievements: stringList(p.achievements, 10000),
     },
     owned, team,
   };
@@ -1020,7 +1094,7 @@ export const Actions = {
   }),
 
   summon: defineAction({
-    description: "Invocación con gemas en un banner (personajes de Dragon Ball, Shallot, Giblet y Shallet) o invocación especial de Shenron con 7 Bolas de Dragón.",
+    description: "Invocación con gemas en un banner (Leyendas, Divino o Personajes Historia, este último bloqueado hasta completar la Saga 1) o invocación especial de Shenron con 7 Bolas de Dragón.",
     request: z.object({
       bannerId: z.string(), count: z.union([z.literal(1), z.literal(10)]),
       idempotencyKey: z.string().trim().min(8).max(64).optional(),
@@ -1107,6 +1181,12 @@ export const Actions = {
       }
       const banner = BANNERS.find((b) => b.id === args.bannerId);
       if (!banner) throw new Error("Banner desconocido.");
+      if (banner.lockedUntilStory && profile.storyChapter < banner.lockedUntilStory) {
+        throw new Error(
+          `El banner ${banner.name} está bloqueado: completa la Saga 1 entera `
+          + `(capítulo ${banner.lockedUntilStory}) para desbloquearlo. `
+          + `Llevas ${profile.storyChapter}/${banner.lockedUntilStory} capítulos.`);
+      }
       const cost = args.count === 10 ? banner.cost10 : banner.cost1;
       const pool = CARDS.filter(banner.pool);
       const rollRarity = (): Rarity => {
@@ -1175,16 +1255,82 @@ export const Actions = {
   }),
 
   completeStoryChapter: defineAction({
-    description: "Historia en construcción: ya no hay capítulos que completar.",
+    description: "Completa un capítulo de historia sin combate de la Saga 1 (desbloqueo secuencial): primera vez entrega recompensas y cartas; repetirlo no vuelve a pagar.",
     request: z.object({ chapterId: z.number().int() }),
-    response: z.object({ ok: z.boolean(), firstClear: z.boolean(), zeni: z.number(), stones: z.number() }),
-    async handler() {
-      throw new Error("La historia está en construcción.");
+    response: z.object({
+      ok: z.boolean(), firstClear: z.boolean(), zeni: z.number(), stones: z.number(),
+      grantedCards: z.array(z.string()), storyChapter: z.number(), bannerUnlocked: z.boolean(),
+    }),
+    async handler(ctx, args) {
+      const db = ctx.db<typeof schema>();
+      requireWrite(ctx);
+      const profile = await ensureProfile(ctx);
+      if (!profile.heroName) throw new Error("Primero crea tu protagonista.");
+      const chapter = chapterById(args.chapterId);
+      if (!chapter) throw new Error("Ese capítulo no existe.");
+      if (!chapter.noBattle) {
+        throw new Error("Ese capítulo tiene combate: léelo y gana el combate para completarlo.");
+      }
+      if (chapter.id <= profile.storyChapter) {
+        return {
+          ok: true, firstClear: false, zeni: 0, stones: 0, grantedCards: [],
+          storyChapter: profile.storyChapter, bannerUnlocked: false,
+        };
+      }
+      if (chapter.id > profile.storyChapter + 1) {
+        throw new Error(
+          `Capítulo bloqueado: la historia se juega en orden. `
+          + `Completa antes el capítulo ${profile.storyChapter + 1}.`);
+      }
+      const result = {
+        ok: true, firstClear: true, zeni: chapter.rewardZeni, stones: chapter.rewardStones,
+        grantedCards: [...chapter.grantCards], storyChapter: chapter.id,
+        bannerUnlocked: chapter.id >= CHAPTERS.length,
+      };
+      const payload = JSON.stringify(result);
+      const claimId = `story-first:${profile.id}:${chapter.id}`;
+      const results = await runBatch(db, [
+        claimInsert(db, claimId, payload),
+        claimSpend(db, claimId, payload, sql`exists (
+          select 1 from profiles where id = ${profile.id}
+            and story_chapter = ${chapter.id - 1})`),
+        db.update(schema.profiles).set({
+          zeni: sql`${schema.profiles.zeni} + ${chapter.rewardZeni}`,
+          stones: sql`${schema.profiles.stones} + ${chapter.rewardStones}`,
+          storyChapter: chapter.id,
+          achievements: sql`case when exists (
+              select 1 from json_each(${schema.profiles.achievements}) where value = ${SAGA1_MARKER})
+            then ${schema.profiles.achievements}
+            else json_insert(${schema.profiles.achievements}, '$[#]', ${SAGA1_MARKER}) end`,
+          updatedAt: new Date(),
+        }).where(and(
+          eq(schema.profiles.id, profile.id),
+          eq(schema.profiles.storyChapter, chapter.id - 1),
+          claimGuard(claimId, "spent"),
+        )),
+        ...chapter.grantCards.map(
+          (cardId) => grantCardStmt(db, claimId, profile.id, cardId, chapter.level)),
+        claimDone(db, claimId),
+      ]);
+      if (rowsOf(results[1]).length === 0) {
+        const claim = await readClaim(db, claimId);
+        if (claim?.status === "done") {
+          const fresh = (await db.select().from(schema.profiles)
+            .where(eq(schema.profiles.id, profile.id)).limit(1))[0] ?? profile;
+          return {
+            ok: true, firstClear: false, zeni: 0, stones: 0, grantedCards: [],
+            storyChapter: fresh.storyChapter, bannerUnlocked: false,
+          };
+        }
+        throw new Error("Capítulo bloqueado: la historia se juega en orden.");
+      }
+      ctx.invalidateQueries();
+      return result;
     },
   }),
 
   startPveBattle: defineAction({
-    description: "Crea en el servidor un combate PvE (entrenamiento o torre con tu equipo; la historia está en construcción): el servidor elige rivales y dificultad según tu progreso y guarda el estado; las recompensas solo se dan al resolverlo aquí.",
+    description: "Crea en el servidor un combate PvE (historia Saga 1 con equipo fijo del capítulo y desbloqueo secuencial, o entrenamiento/torre con tu equipo): el servidor elige rivales y dificultad según tu progreso y guarda el estado; las recompensas solo se dan al resolverlo aquí.",
     request: z.object({
       mode: z.enum(["story", "training", "tower"]),
       chapterId: z.number().int().optional(),
@@ -1216,7 +1362,18 @@ export const Actions = {
         .filter((c) => c.origin === "real" && c.power <= maxPower && inCatalog(c.id))
         .sort(() => Math.random() - 0.5);
       if (args.mode === "story") {
-        throw new Error("La historia está en construcción.");
+        const chapter = args.chapterId !== undefined ? chapterById(args.chapterId) : undefined;
+        if (!chapter) throw new Error("Ese capítulo no existe.");
+        if (chapter.noBattle) throw new Error("Ese capítulo es solo de historia, sin combate.");
+        if (chapter.id > profile.storyChapter + 1) {
+          throw new Error(
+            `Capítulo bloqueado: la historia se juega en orden. `
+            + `Completa antes el capítulo ${profile.storyChapter + 1}.`);
+        }
+        playerTeam = chapter.team.map((f) => storyFighterInput(f, profile.heroName));
+        enemyTeam = chapter.enemies.map((f) => storyFighterInput(f, profile.heroName));
+        difficulty = "normal";
+        chapterId = chapter.id;
       } else if (args.mode === "training") {
         difficulty = args.difficulty ?? "normal";
         // Dificultad pareja: nunca enemigos +5/+10 niveles. Normales
@@ -1298,6 +1455,8 @@ export const Actions = {
         zeni: z.number(), stones: z.number(), xp: z.number(),
         dragonBall: z.boolean(), reminder: z.boolean(),
         grantedCards: z.array(z.string()), dupeCard: z.string().nullable(),
+        firstClear: z.boolean().optional(), chapterId: z.number().optional(),
+        storyChapter: z.number().optional(), bannerUnlocked: z.boolean().optional(),
         leveled: z.array(z.object({ cardId: z.string(), from: z.number(), to: z.number() })),
         autoLearned: z.array(z.object({ cardId: z.string(), moveId: z.string() })),
       }).nullable(),
@@ -1624,34 +1783,93 @@ export const Actions = {
   }),
 
   claimAchievement: defineAction({
-    description: "Reclama un logro conseguido (gemas) una sola vez.",
+    description: "Reclama el siguiente nivel de una misión infinita escalonada (gemas y zeni) una sola vez; al reclamar aparece el siguiente nivel con el progreso ya contado.",
     request: z.object({ achievementId: z.string() }),
-    response: z.object({ stones: z.number() }),
+    response: z.object({
+      stones: z.number(), zeni: z.number(), missionId: z.string(), level: z.number(),
+    }),
     async handler(ctx, args) {
       const db = ctx.db<typeof schema>();
       requireWrite(ctx);
       const profile = await ensureProfile(ctx);
+      const def = missionById(args.achievementId)
+        ?? MISSIONS.find((m) => args.achievementId in m.legacy);
+      if (!def) throw new Error("Misión desconocida.");
+      const owned = await db.select().from(schema.ownedCards)
+        .where(eq(schema.ownedCards.profileId, profile.id));
       const claimed = JSON.parse(profile.achievements) as string[];
-      if (claimed.includes(args.achievementId)) throw new Error("Logro ya reclamado.");
-      const owned = await db.select().from(schema.ownedCards).where(eq(schema.ownedCards.profileId, profile.id));
-      const def = ACHIEVEMENTS.find((a) => a.id === args.achievementId);
-      if (!def) throw new Error("Logro desconocido.");
-      const progress = def.metric === "tower" ? profile.towerFloor
-        : def.metric === "wins" ? profile.wins
-        : owned.filter((o) => inCatalog(o.cardId)).length;
-      if (progress < def.goal) throw new Error("Aún no has conseguido este logro.");
-      void claimed;
+      const progress = missionProgressValue(def, missionProgressOf(profile, owned));
+      const state = missionState(def, progress, claimed);
+      if (!state.claimable) {
+        throw new Error(
+          `Aún no has completado el nivel ${state.level} de «${def.label}»: `
+          + `llevas ${Math.min(progress, state.goal)}/${state.goal} ${def.unit}.`);
+      }
+      const claimId = missionClaimId(def.id, state.level);
       const won = await db.update(schema.profiles).set({
-        achievements: sql`json_insert(${schema.profiles.achievements}, '$[#]', ${def.id})`,
-        stones: sql`${schema.profiles.stones} + ${def.stones}`,
+        achievements: sql`json_insert(${schema.profiles.achievements}, '$[#]', ${claimId})`,
+        stones: sql`${schema.profiles.stones} + ${state.stones}`,
+        zeni: sql`${schema.profiles.zeni} + ${state.zeni}`,
         updatedAt: new Date(),
       }).where(and(
         eq(schema.profiles.id, profile.id),
-        sql`not exists (select 1 from json_each(${schema.profiles.achievements}) where value = ${def.id})`,
+        sql`not exists (select 1 from json_each(${schema.profiles.achievements}) where value = ${claimId})`,
       )).returning({ id: schema.profiles.id });
-      if (won.length === 0) throw new Error("Logro ya reclamado.");
+      if (won.length === 0) throw new Error("Ese nivel de misión ya estaba reclamado.");
       ctx.invalidateQueries();
-      return { stones: def.stones };
+      return { stones: state.stones, zeni: state.zeni, missionId: def.id, level: state.level };
+    },
+  }),
+
+  claimAllMissions: defineAction({
+    description: "Coge todas las recompensas pendientes de las misiones infinitas en cadena, de una vez y sin duplicar ninguna.",
+    request: z.object({}),
+    response: z.object({
+      stones: z.number(), zeni: z.number(), count: z.number(),
+      missions: z.array(z.object({
+        missionId: z.string(), level: z.number(), stones: z.number(), zeni: z.number(),
+      })),
+    }),
+    async handler(ctx) {
+      const db = ctx.db<typeof schema>();
+      requireWrite(ctx);
+      let profile = await ensureProfile(ctx);
+      const owned = await db.select().from(schema.ownedCards)
+        .where(eq(schema.ownedCards.profileId, profile.id));
+      for (let attempt = 0; attempt < 6; attempt++) {
+        const claimed = JSON.parse(profile.achievements) as string[];
+        const states = allMissionStates(missionProgressOf(profile, owned), claimed);
+        const pending = states.flatMap((st) => st.pendingLevels.map((level) => ({
+          missionId: st.def.id, level, ...missionReward(st.def, level),
+        })));
+        if (pending.length === 0) {
+          return { stones: 0, zeni: 0, count: 0, missions: [] };
+        }
+        const ids = pending.map((e) => missionClaimId(e.missionId, e.level));
+        const stones = pending.reduce((sum, e) => sum + e.stones, 0);
+        const zeni = pending.reduce((sum, e) => sum + e.zeni, 0);
+        let achievementsExpr = sql`json_insert(${schema.profiles.achievements}`;
+        for (const id of ids) achievementsExpr = sql`${achievementsExpr}, '$[#]', ${id}`;
+        achievementsExpr = sql`${achievementsExpr})`;
+        const won = await db.update(schema.profiles).set({
+          achievements: achievementsExpr,
+          stones: sql`${schema.profiles.stones} + ${stones}`,
+          zeni: sql`${schema.profiles.zeni} + ${zeni}`,
+          updatedAt: new Date(),
+        }).where(and(
+          eq(schema.profiles.id, profile.id),
+          sql`not exists (select 1 from json_each(${schema.profiles.achievements})
+            where value in (${sql.join(ids.map((id) => sql`${id}`), sql`, `)}))`,
+        )).returning({ id: schema.profiles.id });
+        if (won.length > 0) {
+          ctx.invalidateQueries();
+          return { stones, zeni, count: pending.length, missions: pending };
+        }
+        // Otro reclamo se cruzó: se relee el perfil y se recalcula la cadena.
+        profile = (await db.select().from(schema.profiles)
+          .where(eq(schema.profiles.id, profile.id)).limit(1))[0] ?? profile;
+      }
+      throw new Error("Otro reclamo se cruzó con el tuyo. Inténtalo de nuevo.");
     },
   }),
 
