@@ -89,8 +89,9 @@ const CATEGORIES: Record<string, Category> = {
 };
 export function cardCategory(card: CardDef): Category {
   const id = card.id; const form = card.form;
-  if (/Fusión/.test(form) || ["gogeta", "gogeta-ssj", "gogeta-blue", "vegetto", "kefla", "kefla-ssj2"].includes(id))
+  if (id.startsWith("shallet") || /Fusión/.test(form) || ["gogeta", "gogeta-ssj", "gogeta-blue", "vegetto", "kefla", "kefla-ssj2"].includes(id))
     return CATEGORIES.fusion!;
+  if (id.startsWith("shallot") || id.startsWith("giblet")) return CATEGORIES.saiyan!;
   if (["freezer", "cooler"].some((p) => id.startsWith(p)))
     return CATEGORIES.razaFreezer!;
   if (id === "c17" || id.startsWith("super-c17")) return CATEGORIES.androide!;
@@ -106,7 +107,7 @@ export function cardCategory(card: CardDef): Category {
   if (["gomah", "tamagami", "glorio", "panzy", "arinsu", "degesu", "janemba"].some((p) => id.startsWith(p))) return CATEGORIES.demonio!;
   if (["buu", "buu-flaco", "super-buu", "kid-buu", "majuub", "majin-kuu", "majin-duu"].includes(id)) return CATEGORIES.majin!;
   if (["krilin", "tenshinhan", "pan", "uub"].some((p) => id.startsWith(p))) return CATEGORIES.humano!;
-  if (["hero-", "goku", "vegeta", "gohan", "goten", "trunks", "bardock", "cabba", "caulifla", "kale", "broly"]
+  if (["hero-", "goku", "vegeta", "gohan", "goten", "trunks", "bardock", "cabba", "caulifla", "kale", "broly", "shallot", "giblet"]
         .some((p) => id.startsWith(p))) return CATEGORIES.saiyan!;
   return CATEGORIES.guerrero!;
 }

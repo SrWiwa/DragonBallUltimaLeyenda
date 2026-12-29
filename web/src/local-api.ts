@@ -397,7 +397,7 @@ export const api = {
       if (p.dragonBalls < 7) {
         throw new Error(`Necesitas las 7 Bolas de Dragón para invocar a Shenron. Tienes ${p.dragonBalls}. Se consiguen rara vez en cualquier combate.`);
       }
-      const pool = CARDS.filter((c) => c.origin === "real" && c.obtain === "gacha" && !isArtPending(c.id)
+      const pool = CARDS.filter((c) => c.obtain === "gacha" && !isArtPending(c.id)
         && (c.rarity === "LR" || c.rarity === "DIVINA"));
       const divina = pool.filter((c) => c.rarity === "DIVINA");
       const lr = pool.filter((c) => c.rarity === "LR");

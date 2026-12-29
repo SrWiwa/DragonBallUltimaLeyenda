@@ -923,7 +923,7 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
       <h1 className="font-display text-3xl text-orange-300">Invocaciones</h1>
       <p className="font-semibold text-[var(--dim)]">
         Tienes <strong className="text-white">{data.profile.stones} gemas</strong>. En summons salen
-        los personajes de Dragon Ball; las formas del protagonista no salen en summons.
+        los personajes de Dragon Ball y también Shallot, Giblet y su fusión Shallet; las formas del protagonista no salen en summons.
         Rarezas: SR → SSR → UR → LR → Divina. Los duplicados se consumen al instante
         y se convierten en XP de rareza: nunca quedan duplicados en tu colección.
       </p>

@@ -1,6 +1,7 @@
 // Catálogo de cartas, ataques y reglas base. Datos puros: lo usan cliente y servidor.
-// Cartas del juego: las 13 formas del protagonista (chico/chica) y las 132
-// reales de Dragon Ball. Las cartas de la historia anterior se han borrado
+// Cartas del juego: las 13 formas del protagonista (chico/chica), las 132
+// reales de Dragon Ball y las 11 de Shallot, Giblet y su fusión Shallet
+// (diseños aprobados por Pkm, obtenibles en summons). Las cartas de la historia anterior se han borrado
 // junto con la historia; las filas de partidas guardadas que las tuvieran se
 // filtran al cargar (inCatalog) y no rompen la partida.
 // C17 Súper usa el recorte limpio del guardabosques (verificado correcto).
@@ -35,6 +36,22 @@ const ORIG: Tuple[] = [
   ["hero-ui", "{hero}", "Ultra Instinto", "DIVINA", "AGL", "orig/protagonista-ultra-instinto", 238, "veloz", "Cuerpo que decide", "Onda del instinto", undefined, "story"],
   ["hero-ultra-ego", "{hero}", "Ultra Ego", "DIVINA", "STR", "orig/protagonista-ultra-ego", 238, "fisico", "Aguantar y devolver", "Destrucción heredada", undefined, "story"],
   ["hero-final", "{hero}", "Ultra Ego del Instinto", "DIVINA", "INT", "orig/protagonista-ultra-ego-instinto", 262, "equilibrado", "Dos caminos, uno", "La última leyenda", undefined, "story"],
+];
+
+// Shallot y Giblet (hijos de Daikon) y su fusión Shallet, con armaduras
+// modernas y el Blue Dark inventado por Pkm. Salen en summons (gacha).
+const LEGENDS: Tuple[] = [
+  ["giblet", "Giblet", "Base", "SSR", "STR", "orig/giblet-base", 132, "fisico", "Puño escarlata", "Explosión escarlata", "giblet-ssj"],
+  ["giblet-ssj", "Giblet", "Super Saiyan", "UR", "STR", "orig/giblet-ssj", 160, "fisico", "Ráfaga dorada de Giblet", "Onda definitiva de Giblet", "giblet-god"],
+  ["giblet-god", "Giblet", "Super Saiyan Dios", "LR", "TEQ", "orig/giblet-god", 200, "ki", "Llama divina de Giblet", "Juicio carmesí"],
+  ["shallot", "Shallot", "Base", "SSR", "AGL", "orig/shallot-base", 134, "equilibrado", "Cañón salvaje", "Onda del linaje", "shallot-ssj"],
+  ["shallot-ssj", "Shallot", "Super Saiyan", "UR", "AGL", "orig/shallot-ssj", 162, "veloz", "Cañón salvaje dorado", "Explosión dorada de Shallot", "shallot-ssj2"],
+  ["shallot-ssj2", "Shallot", "Super Saiyan 2", "UR", "STR", "orig/shallot-ssj2", 180, "fisico", "Trueno de Shallot", "Cañón salvaje definitivo", "shallot-ssj3"],
+  ["shallot-ssj3", "Shallot", "Super Saiyan 3", "LR", "PHY", "orig/shallot-ssj3", 205, "fisico", "Furia ancestral", "Onda sin límite de Shallot", "shallot-god"],
+  ["shallot-god", "Shallot", "Super Saiyan Dios", "LR", "TEQ", "orig/shallot-god", 210, "ki", "Toque divino de Shallot", "Esfera carmesí divina", "shallot-blue"],
+  ["shallot-blue", "Shallot", "Super Saiyan Blue", "LR", "INT", "orig/shallot-blue", 218, "ki", "Kamehameha Blue de Shallot", "Azul absoluto de Shallot"],
+  ["shallet", "Shallet", "Fusión", "LR", "STR", "orig/shallet", 232, "fisico", "Puño de la fusión", "Explosión de dos linajes", "shallet-blue-dark"],
+  ["shallet-blue-dark", "Shallet", "Blue Dark", "DIVINA", "INT", "orig/shallet-blue-dark", 254, "equilibrado", "Ki Dark divino", "Blue Dark absoluto"],
 ];
 
 const REAL: Tuple[] = [
@@ -185,6 +202,7 @@ function toCard(t: Tuple, origin: "original" | "real"): CardDef {
 
 export const CARDS: CardDef[] = [
   ...ORIG.map((t) => toCard(t, "original")),
+  ...LEGENDS.map((t) => toCard(t, "original")),
   ...REAL.map((t) => toCard(t, "real")),
 ];
 export const CARD_MAP = new Map(CARDS.map((c) => [c.id, c]));
@@ -356,6 +374,9 @@ const FAMILIES: [string, string[]][] = [
   ["janemba", ["Espada de Janemba", "Corte dimensional", "Puño de Janemba", "Espada perfeccionada de Janemba"]],
   ["zamasu", ["Hoja divina de Zamasu", "Onda de Zamasu", "Juicio de Zamasu", "Hoja divina perfeccionada"]],
   ["goku-black", ["Hoja de Ki de Goku Black", "Kamehameha Black", "Galick Ho Black", "Hoja de Ki perfeccionada"]],
+  ["giblet", ["Puño escarlata", "Ráfaga de Giblet", "Explosión escarlata", "Onda de Giblet", "Llama divina de Giblet", "Juicio carmesí", "Puño perfeccionado de Giblet"]],
+  ["shallot", ["Cañón salvaje", "Onda de Shallot", "Trueno de Shallot", "Furia ancestral", "Kamehameha de Shallot", "Cañón salvaje definitivo", "Azul absoluto de Shallot"]],
+  ["shallet", ["Puño de la fusión", "Explosión de dos linajes", "Ki Dark divino", "Onda de Shallet", "Blue Dark absoluto", "Puño perfeccionado de Shallet"]],
   // Protagonista
   ["hero-", ["Kamehameha heredado", "Galick Ho heredado", "Taiyoken heredado", "Kamehameha instantáneo", "Final Flash heredado", "Big Bang heredado", "Genkidama de dos linajes", "Kamehameha x10 heredado", "Final Kamehameha heredado"]],
 ];
@@ -541,16 +562,17 @@ export interface Banner { id: string; name: string; desc: string; cost1: number;
 // UR 5%, LR 2% y Divina 0,5%. La garantía de la multi x10 y el pity SSR+
 // se explican en la pantalla de invocaciones.
 const BASE_RATES: [Rarity, number][] = [["SR", 80], ["SSR", 12.5], ["UR", 5], ["LR", 2], ["DIVINA", 0.5]];
-// Summons: solo personajes de Dragon Ball. Las formas del protagonista no
-// salen en summons: se conseguirán con la historia nueva.
+// Summons: personajes de Dragon Ball y Shallot, Giblet y Shallet. Las
+// formas del protagonista no salen en summons (obtain story/starter): se
+// conseguirán con la historia nueva.
 export const BANNERS: Banner[] = [
   {
-    id: "leyendas", name: "Leyendas", desc: "Héroes y villanos de Dragon Ball.",
-    cost1: 3, cost10: 25, pool: (c) => c.origin === "real" && c.obtain === "gacha", rates: BASE_RATES,
+    id: "leyendas", name: "Leyendas", desc: "Héroes y villanos de Dragon Ball, Shallot, Giblet y Shallet.",
+    cost1: 3, cost10: 25, pool: (c) => c.obtain === "gacha", rates: BASE_RATES,
   },
   {
     id: "divino", name: "Banner Divino", desc: "Probabilidades altas de UR, LR y rareza Divina.",
-    cost1: 6, cost10: 50, pool: (c) => c.origin === "real" && c.obtain === "gacha",
+    cost1: 6, cost10: 50, pool: (c) => c.obtain === "gacha",
     rates: [["SR", 30], ["SSR", 34], ["UR", 22], ["LR", 11], ["DIVINA", 3]],
   },
 ];

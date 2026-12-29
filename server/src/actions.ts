@@ -865,7 +865,7 @@ export const Actions = {
   }),
 
   summon: defineAction({
-    description: "Invocación con gemas en un banner (solo personajes originales de Dragon Ball) o invocación especial de Shenron con 7 Bolas de Dragón.",
+    description: "Invocación con gemas en un banner (personajes de Dragon Ball, Shallot, Giblet y Shallet) o invocación especial de Shenron con 7 Bolas de Dragón.",
     request: z.object({
       bannerId: z.string(), count: z.union([z.literal(1), z.literal(10)]),
       idempotencyKey: z.string().trim().min(8).max(64).optional(),
@@ -916,12 +916,12 @@ export const Actions = {
         return rowsOf(results[1]).length > 0;
       };
       // Invocación especial: 7 Bolas de Dragón -> Shenron concede una
-      // carta original LR o Divina garantizada.
+      // carta LR o Divina garantizada.
       if (args.bannerId === "shenron") {
         if (profile.dragonBalls < 7) {
           throw new Error(`Necesitas las 7 Bolas de Dragón para invocar a Shenron. Tienes ${profile.dragonBalls}. Se consiguen rara vez en cualquier combate.`);
         }
-        const pool = CARDS.filter((c) => c.origin === "real" && c.obtain === "gacha"
+        const pool = CARDS.filter((c) => c.obtain === "gacha"
           && (c.rarity === "LR" || c.rarity === "DIVINA"));
         const divina = pool.filter((c) => c.rarity === "DIVINA");
         const lr = pool.filter((c) => c.rarity === "LR");

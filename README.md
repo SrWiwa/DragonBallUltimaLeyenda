@@ -1,6 +1,6 @@
 # Dragon Ball: La Última Leyenda
 
-RPG de batallas por turnos estilo Pokémon ambientado en Dragon Ball: equipo de 6, combate 1 vs 1 con cambios, elección de protagonista chico/chica, 145 cartas (13 formas del protagonista + 132 reales), summons gacha con pity y Shenron, entrenamiento/torre contra IA y PvP ranked asíncrono con ligas y temporada mensual. La historia anterior se ha borrado y la nueva está en construcción. Servidor autoritativo: PvE y PvP se resuelven en servidor.
+RPG de batallas por turnos estilo Pokémon ambientado en Dragon Ball: equipo de 6, combate 1 vs 1 con cambios, elección de protagonista chico/chica, 156 cartas (13 formas del protagonista + 132 reales + 11 de Shallot, Giblet y Shallet), summons gacha con pity y Shenron, entrenamiento/torre contra IA y PvP ranked asíncrono con ligas y temporada mensual. La historia anterior se ha borrado y la nueva está en construcción. Servidor autoritativo: PvE y PvP se resuelven en servidor.
 
 > Proyecto fan sin ánimo de lucro. Dragon Ball y sus personajes pertenecen a sus respectivos titulares; este repositorio no está afiliado ni respaldado por ellos.
 
@@ -44,7 +44,7 @@ Tal cual no funciona en un hosting genérico. Hace falta:
 ## Estructura
 
 - `client/src/` — UI React: `App.tsx` (pantallas), `Battle.tsx` (combate), `ui.tsx` (carta/categorías), `art.ts`/`art-thumb.ts` (mapas de arte), `music.ts` (WebAudio), `assets/` (artes recortados + miniaturas + 4 escenas).
-- `server/src/` — `actions.ts` (20 acciones autoritativas), `catalog.ts` (145 cartas), `story.ts` (esqueleto vacío: historia en construcción), `engine.ts` (motor + IA), `schema.ts` (6 tablas).
+- `server/src/` — `actions.ts` (20 acciones autoritativas), `catalog.ts` (156 cartas), `story.ts` (esqueleto vacío: historia en construcción), `engine.ts` (motor + IA), `schema.ts` (6 tablas).
 - `drizzle/` — migraciones SQL.
 - `DISENO.md` — diseño original (en parte desactualizado: hoy solo Ki, sin PP; sin cartas del Dragon Ball clásico).
 - `artes-sueltos/` — nota de equivalencia de los artes sueltos con fondo verde; no se duplican en el repo.

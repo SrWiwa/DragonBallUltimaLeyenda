@@ -159,6 +159,17 @@ import a202 from "./assets/orig/protagonista-chica-ultra-instinto-senal.webp";
 import a203 from "./assets/orig/protagonista-chica-ultra-instinto.webp";
 import a204 from "./assets/orig/protagonista-chica-ultra-ego.webp";
 import a205 from "./assets/orig/protagonista-chica-ultra-ego-instinto.webp";
+import a206 from "./assets/orig/giblet-base.webp";
+import a207 from "./assets/orig/giblet-ssj.webp";
+import a208 from "./assets/orig/giblet-god.webp";
+import a209 from "./assets/orig/shallot-base.webp";
+import a210 from "./assets/orig/shallot-ssj.webp";
+import a211 from "./assets/orig/shallot-ssj2.webp";
+import a212 from "./assets/orig/shallot-ssj3.webp";
+import a213 from "./assets/orig/shallot-god.webp";
+import a214 from "./assets/orig/shallot-blue.webp";
+import a215 from "./assets/orig/shallet.webp";
+import a216 from "./assets/orig/shallet-blue-dark.webp";
 
 export const ART: Record<string, string> = {
   "orig/protagonista-base": a0,
@@ -319,4 +330,15 @@ export const ART: Record<string, string> = {
   "orig/protagonista-chica-ultra-instinto": a203,
   "orig/protagonista-chica-ultra-ego": a204,
   "orig/protagonista-chica-ultra-ego-instinto": a205,
+  "orig/giblet-base": a206,
+  "orig/giblet-ssj": a207,
+  "orig/giblet-god": a208,
+  "orig/shallot-base": a209,
+  "orig/shallot-ssj": a210,
+  "orig/shallot-ssj2": a211,
+  "orig/shallot-ssj3": a212,
+  "orig/shallot-god": a213,
+  "orig/shallot-blue": a214,
+  "orig/shallet": a215,
+  "orig/shallet-blue-dark": a216,
 };
