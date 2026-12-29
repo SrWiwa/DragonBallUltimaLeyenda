@@ -294,10 +294,10 @@ export function CardTile({ card, heroName, level, owned = true, dupes = 0, rarit
             "radial-gradient(85% 52% at 50% 6%, rgba(255,255,255,.34), transparent 62%)," +
             "linear-gradient(180deg, transparent 46%, rgba(0,0,0,.42) 78%, rgba(0,0,0,.72))",
         }} />
-        {/* Personaje agrandado a todo el alto: entero si es alto; si es ancho,
-            sangra por los lados y el recorte de la imagen queda fuera */}
+        {/* Personaje entero con aire arriba: alto + margen inferior nunca
+            pasa del 96% de la carta, así cabeza y aura no se cortan. */}
         <img src={full ? ART[artKey] : ART_THUMB[artKey]} alt="" draggable={false} loading="lazy" decoding="async"
-          className={`absolute left-1/2 w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_10px_14px_rgba(0,0,0,.6)] ${small ? "bottom-[17%] h-[86%]" : "bottom-[11%] h-[92%]"}`} />
+          className={`absolute left-1/2 w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_10px_14px_rgba(0,0,0,.6)] ${small ? "bottom-[16%] h-[80%]" : "bottom-[12%] h-[84%]"}`} />
         {/* Efectos animados solo en la carta grande: en miniatura decenas de
             holográficos/brillos/partículas a la vez se veían bugueados */}
         {!small && epic.holo > 0 && <div aria-hidden className="card-holo pointer-events-none absolute inset-0 z-10" style={{ opacity: epic.holo * 0.75 }} />}
@@ -337,14 +337,14 @@ export function CardTile({ card, heroName, level, owned = true, dupes = 0, rarit
             )}
           </div>
         )}
-        {/* Placa del nombre: dorada en DIVINA, nombre completo sin truncar */}
-        <div className="absolute inset-x-1.5 bottom-1.5 z-20 px-2 pb-1.5 pt-1.5 text-center ring-1 ring-white/40"
+        {/* Placa del nombre: ancho ajustado al texto, centrada, sin hueco sobrante */}
+        <div className="absolute bottom-1.5 left-1/2 z-20 w-max max-w-[calc(100%-0.75rem)] -translate-x-1/2 px-3 pb-1.5 pt-1.5 text-center ring-1 ring-white/40"
           style={{
             background: epic.plate,
             clipPath: "polygon(4% 0, 96% 0, 100% 22%, 100% 100%, 0 100%, 0 22%)",
             boxShadow: `0 -4px 18px rgba(0,0,0,.5), 0 0 14px ${epic.glow}`,
           }}>
-          <span className="font-display epic-name block leading-[1.0] text-white [overflow-wrap:normal] [word-break:keep-all]"
+          <span className="font-display epic-name block whitespace-nowrap leading-[1.0] text-white [overflow-wrap:normal] [word-break:keep-all]"
             style={{ fontSize: epicNameSize(name, small ? 16 : 27) }}>
             {name}
           </span>

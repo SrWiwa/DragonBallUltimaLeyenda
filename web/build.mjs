@@ -70,7 +70,7 @@ export function useArtSrc(src: string): string {
     let alive = true;
     let pending = artPending.get(src);
     if (!pending) {
-      pending = fetch(src + ".txt?v=frontales4").then((r) => {
+      pending = fetch(src + ".txt?v=frontales5").then((r) => {
         if (!r.ok) throw new Error("arte " + r.status);
         return r.text();
       }).then((b64) => {
