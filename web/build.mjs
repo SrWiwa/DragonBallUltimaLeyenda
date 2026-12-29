@@ -55,9 +55,8 @@ write("art-thumb.ts", artMap("client/src/art-thumb.ts", "art/thumb/", "ART_THUMB
 
 // ui.tsx: escenas como ficheros art/scenes/*.webp
 let ui = read("client/src/ui.tsx");
-ui = mustReplace(ui, 'import { Brain, Crosshair, Flame, Info, Shield, Wind, X } from "lucide-react";',
+ui = mustReplace(ui, 'import { useState } from "react";',
   `import { useEffect, useState } from "react";
-import { Brain, Crosshair, Flame, Info, Shield, Wind, X } from "lucide-react";
 
 // Arte diferido: cada WebP viaja como .webp.txt en base64 junto a la web;
 // se pide solo al pintarse, se decodifica a blob y se cachea en memoria.

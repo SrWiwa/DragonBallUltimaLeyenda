@@ -618,7 +618,7 @@ function MangaReader({ chapter, phase, data, onClose, onFight }: {
             if (e.clientX - rect.left < rect.width * 0.25) prev(); else next();
           }}
           onKeyDown={(e) => { if (e.key === " ") { e.preventDefault(); next(); } }}
-          className={`anim-manga relative mx-auto min-h-0 w-full max-w-2xl flex-1 cursor-pointer select-none overflow-hidden border-4 border-black bg-white shadow-[10px_10px_0_rgba(0,0,0,.85)] ${panel.mood === "impacto" ? "anim-screen-shake" : ""}`}
+          className={`anim-manga relative mx-auto flex min-h-0 w-full max-w-2xl flex-1 cursor-pointer select-none flex-col overflow-hidden border-4 border-black bg-white shadow-[10px_10px_0_rgba(0,0,0,.85)] ${panel.mood === "impacto" ? "anim-screen-shake" : ""}`}
           style={{
             clipPath: idx % 3 === 0
               ? "polygon(0 0, 100% 1.2%, 99.2% 100%, .8% 98.8%)"
@@ -645,10 +645,15 @@ function MangaReader({ chapter, phase, data, onClose, onFight }: {
           {/* Franja de acento de color según el tono de la viñeta */}
           <div aria-hidden className="absolute inset-y-0 left-0 w-1.5" style={{ background: accent }} />
 
+          {/* Bocadillo / caja de narración: zona propia, nunca tapa personajes */}
+          <div className="relative z-30 max-h-[46%] shrink-0 overflow-x-hidden overflow-y-auto px-3 pb-3 pt-4">
+            {bubble()}
+          </div>
+
           {/* Personajes en color sobre el fondo en blanco y negro */}
           {panel.art.length > 0 && (
             <div data-cast-count={panel.art.length}
-              className={`absolute inset-x-1.5 bottom-1 grid items-end justify-items-center gap-x-1 ${castRows === 2 ? "h-[58%] gap-y-0" : panel.art.length === 4 ? "h-[62%]" : "h-[68%]"}`}
+              className={`relative z-10 mx-1.5 mb-1 mt-1 grid min-h-0 flex-1 items-end justify-items-center gap-x-1 ${castRows === 2 ? "gap-y-0" : ""}`}
               style={{
                 gridTemplateColumns: `repeat(${castCols}, minmax(0, 1fr))`,
                 gridTemplateRows: `repeat(${castRows}, minmax(0, 1fr))`,
@@ -682,10 +687,6 @@ function MangaReader({ chapter, phase, data, onClose, onFight }: {
             </span>
           )}
 
-          {/* Bocadillo / caja de narración */}
-          <div className="absolute inset-x-3 top-3 z-30 max-h-[44%] overflow-x-hidden overflow-y-auto pb-8 pt-3">
-            {bubble()}
-          </div>
         </div>
 
         <div className="mx-auto w-full max-w-2xl pb-3 pt-2.5">
