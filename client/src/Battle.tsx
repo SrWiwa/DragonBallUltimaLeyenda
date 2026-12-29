@@ -295,11 +295,11 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
             </div>
             <div className="mx-auto -mt-2 h-3.5 w-3/5 rounded-[50%] bg-black/55 blur-[4px]" aria-hidden />
           </div>
-          {/* Tu luchador DE ESPALDAS (el rival, de frente): grande abajo a la izquierda; su HUD, esquina opuesta */}
+          {/* Tu luchador: grande abajo a la izquierda; su HUD, esquina opuesta */}
           <div className="absolute bottom-[2%] left-0 z-10 h-[68%] w-[58%] lg:w-[50%]">
             <div className="relative h-full">
               <CharacterArt key={shownFighter(myFighter, mySide).cardId + me.active} card={fighterCard(shownFighter(myFighter, mySide))}
-                displayName={fighterName(myFighter)} rarityTier={myFighter.rarityTier} showLabel={false} back
+                displayName={fighterName(myFighter)} rarityTier={myFighter.rarityTier} showLabel={false}
                 className={`h-full w-full ${fighterAnim(mySide, false)}`} />
               {fxOverlay(mySide)}
             </div>
