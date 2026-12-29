@@ -114,7 +114,7 @@ check(CHAPTERS.some((c) => c.id >= 40 && c.team.some((f) => f.cardId.startsWith(
 // Diálogos: arte existente y género sin barras en ambos géneros.
 let lines = 0;
 for (const c of CHAPTERS) {
-  for (const scene of SAGA1_DIALOGUE[c.id]) {
+  for (const [sceneIdx, scene] of SAGA1_DIALOGUE[c.id].entries()) {
     for (const line of scene.lines) {
       lines += 1;
       if (line.art) check(CARD_MAP.has(line.art), `arte viñeta inexistente ${line.art} cap ${c.id}`);
@@ -123,9 +123,29 @@ for (const c of CHAPTERS) {
       // Kaito (fusión de Kai y Kaio) con kaito-fusion hasta separarse en
       // el capítulo 50, y Kai humano con kaito desde ahí (y en el
       // flashback de su muerte, capítulo 4, antes de fusionarse).
-      const fixedArt = { Lapis: "lapis", Rudo: "rudo", Kaito: "kaito-fusion", Kai: "kaito", "Kaio del Norte": "kaio-del-norte" }[line.speaker];
-      if (fixedArt && line.art) check(line.art === fixedArt,
+      const fixedArt = { Lapis: "lapis", Rudo: "rudo", Kaito: "kaito-fusion", Kai: "kaito", "Kaio del Norte": "kaio-del-norte", "Voz de Kaio del Norte": "kaio-del-norte" }[line.speaker];
+      if (fixedArt) check(line.art === fixedArt,
         `arte inconsistente ${line.speaker}: ${line.art} != ${fixedArt} cap ${c.id}`);
+      // Tramos Kai/Kaito/Kaio: Kai humano solo en el flashback del cap. 4
+      // (antes de fusionarse) y desde la escena 5 del cap. 50 (separados);
+      // Kaito fusión en todo el tramo fusionado (caps. 1-50, hasta la
+      // escena 4 del 50); Kaio aparte solo en flashback cap. 4 y cap. 50.
+      if (line.speaker === "Kai") check(
+        (c.id === 4 && sceneIdx >= 2 && sceneIdx <= 4) || c.id > 50 || (c.id === 50 && sceneIdx >= 4),
+        `Kai humano fuera de tramo cap ${c.id} escena ${sceneIdx + 1}`);
+      if (line.speaker === "Kaito") check(
+        c.id < 50 || (c.id === 50 && sceneIdx <= 3) || (c.id === 4 && sceneIdx >= 5),
+        `Kaito fusión fuera de tramo cap ${c.id} escena ${sceneIdx + 1}`);
+      if (line.speaker.includes("Kaio del Norte")) check(
+        (c.id === 4 && sceneIdx >= 2 && sceneIdx <= 4) || c.id === 50,
+        `Kaio aparte fuera de tramo cap ${c.id} escena ${sceneIdx + 1}`);
+      // Ninguna viñeta con arte de diseño equivocado, hable quien hable.
+      if (line.art === "kaito") check(line.speaker === "Kai",
+        `arte Kai humano sin Kai cap ${c.id}: ${line.speaker}`);
+      if (line.art === "kaito-fusion") check(line.speaker === "Kaito",
+        `arte Kaito fusión sin Kaito cap ${c.id}: ${line.speaker}`);
+      if (line.art === "kaio-del-norte") check(line.speaker.includes("Kaio del Norte"),
+        `arte Kaio sin Kaio cap ${c.id}: ${line.speaker}`);
       for (const gender of ["chico", "chica"]) {
         const rendered = renderStoryText(
           `${line.speaker} ${line.note ?? ""} ${line.text}`, "Arcamus", gender);
