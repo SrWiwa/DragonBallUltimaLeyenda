@@ -794,7 +794,7 @@ export const BANNERS: Banner[] = [
   {
     id: "saga-2", name: "Saga 2",
     desc: "Solo personajes de la Saga 2: General Luno, Escaro, Kameshi, Yuna, Saito en todas sus etapas, el ejército demoníaco de Gomahra, Gomahra Tercer Ojo, Zakuro y Naraka (22 cartas). Se desbloquea al completar la Saga 2 entera.",
-    cost1: 3, cost10: 25,
+    cost1: 30, cost10: 300,
     pool: (c) => SAGA2_CARD_IDS.has(c.id),
     rates: BASE_RATES, lockedUntilStory: 120, lockedUntilSaga: 2,
   },
