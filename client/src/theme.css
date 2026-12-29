@@ -32,6 +32,20 @@
   --space-accent: var(--accent);
 }
 
+html, body { overflow-x: clip; max-width: 100%; }
+body { overscroll-behavior-y: none; }
+body.modal-open { overflow: hidden !important; }
+.modal-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+}
+.overlay-contain { overscroll-behavior: contain; touch-action: none; }
+.overlay-contain .modal-scroll { touch-action: pan-y; }
+img { max-width: 100%; }
+
 body {
   font-family: "Rajdhani", system-ui, sans-serif;
   /* Fondo Dragon Ball: cielo de energía azul, auras naranja/dorada,

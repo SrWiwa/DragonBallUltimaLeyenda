@@ -603,26 +603,39 @@ export const api = {
       throw new Error("La historia está en construcción.");
     } else if (args.mode === "training") {
       difficulty = args.difficulty ?? "normal";
+      // Dificultad pareja: nunca enemigos +5/+10 niveles (ver servidor).
       const spec = {
-        facil: { levelDelta: -4, count: 3, maxPower: 140 },
-        normal: { levelDelta: 0, count: 4, maxPower: 185 },
-        dificil: { levelDelta: 6, count: 5, maxPower: 230 },
-        extremo: { levelDelta: 12, count: 6, maxPower: 999 },
+        facil: { levelDelta: -2, count: 3, powerDelta: 0 },
+        normal: { levelDelta: 0, count: 4, powerDelta: 20 },
+        dificil: { levelDelta: 1, count: 5, powerDelta: 40 },
+        extremo: { levelDelta: 2, count: 6, powerDelta: 65 },
       }[difficulty];
       const avg = Math.round(playerTeam.reduce((s, f) => s + f.level, 0) / playerTeam.length);
-      enemyTeam = shuffledReal(spec.maxPower).slice(0, spec.count).map((c, i) => ({
+      const avgPower = Math.round(playerTeam.reduce((s, f) => s + getCard(f.cardId).power, 0) / playerTeam.length);
+      let pool = shuffledReal(avgPower + spec.powerDelta);
+      if (pool.length < spec.count) {
+        pool = shuffledReal(999).sort((a, b) => Math.abs(a.power - avgPower) - Math.abs(b.power - avgPower));
+      }
+      enemyTeam = pool.slice(0, spec.count).map((c, i) => ({
         cardId: c.id,
-        level: Math.max(1, Math.min(200, avg + spec.levelDelta + i)),
+        level: Math.max(1, Math.min(200, avg + spec.levelDelta - (i % 2)
+          + (difficulty === "extremo" && i === spec.count - 1 ? 1 : 0))),
         boss: difficulty === "extremo" && i === spec.count - 1,
       }));
     } else {
       const floor = save.profile.towerFloor;
       difficulty = floor < 4 ? "normal" : floor < 10 ? "dificil" : "extremo";
-      const level = 6 + floor * 4;
+      const avg = Math.round(playerTeam.reduce((s, f) => s + f.level, 0) / playerTeam.length);
+      const avgPower = Math.round(playerTeam.reduce((s, f) => s + getCard(f.cardId).power, 0) / playerTeam.length);
       const count = Math.min(6, 2 + Math.floor(floor / 2));
-      enemyTeam = shuffledReal(Math.min(262, 120 + floor * 14)).slice(0, count).map((c, i) => ({
+      let pool = shuffledReal(avgPower + Math.min(70, 20 + floor * 3));
+      if (pool.length < count) {
+        pool = shuffledReal(999).sort((a, b) => Math.abs(a.power - avgPower) - Math.abs(b.power - avgPower));
+      }
+      enemyTeam = pool.slice(0, count).map((c, i) => ({
         cardId: c.id,
-        level: Math.min(200, level + i * 2),
+        level: Math.max(1, Math.min(200, avg + (floor >= 10 ? 1 : 0) - (i % 2)
+          + (floor >= 5 && i === count - 1 ? 1 : 0))),
         boss: floor >= 5 && i === count - 1,
       }));
     }
@@ -690,9 +703,14 @@ export const api = {
     if (playerTeam.length === 0) throw new Error("Necesitas al menos una carta en tu equipo.");
     const avg = Math.round(playerTeam.reduce((s, f) => s + f.level, 0) / playerTeam.length);
     const count = Math.min(6, Math.max(3, playerTeam.length));
-    const enemyTeam: FighterInput[] = shuffledReal(999).slice(0, count).map((c, i) => ({
+    const avgPower = Math.round(playerTeam.reduce((s, f) => s + getCard(f.cardId).power, 0) / playerTeam.length);
+    let pool = shuffledReal(avgPower + 45);
+    if (pool.length < count) {
+      pool = shuffledReal(999).sort((a, b) => Math.abs(a.power - avgPower) - Math.abs(b.power - avgPower));
+    }
+    const enemyTeam: FighterInput[] = pool.slice(0, count).map((c, i) => ({
       cardId: c.id,
-      level: Math.max(1, Math.min(200, avg + i - 1)),
+      level: Math.max(1, Math.min(200, avg - 1 + (i % 3) + (i === count - 1 ? 1 : 0))),
       boss: i === count - 1,
     }));
     const state = createBattle(playerTeam, enemyTeam);

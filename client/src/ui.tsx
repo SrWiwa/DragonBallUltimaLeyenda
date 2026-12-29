@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Brain, Crosshair, Flame, Info, Shield, Wind, X } from "lucide-react";
 import { effectiveRarity, type CardDef, type CardType, type Rarity } from "../../server/src/catalog";
 import type { SceneId } from "../../server/src/story";
@@ -364,13 +364,27 @@ export function CardTile({ card, heroName, level, owned = true, dupes = 0, rarit
 }
 
 // Carta ampliada a pantalla completa, con su personaje a sangre completa
+let bodyLockCount = 0;
+export function useBodyScrollLock(active = true) {
+  useEffect(() => {
+    if (!active) return;
+    bodyLockCount += 1;
+    document.body.classList.add("modal-open");
+    return () => {
+      bodyLockCount = Math.max(0, bodyLockCount - 1);
+      if (bodyLockCount === 0) document.body.classList.remove("modal-open");
+    };
+  }, [active]);
+}
+
 export function CardZoom({ card, heroName, level, rarityTier = 0, onClose }: {
   card: CardDef; heroName: string | null; level?: number; rarityTier?: number; onClose: () => void;
 }) {
+  useBodyScrollLock();
   return (
-    <div className="perspective-card fixed inset-0 z-[70] flex items-center justify-center bg-black/95 p-4" role="dialog"
+    <div className="perspective-card overlay-contain fixed inset-0 z-[70] flex items-center justify-center overflow-hidden bg-black/95 p-4 pb-safe pt-safe" role="dialog"
       aria-label={`${cardName(card, heroName)} ${card.form} ampliada`} onClick={onClose}>
-      <div className="anim-card-reveal w-[min(94vw,440px)]" onClick={(e) => e.stopPropagation()}>
+      <div className="anim-card-reveal w-[min(94vw,440px,calc((100dvh-7rem)*0.714))]" onClick={(e) => e.stopPropagation()}>
         <CardTile card={card} heroName={heroName} level={level} rarityTier={rarityTier} onClick={onClose} full />
       </div>
       <button type="button" onClick={onClose} aria-label="Cerrar ficha ampliada"
@@ -397,17 +411,20 @@ export function Bar({ value, max, color, label }: { value: number; max: number; 
 }
 
 export function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
+  useBodyScrollLock();
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 sm:items-center sm:p-4" role="dialog" aria-label={title}>
-      <div className="anim-pop max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-[var(--surface)] p-4 pb-safe ring-1 ring-white/15 sm:rounded-3xl">
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 className="font-display text-2xl text-orange-300">{title}</h2>
+    <div className="overlay-contain fixed inset-0 z-50 flex items-end justify-center bg-black/70 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={title}>
+      <div className="anim-pop flex max-h-[calc(100dvh-env(safe-area-inset-top)-0.5rem)] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl bg-[var(--surface)] ring-1 ring-white/15 sm:max-h-[calc(100dvh-2rem)] sm:rounded-3xl lg:max-w-3xl">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
+          <h2 className="font-display min-w-0 truncate text-2xl text-orange-300">{title}</h2>
           <button type="button" onClick={onClose} aria-label="Cerrar"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white">
-            <X size={19} />
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-white">
+            <X size={20} />
           </button>
         </div>
-        {children}
+        <div className="modal-scroll min-h-0 flex-1 px-4 py-4 pb-safe">
+          {children}
+        </div>
       </div>
     </div>
   );

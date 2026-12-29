@@ -146,16 +146,16 @@ export function App() {
     <div className="min-h-dvh">
       <SafeAreaTopScrim backgroundColor="var(--bg)" />
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#070b1e]/92 pt-safe backdrop-blur">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-2 px-3 py-2">
-          <p className="font-display min-w-0 text-xl leading-tight text-orange-300">
+        <div className="mx-auto flex w-full max-w-4xl items-center justify-between gap-2 px-3 py-2 lg:max-w-6xl lg:px-6 xl:max-w-7xl">
+          <p className="font-display min-w-0 flex-1 truncate text-lg leading-tight text-orange-300 sm:text-xl lg:text-2xl">
             {heroName} <span className="hidden text-sm text-[var(--dim)] sm:inline">· {leagueFor(data.profile.rankedPoints)}</span>
           </p>
-          <div className="flex shrink-0 items-center gap-1.5 text-sm font-bold">
-            <span className="flex items-center gap-1 rounded-full bg-fuchsia-600/35 px-2.5 py-1 ring-1 ring-fuchsia-300/40" aria-label={`${data.profile.stones} gemas`}>
+          <div className="flex shrink-0 items-center gap-1 text-xs font-bold sm:gap-1.5 sm:text-sm">
+            <span className="flex items-center gap-1 rounded-full bg-fuchsia-600/35 px-2 py-1 ring-1 ring-fuchsia-300/40 sm:px-2.5" aria-label={`${data.profile.stones} gemas`}>
               <Gem size={15} className="text-fuchsia-300" /> {data.profile.stones}
             </span>
-            <span className="rounded-full bg-amber-500/25 px-2.5 py-1 ring-1 ring-amber-300/40" aria-label={`${data.profile.zeni} zeni`}>
-              🪙 {data.profile.zeni.toLocaleString("es")}
+            <span className="rounded-full bg-amber-500/25 px-2 py-1 ring-1 ring-amber-300/40 sm:px-2.5" aria-label={`${data.profile.zeni} zeni`}>
+              <span className="hidden min-[420px]:inline">🪙 </span>{data.profile.zeni.toLocaleString("es")}
             </span>
             <span className="flex items-center gap-1 rounded-full bg-orange-500/25 px-2 py-1 ring-1 ring-orange-300/40" aria-label={`${data.profile.dragonBalls} Bolas de Dragón`}>
               <DragonBallIcon size={17} stars={4} /> {data.profile.dragonBalls}/7
@@ -170,7 +170,7 @@ export function App() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-4xl px-3 pb-28 pt-3">
+      <main className="mx-auto w-full max-w-4xl px-3 pb-28 pt-3 lg:max-w-6xl lg:px-6 lg:pb-32 xl:max-w-7xl">
         {notice && (
           <p role="status" className="mb-3 rounded-2xl bg-red-900/70 p-3 font-bold">
             {notice} <button type="button" className="ml-2 underline" onClick={() => setNotice("")}>Cerrar</button>
@@ -187,10 +187,10 @@ export function App() {
       </main>
 
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0a1030]/96 pb-safe backdrop-blur" aria-label="Secciones del juego">
-        <div className="mx-auto grid max-w-4xl grid-cols-6 px-1 py-1">
+        <div className="mx-auto grid w-full max-w-4xl grid-cols-6 px-1 py-1 lg:max-w-6xl lg:px-6 xl:max-w-7xl">
           {tabs.map(({ id, label, Icon }) => (
             <button key={id} type="button" onClick={() => setTab(id)} aria-label={label} aria-current={tab === id ? "page" : undefined}
-              className={`flex flex-col items-center gap-0.5 rounded-2xl py-1.5 text-[11px] font-bold transition ${
+              className={`flex min-w-0 flex-col items-center gap-0.5 rounded-2xl px-0.5 py-1.5 text-[10px] font-bold transition min-[420px]:text-[11px] lg:py-2.5 lg:text-sm ${
                 tab === id ? "bg-gradient-to-b from-orange-500 to-orange-700 text-white shadow-lg" : "text-[var(--dim)]"}`}>
               <Icon size={20} aria-hidden />{label}
             </button>
@@ -279,8 +279,8 @@ function Onboarding({ onDone }: { onDone: () => void }) {
     <div className="relative min-h-dvh overflow-hidden">
       <SceneBg scene="vacio" />
       <SafeAreaTopScrim backgroundColor="transparent" />
-      <main className="relative mx-auto flex max-w-md flex-col items-center px-4 pb-24 pt-6 text-center">
-        <p className="font-display text-5xl leading-10 text-orange-300 drop-shadow-[0_3px_3px_rgba(0,0,0,.8)]">
+      <main className="relative mx-auto flex w-full max-w-md flex-col items-center px-4 pb-24 pt-6 text-center lg:max-w-3xl lg:pt-10">
+        <p className="font-display text-5xl leading-10 text-orange-300 drop-shadow-[0_3px_3px_rgba(0,0,0,.8)] lg:text-7xl lg:leading-[3.8rem]">
           Dragon Ball<br />La Última Leyenda
         </p>
         <p className="mt-3 font-display text-2xl text-white drop-shadow-[0_2px_2px_rgba(0,0,0,.8)]">
@@ -296,7 +296,7 @@ function Onboarding({ onDone }: { onDone: () => void }) {
                   ? "ring-4 ring-orange-400 shadow-[0_0_24px_rgba(251,146,60,.65)]"
                   : "opacity-75 ring-1 ring-white/25 hover:opacity-100"}`}>
               <CharacterArt card={hero} heroGender={g} displayName={g === "chica" ? "Chica" : "Chico"}
-                className="anim-floaty h-64 w-full" />
+                className="anim-floaty h-56 w-full min-[420px]:h-64 lg:h-96" />
             </button>
           ))}
         </div>
@@ -304,7 +304,7 @@ function Onboarding({ onDone }: { onDone: () => void }) {
           La historia está en construcción: pronto empezará una leyenda nueva.
           Mientras tanto, entrena, invoca cartas y sube la torre. ¿Cómo te llamas?
         </p>
-        <form className="mt-4 w-full space-y-3" onSubmit={(e) => {
+        <form className="mt-4 w-full max-w-xl space-y-3" onSubmit={(e) => {
           e.preventDefault();
           const n = name.trim();
           if (n.length < 2) { setError("Elige un nombre de al menos 2 letras."); return; }
@@ -362,7 +362,7 @@ function HomeTab({ data, go, startBattle, openZoom, openInfo, invalidate, setNot
             </p>
           </div>
           <CharacterArt card={heroCard} heroName={heroName} rarityTier={heroOwned?.rarityTier ?? 0}
-            className="anim-floaty h-44 w-28 shrink-0 sm:h-52 sm:w-36" />
+            className="anim-floaty h-40 w-24 shrink-0 min-[420px]:h-44 min-[420px]:w-28 sm:h-52 sm:w-36 lg:h-64 lg:w-44" />
           <div className="hidden shrink-0 flex-col items-center gap-1 sm:flex">
             <DragonRadar balls={data.profile.dragonBalls} size={104} />
             <span className="text-[11px] font-bold text-white/90">Radar Dragón</span>
@@ -428,7 +428,7 @@ function HomeTab({ data, go, startBattle, openZoom, openInfo, invalidate, setNot
         )}
       </section>
 
-      <section className="grid grid-cols-2 gap-2">
+      <section className="grid grid-cols-2 gap-2 lg:grid-cols-4">
         <button type="button" onClick={() => go("invocar")} className="rounded-3xl bg-[var(--surface)] p-4 text-left ring-1 ring-white/10">
           <Sparkles className="text-fuchsia-300" size={26} aria-hidden />
           <span className="font-display block text-xl text-white">Invocar</span>
@@ -691,7 +691,7 @@ function Collection({ data, invalidate, setNotice, openZoom, openInfo }: {
                   dupes={o?.dupes} pending={(o?.pendingLearn.length ?? 0) > 0} small
                   onClick={() => openZoom(getCard(id))} onInfo={() => openInfo(getCard(id))} />
                 <button type="button" onClick={() => toggleTeam(id)} aria-label={`Quitar a ${cardName(getCard(id), heroName)} del equipo`}
-                  className="absolute -right-1 -top-1 z-30 flex h-7 w-7 items-center justify-center rounded-full bg-red-600 font-bold text-white shadow">✕</button>
+                  className="absolute right-1 top-1 z-30 flex h-7 w-7 items-center justify-center rounded-full bg-red-600 font-bold text-white shadow">✕</button>
               </div>
             );
           })}
@@ -705,7 +705,7 @@ function Collection({ data, invalidate, setNotice, openZoom, openInfo }: {
         <h2 className="font-display text-2xl text-orange-300">Colección ({data.owned.length}/{CARDS.length})</h2>
         <div className="flex flex-wrap gap-2">
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar carta…" aria-label="Buscar carta"
-            className="min-w-36 flex-1 rounded-2xl bg-[var(--surface)] px-3 py-2 font-semibold ring-1 ring-white/15 outline-none" />
+            className="min-w-0 flex-1 basis-40 rounded-2xl bg-[var(--surface)] px-3 py-2 font-semibold ring-1 ring-white/15 outline-none" />
           <select value={rarity} onChange={(e) => setRarity(e.target.value as Rarity | "")} aria-label="Filtrar por rareza"
             className="rounded-2xl bg-[var(--surface)] px-3 py-2 font-bold ring-1 ring-white/15">
             <option value="">Rareza</option>
@@ -735,7 +735,7 @@ function Collection({ data, invalidate, setNotice, openZoom, openInfo }: {
           Los duplicados dan XP de rareza: mejor rareza, mejores stats.
         </p>
         {cards.length === 0 && <p className="rounded-2xl bg-[var(--surface)] p-3 font-semibold">Ninguna carta con esos filtros.</p>}
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
           {cards.slice(0, visible).map((c) => {
             const o = ownedMap.get(c.id);
             return (
@@ -745,7 +745,7 @@ function Collection({ data, invalidate, setNotice, openZoom, openInfo }: {
                   onClick={() => openZoom(c)} onInfo={() => openInfo(c)} />
                 {o && !team.includes(c.id) && (
                   <button type="button" onClick={() => toggleTeam(c.id)} aria-label={`Añadir a ${cardName(c, heroName)} al equipo`}
-                    className="absolute -right-1 -top-1 z-30 flex h-7 w-7 items-center justify-center rounded-full bg-emerald-600 font-bold text-white shadow">+</button>
+                    className="absolute right-1 top-1 z-30 flex h-7 w-7 items-center justify-center rounded-full bg-emerald-600 font-bold text-white shadow">+</button>
                 )}
                 {team.includes(c.id) && (
                   <span className="absolute left-1 top-[15%] z-20 rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-bold text-white">EQUIPO</span>
@@ -810,8 +810,8 @@ function CardDetail({ card, owned, data, invalidate, setNotice, onClose, openZoo
   return (
     <Modal title={`${cardName(card, heroName)} · ${card.form}`} onClose={onClose}>
       <div className="space-y-4">
-        <div className="flex gap-4">
-          <div className="w-32 shrink-0">
+        <div className="flex gap-3 sm:gap-4">
+          <div className="w-24 shrink-0 min-[420px]:w-32 sm:w-36">
             <CardTile card={card} heroName={heroName} level={owned ? level : undefined} owned={!!owned} small
               dupes={owned?.dupes} rarityTier={rarityTier} onClick={() => openZoom(card)} />
           </div>
@@ -857,7 +857,7 @@ function CardDetail({ card, owned, data, invalidate, setNotice, onClose, openZoo
                 Aún no la tienes. Stats mostradas a nivel 1.
               </p>
             )}
-            <div className="grid grid-cols-2 gap-x-3 gap-y-1">
+            <div className="grid grid-cols-1 gap-x-3 gap-y-1 min-[420px]:grid-cols-2">
               {statRows.map(([label, v]) => (
                 <p key={label} className="flex justify-between text-sm font-bold">
                   <span className="text-[var(--dim)]">{label}</span>{v.toLocaleString("es")}
@@ -950,7 +950,7 @@ function CardDetail({ card, owned, data, invalidate, setNotice, onClose, openZoo
 
             <div>
               <h3 className="font-display text-xl text-orange-300">Ataques que aprenderá</h3>
-              <div className="max-h-52 space-y-1.5 overflow-y-auto pr-1">
+              <div className="modal-scroll max-h-52 space-y-1.5 pr-1">
                 {all.filter((m) => m.learnLevel > level).map((m) => (
                   <p key={m.id} className="flex items-center justify-between gap-2 rounded-lg bg-[var(--surface2)] px-3 py-2 text-sm font-bold opacity-70 ring-1 ring-white/10">
                     <span className="leading-snug">{m.name}</span>
@@ -1064,6 +1064,11 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
     },
     onError: (e) => setNotice(String(e)),
   });
+  useEffect(() => {
+    if (phase === "idle") return;
+    document.body.classList.add("modal-open");
+    return () => document.body.classList.remove("modal-open");
+  }, [phase]);
   const balls = data.profile.dragonBalls;
   const current = results[idx];
   const currentCard = current ? getCard(current.cardId) : null;
@@ -1084,7 +1089,7 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
         <SceneBg scene="vacio" />
         <div className="relative flex flex-wrap items-center gap-4 p-4">
           <DragonRadar balls={balls} size={118} />
-          <div className="min-w-56 flex-1">
+          <div className="min-w-0 flex-1 basis-56">
             <h2 className="font-display text-3xl text-white drop-shadow-[0_2px_3px_rgba(0,0,0,.85)]">Invocación de Shenron</h2>
             <div className="my-1.5 flex gap-1" aria-hidden>
               {[1, 2, 3, 4, 5, 6, 7].map((n) => (
@@ -1105,6 +1110,7 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
         </div>
       </section>
 
+      <div className="grid gap-4 lg:grid-cols-2">
       {BANNERS.map((b) => (
         <section key={b.id} className="rounded-3xl bg-[var(--surface)] p-4 ring-1 ring-white/10">
           <h2 className="font-display text-2xl text-white">{b.name}</h2>
@@ -1127,10 +1133,11 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
           <p className="mt-1.5 text-xs font-semibold text-[var(--dim)]">La multi x10 garantiza al menos un SR y sale más barata que 10 tiradas sueltas. Revelación carta a carta.</p>
         </section>
       ))}
+      </div>
 
       {/* Animación de invocación y revelación 1 a 1 */}
       {phase !== "idle" && (
-        <div className="fixed inset-0 z-[65] overflow-hidden bg-black" role="dialog" aria-label="Invocación">
+        <div className="overlay-contain fixed inset-0 z-[65] overflow-hidden bg-black" role="dialog" aria-modal="true" aria-label="Invocación">
           <SceneBg scene={shenron ? "demonio" : "vacio"} blur={false} />
           {phase === "charging" && (
             <div className="relative flex h-full flex-col items-center justify-center gap-5 p-6 text-center">
@@ -1156,11 +1163,11 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
             </div>
           )}
           {phase === "reveal" && current && currentCard && (
-            <div className="perspective-card relative flex h-full flex-col items-center justify-center gap-3 p-4 pb-safe">
+            <div className="perspective-card modal-scroll relative flex h-full flex-col items-center justify-center gap-3 p-4 pb-safe pt-safe">
               <p className="font-display text-2xl text-white drop-shadow-[0_2px_3px_rgba(0,0,0,.9)]">
                 Carta {idx + 1} de {results.length}
               </p>
-              <div key={idx} className="anim-card-reveal w-[min(78vw,340px)]">
+              <div key={idx} className="anim-card-reveal w-[min(78vw,340px,calc((100dvh-13rem)*0.714))] shrink-0">
                 <CardTile card={currentCard} heroName={heroName} level={1} full
                   rarityTier={current.rarityTier} dupes={current.isNew ? 0 : current.dupes}
                   onClick={() => openZoom(currentCard)} />
@@ -1193,8 +1200,8 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
             </div>
           )}
           {phase === "summary" && (
-            <div className="relative mx-auto flex h-full w-full max-w-2xl flex-col justify-center gap-3 overflow-y-auto p-4 pb-safe">
-              <h2 className="font-display text-center text-4xl text-white drop-shadow-[0_3px_3px_rgba(0,0,0,.9)]">
+            <div className="modal-scroll relative mx-auto flex h-full w-full max-w-2xl flex-col gap-3 p-4 pb-safe pt-safe lg:max-w-4xl">
+              <h2 className="font-display mt-auto text-center text-4xl text-white drop-shadow-[0_3px_3px_rgba(0,0,0,.9)]">
                 {shenron ? "¡Deseo concedido!" : "¡Invocación completada!"}
               </h2>
               <div className={`grid gap-2 ${results.length > 1 ? "grid-cols-3 sm:grid-cols-5" : "mx-auto w-52 grid-cols-1"}`}>
@@ -1210,7 +1217,7 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
                 ))}
               </div>
               <button type="button" onClick={() => setPhase("idle")} aria-label="Cerrar invocación"
-                className="w-full rounded-2xl bg-[var(--accent)] py-3.5 text-lg font-bold text-white">
+                className="mb-auto w-full shrink-0 rounded-2xl bg-[var(--accent)] py-3.5 text-lg font-bold text-white">
                 A mi colección
               </button>
             </div>
@@ -1229,10 +1236,10 @@ function Training({ data, startBattle }: { data: State; startBattle: (b: BattleS
     id: Difficulty; label: string; desc: string; levelDelta: number; count: number;
     maxPower: number; xp: number; gems: number; zeni: number; ball: string; scene: SceneId;
   }[] = [
-    { id: "facil", label: "Fácil", desc: "Rivales aleatorios por debajo de tu nivel. Para calentar.", levelDelta: -4, count: 3, maxPower: 140, xp: 300, gems: 2, zeni: 900, ball: "3%", scene: "paramo" },
+    { id: "facil", label: "Fácil", desc: "Rivales aleatorios un poco por debajo de tu nivel. Para calentar.", levelDelta: -2, count: 3, maxPower: 140, xp: 300, gems: 2, zeni: 900, ball: "3%", scene: "paramo" },
     { id: "normal", label: "Normal", desc: "Rivales aleatorios a tu nivel, distintos en cada intento.", levelDelta: 0, count: 4, maxPower: 185, xp: 540, gems: 4, zeni: 1620, ball: "5%", scene: "namek" },
-    { id: "dificil", label: "Difícil", desc: "Rivales aleatorios por encima y con estrategia: cambios y transformaciones.", levelDelta: 6, count: 5, maxPower: 230, xp: 960, gems: 7, zeni: 2880, ball: "8%", scene: "laboratorio" },
-    { id: "extremo", label: "Extremo", desc: "Equipo completo aleatorio, cambios tácticos y ultimates al 80% de Ki para rematar.", levelDelta: 12, count: 6, maxPower: 999, xp: 1650, gems: 12, zeni: 4950, ball: "12%", scene: "vacio" },
+    { id: "dificil", label: "Difícil", desc: "Rivales parejos, algo por encima y con estrategia: cambios y transformaciones.", levelDelta: 1, count: 5, maxPower: 230, xp: 960, gems: 7, zeni: 2880, ball: "8%", scene: "laboratorio" },
+    { id: "extremo", label: "Extremo", desc: "Equipo completo parejo con jefe, cambios tácticos y ultimates al 80% de Ki para rematar.", levelDelta: 2, count: 6, maxPower: 999, xp: 1650, gems: 12, zeni: 4950, ball: "12%", scene: "vacio" },
   ];
   return (
     <div className="space-y-4">
@@ -1254,7 +1261,7 @@ function Training({ data, startBattle }: { data: State; startBattle: (b: BattleS
           </button>
         </div>
       </section>
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
         {difficulties.map((d) => (
           <section key={d.id} className="relative overflow-hidden rounded-3xl ring-1 ring-white/15">
             <SceneBg scene={d.scene} />
@@ -1371,7 +1378,7 @@ function Online({ data, invalidate, setNotice }: { data: State; invalidate: () =
           <ol className="space-y-1.5">
             {data.leaderboard.map((row, i) => (
               <li key={i} className={`flex items-center justify-between rounded-2xl px-3 py-2.5 font-bold ring-1 ${row.isYou ? "bg-orange-600/70 text-white ring-orange-300" : "bg-[var(--surface)] ring-white/10"}`}>
-                <span className="leading-snug">{i + 1}. {row.name}{row.heroName && row.heroName !== row.name ? ` · ${row.heroName}` : ""} <span className="text-sm opacity-75">({leagueFor(row.points)})</span></span>
+                <span className="min-w-0 leading-snug">{i + 1}. {row.name}{row.heroName && row.heroName !== row.name ? ` · ${row.heroName}` : ""} <span className="text-sm opacity-75">({leagueFor(row.points)})</span></span>
                 <span className="shrink-0">{row.points} pts · {row.wins}V/{row.losses}D</span>
               </li>
             ))}

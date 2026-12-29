@@ -20,7 +20,7 @@ function Plate({ fighter, team, align }: { fighter: Fighter; team: TeamState; al
   const hpPct = Math.max(0, Math.min(100, (fighter.hp / Math.max(1, fighter.maxHp)) * 100));
   const kiPct = Math.max(0, Math.min(100, (fighter.ki / Math.max(1, fighter.maxKi)) * 100));
   return (
-    <div className={`w-[46%] max-w-[212px] rounded-2xl bg-black/55 p-2 ring-1 ring-white/30 backdrop-blur-md ${align === "right" ? "ml-auto" : ""}`}
+    <div className={`w-[48%] max-w-[212px] lg:max-w-[260px] rounded-2xl bg-black/55 p-2 ring-1 ring-white/30 backdrop-blur-md ${align === "right" ? "ml-auto" : ""}`}
       style={{ boxShadow: "0 8px 22px rgba(0,0,0,.55)" }}>
       <div className={`flex items-start gap-1.5 ${align === "right" ? "flex-row-reverse text-right" : ""}`}>
         <TypeEmblem type={card.type} size={26} />
@@ -270,7 +270,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
         {(fx?.kind === "transform" || fx?.kind === "ultimate" || fx?.kind === "phase") && (
           <div aria-hidden className="anim-flash pointer-events-none absolute inset-0 z-30 bg-white" />
         )}
-        <div className="relative h-[min(50dvh,500px)] min-h-[372px]">
+        <div className="relative h-[min(50dvh,500px)] min-h-[340px] sm:min-h-[372px] lg:h-[min(58dvh,620px)]">
           {/* Rival: grande arriba a la derecha; su HUD, esquina opuesta */}
           <div className="absolute left-2 top-2 z-20 w-full">
             <Plate fighter={shownFighter(foeFighter, foeSide)} team={foe} align="left" />
@@ -332,7 +332,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
           {(() => {
             const mult = typeMultiplier(fighterCard(myFighter).type, fighterCard(foeFighter).type);
             return (
-              <span className={`absolute right-2 top-9 z-20 max-w-[62%] whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-black text-white ring-1 ${
+              <span className={`absolute right-2 top-9 z-20 max-w-[68%] truncate whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-black text-white ring-1 ${
                 mult > 1 ? "bg-emerald-700/90 ring-emerald-300/70"
                 : mult < 1 ? "bg-red-800/90 ring-red-300/70"
                 : "bg-black/60 ring-white/30"}`}>
@@ -399,7 +399,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
           {mustSwitch && <p className="text-center font-bold text-yellow-200">Tu luchador ha caído. Elige quién entra:</p>}
           {!mustSwitch && !showSwitch && (
             <>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
                 {moves.map((m) => {
                   const disabled = myFighter.ki < m.kiCost;
                   const est = estimateDamage(myFighter, foeFighter, m);
@@ -523,7 +523,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
           )}
           {(mustSwitch || showSwitch) && (
             <div className="space-y-2">
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-3 gap-2 lg:grid-cols-6">
                 {me.fighters.map((f, i) => {
                   const card = fighterCard(f);
                   const disabled = f.fainted || i === me.active;
@@ -619,7 +619,7 @@ export function PvEBattle({ title, scene, mode, chapterId, difficulty, onFinish,
   };
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-2.5 px-3 pb-safe pt-3">
+    <div className="mx-auto w-full max-w-2xl space-y-2.5 px-3 pb-safe pt-3 lg:max-w-5xl lg:px-6 xl:max-w-6xl">
       <div className="flex items-center justify-between gap-2">
         <h2 className="font-display epic-name leading-[1.02] text-orange-300" style={{ fontSize: epicNameSize(title, 30) }}>{title}</h2>
         {!state?.winner && (
