@@ -1,4 +1,5 @@
 import type { StoryBattleEvent } from "./engine";
+import { CHAPTERS_SAGA2 } from "./story-saga2";
 // Saga 1: Saga de Morgana (60 capítulos, 5 arcos de 12).
 // Títulos, tipos, niveles recomendados, combates, recompensas y sinopsis
 // salen del documento de la saga aprobado por Pkm; los diálogos completos
@@ -36,9 +37,14 @@ export const STORY_ARCS: { arc: number; title: string; from: number; to: number 
   { arc: 3, title: "Réplicas, Cellion y Bujin", from: 25, to: 36 },
   { arc: 4, title: "Reino Demoníaco y Biru", from: 37, to: 48 },
   { arc: 5, title: "Morgana", from: 49, to: 60 },
+  { arc: 6, title: "La paz tiene ring", from: 61, to: 72 },
+  { arc: 7, title: "La familia que vuelve", from: 73, to: 84 },
+  { arc: 8, title: "Las grietas se abren", from: 85, to: 96 },
+  { arc: 9, title: "El Reino Demoníaco", from: 97, to: 108 },
+  { arc: 10, title: "La guerra del mundo exterior", from: 109, to: 120 },
 ];
 
-export const CHAPTERS: Chapter[] = [
+const CHAPTERS_SAGA1: Chapter[] = [
   {"id": 1, "title": "La última luz de los saiyans", "arc": 1, "arcTitle": "El último saiyan", "kind": "Historia", "level": 5, "scene": "paramo", "sceneName": "Refugio entre montañas", "team": [], "enemies": [], "rewardStones": 32, "rewardZeni": 3750, "grantCards": ["aka", "kaito-fusion", "nailo", "lapis", "rudo"], "noBattle": true},
   {"id": 2, "title": "La noche en que cayó un pueblo", "arc": 1, "arcTitle": "El último saiyan", "kind": "Flashback", "level": 6, "scene": "vacio", "sceneName": "Un pueblo saiyan, años atrás", "team": [], "enemies": [], "rewardStones": 34, "rewardZeni": 4100, "grantCards": ["shallot"], "noBattle": true},
   {"id": 3, "title": "Exploradores de hielo", "arc": 1, "arcTitle": "El último saiyan", "kind": "Combate", "level": 7, "scene": "paramo", "sceneName": "Valle del refugio", "team": [{"cardId": "hero-base", "level": 7}, {"cardId": "aka-potencial", "level": 7}, {"cardId": "lapis", "level": 7}, {"cardId": "rudo", "level": 7}, {"cardId": "nailo", "level": 7}, {"cardId": "kaito-fusion", "level": 7}], "enemies": [{"cardId": "bruma", "level": 4}, {"cardId": "helada", "level": 4}, {"cardId": "granizo", "level": 5}, {"cardId": "ventisca", "level": 5}, {"cardId": "capitan-escarcha", "level": 6, "boss": true}], "rewardStones": 76, "rewardZeni": 7450, "grantCards": []},
@@ -101,6 +107,8 @@ export const CHAPTERS: Chapter[] = [
   {"id": 60, "title": "La última leyenda", "arc": 5, "arcTitle": "Morgana", "kind": "Combate final", "level": 60, "scene": "vacio", "sceneName": "Cráter de la puerta", "team": [{"cardId": "hero-ssj4", "level": 60}, {"cardId": "daikon", "level": 60, "displayLabel": "Daikon purificado"}, {"cardId": "aka-kaioken", "level": 60}, {"cardId": "nasu-ssj", "level": 60}, {"cardId": "biru", "level": 60}, {"cardId": "glacier-negro", "level": 60, "displayLabel": "Glacier"}], "enemies": [{"cardId": "zuke-maligno", "level": 59, "displayLabel": "Réplica maligna de Morgana"}, {"cardId": "bujin", "level": 59, "displayLabel": "Réplica de Morgana"}, {"cardId": "darkarak", "level": 59, "displayLabel": "Réplica de Morgana"}, {"cardId": "cellion-perfecto", "level": 60, "displayLabel": "Réplica de Morgana"}, {"cardId": "gomahra-monstruo", "level": 60, "displayLabel": "Réplica de Morgana"}, {"cardId": "morgana", "level": 62, "boss": true, "displayLabel": "Morgana con el poder de la puerta"}], "rewardStones": 390, "rewardZeni": 26000, "grantCards": ["morgana"]},
 ];
 
+export const CHAPTERS: Chapter[] = [...CHAPTERS_SAGA1, ...CHAPTERS_SAGA2];
+
 /** Eventos guionizados de batalla de historia: transformación/fusión
  *  narrativa SOLO cuando el guion lo permite (turno o umbral de Vida).
  *  En combate normal no existe transformarse ni fusionarse: cada forma y
@@ -153,6 +161,18 @@ export const STORY_BATTLE_EVENTS: Record<number, StoryBattleEvent[]> = {
   43: [{ id: "ch43-biru-purificado", side: "b", cardId: "biru-corrupto", toCardId: "biru",
     trigger: { type: "hpBelow", ratio: 0.4 }, label: "¡BIRU PURIFICADO!",
     text: "★ La corrupción se agrieta y se deshace: la luz morada se apaga y Biru vuelve a ser Biru." }],
+  83: [{ id: "ch83-saito-ssj", side: "a", cardId: "nino-saito", toCardId: "nino-saito-ssj",
+    trigger: { type: "turn", turn: 2 }, label: "¡NIÑO SAITO SUPER SAIYAN!",
+    text: "★ En la Sala, el pelo de Saito se vuelve dorado: ¡SUPER SAIYAN! Fuera solo serán destellos breves e inestables, sin SSJ2." }],
+  104: [{ id: "ch104-lb-fallado", side: "a", cardId: "hero-ssj4", toCardId: "hero-ssj4-lb",
+    trigger: { type: "turn", turn: 3 }, label: "¡LIMIT BREAKER FALLADO!",
+    text: "★ El SSJ4 rompe su límite un instante… y se apaga. Todavía no: falta pelear por alguien, no contra alguien." }],
+  118: [{ id: "ch118-lb", side: "a", cardId: "hero-ssj4", toCardId: "hero-ssj4-lb",
+    trigger: { type: "turn", turn: 3 }, label: "¡SSJ4 LIMIT BREAKER!",
+    text: "★ Sin ki divino y sin atajos: el SSJ4 rompe su límite por su familia. ¡LIMIT BREAKER!" }],
+  119: [{ id: "ch119-ojo-arrancado", side: "b", cardId: "gomahra-tercer-ojo", toCardId: "gomahra-monstruo",
+    trigger: { type: "hpBelow", ratio: 0.35 }, label: "¡OJO ARRANCADO!", boss: true,
+    text: "★ ¡El Tercer Ojo sale de la frente de Gomahra! Contención conseguida: el Ojo se sella aparte y Gomahra vive, destronado." }],
 };
 
 export const STORY_TOTAL = CHAPTERS.length;
@@ -177,5 +197,20 @@ export function renderStoryText(
     .replaceAll("{ultimo}", chica ? "la última" : "el último")
     .replaceAll("{cansado}", chica ? "cansada" : "cansado")
     .replaceAll("{solo}", chica ? "sola" : "solo")
-    .replaceAll("{saiyan}", chica ? "saiyana" : "saiyan");
+    .replaceAll("{saiyan}", chica ? "saiyana" : "saiyan")
+    .replaceAll("{padre}", chica ? "mami" : "papá")
+    .replaceAll("{distraido}", chica ? "distraída" : "distraído")
+    .replaceAll("{furioso}", chica ? "furiosa" : "furioso")
+    .replaceAll("{heroe}", chica ? "heroína" : "héroe")
+    .replaceAll("{subcampeon}", chica ? "subcampeona" : "subcampeón")
+    .replaceAll("{amigo}", chica ? "amiga" : "amigo")
+    .replaceAll("{terco}", chica ? "terca" : "terco")
+    .replaceAll("{rodeado}", chica ? "rodeada" : "rodeado")
+    .replaceAll("{companero}", chica ? "compañera" : "compañero")
+    .replaceAll("{contenido}", chica ? "contenida" : "contenido")
+    .replaceAll("{orgulloso}", chica ? "orgullosa" : "orgulloso")
+    .replaceAll("{listo}", chica ? "lista" : "listo")
+    .replaceAll("{mismo}", chica ? "misma" : "mismo")
+    .replaceAll("{preparado}", chica ? "preparada" : "preparado")
+    .replaceAll("{seguro}", chica ? "segura" : "seguro");
 }

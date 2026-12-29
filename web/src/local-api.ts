@@ -425,7 +425,7 @@ function planPveRewards(
     won, zeni, stones, xp, dragonBall, reminder, grantedCards, dupeCard, leveled, autoLearned,
     ...(mode === "story" ? {
       firstClear, chapterId, storyChapter: p.storyChapter,
-      bannerUnlocked: firstClear && chapterId !== undefined && chapterId >= CHAPTERS.length,
+      bannerUnlocked: firstClear && chapterId !== undefined && (chapterId === 60 || chapterId >= CHAPTERS.length),
     } : {}),
   };
 }
@@ -693,7 +693,7 @@ export const api = {
     return {
       ok: true, firstClear: true, zeni: chapter.rewardZeni, stones: chapter.rewardStones,
       grantedCards: [...chapter.grantCards], storyChapter: chapter.id,
-      bannerUnlocked: chapter.id >= CHAPTERS.length,
+      bannerUnlocked: chapter.id === 60 || chapter.id >= CHAPTERS.length,
     };
   },
 

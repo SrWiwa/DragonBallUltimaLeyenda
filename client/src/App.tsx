@@ -17,6 +17,7 @@ import {
   CHAPTERS, STORY_ARCS, renderStoryText, type SceneId,
 } from "../../server/src/story";
 import { SAGA1_DIALOGUE } from "../../server/src/story-saga1-dialogue";
+import { SAGA2_DIALOGUE } from "../../server/src/story-saga2";
 import { allMissionStates } from "../../server/src/missions";
 import type { BattleState, Choice, Difficulty, FighterInput } from "../../server/src/engine";
 import { Arena, PvEBattle, type PveRewards } from "./Battle";
@@ -88,9 +89,12 @@ export function App() {
       } else if (chapter) {
         lines.push(`Capítulo ${chapter.id} repetido: recompensa reducida, sin cartas nuevas.`);
       }
-      if (r.bannerUnlocked) {
+      if (r.bannerUnlocked && (r.storyChapter ?? 0) >= CHAPTERS.length) {
+        lines.push("¡Has completado la Saga 2 entera! Banner «Saga 2» desbloqueado en Invocar.");
+        lines.push("SAGA 3 — Continuará...");
+      } else if (r.bannerUnlocked) {
         lines.push("¡Has completado la Saga 1 entera! Banner «Personajes Historia» desbloqueado en Invocar.");
-        lines.push("SAGA 2 — Continuará...");
+        lines.push("La Saga 2, el Reino Demoníaco, ya te espera en Historia.");
       }
       setTab("historia");
     }
@@ -428,12 +432,12 @@ function HomeTab({ data, go, startBattle, openZoom, openInfo, invalidate, setNot
       <section className="relative overflow-hidden rounded-3xl ring-1 ring-orange-300/40">
         <SceneBg scene="vacio" />
         <div className="relative p-4">
-          <p className="text-sm font-bold uppercase tracking-wide text-white/85">Historia · Saga 1</p>
-          <h2 className="font-display text-3xl text-white drop-shadow-[0_2px_3px_rgba(0,0,0,.85)]">Saga de Morgana</h2>
+          <p className="text-sm font-bold uppercase tracking-wide text-white/85">Historia · Sagas 1 y 2</p>
+          <h2 className="font-display text-3xl text-white drop-shadow-[0_2px_3px_rgba(0,0,0,.85)]">Morgana y el Reino Demoníaco</h2>
           <p className="font-semibold text-white/85">
             {data.profile.storyChapter >= CHAPTERS.length
-              ? "Saga 1 completada. SAGA 2 — Continuará... Y el banner Personajes Historia está desbloqueado."
-              : `60 capítulos con diálogos completos y combates. Llevas ${data.profile.storyChapter}/${CHAPTERS.length}: sigue donde lo dejaste.`}
+              ? "Saga 2 completada. SAGA 3 — Continuará... Y el banner Saga 2 está desbloqueado."
+              : `120 capítulos con diálogos completos y combates. Llevas ${data.profile.storyChapter}/${CHAPTERS.length}: sigue donde lo dejaste.`}
           </p>
           <button type="button" onClick={() => go("historia")}
             className="mt-2 flex items-center gap-1.5 rounded-2xl bg-white px-5 py-2.5 font-bold text-orange-700">
@@ -671,9 +675,12 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
           `Nueva carta desbloqueada: ${cardName(getCard(id), heroName)} · ${getCard(id).form}`),
         `Progreso de historia: ${r.storyChapter}/${CHAPTERS.length}.`,
       ];
-      if (r.bannerUnlocked) {
+      if (r.bannerUnlocked && (r.storyChapter ?? 0) >= CHAPTERS.length) {
+        lines.push("¡Has completado la Saga 2 entera! Banner «Saga 2» desbloqueado en Invocar.");
+        lines.push("SAGA 3 — Continuará...");
+      } else if (r.bannerUnlocked) {
         lines.push("¡Has completado la Saga 1 entera! Banner «Personajes Historia» desbloqueado en Invocar.");
-        lines.push("SAGA 2 — Continuará...");
+        lines.push("La Saga 2, el Reino Demoníaco, ya te espera en Historia.");
       }
       setSelectedId(null);
       onResult(lines);
@@ -682,7 +689,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
   });
 
   if (selected) {
-    const scenes = SAGA1_DIALOGUE[selected.id] ?? [];
+    const scenes = SAGA1_DIALOGUE[selected.id] ?? SAGA2_DIALOGUE[selected.id] ?? [];
     const done = selected.id <= progress;
     const isLastScene = reachedEnd;
     const render = (text: string) => renderStoryText(text, heroName, gender);
@@ -787,9 +794,9 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
       <section className="relative overflow-hidden rounded-3xl ring-1 ring-orange-300/40">
         <SceneBg scene="vacio" />
         <div className="relative p-4">
-          <p className="text-sm font-bold uppercase tracking-wide text-white/85">Historia · Saga 1</p>
+          <p className="text-sm font-bold uppercase tracking-wide text-white/85">Historia · Sagas 1 y 2</p>
           <h1 className="font-display text-4xl leading-9 text-white drop-shadow-[0_3px_3px_rgba(0,0,0,.85)]">
-            Saga de Morgana
+            Morgana y el Reino Demoníaco
           </h1>
           <p className="mt-1 font-semibold leading-6 text-white/92">
             {gender === "chica"
@@ -799,7 +806,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
           <p className="mt-2 font-bold text-yellow-200">
             Progreso: {progress}/{CHAPTERS.length} capítulos
             {progress >= CHAPTERS.length
-              ? " · Saga 1 completada · Banner Personajes Historia desbloqueado"
+              ? " · Saga 2 completada · Banner Saga 2 desbloqueado · SAGA 3 — Continuará..."
               : ` · Siguiente: capítulo ${progress + 1}`}
           </p>
           <div className="mt-2 h-3 overflow-hidden rounded-full bg-black/60 ring-1 ring-white/25">
@@ -856,15 +863,15 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
         <SceneBg scene="vacio" />
         <div className="relative p-5 text-center">
           <p className="text-sm font-bold uppercase tracking-wide text-white/85">
-            {progress >= CHAPTERS.length ? "Saga 1 completada" : "Al completar el capítulo 60"}
+            {progress >= CHAPTERS.length ? "Saga 2 completada" : "Al completar el capítulo 120"}
           </p>
           <h2 className="font-display mt-1 text-4xl text-white drop-shadow-[0_3px_3px_rgba(0,0,0,.85)]">
-            SAGA 2 — Continuará...
+            SAGA 3 — Continuará...
           </h2>
           <p className="mx-auto mt-1 max-w-md font-semibold text-white/90">
             {progress >= CHAPTERS.length
-              ? "Morgana está sellada y Daikon purificado vive como mentor. La chispa divina sigue dormida… todavía. El banner Personajes Historia ya está desbloqueado en Invocar."
-              : "Termina la Saga de Morgana para desbloquear el banner Personajes Historia y ver qué viene después."}
+              ? "Gomahra vive destronado y el Tercer Ojo duerme sellado aparte. El banner Saga 2 ya está desbloqueado en Invocar. La chispa divina sigue dormida… todavía."
+              : "Termina la Saga 2, el Reino Demoníaco, para desbloquear el banner Saga 2 y ver qué viene después."}
           </p>
         </div>
       </section>

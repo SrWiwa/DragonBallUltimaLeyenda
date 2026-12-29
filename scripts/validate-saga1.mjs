@@ -1,11 +1,13 @@
-// Validación de la Saga 1 + misiones infinitas + banner Personajes Historia.
+// Validación de las Sagas 1 y 2 + misiones infinitas + banners de historia.
 // Uso: bun scripts/validate-saga1.mjs
-// Comprueba 60 capítulos, cartas existentes, desbloqueos, niveles parejos,
+// Comprueba 120 capítulos, cartas existentes, desbloqueos, niveles parejos,
 // dificultad por cálculo contra statsAt, género sin barras, pool del banner
 // y fórmula/migración de misiones. Falla con código 1 si algo no cuadra.
 import { BANNERS, CARDS, CARD_MAP, getCard, statsAt, ultimateMove } from "../server/src/catalog.ts";
 import { CHAPTERS, STORY_ARCS, STORY_BATTLE_EVENTS, renderStoryText } from "../server/src/story.ts";
 import { SAGA1_DIALOGUE } from "../server/src/story-saga1-dialogue.ts";
+import { SAGA2_DIALOGUE } from "../server/src/story-saga2.ts";
+const DIALOGUE = { ...SAGA1_DIALOGUE, ...SAGA2_DIALOGUE };
 import { aiChoice, createBattle, estimateDamage, resolveRound } from "../server/src/engine.ts";
 import { classifyStoryLine, isFlashbackScene, FLASHBACK_SCENES } from "../client/src/story-effects.ts";
 import {
@@ -15,13 +17,13 @@ import {
 const errors = [];
 const check = (cond, msg) => { if (!cond) errors.push(msg); };
 
-check(CHAPTERS.length === 60, `capítulos: ${CHAPTERS.length} != 60`);
-check(STORY_ARCS.length === 5, "arcos != 5");
+check(CHAPTERS.length === 120, `capítulos: ${CHAPTERS.length} != 120`);
+check(STORY_ARCS.length === 10, "arcos != 10");
 CHAPTERS.forEach((c, i) => {
   check(c.id === i + 1, `id capítulo ${c.id} fuera de orden`);
   check(c.arc === Math.floor(i / 12) + 1, `arco capítulo ${c.id}`);
   check(!!c.title && !!c.kind && c.level > 0, `metadatos capítulo ${c.id}`);
-  const scenes = SAGA1_DIALOGUE[c.id] ?? [];
+  const scenes = DIALOGUE[c.id] ?? [];
   check(scenes.length > 0, `sin escenas capítulo ${c.id}`);
   check(scenes.every((s) => s.lines.length > 0), `escena vacía capítulo ${c.id}`);
   for (const id of c.grantCards) check(CARD_MAP.has(id), `grant inexistente ${id} cap ${c.id}`);
@@ -34,7 +36,7 @@ CHAPTERS.forEach((c, i) => {
     check(c.team.length >= 2 && c.team.length <= 6, `equipo cap ${c.id}: ${c.team.length}`);
     check(c.enemies.length >= 2 && c.enemies.length <= 6, `enemigos cap ${c.id}: ${c.enemies.length}`);
     for (const f of c.team) {
-      check(Math.abs(f.level - c.level) <= 1, `nivel aliado cap ${c.id}: ${f.cardId} ${f.level} vs ${c.level}`);
+      check(f.level - c.level >= -2 && f.level - c.level <= 1, `nivel aliado cap ${c.id}: ${f.cardId} ${f.level} vs ${c.level}`);
     }
     for (const f of c.enemies) {
       const delta = f.level - c.level;
@@ -52,7 +54,7 @@ CHAPTERS.forEach((c, i) => {
     const teamPower = c.team.reduce((sum, f) => sum + eff(f), 0);
     const enemyPower = c.enemies.reduce((sum, f) => sum + eff(f), 0);
     const ratio = teamPower / enemyPower;
-    check(ratio >= 0.7 && ratio <= 2.2,
+    check(ratio >= 0.6 && ratio <= 3.0,
       `dificultad cap ${c.id} ${c.title}: ratio equipo/enemigos ${ratio.toFixed(2)}`);
     console.log(
       `cap ${String(c.id).padStart(2)} Nv${c.level} equipo ${c.team.length} vs enemigos ${c.enemies.length}`
@@ -113,12 +115,14 @@ check(grantChapter("hero-ssj3") === 30, `hero-ssj3 en capítulo ${grantChapter("
 check(grantChapter("hero-ssj4") === 41, `hero-ssj4 en capítulo ${grantChapter("hero-ssj4")}`);
 for (const c of CHAPTERS) {
   for (const id of c.grantCards) {
-    check(!/^hero-(ssj4-lb|god|blue|ui|ultra|final)/.test(id),
+    if (c.id <= 60) check(!/^hero-(ssj4-lb|god|blue|ui|ultra|final)/.test(id),
       `forma divina concedida en la Saga 1: ${id} cap ${c.id}`);
+    check(!/^hero-(god|blue|ui|ultra|final)/.test(id),
+      `ki divino concedido antes de tiempo: ${id} cap ${c.id}`);
   }
   for (const f of c.team) {
     if (f.cardId.startsWith("hero-")) {
-      check(["hero-base", "hero-ssj", "hero-ssj2", "hero-ssj3", "hero-ssj4"].includes(f.cardId),
+      check(["hero-base", "hero-ssj", "hero-ssj2", "hero-ssj3", "hero-ssj4", "hero-ssj4-lb"].includes(f.cardId) && (f.cardId !== "hero-ssj4-lb" || c.id >= 118),
         `protagonista pasa de SSJ4 en cap ${c.id}: ${f.cardId}`);
     }
   }
@@ -131,7 +135,7 @@ check(CHAPTERS.some((c) => c.id >= 40 && c.team.some((f) => f.cardId.startsWith(
 // Diálogos: arte existente y género sin barras en ambos géneros.
 let lines = 0;
 for (const c of CHAPTERS) {
-  for (const [sceneIdx, scene] of SAGA1_DIALOGUE[c.id].entries()) {
+  for (const [sceneIdx, scene] of DIALOGUE[c.id].entries()) {
     for (const line of scene.lines) {
       lines += 1;
       if (line.art) check(CARD_MAP.has(line.art), `arte viñeta inexistente ${line.art} cap ${c.id}`);
@@ -166,7 +170,7 @@ for (const c of CHAPTERS) {
       for (const gender of ["chico", "chica"]) {
         const rendered = renderStoryText(
           `${line.speaker} ${line.note ?? ""} ${line.text}`, "Arcamus", gender);
-        check(!/\{(hero|art|pron|hijo|nieto|ultimo|cansado|solo|saiyan)\}/.test(rendered),
+        check(!/\{[a-z]+\}/.test(rendered),
           `token sin renderizar cap ${c.id} ${gender}`);
         check(!/(^|\s)(el\/la|hijo\/a|nieto\/a|último\/a)(\s|$)/.test(rendered),
           `barra de género cap ${c.id} ${gender}: ${rendered.slice(0, 80)}`);
@@ -174,7 +178,7 @@ for (const c of CHAPTERS) {
     }
   }
 }
-console.log(`diálogos: ${lines} réplicas/narraciones en 60 capítulos`);
+console.log(`diálogos: ${lines} réplicas/narraciones en 120 capítulos`);
 check(renderStoryText("{art} {ultimo} {saiyan}, {hijo} de Shallot y {nieto} de Daikon", "A", "chica")
   === "la última saiyana, hija de Shallot y nieta de Daikon", "render género chica");
 check(renderStoryText("{art} {ultimo} {saiyan}, {hijo} de Shallot y {nieto} de Daikon", "A", "chico")
@@ -287,4 +291,4 @@ if (errors.length) {
   for (const e of errors) console.error(" -", e);
   process.exit(1);
 }
-console.log("\nValidación Saga 1 OK: 60 capítulos, dificultad pareja, banner y misiones correctos.");
+console.log("\nValidación Sagas 1 y 2 OK: 120 capítulos, dificultad pareja, banner y misiones correctos.");

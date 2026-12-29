@@ -35,7 +35,7 @@ function write(p, text) {
 }
 
 // Lógica pura compartida, tal cual.
-for (const f of ["catalog.ts", "story.ts", "story-saga1-dialogue.ts", "missions.ts", "engine.ts"]) {
+for (const f of ["catalog.ts", "story.ts", "story-saga1-dialogue.ts", "story-saga2.ts", "missions.ts", "engine.ts"]) {
   cpSync(join(root, "server/src", f), join(src, "server", f));
 }
 // API local (misma superficie que las acciones del Space).

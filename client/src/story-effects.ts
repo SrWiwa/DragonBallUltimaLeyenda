@@ -279,8 +279,9 @@ export const FLASHBACK_SCENES: Record<number, number[]> = {
 };
 
 export function isFlashbackScene(
-  chapterId: number, sceneIdx: number, sceneTitle = "",
+  chapterId: number, sceneIdx: number, sceneTitle = "", marked = false,
 ): boolean {
+  if (marked) return true;
   if ((FLASHBACK_SCENES[chapterId] ?? []).includes(sceneIdx)) return true;
   // Red de seguridad: título explícito de flashback en capítulos futuros.
   return /^flashback\b/i.test(sceneTitle.trim());

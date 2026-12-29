@@ -213,7 +213,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
           art: override?.none ? undefined
             : override?.art ?? line.art
               ?? (line.speaker === "Narración" && !override?.arts ? narrationArt(line.text) : undefined),
-          flashback: isFlashbackScene(chapterId, sceneIdx, sc.title),
+          flashback: isFlashbackScene(chapterId, sceneIdx, sc.title, sc.flashback),
           sceneBg: panelScene(chapterId, sceneIdx, sc.title, scene),
           effect: classifyStoryLine(line, { chapterId, sceneTitle: sc.title }),
           side: sides.get(line.speaker) ?? "left",

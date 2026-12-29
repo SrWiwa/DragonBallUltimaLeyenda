@@ -34,7 +34,7 @@ const ORIG: Tuple[] = [
   ["hero-ssj", "{hero}", "Super Saiyan", "SSR", "STR", "orig/protagonista-ssj", 128, "equilibrado", "Cañón Salvaje", "Kamehameha", "hero-ssj2", "story"],
   ["hero-ssj2", "{hero}", "Super Saiyan 2", "UR", "AGL", "orig/protagonista-ssj2", 152, "veloz", "Kamehameha Instantáneo", "Destello Final", "hero-ssj3", "story"],
   ["hero-ssj3", "{hero}", "Super Saiyan 3", "UR", "PHY", "orig/protagonista-ssj3", 168, "fisico", "Kamehameha", "Genkidama", "hero-ssj4", "story"],
-  ["hero-ssj4", "{hero}", "Super Saiyan 4", "UR", "STR", "orig/protagonista-ssj4", 182, "fisico", "Kamehameha x10", "Puño del Dragón", undefined, "story"],
+  ["hero-ssj4", "{hero}", "Super Saiyan 4", "UR", "STR", "orig/protagonista-ssj4", 182, "fisico", "Kamehameha x10", "Puño del Dragón", "hero-ssj4-lb", "story"],
   ["hero-ssj4-lb", "{hero}", "SSJ4 Limit Breaker", "LR", "PHY", "orig/protagonista-ssj4-limit-breaker", 192, "fisico", "Puño del Dragón", "Kamehameha x10", "hero-god", "story"],
   ["hero-god", "{hero}", "Super Saiyan Dios", "LR", "TEQ", "orig/protagonista-god", 198, "ki", "Esfera de los Dioses", "Kamehameha", "hero-blue", "story"],
   ["hero-blue", "{hero}", "Super Saiyan Blue", "LR", "INT", "orig/protagonista-blue", 212, "ki", "Kamehameha Blue", "Kamehameha Final", "hero-blue-evo", "story"],
