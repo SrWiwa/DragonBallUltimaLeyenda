@@ -496,7 +496,7 @@ export const api = {
       inQueue: false,
       pvp,
       leaderboard: p.heroName
-        ? [{ name: p.heroName, heroName: p.heroName, points: p.rankedPoints, wins: p.wins, losses: p.losses, isYou: true }]
+        ? [{ name: p.heroName, heroName: p.heroName, points: p.rankedPoints, wins: p.wins, losses: p.losses, isYou: true, heroGender: p.heroGender }]
         : [],
     };
   },
@@ -840,7 +840,7 @@ export const api = {
     const state = createBattle(playerTeam, enemyTeam);
     const id = save.nextBattleId++;
     save.pvp = {
-      id, opponentName: `${RANKED_NAMES[Math.floor(Math.random() * RANKED_NAMES.length)]} · ${leagueFor(save.profile.rankedPoints)}`,
+      id, opponentName: `${RANKED_NAMES[Math.floor(Math.random() * RANKED_NAMES.length)]} · ${leagueFor(save.profile.rankedPoints, save.profile.heroGender)}`,
       opponentPoints: Math.max(0, save.profile.rankedPoints + Math.round((Math.random() - 0.5) * 200)),
       state, status: "active", won: null, updatedAt: new Date().toISOString(),
     };

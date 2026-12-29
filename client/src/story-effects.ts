@@ -183,8 +183,16 @@ export function classifyStoryLine(
   }
 
   // Transformación / fusión narrativa (solo historia: en combate, cartas).
-  const fusion = /(se fusionan|se fusionaron|fusion de|se han fusionado)/.test(text);
-  const transformVerb = /(se transforma|se transformo|transformarse en|se convierte en|se convirtio en|enciende el super saiyan|despierta el super saiyan|desperto el super saiyan|entra en super saiyan|entra en ssj|el pelaje cubrio|pelo dorado|aura dorada estalla|el ki estalla|forma completa|forma final)/.test(text);
+  // Solo acción presente narrada: fuera falsos positivos cotidianos o
+  // conversacionales («infusión» contiene «fusión de»; «se fusionan porque
+  // se quieren» hablando de otros; «si se transforma…» hipotético; relatos
+  // en pasado de transformaciones ya ocurridas).
+  const fusion = isNarration
+    && /\b(se fusionan en|se fusionaron|la fusion de .+ es|se han fusionado|fusionados)\b/.test(text)
+    && !/(insinuada|posibilidad|broma|promesa|asusta|nunca|si se fusionan|podriamos)/.test(text);
+  const transformVerb = isNarration
+    && /(se transforma en|se transformo en|se transformo\.|se transformo y|enciende el super saiyan|entra en super saiyan|entra en ssj|el pelaje cubrio|pelo dorado crecio|aura dorada estalla|el ki estalla)/.test(text)
+    && !/(^| )si (se transforma|{hero} se transforma)|no se transforma|sin transformarse/.test(text);
   if (fusion) {
     return { kind: "transformacion", label: "¡FUSIÓN!", color: "#5eead4", onomatopoeia: "¡FLASH!" };
   }
@@ -211,7 +219,7 @@ export function classifyStoryLine(
   }
 
   // Explosión (sin negaciones: "no hubo explosión", "sin explosiones").
-  if (!/(no hubo explosion|sin grandes explosiones|sin explosiones|no es una explosion|explosivo\?|no explotan)/.test(text)
+  if (!/(no hubo explosion|sin grandes explosiones|sin explosiones|no es una explosion|explosivo\?|no explotan|no arraso|no hubo una explosion)/.test(text)
       && (/(explosion|explota|exploto|detonacion|detono|onda expansiva|hongo de|estallo el|estallo la|estallaron|planeta estallo)/.test(text)
         || (isNarration && /(arraso|arrasando|se derrumbo|derrumbe|suelo desaparecio|quemo el aire|polvo se asento)/.test(text)))) {
     return { kind: "explosion", onomatopoeia: "¡BOOM!", art: line.art };

@@ -776,6 +776,7 @@ export const Actions = {
       leaderboard: z.array(z.object({
         name: z.string(), heroName: z.string().nullable(), points: z.number(),
         wins: z.number(), losses: z.number(), isYou: z.boolean(),
+        heroGender: z.enum(["chico", "chica"]),
       })),
     }),
     async handler(ctx) {
@@ -832,6 +833,7 @@ export const Actions = {
         leaderboard: top.filter((p) => p.heroName).map((p) => ({
           name: p.displayName ?? p.heroName ?? "Jugador", heroName: p.heroName,
           points: p.rankedPoints, wins: p.wins, losses: p.losses, isYou: p.id === profile.id,
+          heroGender: p.heroGender === "chica" ? "chica" as const : "chico" as const,
         })),
       };
     },

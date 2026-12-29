@@ -1666,7 +1666,7 @@ function Online({ data, invalidate, setNotice }: { data: State; invalidate: () =
           <ol className="space-y-1.5">
             {data.leaderboard.map((row, i) => (
               <li key={i} className={`flex items-center justify-between rounded-2xl px-3 py-2.5 font-bold ring-1 ${row.isYou ? "bg-orange-600/70 text-white ring-orange-300" : "bg-[var(--surface)] ring-white/10"}`}>
-                <span className="min-w-0 leading-snug">{i + 1}. {row.name}{row.heroName && row.heroName !== row.name ? ` · ${row.heroName}` : ""} <span className="text-sm opacity-75">({leagueFor(row.points)})</span></span>
+                <span className="min-w-0 leading-snug">{i + 1}. {row.name}{row.heroName && row.heroName !== row.name ? ` · ${row.heroName}` : ""} <span className="text-sm opacity-75">({leagueFor(row.points, row.heroGender ?? (row.isYou ? data.profile.heroGender : undefined))})</span></span>
                 <span className="shrink-0">{row.points} pts · {row.wins}V/{row.losses}D</span>
               </li>
             ))}
