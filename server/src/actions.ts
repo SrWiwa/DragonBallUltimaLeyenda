@@ -3,7 +3,7 @@ import { and, asc, desc, eq, isNull, ne, or, sql, type SQL } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import * as schema from "./schema";
 import {
-  BANNERS, CARDS, CARD_MAP, RARITY_ORDER, RARITY_XP_PER_DUPE, defaultEquipped, getCard,
+  BANNERS, CARDS, CARD_MAP, RARITY_ORDER, bannerLockMessage, isBannerLocked, RARITY_XP_PER_DUPE, defaultEquipped, getCard,
   leagueFor, learnedMoves, learnset, maxRarityTier, rarityTierForXp, seasonKey, xpForLevel,
   type Rarity,
 } from "./catalog";
@@ -1097,7 +1097,7 @@ export const Actions = {
   }),
 
   summon: defineAction({
-    description: "Invocación con gemas en un banner (Leyendas, Divino o Personajes Historia, este último bloqueado hasta completar la Saga 1) o invocación especial de Shenron con 7 Bolas de Dragón.",
+    description: "Invocación con gemas en un banner (Leyendas, Divino, Personajes Historia bloqueado hasta completar la Saga 1, o Saga 2 solo con sus 22 cartas bloqueado hasta completar la Saga 2) o invocación especial de Shenron con 7 Bolas de Dragón.",
     request: z.object({
       bannerId: z.string(), count: z.union([z.literal(1), z.literal(10)]),
       idempotencyKey: z.string().trim().min(8).max(64).optional(),
@@ -1184,11 +1184,8 @@ export const Actions = {
       }
       const banner = BANNERS.find((b) => b.id === args.bannerId);
       if (!banner) throw new Error("Banner desconocido.");
-      if (banner.lockedUntilStory && profile.storyChapter < banner.lockedUntilStory) {
-        throw new Error(
-          `El banner ${banner.name} está bloqueado: completa la Saga 1 entera `
-          + `(capítulo ${banner.lockedUntilStory}) para desbloquearlo. `
-          + `Llevas ${profile.storyChapter}/${banner.lockedUntilStory} capítulos.`);
+      if (isBannerLocked(banner, profile.storyChapter)) {
+        throw new Error(bannerLockMessage(banner, profile.storyChapter));
       }
       const cost = args.count === 10 ? banner.cost10 : banner.cost1;
       const pool = CARDS.filter(banner.pool);

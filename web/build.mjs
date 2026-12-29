@@ -51,8 +51,8 @@ function artMap(file, prefix, exportName, expected) {
   const entries = keys.map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(`${prefix}${k}.webp`)},`).join("\n");
   return `export const ${exportName}: Record<string, string> = {\n${entries}\n};\n`;
 }
-write("art.ts", artMap("client/src/art.ts", "art/", "ART", 226)); // 226 artes frontales
-write("art-thumb.ts", artMap("client/src/art-thumb.ts", "art/thumb/", "ART_THUMB", 226));
+write("art.ts", artMap("client/src/art.ts", "art/", "ART", 248)); // 248 artes frontales
+write("art-thumb.ts", artMap("client/src/art-thumb.ts", "art/thumb/", "ART_THUMB", 248));
 
 // ui.tsx: escenas como ficheros art/scenes/*.webp
 let ui = read("client/src/ui.tsx");
@@ -70,7 +70,7 @@ export function useArtSrc(src: string): string {
     let alive = true;
     let pending = artPending.get(src);
     if (!pending) {
-      pending = fetch(src + ".txt?v=frontales3").then((r) => {
+      pending = fetch(src + ".txt?v=frontales4").then((r) => {
         if (!r.ok) throw new Error("arte " + r.status);
         return r.text();
       }).then((b64) => {

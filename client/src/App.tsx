@@ -9,7 +9,7 @@ import { api, type ApiResponse } from "./api";
 import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
 import type { Actions } from "../../server/src/actions";
 import {
-  BANNERS, CARDS, RARITY_ORDER, RARITY_TIER_XP, RARITY_XP_PER_DUPE, effectiveRarity,
+  BANNERS, CARDS, RARITY_ORDER, bannerLockProgress, isBannerLocked, RARITY_TIER_XP, RARITY_XP_PER_DUPE, effectiveRarity,
   getCard, learnset, leagueFor, maxRarityTier, statsAt, ultimateMove, xpForLevel,
   type CardDef, type Rarity,
 } from "../../server/src/catalog";
@@ -1384,7 +1384,9 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
 
       <div className="grid gap-4 lg:grid-cols-2">
       {BANNERS.map((b) => {
-        const locked = !!b.lockedUntilStory && data.profile.storyChapter < b.lockedUntilStory;
+        const locked = isBannerLocked(b, data.profile.storyChapter);
+        const [lockDone, lockTotal] = bannerLockProgress(b, data.profile.storyChapter);
+        const lockSaga = b.lockedUntilSaga ?? 1;
         return (
         <section key={b.id} className={`rounded-3xl bg-[var(--surface)] p-4 ring-1 ${locked ? "ring-white/10" : "ring-yellow-300/40"}`}>
           <h2 className="flex items-center gap-2 font-display text-2xl text-white">
@@ -1394,20 +1396,20 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
           {locked && (
             <div className="mt-2 rounded-2xl bg-black/40 p-3 ring-1 ring-yellow-300/30">
               <p className="font-bold text-yellow-200">
-                🔒 Bloqueado: completa la Saga 1 entera (capítulo {b.lockedUntilStory}) para desbloquearlo.
+                🔒 Bloqueado: completa la Saga {lockSaga} entera para desbloquearlo.
               </p>
               <p className="text-sm font-semibold text-white/85">
-                Progreso de historia: {data.profile.storyChapter}/{b.lockedUntilStory} capítulos.
+                Progreso Saga {lockSaga}: {lockDone}/{lockTotal} capítulos.
               </p>
               <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-black/60 ring-1 ring-white/20">
                 <div className="h-full bg-gradient-to-r from-orange-500 to-yellow-300 transition-all"
-                  style={{ width: `${(data.profile.storyChapter / (b.lockedUntilStory ?? 60)) * 100}%` }} />
+                  style={{ width: `${(lockDone / lockTotal) * 100}%` }} />
               </div>
             </div>
           )}
           {!locked && b.lockedUntilStory && (
             <p className="mt-2 font-bold text-emerald-300">
-              ¡Desbloqueado por completar la Saga 1! Solo personajes creados de la historia.
+              ¡Desbloqueado por completar la Saga {lockSaga}!
             </p>
           )}
           <p className="mt-1 text-sm font-bold text-orange-200">{b.rates.map(([r, w]) => `${r} ${w}%`).join(" · ")}</p>

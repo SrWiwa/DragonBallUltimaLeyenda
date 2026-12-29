@@ -3,7 +3,9 @@
 // reales de Dragon Ball, las 11 de Shallot, Giblet y su fusión Shallet,
 // las 48 cartas creadas de la historia anterior, restauradas tal cual, y
 // los 5 Exploradores de Hielo de Glacier (capítulo 3 y flashbacks),
-// Kaito (fusión de Kai y Kaio del Norte) y Kaio del Norte
+// Kaito (fusión de Kai y Kaio del Norte), Kaio del Norte y las 22 cartas
+// de la Saga 2 (aliados, Saito, secuaces demoníacos, Gomahra Tercer Ojo,
+// Zakuro y Naraka), añadidas antes de implementar la Saga 2.
 // existían antes de borrarse la historia (solo obtain pasa a gacha para
 // que salgan en summons ahora que no hay historia que las desbloquee).
 // C17 Súper usa el recorte limpio del guardabosques (verificado correcto).
@@ -88,7 +90,7 @@ const HISTORIA: Tuple[] = [
   ["cellion", "Cellion", "Base", "SSR", "TEQ", "orig/cellion-base", 130, "equilibrado", "Absorción", "Kamehameha", "cellion-perfecto", "gacha"],
   ["cellion-perfecto", "Cellion", "Perfecto", "UR", "TEQ", "orig/cellion-perfecto", 164, "equilibrado", "Kamehameha Solar", "Autodestrucción", undefined, "gacha"],
   ["gomahra", "Gomahra", "Base", "SSR", "INT", "orig/gomahra-base", 128, "ki", "Magia Demoníaca", "Garra Infernal", "gomahra-monstruo", "gacha"],
-  ["gomahra-monstruo", "Gomahra", "Transformación", "UR", "PHY", "orig/gomahra-transformacion", 166, "tanque", "Garra Infernal", "Magia Demoníaca", undefined, "gacha"],
+  ["gomahra-monstruo", "Gomahra", "Transformación", "UR", "PHY", "orig/gomahra-transformacion", 166, "tanque", "Garra Infernal", "Magia Demoníaca", "gomahra-tercer-ojo", "gacha"],
   ["bujin", "Bujin", "Majin oscuro", "SSR", "AGL", "orig/bujin-base", 134, "veloz", "Goma Viviente", "Rayo de Transfiguración", undefined, "gacha"],
   ["darko", "Darko", "Namekiano oscuro", "SR", "INT", "orig/darko-base", 108, "ki", "Makankosappo Oscuro", "Granada Infernal", "darkarak", "gacha"],
   ["narak", "Narak", "Namekiano oscuro", "SR", "PHY", "orig/narak-base", 108, "tanque", "Brazo Elástico", "Makankosappo Oscuro", "darkarak", "gacha"],
@@ -126,6 +128,36 @@ const HISTORIA: Tuple[] = [
   ["kaito-fusion", "Kaito", "Fusión de Kai y Kaio", "UR", "TEQ", "orig/kaito-fusion", 174, "equilibrado", "Barrera de Ki", "Genkidama", undefined, "gacha"],
   ["kaio-del-norte", "Kaio del Norte", "Guardián del Otro Mundo", "UR", "INT", "orig/kaio-del-norte", 160, "apoyo", "Kaio-ken", "Genkidama", undefined, "gacha"],
 ];
+
+// Saga 2: diseños aprobados por Pkm (2026-12-29), cartas añadidas antes de
+// implementar la saga. Salen en banners generales e Historia como el resto
+// de creados, y además en el banner «Saga 2» (solo estas 22), bloqueado
+// hasta completar la Saga 2 (capítulo 120 cuando exista).
+const SAGA2: Tuple[] = [
+  ["general-luno", "General Luno", "General Galáctico", "UR", "INT", "orig/general-luno", 176, "apoyo", "Orden Galáctica", "Juicio de la Patrulla", undefined, "gacha"],
+  ["escaro", "Escaro", "Dios de la Tierra", "UR", "TEQ", "orig/escaro", 168, "apoyo", "Curación", "Bendición del Guardián", undefined, "gacha"],
+  ["kameshi", "Kameshi", "Escuela Tortuga", "SR", "PHY", "orig/kameshi-base", 104, "equilibrado", "Corriente Serena", "Kamehameha", "kameshi-100", "gacha"],
+  ["kameshi-100", "Kameshi", "100% de Poder", "UR", "STR", "orig/kameshi-100", 152, "fisico", "Caparazón de Ki", "Kamehameha Máximo", undefined, "gacha"],
+  ["yuna", "Yuna", "Luchadora Profesional", "SSR", "AGL", "orig/yuna", 128, "veloz", "Patada Giratoria de Yuna", "Combo de la Campeona", undefined, "gacha"],
+  ["nino-saito", "Niño Saito", "Base", "SR", "STR", "orig/nino-saito-base", 102, "equilibrado", "Puño del Híbrido", "Masenko", "nino-saito-ssj", "gacha"],
+  ["nino-saito-ssj", "Niño Saito", "Super Saiyan", "SSR", "STR", "orig/nino-saito-ssj", 136, "fisico", "Kamehameha", "Masenko Dorado", undefined, "gacha"],
+  ["joven-saito", "Joven Saito", "Base", "SSR", "AGL", "orig/joven-saito-base", 140, "equilibrado", "Masenko", "Kamehameha", "joven-saito-ssj", "gacha"],
+  ["joven-saito-ssj", "Joven Saito", "Super Saiyan", "UR", "AGL", "orig/joven-saito-ssj", 170, "veloz", "Kamehameha", "Masenko Dorado", "joven-saito-ssj2", "gacha"],
+  ["joven-saito-ssj2", "Joven Saito", "Super Saiyan 2", "UR", "STR", "orig/joven-saito-ssj2", 186, "fisico", "Kamehameha Padre-Hijo", "Rayo del Linaje", undefined, "gacha"],
+  ["adulto-saito", "Adulto Saito", "Base", "UR", "PHY", "orig/adulto-saito-base", 178, "equilibrado", "Masenko", "Kamehameha", "adulto-saito-ssj", "gacha"],
+  ["adulto-saito-ssj", "Adulto Saito", "Super Saiyan", "LR", "STR", "orig/adulto-saito-ssj", 208, "fisico", "Kamehameha", "Puño del Linaje", "adulto-saito-ssj2", "gacha"],
+  ["adulto-saito-ssj2", "Adulto Saito", "Super Saiyan 2", "LR", "STR", "orig/adulto-saito-ssj2", 224, "fisico", "Destello Final", "Kamehameha Máximo", "adulto-saito-ssj3", "gacha"],
+  ["adulto-saito-ssj3", "Adulto Saito", "Super Saiyan 3", "DIVINA", "PHY", "orig/adulto-saito-ssj3", 244, "fisico", "Puño del Dragón", "Kamehameha x10", undefined, "gacha"],
+  ["capitan-vorgath", "Capitán Vorgath", "Ejército Demoníaco", "UR", "INT", "orig/capitan-vorgath", 182, "equilibrado", "Espada del Capitán", "Orden del Reino Demoníaco", undefined, "gacha"],
+  ["sylthara", "Sylthara", "Ejército Demoníaco", "SSR", "AGL", "orig/sylthara", 150, "veloz", "Alas de Ilusión", "Danza de Sylthara", undefined, "gacha"],
+  ["brukk", "Brukk", "Ejército Demoníaco", "SSR", "PHY", "orig/brukk", 148, "tanque", "Maza de Brukk", "Embate del Ogro", undefined, "gacha"],
+  ["umbrak", "Umbrak", "Ejército Demoníaco", "SSR", "INT", "orig/umbrak", 146, "veloz", "Garras de Sombra", "Silencio de Umbrak", undefined, "gacha"],
+  ["pyraxis", "Pyraxis", "Ejército Demoníaco", "UR", "AGL", "orig/pyraxis", 172, "veloz", "Dos Espadas de Pyraxis", "Cruce Demoníaco", undefined, "gacha"],
+  ["gomahra-tercer-ojo", "Gomahra", "Tercer Ojo", "DIVINA", "STR", "orig/gomahra-tercer-ojo", 252, "fisico", "Puño del Tercer Ojo", "Rayo del Tercer Ojo", undefined, "gacha"],
+  ["zakuro", "Zakuro", "Kaioshin Glind", "LR", "INT", "orig/zakuro", 216, "apoyo", "Parálisis", "Juicio del Reino Demoníaco", undefined, "gacha"],
+  ["naraka", "Naraka", "Hermano Mayor de Nailo", "UR", "PHY", "orig/naraka", 180, "tanque", "Makankosappo Oscuro", "Granada Infernal", undefined, "gacha"],
+];
+export const SAGA2_CARD_IDS: ReadonlySet<string> = new Set(SAGA2.map((t) => t[0]));
 
 const REAL: Tuple[] = [
   ["goku", "Goku", "Base", "SSR", "AGL", "real/goku-base", 130, "equilibrado", "Kamehameha", "Genkidama"],
@@ -277,6 +309,7 @@ export const CARDS: CardDef[] = [
   ...ORIG.map((t) => toCard(t, "original")),
   ...LEGENDS.map((t) => toCard(t, "original")),
   ...HISTORIA.map((t) => toCard(t, "original")),
+  ...SAGA2.map((t) => toCard(t, "original")),
   ...REAL.map((t) => toCard(t, "real")),
 ];
 export const CARD_MAP = new Map(CARDS.map((c) => [c.id, c]));
@@ -486,6 +519,21 @@ const FAMILIES: [string, string[]][] = [
   ["rudo", ["Golpe Eléctrico Supremo", "Barrera de Energía", "Esfera de Energía", "Kienzan"]],
   ["biru", ["Hakai", "Energía de la Destrucción", "Esfera de la Destrucción", "Barrera de la Destrucción"]],
   ["cellion", ["Kamehameha", "Makankosappo", "Masenko", "Taiyoken", "Kienzan", "Absorción", "Kamehameha Solar"]],
+  ["general-luno", ["Orden Galáctica", "Disparo de la Patrulla Galáctica", "Barrera de Ki", "Juicio de la Patrulla"]],
+  ["escaro", ["Curación", "Barrera de Ki", "Makankosappo", "Bendición del Guardián"]],
+  ["kameshi", ["Corriente Serena", "Caparazón de Ki", "Kamehameha", "Taiyoken", "Kamehameha Máximo"]],
+  ["yuna", ["Patada Giratoria de Yuna", "Zanzoken", "Kiai", "Combo de la Campeona"]],
+  ["nino-saito", ["Puño del Híbrido", "Masenko", "Kamehameha", "Masenko Dorado"]],
+  ["joven-saito", ["Masenko", "Kamehameha", "Masenko Dorado", "Kamehameha Padre-Hijo", "Rayo del Linaje"]],
+  ["adulto-saito", ["Masenko", "Kamehameha", "Puño del Linaje", "Destello Final", "Kamehameha Máximo", "Puño del Dragón", "Kamehameha x10"]],
+  ["capitan-vorgath", ["Espada del Capitán", "Kiai", "Orden del Reino Demoníaco"]],
+  ["sylthara", ["Alas de Ilusión", "Zanzoken", "Danza de Sylthara"]],
+  ["brukk", ["Maza de Brukk", "Onda de Choque", "Embate del Ogro"]],
+  ["umbrak", ["Garras de Sombra", "Zanzoken", "Silencio de Umbrak"]],
+  ["pyraxis", ["Dos Espadas de Pyraxis", "Zanzoken", "Cruce Demoníaco"]],
+  ["gomahra-tercer-ojo", ["Puño del Tercer Ojo", "Garra Infernal", "Magia Demoníaca", "Rayo del Tercer Ojo"]],
+  ["zakuro", ["Parálisis", "Telequinesis", "Curación", "Juicio del Reino Demoníaco"]],
+  ["naraka", ["Makankosappo Oscuro", "Brazo Elástico", "Granada Infernal"]],
   ["gomahra", ["Magia Demoníaca", "Garra Infernal", "Hechizo del Reino Demoníaco"]],
   ["bujin", ["Goma Viviente", "Rayo de Transfiguración", "Cañón de la Inocencia", "Explosión de Ira"]],
   ["darko", ["Makankosappo Oscuro", "Onda Demoníaca Explosiva", "Granada Infernal", "Masenko"]],
@@ -693,6 +741,22 @@ export interface Banner {
   pool: (c: CardDef) => boolean; rates: [Rarity, number][];
   /** Capítulos de historia que hay que completar para desbloquearlo. */
   lockedUntilStory?: number;
+  /** Saga que hay que completar para desbloquearlo (1 = caps. 1-60,
+   *  2 = caps. 61-120 cuando exista). */
+  lockedUntilSaga?: 1 | 2;
+}
+export function isBannerLocked(banner: Banner, storyChapter: number): boolean {
+  return !!banner.lockedUntilStory && storyChapter < banner.lockedUntilStory;
+}
+export function bannerLockProgress(banner: Banner, storyChapter: number): [number, number] {
+  if (banner.lockedUntilSaga === 2) return [Math.max(0, Math.min(60, storyChapter - 60)), 60];
+  return [Math.min(storyChapter, banner.lockedUntilStory ?? 60), banner.lockedUntilStory ?? 60];
+}
+export function bannerLockMessage(banner: Banner, storyChapter: number): string {
+  const [done, total] = bannerLockProgress(banner, storyChapter);
+  const saga = banner.lockedUntilSaga ?? 1;
+  return `El banner ${banner.name} está bloqueado: completa la Saga ${saga} entera `
+    + `para desbloquearlo. Llevas ${done}/${total} capítulos de la Saga ${saga}.`;
 }
 // El pool real no tiene cartas N ni R (la rareza mínima es SR), así que el
 // banner solo anuncia rarezas que existen, con su probabilidad real por
@@ -706,9 +770,10 @@ const BASE_RATES: [Rarity, number][] = [["SR", 80], ["SSR", 12.5], ["UR", 5], ["
 // generales y, además, en su banner propio «Personajes Historia» (las 48
 // cartas creadas de la historia anterior + las 11 de Shallot, Giblet y
 // Shallet, Daikon purificado, los 5 Exploradores de Hielo, Kaito
-// (fusión de Kai y Kaio) y Kaio del Norte = 68 cartas,
-// protagonista fuera), bloqueado hasta completar la
-// Saga 1 entera (capítulo 60).
+// (fusión de Kai y Kaio), Kaio del Norte y las 22 de la Saga 2 = 90 cartas,
+// protagonista fuera), bloqueado hasta completar la Saga 1 entera
+// (capítulo 60). Además, banner «Saga 2» solo con sus 22 cartas, bloqueado
+// hasta completar la Saga 2 (capítulo 120 cuando exista; hoy imposible).
 export const BANNERS: Banner[] = [
   {
     id: "leyendas", name: "Leyendas", desc: "Héroes y villanos de Dragon Ball, Shallot, Giblet y Shallet.",
@@ -721,10 +786,17 @@ export const BANNERS: Banner[] = [
   },
   {
     id: "personajes-historia", name: "Personajes Historia",
-    desc: "Solo personajes creados de la historia: Aka, Kai, Kaito, Kaio del Norte, Nailo, Glacier, los Exploradores de Hielo, Morgana, Daikon, Shallot, Giblet, Shallet y todos los demás (68 cartas). Se desbloquea al completar la Saga 1 entera.",
+    desc: "Solo personajes creados de la historia: Aka, Kai, Kaito, Kaio del Norte, Nailo, Glacier, los Exploradores de Hielo, Morgana, Daikon, Shallot, Giblet, Shallet, los de la Saga 2 y todos los demás (90 cartas). Se desbloquea al completar la Saga 1 entera.",
     cost1: 3, cost10: 25,
     pool: (c) => c.origin === "original" && c.obtain === "gacha",
-    rates: BASE_RATES, lockedUntilStory: 60,
+    rates: BASE_RATES, lockedUntilStory: 60, lockedUntilSaga: 1,
+  },
+  {
+    id: "saga-2", name: "Saga 2",
+    desc: "Solo personajes de la Saga 2: General Luno, Escaro, Kameshi, Yuna, Saito en todas sus etapas, el ejército demoníaco de Gomahra, Gomahra Tercer Ojo, Zakuro y Naraka (22 cartas). Se desbloquea al completar la Saga 2 entera.",
+    cost1: 3, cost10: 25,
+    pool: (c) => SAGA2_CARD_IDS.has(c.id),
+    rates: BASE_RATES, lockedUntilStory: 120, lockedUntilSaga: 2,
   },
 ];
 

@@ -226,6 +226,28 @@ import a270 from "./assets/thumb/orig/bruma.webp";
 import a271 from "./assets/thumb/orig/helada.webp";
 import a272 from "./assets/thumb/orig/kaito-fusion.webp";
 import a273 from "./assets/thumb/orig/kaio-del-norte.webp";
+import a274 from "./assets/thumb/orig/general-luno.webp";
+import a275 from "./assets/thumb/orig/escaro.webp";
+import a276 from "./assets/thumb/orig/kameshi-base.webp";
+import a277 from "./assets/thumb/orig/kameshi-100.webp";
+import a278 from "./assets/thumb/orig/yuna.webp";
+import a279 from "./assets/thumb/orig/nino-saito-base.webp";
+import a280 from "./assets/thumb/orig/nino-saito-ssj.webp";
+import a281 from "./assets/thumb/orig/joven-saito-base.webp";
+import a282 from "./assets/thumb/orig/joven-saito-ssj.webp";
+import a283 from "./assets/thumb/orig/joven-saito-ssj2.webp";
+import a284 from "./assets/thumb/orig/adulto-saito-base.webp";
+import a285 from "./assets/thumb/orig/adulto-saito-ssj.webp";
+import a286 from "./assets/thumb/orig/adulto-saito-ssj2.webp";
+import a287 from "./assets/thumb/orig/adulto-saito-ssj3.webp";
+import a288 from "./assets/thumb/orig/capitan-vorgath.webp";
+import a289 from "./assets/thumb/orig/sylthara.webp";
+import a290 from "./assets/thumb/orig/brukk.webp";
+import a291 from "./assets/thumb/orig/umbrak.webp";
+import a292 from "./assets/thumb/orig/pyraxis.webp";
+import a293 from "./assets/thumb/orig/gomahra-tercer-ojo.webp";
+import a294 from "./assets/thumb/orig/zakuro.webp";
+import a295 from "./assets/thumb/orig/naraka.webp";
 
 export const ART_THUMB: Record<string, string> = {
   "orig/protagonista-base": a0,
@@ -454,4 +476,26 @@ export const ART_THUMB: Record<string, string> = {
   "orig/helada": a271,
   "orig/kaito-fusion": a272,
   "orig/kaio-del-norte": a273,
+  "orig/general-luno": a274,
+  "orig/escaro": a275,
+  "orig/kameshi-base": a276,
+  "orig/kameshi-100": a277,
+  "orig/yuna": a278,
+  "orig/nino-saito-base": a279,
+  "orig/nino-saito-ssj": a280,
+  "orig/joven-saito-base": a281,
+  "orig/joven-saito-ssj": a282,
+  "orig/joven-saito-ssj2": a283,
+  "orig/adulto-saito-base": a284,
+  "orig/adulto-saito-ssj": a285,
+  "orig/adulto-saito-ssj2": a286,
+  "orig/adulto-saito-ssj3": a287,
+  "orig/capitan-vorgath": a288,
+  "orig/sylthara": a289,
+  "orig/brukk": a290,
+  "orig/umbrak": a291,
+  "orig/pyraxis": a292,
+  "orig/gomahra-tercer-ojo": a293,
+  "orig/zakuro": a294,
+  "orig/naraka": a295,
 };

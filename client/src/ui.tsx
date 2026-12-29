@@ -96,7 +96,7 @@ export function cardCategory(card: CardDef): Category {
   // en todas sus formas; Darko y Narak son Namekiano aunque sean oscuros.
   if (["freezer", "cooler", "glacier"].some((p) => id.startsWith(p)))
     return CATEGORIES.razaFreezer!;
-  if (id === "darko" || id === "narak") return CATEGORIES.namekiano!;
+  if (id === "darko" || id === "narak" || id === "naraka" || id === "escaro") return CATEGORIES.namekiano!;
   if (["capitan-escarcha", "granizo", "ventisca", "bruma", "helada"].includes(id))
     return CATEGORIES.exploradoresHielo!;
   // Daikon purificado ya no es maligno: saiyan puro, como su linaje.
@@ -108,14 +108,14 @@ export function cardCategory(card: CardDef): Category {
       ["cell-base", "cell", "moro", "moro-androide", "moro-merus", "gas", "gas-full", "gas-esqueletico", "zamasu", "goku-black"].includes(id))
     return CATEGORIES.maligno!;
   if (/Dios|Ángel|Hakaishin|Ultra|Beast|divina|Destrucción|Purificado|Rey de Todo/.test(form) ||
-      ["zeno", "whis", "vados", "merus", "biru", "biru-destruccion", "nailo-dios", "shin-adulto", "kaio-del-norte"].includes(id))
+      ["zeno", "whis", "vados", "merus", "biru", "biru-destruccion", "nailo-dios", "shin-adulto", "kaio-del-norte", "zakuro"].includes(id))
     return CATEGORIES.divino!;
   if (["nailo", "piccolo"].some((p) => id.startsWith(p))) return CATEGORIES.namekiano!;
   if (["lapis", "rudo", "c18"].some((p) => id.startsWith(p))) return CATEGORIES.androide!;
-  if (["gomahra", "gomah", "tamagami", "glorio", "panzy", "arinsu", "degesu", "janemba"].some((p) => id.startsWith(p))) return CATEGORIES.demonio!;
+  if (["gomahra", "gomah", "tamagami", "glorio", "panzy", "arinsu", "degesu", "janemba", "capitan-vorgath", "sylthara", "brukk", "umbrak", "pyraxis"].some((p) => id.startsWith(p))) return CATEGORIES.demonio!;
   if (["buu", "buu-flaco", "super-buu", "kid-buu", "bujin", "majuub", "majin-kuu", "majin-duu"].includes(id)) return CATEGORIES.majin!;
-  if (["aka", "kaito", "krilin", "tenshinhan", "pan", "uub"].some((p) => id.startsWith(p))) return CATEGORIES.humano!;
-  if (["hero-", "goku", "vegeta", "gohan", "goten", "trunks", "bardock", "cabba", "caulifla", "kale", "broly", "shallot", "giblet"]
+  if (["aka", "kaito", "krilin", "tenshinhan", "pan", "uub", "kameshi", "yuna"].some((p) => id.startsWith(p))) return CATEGORIES.humano!;
+  if (["hero-", "goku", "vegeta", "gohan", "goten", "trunks", "bardock", "cabba", "caulifla", "kale", "broly", "shallot", "giblet", "nino-saito", "joven-saito", "adulto-saito"]
         .some((p) => id.startsWith(p))) return CATEGORIES.saiyan!;
   return CATEGORIES.guerrero!;
 }

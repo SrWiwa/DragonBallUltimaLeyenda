@@ -180,23 +180,38 @@ check(renderStoryText("{art} {ultimo} {saiyan}, {hijo} de Shallot y {nieto} de D
 check(renderStoryText("{art} {ultimo} {saiyan}, {hijo} de Shallot y {nieto} de Daikon", "A", "chico")
   === "el último saiyan, hijo de Shallot y nieto de Daikon", "render género chico");
 
-// Banner Personajes Historia: 68 creadas, protagonista fuera, bloqueado al 60.
+// Banner Personajes Historia: 90 creadas (68 Saga 1 + 22 Saga 2),
+// protagonista fuera, bloqueado al 60. Banner Saga 2: solo sus 22,
+// bloqueado hasta completar la Saga 2 (capítulo 120).
 const historia = BANNERS.find((b) => b.id === "personajes-historia");
 check(!!historia, "falta banner personajes-historia");
 check(historia?.name === "Personajes Historia", "nombre del banner");
 check(historia?.lockedUntilStory === 60, "banner no bloqueado hasta el capítulo 60");
 const pool = CARDS.filter(historia.pool);
-check(pool.length === 68, `pool Personajes Historia: ${pool.length} != 68`);
-check(CARDS.length === 213, `catálogo: ${CARDS.length} != 213`);
+check(pool.length === 90, `pool Personajes Historia: ${pool.length} != 90`);
+check(CARDS.length === 235, `catálogo: ${CARDS.length} != 235`);
 check(pool.every((c) => c.origin === "original" && !c.id.startsWith("hero-")),
   "pool Personajes Historia con cartas no creadas o protagonista");
 for (const rarity of historia.rates.map(([r]) => r)) {
   check(pool.some((c) => c.rarity === rarity), `banner Historia anuncia ${rarity} sin cartas`);
 }
-for (const b of BANNERS.filter((x) => x.id !== "personajes-historia")) {
+for (const b of BANNERS.filter((x) => !["personajes-historia", "saga-2"].includes(x.id))) {
   check(CARDS.filter(b.pool).some((c) => c.id === "morgana"),
     `los creados han salido del banner ${b.id}`);
+  check(CARDS.filter(b.pool).some((c) => c.id === "gomahra-tercer-ojo"),
+    `las cartas Saga 2 han salido del banner general ${b.id}`);
 }
+const saga2 = BANNERS.find((b) => b.id === "saga-2");
+check(!!saga2, "falta banner saga-2");
+check(saga2?.lockedUntilStory === 120 && saga2?.lockedUntilSaga === 2,
+  "banner Saga 2 no bloqueado hasta completar la Saga 2");
+const poolSaga2 = CARDS.filter(saga2.pool);
+check(poolSaga2.length === 22, `pool Saga 2: ${poolSaga2.length} != 22`);
+check(poolSaga2.every((c) => c.origin === "original"), "pool Saga 2 con cartas no creadas");
+for (const rarity of saga2.rates.map(([r]) => r)) {
+  check(poolSaga2.some((c) => c.rarity === rarity), `banner Saga 2 anuncia ${rarity} sin cartas`);
+}
+console.log(`banner Saga 2: ${poolSaga2.length} cartas, bloqueado hasta completar la Saga 2`);
 console.log(`banner Personajes Historia: ${pool.length} cartas, bloqueado hasta capítulo 60`);
 
 // Misiones infinitas: fórmula creciente y migración de logros antiguos.

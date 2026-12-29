@@ -8,7 +8,7 @@
 // Este fichero se copia a web/.build-src/api.ts al compilar (web/build.mjs),
 // por eso importa de "./server/..." (copia de server/src/catalog|story|engine).
 import {
-  BANNERS, CARDS, CARD_MAP, RARITY_ORDER, RARITY_XP_PER_DUPE, defaultEquipped,
+  BANNERS, CARDS, CARD_MAP, RARITY_ORDER, bannerLockMessage, isBannerLocked, RARITY_XP_PER_DUPE, defaultEquipped,
   getCard, isArtPending, learnedMoves, learnset, maxRarityTier, rarityTierForXp,
   leagueFor, seasonKey, xpForLevel, type Rarity,
 } from "./server/catalog";
@@ -621,11 +621,8 @@ export const api = {
     }
     const banner = BANNERS.find((b) => b.id === args.bannerId);
     if (!banner) throw new Error("Banner desconocido.");
-    if (banner.lockedUntilStory && p.storyChapter < banner.lockedUntilStory) {
-      throw new Error(
-        `El banner ${banner.name} está bloqueado: completa la Saga 1 entera `
-        + `(capítulo ${banner.lockedUntilStory}) para desbloquearlo. `
-        + `Llevas ${p.storyChapter}/${banner.lockedUntilStory} capítulos.`);
+    if (isBannerLocked(banner, p.storyChapter)) {
+      throw new Error(bannerLockMessage(banner, p.storyChapter));
     }
     const cost = args.count === 10 ? banner.cost10 : banner.cost1;
     if (p.stones < cost) throw new Error("No tienes gemas suficientes. Las gemas se ganan en cualquier combate.");
