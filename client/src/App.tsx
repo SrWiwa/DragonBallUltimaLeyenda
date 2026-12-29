@@ -19,7 +19,7 @@ import { Arena, PvEBattle, type PveRewards } from "./Battle";
 import { music } from "./music";
 import {
   CardTile, CardZoom, CharacterArt, DragonBallIcon, DragonRadar, Modal, RARITY_STYLE, RarityBadge, SCENES, SceneBg,
-  TYPE_LABEL, TypeEmblem, cardCategory, cardName
+  TYPE_LABEL, TypeEmblem, cardCategory, cardName, setHeroGender, type HeroGender
 } from "./ui";
 
 const FIELDS = actionFields<typeof Actions>();
@@ -100,6 +100,7 @@ export function App() {
   }
   const data = stateQ.data;
   const heroName = data.profile.heroName;
+  setHeroGender(data.profile.heroGender ?? "chico");
   const ownedMap = new Map(data.owned.map((o) => [o.cardId, o]));
   const teamIds = data.team.filter((id) => ownedMap.has(id));
   const playerTeam: FighterInput[] = teamIds.map((cardId) => {
@@ -310,9 +311,10 @@ function LearnModal({ owned, data, invalidate, setNotice }: {
 
 function Onboarding({ onDone }: { onDone: () => void }) {
   const [name, setName] = useState("Arcamus");
+  const [gender, setGender] = useState<HeroGender>("chico");
   const [error, setError] = useState("");
   const create = useMutation({
-    mutationFn: (n: string) => api.createHero({ name: n }),
+    mutationFn: (args: { name: string; gender: HeroGender }) => api.createHero(args),
     onSuccess: onDone,
     onError: (e) => setError(String(e)),
   });
@@ -325,10 +327,25 @@ function Onboarding({ onDone }: { onDone: () => void }) {
         <p className="font-display text-5xl leading-10 text-orange-300 drop-shadow-[0_3px_3px_rgba(0,0,0,.8)]">
           Dragon Ball<br />La Última Leyenda
         </p>
-        <CharacterArt card={hero} displayName="El protagonista"
-          className="anim-floaty mt-2 h-72 w-56" />
-        <p className="rounded-2xl bg-black/55 p-3 font-semibold leading-6 text-white/92 backdrop-blur-sm">
-          Eres nieto de Trunks y Pan. Llevas la sangre de Goku y de Vegeta, vives en una época tranquila
+        <p className="mt-3 font-display text-2xl text-white drop-shadow-[0_2px_2px_rgba(0,0,0,.8)]">
+          Elige a tu protagonista
+        </p>
+        <div className="mt-2 grid w-full grid-cols-2 gap-3" role="radiogroup" aria-label="Protagonista chico o chica">
+          {(["chico", "chica"] as HeroGender[]).map((g) => (
+            <button key={g} type="button" role="radio" aria-checked={gender === g}
+              aria-label={`Protagonista ${g}`}
+              onClick={() => setGender(g)}
+              className={`rounded-3xl bg-black/45 p-2 backdrop-blur-sm transition ${
+                gender === g
+                  ? "ring-4 ring-orange-400 shadow-[0_0_24px_rgba(251,146,60,.65)]"
+                  : "opacity-75 ring-1 ring-white/25 hover:opacity-100"}`}>
+              <CharacterArt card={hero} heroGender={g} displayName={g === "chica" ? "Chica" : "Chico"}
+                className="anim-floaty h-64 w-full" />
+            </button>
+          ))}
+        </div>
+        <p className="mt-3 rounded-2xl bg-black/55 p-3 font-semibold leading-6 text-white/92 backdrop-blur-sm">
+          Eres {gender === "chica" ? "nieta" : "nieto"} de Trunks y Pan. Llevas la sangre de Goku y de Vegeta, vives en una época tranquila
           y solo conoces el Super Saiyan. Daikon, el Saiyan Maligno, acaba de romper las realidades.
           ¿Cómo te llamas?
         </p>
@@ -336,9 +353,9 @@ function Onboarding({ onDone }: { onDone: () => void }) {
           e.preventDefault();
           const n = name.trim();
           if (n.length < 2) { setError("Elige un nombre de al menos 2 letras."); return; }
-          create.mutate(n);
+          create.mutate({ name: n, gender });
         }}>
-          <label className="block text-left font-bold" htmlFor="hero-name">Nombre del protagonista</label>
+          <label className="block text-left font-bold" htmlFor="hero-name">Nombre {gender === "chica" ? "de la protagonista" : "del protagonista"}</label>
           <input id="hero-name" {...FIELDS.createHero.name} value={name} onChange={(e) => setName(e.target.value)}
             placeholder="Ej.: Arcamus" autoComplete="off"
             className="w-full rounded-2xl bg-black/60 px-4 py-3 text-lg font-bold text-white ring-1 ring-white/30 outline-none backdrop-blur focus:ring-orange-400" />
@@ -383,7 +400,7 @@ function HomeTab({ data, go, startBattle, openZoom, openInfo }: {
           <div className="min-w-0 flex-1 pb-1">
             <h1 className="font-display text-4xl leading-9 text-white drop-shadow-[0_3px_3px_rgba(0,0,0,.85)]">{heroName}</h1>
             <p className="font-semibold leading-5 text-white/90 drop-shadow-[0_2px_2px_rgba(0,0,0,.8)]">
-              Nieto de Trunks y Pan. Las realidades coexisten y Daikon mueve sus piezas.
+              {data.profile.heroGender === "chica" ? "Nieta" : "Nieto"} de Trunks y Pan. Las realidades coexisten y Daikon mueve sus piezas.
             </p>
             <p className="mt-1 text-sm font-bold text-yellow-200 drop-shadow-[0_2px_2px_rgba(0,0,0,.8)]">
               {heroCard.form} · Nv {heroOwned?.level ?? 1}
