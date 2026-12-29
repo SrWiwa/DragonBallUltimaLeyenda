@@ -7,7 +7,6 @@ import {
   learnedMoves, learnset, maxRarityTier, rarityTierForXp, seasonKey, xpForLevel,
   type Rarity,
 } from "./catalog";
-import { CHAPTERS, type StoryFighter } from "./story";
 import {
   aiChoice, createBattle, resolveRound,
   type BattleState, type Choice, type Difficulty, type FighterInput,
@@ -32,11 +31,11 @@ function viewerKey(ctx: Ctx): { key: string; name: string | null; canWrite: bool
   return { key: `guest:${v.shareId}`, name: null, canWrite: false };
 }
 
-// Cartas sin diseño retiradas momentáneamente del catálogo: sus filas se
-// conservan en la DB (progreso intacto) pero no se muestran ni juegan.
+// Cartas fuera del catálogo (p. ej. las de la historia borrada): sus filas
+// se conservan en la DB pero no se muestran ni juegan, y no rompen la partida.
 function inCatalog(cardId: string): boolean { return CARD_MAP.has(cardId); }
 function requireCatalog(cardId: string) {
-  if (!inCatalog(cardId)) throw new Error("Esa carta está retirada momentáneamente hasta que tenga su diseño.");
+  if (!inCatalog(cardId)) throw new Error("Esa carta ya no forma parte del juego.");
 }
 
 function requireWrite(ctx: Ctx) {
@@ -312,9 +311,6 @@ const choiceSchema = z.union([
 ]);
 
 export const ACHIEVEMENTS = [
-  { id: "historia-3", metric: "story", goal: 3, stones: 100 },
-  { id: "historia-8", metric: "story", goal: 8, stones: 200 },
-  { id: "historia-14", metric: "story", goal: 14, stones: 400 },
   { id: "torre-5", metric: "tower", goal: 6, stones: 150 },
   { id: "torre-15", metric: "tower", goal: 16, stones: 300 },
   { id: "coleccion-25", metric: "cards", goal: 25, stones: 150 },
@@ -361,46 +357,9 @@ async function grantPveRewards(
   const grantStmts: Stmt[] = [];
   const progressStmts: Stmt[] = [];
   if (mode === "story") {
-    const chapter = CHAPTERS.find((c) => c.id === chapterId);
-    if (!chapter) throw new Error("Capítulo desconocido.");
-    const rewardId = chapter.originalId ?? chapter.id;
-    xp = won ? 260 + rewardId * 130 : 90 + rewardId * 30;
-    ballChance = won ? 0.10 : 0.04;
-    const firstClear = won && profile.storyChapter === chapter.id - 1;
-    if (firstClear) {
-      zeni = chapter.rewardZeni * 3; stones = chapter.rewardStones * 4;
-      reminderBonus += 1;
-      // El avance se reclama condicionalmente dentro de la transacción.
-      progressStmts.push(db.update(schema.profiles)
-        .set({ storyChapter: chapter.id, updatedAt: new Date() })
-        .where(and(
-          eq(schema.profiles.id, profile.id),
-          eq(schema.profiles.storyChapter, chapter.id - 1),
-          claimGuard(claimId, "spent"),
-        )));
-      // Las cartas creadas por nosotros se desbloquean en la historia
-      for (const cardId of chapter.grantCards) {
-        grantStmts.push(grantCardStmt(db, claimId, profile.id, cardId, Math.max(5, rewardId * 4)));
-        if (!ownedById.has(cardId)) grantedCards.push(cardId); else dupeCard = cardId;
-      }
-    } else if (won) {
-      zeni = Math.round(chapter.rewardZeni * 0.8);
-      stones = 15 + rewardId * 2;
-      // Cartas del capítulo que aún no tengas se desbloquean; si ya
-      // las tienes todas, una al azar llega como duplicado (XP de rareza)
-      const missing = chapter.grantCards.filter((id) => !ownedById.has(id));
-      if (missing.length) {
-        for (const cardId of missing) {
-          grantStmts.push(grantCardStmt(db, claimId, profile.id, cardId, Math.max(5, rewardId * 4)));
-          grantedCards.push(cardId);
-        }
-      } else if (chapter.grantCards.length) {
-        dupeCard = chapter.grantCards[Math.floor(Math.random() * chapter.grantCards.length)] ?? null;
-        if (dupeCard) grantStmts.push(grantCardStmt(db, claimId, profile.id, dupeCard, 1));
-      }
-    } else {
-      zeni = 600 + rewardId * 150; stones = 8;
-    }
+    // La historia anterior se ha borrado: un combate de historia guardado
+    // de antes ya no puede resolverse ni dar recompensas.
+    throw new Error("La historia está en construcción: ese combate ya no existe.");
   } else if (mode === "training") {
     const mult = { facil: 1, normal: 1.8, dificil: 3.2, extremo: 5.5 }[difficulty];
     xp = Math.round((won ? 300 : 110) * mult);
@@ -503,21 +462,22 @@ interface PveRewards {
   autoLearned: { cardId: string; moveId: string }[];
 }
 
-const STARTER_TEAM = ["hero-base", "aka", "kaito"];
+const STARTER_TEAM = ["hero-base"];
 
 /** Equipo inicial garantizado: si el jugador no tiene ninguna carta (p. ej.
  *  una partida antigua donde renombrar fijó el nombre sin crear el héroe),
  *  se le entrega el equipo inicial una sola vez, en una transacción. */
 async function ensureStarterTeam(db: Db, profileId: string) {
-  const owned = await db.select({ id: schema.ownedCards.id }).from(schema.ownedCards)
-    .where(eq(schema.ownedCards.profileId, profileId)).limit(1);
-  if (owned.length > 0) return;
-  const claimId = `starter:${profileId}`;
+  const owned = await db.select().from(schema.ownedCards)
+    .where(eq(schema.ownedCards.profileId, profileId));
+  if (owned.some((o) => inCatalog(o.cardId))) return;
+  const claimId = `starter-v2:${profileId}`;
   await runBatch(db, [
     claimInsert(db, claimId, "{}"),
     // Solo si sigue sin ninguna carta dentro de la transacción.
     claimSpend(db, claimId, "{}", sql`not exists (
-      select 1 from owned_cards where profile_id = ${profileId})`),
+      select 1 from owned_cards where profile_id = ${profileId}
+        and card_id in (${sql.join([...CARD_MAP.keys()].map((id) => sql`${id}`), sql`, `)}))`),
     ...STARTER_TEAM.map((cardId) => grantCardStmt(db, claimId, profileId, cardId, 5)),
     ...STARTER_TEAM.map((cardId, slot) => db.run(sql`
       insert into team_slots (profile_id, slot, card_id)
@@ -808,7 +768,7 @@ export const Actions = {
       if (rowsOf(results[1]).length === 0) {
         const claim = await readClaim(db, claimId);
         if (claim?.status === "done") return { ok: true };
-        throw new Error("No tienes objetos recordadores. Se consiguen en la historia y rara vez en combates.");
+        throw new Error("No tienes objetos recordadores. Se consiguen rara vez en combates.");
       }
       if (rowsOf(results[3]).length === 0) {
         // La carta cambió a la vez y el objeto ya se cobró: se reaplica el
@@ -1060,60 +1020,16 @@ export const Actions = {
   }),
 
   completeStoryChapter: defineAction({
-    description: "Completa un capítulo de historia sin combate (solo diálogos): avanza el progreso y paga su recompensa una sola vez.",
+    description: "Historia en construcción: ya no hay capítulos que completar.",
     request: z.object({ chapterId: z.number().int() }),
     response: z.object({ ok: z.boolean(), firstClear: z.boolean(), zeni: z.number(), stones: z.number() }),
-    async handler(ctx, args) {
-      const db = ctx.db<typeof schema>();
-      requireWrite(ctx);
-      const profile = await ensureProfile(ctx);
-      if (!profile.heroName) throw new Error("Primero crea tu protagonista.");
-      const chapter = CHAPTERS.find((c) => c.id === args.chapterId);
-      if (!chapter || !chapter.noBattle) throw new Error("Ese capítulo no es un capítulo de diálogo.");
-      if (profile.storyChapter >= chapter.id) {
-        return { ok: true, firstClear: false, zeni: 0, stones: 0 };
-      }
-      if (profile.storyChapter !== chapter.id - 1) {
-        throw new Error("Ese capítulo aún no está desbloqueado: supera antes el anterior.");
-      }
-      const claimId = `story-dialogue:${profile.id}:${chapter.id}`;
-      const existing = await readClaim(db, claimId);
-      if (existing?.status === "done" && existing.payload) {
-        return JSON.parse(existing.payload) as { ok: boolean; firstClear: boolean; zeni: number; stones: number };
-      }
-      const result = { ok: true, firstClear: true, zeni: chapter.rewardZeni, stones: chapter.rewardStones };
-      const payload = JSON.stringify(result);
-      const results = await runBatch(db, [
-        claimInsert(db, claimId, payload),
-        claimSpend(db, claimId, payload, sql`exists (
-          select 1 from profiles where id = ${profile.id} and story_chapter = ${chapter.id - 1})`),
-        db.update(schema.profiles).set({
-          storyChapter: chapter.id,
-          zeni: sql`${schema.profiles.zeni} + ${chapter.rewardZeni}`,
-          stones: sql`${schema.profiles.stones} + ${chapter.rewardStones}`,
-          updatedAt: new Date(),
-        }).where(and(eq(schema.profiles.id, profile.id), claimGuard(claimId, "spent"))),
-        claimDone(db, claimId),
-      ]);
-      if (rowsOf(results[1]).length === 0) {
-        const claim = await readClaim(db, claimId);
-        if (claim?.status === "done" && claim.payload) {
-          return JSON.parse(claim.payload) as typeof result;
-        }
-        const fresh = (await db.select().from(schema.profiles)
-          .where(eq(schema.profiles.id, profile.id)).limit(1))[0];
-        if (fresh && fresh.storyChapter >= chapter.id) {
-          return { ok: true, firstClear: false, zeni: 0, stones: 0 };
-        }
-        throw new Error("No se pudo completar el capítulo. Inténtalo de nuevo.");
-      }
-      ctx.invalidateQueries();
-      return result;
+    async handler() {
+      throw new Error("La historia está en construcción.");
     },
   }),
 
   startPveBattle: defineAction({
-    description: "Crea en el servidor un combate PvE (historia con el equipo fijo pertinente de cada capítulo, nunca tu mazo; entrenamiento o torre con tu equipo): el servidor elige rivales y dificultad según tu progreso y guarda el estado; las recompensas solo se dan al resolverlo aquí.",
+    description: "Crea en el servidor un combate PvE (entrenamiento o torre con tu equipo; la historia está en construcción): el servidor elige rivales y dificultad según tu progreso y guarda el estado; las recompensas solo se dan al resolverlo aquí.",
     request: z.object({
       mode: z.enum(["story", "training", "tower"]),
       chapterId: z.number().int().optional(),
@@ -1145,27 +1061,7 @@ export const Actions = {
         .filter((c) => c.origin === "real" && c.power <= maxPower && inCatalog(c.id))
         .sort(() => Math.random() - 0.5);
       if (args.mode === "story") {
-        const chapter = CHAPTERS.find((c) => c.id === args.chapterId);
-        if (!chapter) throw new Error("Capítulo desconocido.");
-        if (chapter.noBattle) {
-          throw new Error("Ese capítulo es de solo historia y diálogos: no tiene combate.");
-        }
-        if (chapter.id > profile.storyChapter + 1) {
-          throw new Error("Ese capítulo aún no está desbloqueado: supera antes el anterior.");
-        }
-        chapterId = chapter.id;
-        difficulty = (chapter.originalId ?? chapter.id) < 6 ? "normal" : (chapter.originalId ?? chapter.id) < 21 ? "dificil" : "extremo";
-        const storyFighter = (f: StoryFighter): FighterInput => {
-          requireCatalog(f.cardId);
-          const card = getCard(f.cardId);
-          return {
-            cardId: f.cardId, level: f.level, boss: f.boss, transformCap: f.transformCap,
-            anonymous: !!f.displayLabel,
-            displayName: f.displayLabel ?? (card.name === "{hero}" ? profile.heroName! : card.name),
-          };
-        };
-        playerTeam = chapter.team.map(storyFighter);
-        enemyTeam = chapter.enemies.map(storyFighter);
+        throw new Error("La historia está en construcción.");
       } else if (args.mode === "training") {
         difficulty = args.difficulty ?? "normal";
         const spec = {
@@ -1568,8 +1464,7 @@ export const Actions = {
       const owned = await db.select().from(schema.ownedCards).where(eq(schema.ownedCards.profileId, profile.id));
       const def = ACHIEVEMENTS.find((a) => a.id === args.achievementId);
       if (!def) throw new Error("Logro desconocido.");
-      const progress = def.metric === "story" ? profile.storyChapter
-        : def.metric === "tower" ? profile.towerFloor
+      const progress = def.metric === "tower" ? profile.towerFloor
         : def.metric === "wins" ? profile.wins
         : owned.filter((o) => inCatalog(o.cardId)).length;
       if (progress < def.goal) throw new Error("Aún no has conseguido este logro.");

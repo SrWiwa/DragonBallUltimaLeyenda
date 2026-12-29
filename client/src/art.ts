@@ -1,5 +1,5 @@
-// Diseños cerrados de Jesús (fondo verde con aura) recortados a transparencia
-// y centrados: 61 creados + 132 reales. Solo cartas con diseño entran en el juego;
+// Artes de las cartas del juego: protagonista (chico/chica) y personajes
+// de Dragon Ball, recortados a transparencia.
 // las demás se retiran momentáneamente del catálogo (ver server/src/catalog.ts).
 import a0 from "./assets/orig/protagonista-base.webp";
 import a1 from "./assets/orig/protagonista-ssj.webp";
@@ -12,54 +12,6 @@ import a7 from "./assets/orig/protagonista-ultra-instinto-senal.webp";
 import a8 from "./assets/orig/protagonista-ultra-instinto.webp";
 import a9 from "./assets/orig/protagonista-ultra-ego.webp";
 import a10 from "./assets/orig/protagonista-ultra-ego-instinto.webp";
-import a11 from "./assets/orig/aka-base.webp";
-import a12 from "./assets/orig/aka-potencial.webp";
-import a13 from "./assets/orig/aka-kaioken.webp";
-import a14 from "./assets/orig/kaito-base.webp";
-import a15 from "./assets/orig/kaito-potencial.webp";
-import a16 from "./assets/orig/kaito-kaioken.webp";
-import a17 from "./assets/orig/nailo-base.webp";
-import a18 from "./assets/orig/nailo-potencial.webp";
-import a19 from "./assets/orig/nailo-orange.webp";
-import a20 from "./assets/orig/nailo-dios.webp";
-import a21 from "./assets/orig/glacier-base.webp";
-import a22 from "./assets/orig/glacier-forma-final.webp";
-import a23 from "./assets/orig/glacier-cooler.webp";
-import a24 from "./assets/orig/glacier-golden-cooler.webp";
-import a25 from "./assets/orig/glacier-black-cooler.webp";
-import a26 from "./assets/orig/lapis-base.webp";
-import a27 from "./assets/orig/lapis-super.webp";
-import a28 from "./assets/orig/rudo-base.webp";
-import a29 from "./assets/orig/rudo-super.webp";
-import a30 from "./assets/orig/lapis-rudo-fusion.webp";
-import a31 from "./assets/orig/biru-purificado.webp";
-import a32 from "./assets/orig/biru-destruccion.webp";
-import a33 from "./assets/orig/biru-corrupto.webp";
-import a34 from "./assets/orig/cellion-base.webp";
-import a35 from "./assets/orig/cellion-perfecto.webp";
-import a36 from "./assets/orig/gomahra-base.webp";
-import a37 from "./assets/orig/gomahra-transformacion.webp";
-import a38 from "./assets/orig/bujin-base.webp";
-import a39 from "./assets/orig/darko-base.webp";
-import a40 from "./assets/orig/narak-base.webp";
-import a41 from "./assets/orig/darkarak-fusion.webp";
-import a42 from "./assets/orig/hatchi-base.webp";
-import a43 from "./assets/orig/morgana-base.webp";
-import a44 from "./assets/orig/zuke-base.webp";
-import a45 from "./assets/orig/zuke-ssj.webp";
-import a46 from "./assets/orig/zuke-ssj-maligno.webp";
-import a47 from "./assets/orig/korn-base.webp";
-import a48 from "./assets/orig/korn-ssj.webp";
-import a49 from "./assets/orig/korn-ssj-maligno.webp";
-import a50 from "./assets/orig/nasu-base.webp";
-import a51 from "./assets/orig/nasu-ssj.webp";
-import a52 from "./assets/orig/nasu-ssj-maligno.webp";
-import a53 from "./assets/orig/daikon-base.webp";
-import a54 from "./assets/orig/daikon-freezer.webp";
-import a55 from "./assets/orig/daikon-cell.webp";
-import a56 from "./assets/orig/daikon-buu.webp";
-import a57 from "./assets/orig/daikon-moro.webp";
-import a58 from "./assets/orig/daikon-forma-final.webp";
 import a59 from "./assets/real/goku-base.webp";
 import a60 from "./assets/real/goku-ssj.webp";
 import a61 from "./assets/real/goku-blue.webp";
@@ -220,54 +172,6 @@ export const ART: Record<string, string> = {
   "orig/protagonista-ultra-instinto": a8,
   "orig/protagonista-ultra-ego": a9,
   "orig/protagonista-ultra-ego-instinto": a10,
-  "orig/aka-base": a11,
-  "orig/aka-potencial": a12,
-  "orig/aka-kaioken": a13,
-  "orig/kaito-base": a14,
-  "orig/kaito-potencial": a15,
-  "orig/kaito-kaioken": a16,
-  "orig/nailo-base": a17,
-  "orig/nailo-potencial": a18,
-  "orig/nailo-orange": a19,
-  "orig/nailo-dios": a20,
-  "orig/glacier-base": a21,
-  "orig/glacier-forma-final": a22,
-  "orig/glacier-cooler": a23,
-  "orig/glacier-golden-cooler": a24,
-  "orig/glacier-black-cooler": a25,
-  "orig/lapis-base": a26,
-  "orig/lapis-super": a27,
-  "orig/rudo-base": a28,
-  "orig/rudo-super": a29,
-  "orig/lapis-rudo-fusion": a30,
-  "orig/biru-purificado": a31,
-  "orig/biru-destruccion": a32,
-  "orig/biru-corrupto": a33,
-  "orig/cellion-base": a34,
-  "orig/cellion-perfecto": a35,
-  "orig/gomahra-base": a36,
-  "orig/gomahra-transformacion": a37,
-  "orig/bujin-base": a38,
-  "orig/darko-base": a39,
-  "orig/narak-base": a40,
-  "orig/darkarak-fusion": a41,
-  "orig/hatchi-base": a42,
-  "orig/morgana-base": a43,
-  "orig/zuke-base": a44,
-  "orig/zuke-ssj": a45,
-  "orig/zuke-ssj-maligno": a46,
-  "orig/korn-base": a47,
-  "orig/korn-ssj": a48,
-  "orig/korn-ssj-maligno": a49,
-  "orig/nasu-base": a50,
-  "orig/nasu-ssj": a51,
-  "orig/nasu-ssj-maligno": a52,
-  "orig/daikon-base": a53,
-  "orig/daikon-freezer": a54,
-  "orig/daikon-cell": a55,
-  "orig/daikon-buu": a56,
-  "orig/daikon-moro": a57,
-  "orig/daikon-forma-final": a58,
   "real/goku-base": a59,
   "real/goku-ssj": a60,
   "real/goku-blue": a61,

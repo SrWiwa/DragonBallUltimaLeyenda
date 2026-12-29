@@ -21,7 +21,7 @@ import namekImg from "./assets/scenes/namek.webp";
 import demonioImg from "./assets/scenes/demonio.webp";
 import vacioImg from "./assets/scenes/vacio.webp";
 
-// Escenarios de combate: fondo difuminado según el sitio del combate/historia
+// Escenarios de combate: fondo difuminado según el sitio del combate
 export const SCENES: Record<SceneId, { img: string; filter: string; label: string }> = {
   ciudad: { img: torneoImg, filter: "hue-rotate(-18deg) saturate(1.1)", label: "Ciudad" },
   paramo: { img: namekImg, filter: "hue-rotate(52deg) sepia(.45) saturate(1.2)", label: "Páramo" },
@@ -45,7 +45,7 @@ export function SceneBg({ scene, blur = true }: { scene: SceneId; blur?: boolean
 }
 
 // ── Cartas con los diseños cerrados de Jesús ─────────────────────────────
-// Solo entran cartas con diseño (59 creadas + 80 reales): personaje recortado
+// Solo entran cartas del juego: personaje recortado
 // del fondo verde, centrado sobre fondo de energía según tipo, marco según
 // rareza y placa con nombre/forma. Sin cartas placeholder.
 export const RARITY_STYLE: Record<Rarity, { text: string; label: string; stars: number }> = {
@@ -89,26 +89,23 @@ const CATEGORIES: Record<string, Category> = {
 };
 export function cardCategory(card: CardDef): Category {
   const id = card.id; const form = card.form;
-  if (/Fusión/.test(form) || ["gogeta", "gogeta-ssj", "gogeta-blue", "vegetto", "kefla", "kefla-ssj2", "darkarak", "lapis-rudo"].includes(id))
+  if (/Fusión/.test(form) || ["gogeta", "gogeta-ssj", "gogeta-blue", "vegetto", "kefla", "kefla-ssj2"].includes(id))
     return CATEGORIES.fusion!;
-  // Linaje antes que Maligno: Freezer, Cooler y Glacier son Raza de Freezer
-  // en todas sus formas; Darko y Narak son Namekiano aunque sean oscuros.
-  if (["freezer", "cooler", "glacier"].some((p) => id.startsWith(p)))
+  if (["freezer", "cooler"].some((p) => id.startsWith(p)))
     return CATEGORIES.razaFreezer!;
-  if (id === "darko" || id === "narak") return CATEGORIES.namekiano!;
   if (id === "c17" || id.startsWith("super-c17")) return CATEGORIES.androide!;
-  if (/Maligno|maligno|Corrupto|oscuro|Black/.test(form) || id.startsWith("daikon") ||
-      ["zuke", "korn", "nasu", "cellion", "hatchi", "morgana", "baby", "super-baby"].some((p) => id.startsWith(p)) ||
+  if (/Maligno|maligno|Corrupto|oscuro|Black/.test(form) ||
+      ["baby", "super-baby"].some((p) => id.startsWith(p)) ||
       ["cell-base", "cell", "moro", "moro-androide", "moro-merus", "gas", "gas-full", "gas-esqueletico", "zamasu", "goku-black"].includes(id))
     return CATEGORIES.maligno!;
   if (/Dios|Ángel|Hakaishin|Ultra|Beast|divina|Destrucción|Purificado|Rey de Todo/.test(form) ||
-      ["zeno", "whis", "vados", "merus", "biru", "biru-destruccion", "nailo-dios", "shin-adulto"].includes(id))
+      ["zeno", "whis", "vados", "merus", "shin-adulto"].includes(id))
     return CATEGORIES.divino!;
-  if (["nailo", "piccolo"].some((p) => id.startsWith(p))) return CATEGORIES.namekiano!;
-  if (["lapis", "rudo", "c18"].some((p) => id.startsWith(p))) return CATEGORIES.androide!;
-  if (["gomahra", "gomah", "tamagami", "glorio", "panzy", "arinsu", "degesu", "janemba"].some((p) => id.startsWith(p))) return CATEGORIES.demonio!;
-  if (["buu", "buu-flaco", "super-buu", "kid-buu", "bujin", "majuub", "majin-kuu", "majin-duu"].includes(id)) return CATEGORIES.majin!;
-  if (["aka", "kaito", "krilin", "tenshinhan", "pan", "uub"].some((p) => id.startsWith(p))) return CATEGORIES.humano!;
+  if (id.startsWith("piccolo")) return CATEGORIES.namekiano!;
+  if (id.startsWith("c18")) return CATEGORIES.androide!;
+  if (["gomah", "tamagami", "glorio", "panzy", "arinsu", "degesu", "janemba"].some((p) => id.startsWith(p))) return CATEGORIES.demonio!;
+  if (["buu", "buu-flaco", "super-buu", "kid-buu", "majuub", "majin-kuu", "majin-duu"].includes(id)) return CATEGORIES.majin!;
+  if (["krilin", "tenshinhan", "pan", "uub"].some((p) => id.startsWith(p))) return CATEGORIES.humano!;
   if (["hero-", "goku", "vegeta", "gohan", "goten", "trunks", "bardock", "cabba", "caulifla", "kale", "broly"]
         .some((p) => id.startsWith(p))) return CATEGORIES.saiyan!;
   return CATEGORIES.guerrero!;

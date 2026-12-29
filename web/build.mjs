@@ -34,7 +34,7 @@ function write(p, text) {
 }
 
 // Lógica pura compartida, tal cual.
-for (const f of ["catalog.ts", "story.ts", "story-saga1-late.ts", "story-saga1-dialogue.ts", "story-saga1-epilogue.ts", "engine.ts"]) {
+for (const f of ["catalog.ts", "story.ts", "engine.ts"]) {
   cpSync(join(root, "server/src", f), join(src, "server", f));
 }
 // API local (misma superficie que las acciones del Space).
@@ -46,7 +46,7 @@ cpSync(join(root, "client/src/music.ts"), join(src, "music.ts"));
 function artMap(file, prefix, exportName) {
   const text = read(file);
   const keys = [...text.matchAll(/"([^"]+)":\s*a\d+/g)].map((m) => m[1]);
-  if (keys.length !== 206) throw new Error(`${file}: esperaba 206 artes, hay ${keys.length}`);
+  if (keys.length !== 158) throw new Error(`${file}: esperaba 158 artes, hay ${keys.length}`);
   const entries = keys.map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(`${prefix}${k}.webp`)},`).join("\n");
   return `export const ${exportName}: Record<string, string> = {\n${entries}\n};\n`;
 }
@@ -138,14 +138,10 @@ function SafeAreaTopScrim({ backgroundColor }: { backgroundColor?: string }) {
 app = mustReplace(app, "  useSpaceViewer();\n", "", "app viewer");
 app = mustReplace(app, "  TYPE_LABEL, TypeEmblem, cardCategory, cardName",
   "  TYPE_LABEL, TypeEmblem, cardCategory, cardName, useArtSrc", "app art hook import");
-app = mustReplace(app, "  const speakerIdx = panel.speaker ? panel.art.indexOf(panel.speaker) : -1;",
-  "  const speakerIdx = panel.speaker ? panel.art.indexOf(panel.speaker) : -1;\n  const sceneSrc = useArtSrc(SCENES[scene].img);", "app manga hook");
-app = mustReplace(app, '<img src={SCENES[scene].img} alt=""', '<img src={sceneSrc} alt=""', "app manga img");
 app = mustReplace(app, '{ id: "online", label: "Online", Icon: Trophy }', '{ id: "online", label: "Torneo IA", Icon: Trophy }', "tab online");
-app = mustReplace(app, "defiende tu liga online", "defiende tu liga en el torneo contra IA local", "historia online");
 app = mustReplace(app, ">Online ranked</span>", ">Torneo IA local</span>", "home online");
-app = mustReplace(app, "Empiezas con tu carta, Aka y Kaito, 150 gemas y 6.000 zeni.",
-  "Empiezas con tu carta, Aka y Kaito, 3.000 gemas y 500.000 zeni. Tu partida se guarda en este navegador.", "onboarding moneda");
+app = mustReplace(app, "Empiezas con tu carta, 3.000 gemas y 500.000 zeni.",
+  "Empiezas con tu carta, 3.000 gemas y 500.000 zeni. Tu partida se guarda en este navegador.", "onboarding moneda");
 app = mustReplace(app, '<h1 className="font-display text-3xl text-orange-300">Online ranked</h1>',
   '<h1 className="font-display text-3xl text-orange-300">Torneo IA local</h1>', "online titulo");
 app = mustReplace(app,
@@ -231,7 +227,7 @@ writeFileSync(join(docs, "index.html"), `<!doctype html>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Dragon Ball: La Última Leyenda — RPG de batallas por turnos jugable en el navegador. Saga 1 completa: historia manga de 42 capítulos y 1.609 viñetas, con capítulos sin combate de solo diálogos, 193 cartas, summons y torneo contra IA local. Tu partida se guarda en este navegador." />
+    <meta name="description" content="Dragon Ball: La Última Leyenda — RPG de batallas por turnos jugable en el navegador. Historia en construcción, 145 cartas, summons y torneo contra IA local. Tu partida se guarda en este navegador." />
     <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

@@ -13,7 +13,7 @@ import {
   getCard, learnset, leagueFor, maxRarityTier, statsAt, ultimateMove, xpForLevel,
   type CardDef, type Rarity,
 } from "../../server/src/catalog";
-import { CHAPTERS, SAGA1_PANELS, SAGA1_TOTAL, type Chapter, type SceneId, type StoryFighter } from "../../server/src/story";
+import type { SceneId } from "../../server/src/story";
 import type { BattleState, Choice, Difficulty, FighterInput } from "../../server/src/engine";
 import { Arena, PvEBattle, type PveRewards } from "./Battle";
 import { music } from "./music";
@@ -26,18 +26,14 @@ const FIELDS = actionFields<typeof Actions>();
 
 type State = ApiResponse<typeof api, "getState">;
 type Owned = State["owned"][number];
-const storyFighterLabel = (f: StoryFighter, heroName: string | null) => f.displayLabel ?? cardName(getCard(f.cardId), heroName);
 type Tab = "inicio" | "historia" | "coleccion" | "invocar" | "entrenar" | "online";
 
 interface BattleSession {
   title: string; difficulty?: Difficulty;
-  mode: "story" | "training" | "tower"; chapter?: Chapter; scene: SceneId;
+  mode: "training" | "tower"; scene: SceneId;
 }
 interface ZoomState { card: CardDef; level?: number; rarityTier?: number }
 
-function fillHero(text: string, heroName: string | null): string {
-  return text.replaceAll("{hero}", heroName ?? "el protagonista");
-}
 function moveName(card: CardDef, moveId: string): string {
   return learnset(card).find((m) => m.id === moveId)?.name ?? moveId;
 }
@@ -48,7 +44,6 @@ export function App() {
   const stateQ = useQuery({ queryKey: ["state"], queryFn: () => api.getState({}) });
   const [tab, setTab] = useState<Tab>("inicio");
   const [battle, setBattle] = useState<BattleSession | null>(null);
-  const [manga, setManga] = useState<{ chapter: Chapter; phase: "pre" | "after"; rewardLines?: string[] } | null>(null);
   const [resultMsg, setResultMsg] = useState<string[] | null>(null);
   const [notice, setNotice] = useState("");
   const [zoom, setZoom] = useState<ZoomState | null>(null);
@@ -78,13 +73,11 @@ export function App() {
       lines.push(`${cardName(c, heroName)} aprende ${moveName(c, a.moveId)} y lo equipa automáticamente.`);
     }
     for (const id of r.grantedCards) {
-      lines.push(`Nueva carta desbloqueada en la historia: ${cardName(getCard(id), heroName)} · ${getCard(id).form}`);
+      lines.push(`Nueva carta desbloqueada: ${cardName(getCard(id), heroName)} · ${getCard(id).form}`);
     }
     if (r.dupeCard) lines.push(`Duplicado de ${cardName(getCard(r.dupeCard), heroName)}: +${RARITY_XP_PER_DUPE} XP de rareza.`);
-    const chapter = battle?.chapter;
     setBattle(null);
-    if (r.won && chapter) setManga({ chapter, phase: "after", rewardLines: lines });
-    else setResultMsg(lines);
+    setResultMsg(lines);
   };
 
   if (stateQ.isPending) {
@@ -115,41 +108,8 @@ export function App() {
 
   if (!heroName) return <Onboarding onDone={invalidate} />;
 
-  if (manga) {
-    return (
-      <MangaReader
-        chapter={manga.chapter} phase={manga.phase} data={data}
-        onClose={() => {
-          if (manga.phase === "after") setResultMsg(manga.rewardLines ?? []);
-          setManga(null);
-        }}
-        onFight={async () => {
-          const ch = manga.chapter;
-          if (ch.noBattle) {
-            try {
-              const r = await api.completeStoryChapter({ chapterId: ch.id });
-              invalidate();
-              setManga(null);
-              setResultMsg(r.firstClear
-                ? [`Capítulo de diálogo completado: ${ch.title}`, `+${r.zeni.toLocaleString("es")} zeni`, `+${r.stones} gemas`]
-                : [`Capítulo de diálogo releído: ${ch.title}`]);
-            } catch (e) {
-              setNotice(String(e));
-              setManga(null);
-            }
-            return;
-          }
-          setManga(null);
-          setBattle({
-            title: `Cap. ${ch.id} · ${ch.title} — ${ch.sceneName}`, mode: "story", chapter: ch, scene: ch.scene,
-          });
-        }}
-      />
-    );
-  }
-
   if (battle) {
-    if (battle.mode !== "story" && playerTeam.length === 0) {
+    if (playerTeam.length === 0) {
       return (
         <div className="p-6 text-center">
           <p className="font-bold">Necesitas al menos una carta en tu equipo.</p>
@@ -164,7 +124,6 @@ export function App() {
         <SafeAreaTopScrim backgroundColor="var(--bg)" />
         <PvEBattle
           title={battle.title} scene={battle.scene} mode={battle.mode}
-          chapterId={battle.chapter?.id}
           difficulty={battle.mode === "training" ? battle.difficulty : undefined}
           onExit={() => setBattle(null)}
           onFinish={handleRewards}
@@ -218,10 +177,7 @@ export function App() {
           </p>
         )}
         {tab === "inicio" && <HomeTab data={data} go={setTab} startBattle={setBattle} openZoom={openZoom} openInfo={setDetail} />}
-        {tab === "historia" && (
-          <Story data={data} openZoom={openZoom} openInfo={setDetail}
-            readChapter={(chapter) => setManga({ chapter, phase: "pre" })} />
-        )}
+        {tab === "historia" && <StoryPlaceholder go={setTab} />}
         {tab === "coleccion" && (
           <Collection data={data} invalidate={invalidate} setNotice={setNotice} openZoom={openZoom} openInfo={setDetail} />
         )}
@@ -345,9 +301,8 @@ function Onboarding({ onDone }: { onDone: () => void }) {
           ))}
         </div>
         <p className="mt-3 rounded-2xl bg-black/55 p-3 font-semibold leading-6 text-white/92 backdrop-blur-sm">
-          Eres {gender === "chica" ? "nieta" : "nieto"} de Trunks y Pan. Llevas la sangre de Goku y de Vegeta, vives en una época tranquila
-          y solo conoces el Super Saiyan. Daikon, el Saiyan Maligno, acaba de romper las realidades.
-          ¿Cómo te llamas?
+          La historia está en construcción: pronto empezará una leyenda nueva.
+          Mientras tanto, entrena, invoca cartas y sube la torre. ¿Cómo te llamas?
         </p>
         <form className="mt-4 w-full space-y-3" onSubmit={(e) => {
           e.preventDefault();
@@ -363,7 +318,7 @@ function Onboarding({ onDone }: { onDone: () => void }) {
           <button type="submit" disabled={create.isPending} className="anim-aura w-full rounded-2xl bg-[var(--accent)] py-3.5 text-lg font-bold text-white disabled:opacity-50">
             {create.isPending ? "Creando…" : "Empezar la leyenda"}
           </button>
-          <p className="text-sm font-semibold text-white/80">Empiezas con tu carta, Aka y Kaito, 150 gemas y 6.000 zeni.</p>
+          <p className="text-sm font-semibold text-white/80">Empiezas con tu carta, 3.000 gemas y 500.000 zeni.</p>
         </form>
       </main>
     </div>
@@ -386,7 +341,6 @@ function HomeTab({ data, go, startBattle, openZoom, openInfo }: {
 }) {
   const heroName = data.profile.heroName;
   const ownedMap = new Map(data.owned.map((o) => [o.cardId, o]));
-  const nextChapter = CHAPTERS[data.profile.storyChapter];
   const heroOwned = [...data.owned]
     .filter((o) => o.cardId.startsWith("hero-"))
     .sort((a, b) => getCard(b.cardId).power - getCard(a.cardId).power)[0];
@@ -395,12 +349,12 @@ function HomeTab({ data, go, startBattle, openZoom, openInfo }: {
     <div className="space-y-5">
       {/* Banner principal con escenario y radar */}
       <section className="relative overflow-hidden rounded-3xl ring-1 ring-white/20">
-        <SceneBg scene={nextChapter?.scene ?? "vacio"} blur={false} />
+        <SceneBg scene="vacio" blur={false} />
         <div className="relative flex items-end gap-2 p-4">
           <div className="min-w-0 flex-1 pb-1">
             <h1 className="font-display text-4xl leading-9 text-white drop-shadow-[0_3px_3px_rgba(0,0,0,.85)]">{heroName}</h1>
             <p className="font-semibold leading-5 text-white/90 drop-shadow-[0_2px_2px_rgba(0,0,0,.8)]">
-              {data.profile.heroGender === "chica" ? "Nieta" : "Nieto"} de Trunks y Pan. Las realidades coexisten y Daikon mueve sus piezas.
+              Protagonista de La Última Leyenda. La historia nueva está en construcción.
             </p>
             <p className="mt-1 text-sm font-bold text-yellow-200 drop-shadow-[0_2px_2px_rgba(0,0,0,.8)]">
               {heroCard.form} · Nv {heroOwned?.level ?? 1}
@@ -430,7 +384,7 @@ function HomeTab({ data, go, startBattle, openZoom, openInfo }: {
       <section className="grid grid-cols-4 gap-2 text-center">
         {[
           [`${data.owned.length}`, "Cartas"],
-          [`${Math.min(data.profile.storyChapter, SAGA1_TOTAL)}/${SAGA1_TOTAL}`, "Saga 1"],
+          ["—", "Historia"],
           [`Piso ${data.profile.towerFloor}`, "Torre"],
           [`${data.profile.rankedPoints}`, `Ranked · ${leagueFor(data.profile.rankedPoints)}`],
         ].map(([v, l]) => (
@@ -441,26 +395,18 @@ function HomeTab({ data, go, startBattle, openZoom, openInfo }: {
         ))}
       </section>
 
-      {nextChapter ? (
-        <section className="relative overflow-hidden rounded-3xl ring-1 ring-orange-300/40">
-          <SceneBg scene={nextChapter.scene} />
-          <div className="relative p-4">
-            <p className="text-sm font-bold uppercase tracking-wide text-white/85">
-              Historia · Capítulo {nextChapter.id} · {nextChapter.sceneName}
-            </p>
-            <h2 className="font-display text-3xl text-white drop-shadow-[0_2px_3px_rgba(0,0,0,.85)]">{nextChapter.title}</h2>
-            <button type="button" onClick={() => go("historia")}
-              className="mt-2 flex items-center gap-1.5 rounded-2xl bg-white px-5 py-2.5 font-bold text-orange-700">
-              <BookOpen size={18} /> {nextChapter.noBattle ? "Leer capítulo de diálogo" : "Leer viñetas y luchar"}
-            </button>
-          </div>
-        </section>
-      ) : (
-        <section className="rounded-3xl bg-gradient-to-r from-orange-600/80 to-fuchsia-700/70 p-4">
-          <h2 className="font-display text-3xl text-white">Saga 1 completada</h2>
-          <p className="font-semibold text-white/85">Has cerrado los {SAGA1_TOTAL} capítulos de la Saga 1. Daikon se ha retirado… de momento. Repite capítulos, sube la torre y defiende tu liga online.</p>
-        </section>
-      )}
+      <section className="relative overflow-hidden rounded-3xl ring-1 ring-orange-300/40">
+        <SceneBg scene="vacio" />
+        <div className="relative p-4">
+          <p className="text-sm font-bold uppercase tracking-wide text-white/85">Historia</p>
+          <h2 className="font-display text-3xl text-white drop-shadow-[0_2px_3px_rgba(0,0,0,.85)]">Historia en construcción</h2>
+          <p className="font-semibold text-white/85">Una leyenda nueva está en camino. Mientras tanto, entrena, invoca y sube la torre.</p>
+          <button type="button" onClick={() => go("historia")}
+            className="mt-2 flex items-center gap-1.5 rounded-2xl bg-white px-5 py-2.5 font-bold text-orange-700">
+            <BookOpen size={18} /> Ver historia
+          </button>
+        </div>
+      </section>
 
       <section>
         <div className="mb-2 flex items-center justify-between">
@@ -510,349 +456,34 @@ function HomeTab({ data, go, startBattle, openZoom, openInfo }: {
   );
 }
 
-// Narración estilo manga: viñetas irregulares con bordes de tinta, fondo en
-// blanco y negro con los personajes en color, bocadillos de diálogo,
-// pensamiento y grito, onomatopeyas y líneas de velocidad. Se avanza tocando.
-const MOOD_FILTER: Record<string, string> = {
-  calma: "grayscale(.55) contrast(1.05) brightness(.92)",
-  tension: "grayscale(.8) contrast(1.18) brightness(.8)",
-  accion: "grayscale(.35) contrast(1.12) brightness(.95)",
-  impacto: "grayscale(.15) contrast(1.2) saturate(1.25)",
-  triste: "grayscale(.9) contrast(1.05) brightness(.72)",
-  epico: "grayscale(.1) contrast(1.15) saturate(1.35) brightness(1.02)",
-};
-const MOOD_ACCENT: Record<string, string> = {
-  calma: "#f59e0b", tension: "#6366f1", accion: "#f97316",
-  impacto: "#ef4444", triste: "#64748b", epico: "#eab308",
-};
-
-function MangaReader({ chapter, phase, data, onClose, onFight }: {
-  chapter: Chapter; phase: "pre" | "after"; data: State;
-  onClose: () => void; onFight: () => void;
-}) {
-  const heroName = data.profile.heroName;
-  const panels = phase === "pre" ? chapter.narrative : chapter.after;
-  const [idx, setIdx] = useState(0);
-  const panel = panels[Math.min(idx, panels.length - 1)]!;
-  const last = idx >= panels.length - 1;
-  const scene = panel.scene ?? chapter.scene;
-  const accent = MOOD_ACCENT[panel.mood] ?? "#f97316";
-  const speakerCard = panel.speaker ? getCard(panel.speaker) : null;
-  const speakerName = panel.speakerLabel
-    ?? (speakerCard ? cardName(speakerCard, heroName) : null);
-  const speakerIdx = panel.speaker ? panel.art.indexOf(panel.speaker) : -1;
-  const flashback = panel.flashback ?? chapter.flashback ?? false;
-  const fightPanel = panel.mood === "accion" || panel.mood === "impacto";
-  const tailSide = speakerIdx <= 0 ? "left" : speakerIdx >= panel.art.length - 1 ? "right" : "center";
-  // Reparto sin cortes en móvil: hasta 4 en una fila; 5-8 en dos filas.
-  // Nunca anchos que sumen más del 100% (antes 5+ personajes se salían).
-  const castCols = panel.art.length <= 4 ? Math.max(panel.art.length, 1) : panel.art.length <= 6 ? 3 : 4;
-  const castRows = panel.art.length <= 4 ? 1 : 2;
-
-  const next = () => { if (!last) setIdx(idx + 1); };
-  const prev = () => { if (idx > 0) setIdx(idx - 1); };
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight" || e.key === "Enter") next();
-      if (e.key === "ArrowLeft") prev();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  });
-
-  const bubble = () => {
-    const text = fillHero(panel.text, heroName);
-    if (panel.kind === "narracion") {
-      return (
-        <div className="max-w-[92%] border-[3px] border-black bg-[#fffdf4] px-3.5 py-2.5 shadow-[6px_6px_0_rgba(0,0,0,.8)]">
-          <p className="break-words text-[16px] font-semibold leading-snug text-neutral-900">{text}</p>
-        </div>
-      );
-    }
-    if (panel.kind === "grito") {
-      return (
-        <div className="anim-pop relative mx-auto max-w-[94%] bg-yellow-200 px-9 py-6 text-center shadow-[6px_6px_0_rgba(0,0,0,.8)]"
-          style={{ clipPath: "polygon(50% 0%, 61% 12%, 78% 4%, 82% 20%, 98% 18%, 94% 36%, 100% 50%, 93% 63%, 99% 80%, 83% 80%, 79% 97%, 63% 88%, 50% 100%, 38% 88%, 22% 97%, 18% 80%, 2% 82%, 7% 64%, 0% 50%, 7% 36%, 2% 19%, 18% 20%, 22% 3%, 38% 12%)" }}>
-          {speakerName && <p className="text-[11px] font-black uppercase tracking-wide text-red-800">{speakerName}</p>}
-          <p className="font-display break-words text-[20px] leading-tight text-neutral-900 sm:text-[22px]">{text}</p>
-        </div>
-      );
-    }
-    const thought = panel.kind === "pensamiento";
-    return (
-      <div className={`relative max-w-[92%] border-[3px] border-black bg-white px-4 py-3 shadow-[6px_6px_0_rgba(0,0,0,.8)] ${
-        thought ? "rounded-[46%] px-6 py-4" : "rounded-[26px]"} ${tailSide === "right" ? "ml-auto" : ""}`}>
-        {speakerName && (
-          <span className="absolute -top-3 left-4 max-w-[calc(100%-2rem)] truncate rounded-full border-2 border-black bg-neutral-900 px-2 py-px text-[11px] font-black uppercase tracking-wide text-white">
-            {speakerName}
-          </span>
-        )}
-        <p className={`break-words text-[16px] font-semibold leading-snug text-neutral-900 ${thought ? "italic" : ""}`}>{text}</p>
-        {thought ? (
-          <>
-            <span aria-hidden className="absolute -bottom-4 h-3.5 w-3.5 rounded-full border-[2.5px] border-black bg-white"
-              style={{ left: tailSide === "right" ? "68%" : "24%" }} />
-            <span aria-hidden className="absolute -bottom-7 h-2 w-2 rounded-full border-2 border-black bg-white"
-              style={{ left: tailSide === "right" ? "74%" : "18%" }} />
-          </>
-        ) : (
-          <span aria-hidden className="absolute -bottom-[11px] h-5 w-5 rotate-45 border-b-[3px] border-r-[3px] border-black bg-white"
-            style={{ left: tailSide === "right" ? "72%" : tailSide === "center" ? "48%" : "20%" }} />
-        )}
-      </div>
-    );
-  };
-
-  return (
-    <div className="fixed inset-0 z-[60] overflow-hidden bg-[#111116]" role="dialog"
-      aria-label={`Manga del capítulo ${chapter.id}: ${chapter.title}`}>
-      {/* Papel de manga: trama de puntos sobre fondo oscuro */}
-      <div aria-hidden className="absolute inset-0" style={{
-        backgroundImage: "radial-gradient(rgba(255,255,255,.13) 1px, transparent 1.5px)",
-        backgroundSize: "10px 10px",
-      }} />
-      <SafeAreaTopScrim backgroundColor="transparent" />
-      <div className="relative flex h-full flex-col px-3 pb-safe pt-safe">
-        <div className="flex items-center justify-between gap-2 py-2">
-          <p className="font-display min-w-0 break-words text-lg leading-tight text-white sm:text-xl">
-            Cap. {chapter.id} · {chapter.title}
-            <span className="ml-2 text-sm text-yellow-200">{chapter.sceneName}</span>
-            {phase === "after" && <span className="ml-2 rounded-full bg-emerald-600 px-2 py-px align-middle text-xs font-black text-white">DESENLACE</span>}
-            {chapter.noBattle && <span className="ml-2 rounded-full bg-sky-600 px-2 py-px align-middle text-xs font-black text-white">SIN COMBATE</span>}
-            {flashback && <span className="ml-2 rounded-full bg-neutral-200 px-2 py-px align-middle text-xs font-black text-neutral-900">FLASHBACK</span>}
-          </p>
-          <button type="button" onClick={onClose} aria-label="Cerrar el manga"
-            className="flex shrink-0 items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-sm font-bold text-white ring-1 ring-white/30">
-            Cerrar <X size={15} />
-          </button>
-        </div>
-
-        {/* Viñeta: toca a la derecha para avanzar, a la izquierda para volver */}
-        <div key={idx} role="button" tabIndex={0}
-          aria-label={`Viñeta ${idx + 1} de ${panels.length}. Toca para avanzar`}
-          onClick={(e) => {
-            const rect = e.currentTarget.getBoundingClientRect();
-            if (e.clientX - rect.left < rect.width * 0.25) prev(); else next();
-          }}
-          onKeyDown={(e) => { if (e.key === " ") { e.preventDefault(); next(); } }}
-          className={`anim-manga relative mx-auto flex min-h-0 w-full max-w-2xl flex-1 cursor-pointer select-none flex-col overflow-hidden border-4 border-black bg-white shadow-[10px_10px_0_rgba(0,0,0,.85)] ${panel.mood === "impacto" ? "anim-screen-shake" : ""}`}
-          style={{
-            clipPath: idx % 3 === 0
-              ? "polygon(0 0, 100% 1.2%, 99.2% 100%, .8% 98.8%)"
-              : idx % 3 === 1
-                ? "polygon(.8% 0, 100% 0, 99.6% 99%, 0 100%)"
-                : "polygon(0 1%, 99.4% 0, 100% 98.6%, .6% 100%)",
-            transform: `rotate(${idx % 2 ? 0.35 : -0.35}deg)`,
-          }}>
-          <img src={SCENES[scene].img} alt="" aria-hidden draggable={false}
-            className="absolute inset-0 h-full w-full scale-110 object-cover"
-            style={{ filter: `${SCENES[scene].filter} ${MOOD_FILTER[panel.mood] ?? ""}${flashback ? " grayscale(1) contrast(1.15)" : ""}` }} />
-          {/* Trama manga */}
-          <div aria-hidden className="absolute inset-0" style={{
-            backgroundImage: "radial-gradient(rgba(0,0,0,.3) 1px, transparent 1.4px)",
-            backgroundSize: "8px 8px",
-          }} />
-          {/* Líneas de velocidad en acción e impacto */}
-          {(panel.mood === "accion" || panel.mood === "impacto" || panel.mood === "epico") && (
-            <div aria-hidden className="absolute inset-0" style={{
-              background: "repeating-conic-gradient(from -90deg at 50% 46%, rgba(255,255,255,.4) 0deg 1.6deg, transparent 1.6deg 9deg)",
-            }} />
-          )}
-          <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/55 to-transparent" />
-          {/* Franja de acento de color según el tono de la viñeta */}
-          <div aria-hidden className="absolute inset-y-0 left-0 w-1.5" style={{ background: accent }} />
-
-          {/* Bocadillo / caja de narración: zona propia, nunca tapa personajes */}
-          <div className="relative z-30 max-h-[46%] shrink-0 overflow-x-hidden overflow-y-auto px-3 pb-3 pt-4">
-            {bubble()}
-          </div>
-
-          {/* Personajes en color sobre el fondo en blanco y negro */}
-          {panel.art.length > 0 && (
-            <div data-cast-count={panel.art.length}
-              className={`relative z-10 mx-1.5 mb-1 mt-1 grid min-h-0 flex-1 items-end justify-items-center gap-x-1 ${castRows === 2 ? "gap-y-0" : ""}`}
-              style={{
-                gridTemplateColumns: `repeat(${castCols}, minmax(0, 1fr))`,
-                gridTemplateRows: `repeat(${castRows}, minmax(0, 1fr))`,
-                ...(flashback ? { filter: "grayscale(1) contrast(1.12)" } : {}),
-              }}>
-              {panel.art.map((cardId, i) => {
-                const card = getCard(cardId);
-                const flip = panel.art.length > 1 && i === panel.art.length - 1 && castRows === 1;
-                const isSpeaker = panel.speaker === cardId;
-                return (
-                  <div key={`${cardId}-${i}`} className="relative h-full min-h-0 w-full min-w-0" style={{ zIndex: i }}>
-                    <div className={`h-full min-h-0 ${panel.mood === "impacto" ? "anim-hit" : panel.mood === "accion" ? (i % 2 ? "anim-lunge-l" : "anim-lunge-r") : panel.mood === "epico" ? "anim-aura" : ""}`}
-                      style={flip ? { transform: "scaleX(-1)" } : undefined}>
-                      <CharacterArt card={card} heroName={heroName} showLabel={false}
-                        className="h-full w-full [&_img]:drop-shadow-[3px_3px_0_rgba(0,0,0,.85)]" />
-                    </div>
-                    <span className={`absolute bottom-0 left-1/2 max-w-full -translate-x-1/2 truncate rounded-full px-1.5 py-px text-[10px] font-black leading-tight text-white ${isSpeaker ? "bg-red-700 ring-1 ring-white" : "bg-black/70"}`}>
-                      {cardName(card, heroName)}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-
-          {/* Onomatopeya */}
-          {panel.sfx && (
-            <span aria-hidden className={`font-display absolute right-3 top-[38%] z-20 -rotate-6 text-5xl ${fightPanel ? "anim-pop" : ""}`}
-              style={{ color: accent, WebkitTextStroke: "2px #000", textShadow: "4px 4px 0 #000" }}>
-              {panel.sfx}
-            </span>
-          )}
-
-        </div>
-
-        <div className="mx-auto w-full max-w-2xl pb-3 pt-2.5">
-          <div className="mb-2 flex items-center gap-2" aria-hidden>
-            <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/20">
-              <div className="h-full rounded-full bg-orange-400 transition-all" style={{ width: `${((idx + 1) / panels.length) * 100}%` }} />
-            </div>
-            <span className="text-xs font-black text-white/85">Viñeta {idx + 1}/{panels.length}</span>
-          </div>
-          <div className="flex gap-2">
-            <button type="button" disabled={idx === 0} onClick={prev} aria-label="Viñeta anterior"
-              className="flex items-center gap-1 rounded-2xl bg-white/10 px-4 py-3 font-bold text-white ring-1 ring-white/30 disabled:opacity-35">
-              <ChevronLeft size={18} /> Anterior
-            </button>
-            {!last ? (
-              <button type="button" onClick={next} aria-label="Viñeta siguiente"
-                className="flex flex-1 items-center justify-center gap-1 rounded-2xl bg-[var(--accent)] py-3 text-lg font-bold text-white">
-                Siguiente <ChevronRight size={19} />
-              </button>
-            ) : phase === "pre" ? (
-              <button type="button" onClick={onFight} aria-label={chapter.noBattle ? "Completar capítulo de diálogo" : "Luchar con el equipo fijo del capítulo"}
-                className="anim-aura flex flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-orange-500 to-red-600 py-3 text-lg font-bold text-white">
-                {chapter.noBattle ? <><BookOpen size={20} /> Completar capítulo</> : <><Swords size={20} /> ¡A luchar!</>}
-              </button>
-            ) : (
-              <button type="button" onClick={onClose} aria-label="Ver recompensas"
-                className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[var(--accent)] py-3 text-lg font-bold text-white">
-                <Sparkles size={20} /> Recompensas
-              </button>
-            )}
-          </div>
-          {phase === "pre" ? (
-            <>
-              <p className="mt-2 max-h-20 overflow-y-auto break-words text-center text-xs font-bold leading-snug text-white/90 sm:text-sm">
-                {chapter.noBattle ? (
-                  <>Capítulo sin combate: solo historia y diálogos · Primera vez: {chapter.rewardStones} gemas · {chapter.rewardZeni.toLocaleString("es")} zeni</>
-                ) : (
-                  <>
-                    Equipo fijo del capítulo: {chapter.team.map((f) => `${storyFighterLabel(f, heroName)} Nv ${f.level}`).join(" · ")}
-                    <br />
-                    Rivales: {chapter.enemies.map((e) => `${storyFighterLabel(e, heroName)} Nv ${e.level}${e.boss ? " · JEFE" : ""}`).join(" · ")}
-                    {" "}· Primera vez: {chapter.rewardStones * 4} gemas · {(chapter.rewardZeni * 3).toLocaleString("es")} zeni
-                    {chapter.grantText ? ` · ${chapter.grantText}` : ""}
-                  </>
-                )}
-              </p>
-              {!last && !chapter.noBattle && (
-                <button type="button" onClick={onFight}
-                  className="mx-auto mt-1 block text-sm font-bold text-white/60 underline">
-                  Saltar viñetas e ir al combate
-                </button>
-              )}
-            </>
-          ) : !last && (
-            <button type="button" onClick={onClose}
-              className="mx-auto mt-2 block text-sm font-bold text-white/60 underline">
-              Saltar a las recompensas
-            </button>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Story({ data, readChapter, openZoom, openInfo }: {
-  data: State; readChapter: (c: Chapter) => void;
-  openZoom: (c: CardDef) => void; openInfo: (c: CardDef) => void;
-}) {
-  const heroName = data.profile.heroName;
-  const ownedMap = new Map(data.owned.map((o) => [o.cardId, o]));
+function StoryPlaceholder({ go }: { go: (t: Tab) => void }) {
   return (
     <div className="space-y-3">
-      <h1 className="font-display text-3xl text-orange-300">Historia · Saga 1</h1>
-      <p className="font-semibold text-[var(--dim)]">
-        Daikon rompió las realidades. La Saga 1 completa tiene {SAGA1_TOTAL} capítulos y
-        {SAGA1_PANELS.toLocaleString("es")} viñetas, incluidos capítulos sin combate de solo
-        historia y diálogos. En los combates luchas con el equipo fijo pertinente de cada
-        capítulo, nunca con tu mazo. Las cartas creadas solo se desbloquean aquí, nunca en summons.
-      </p>
-      {CHAPTERS.map((ch) => {
-        const done = data.profile.storyChapter >= ch.id;
-        const unlocked = data.profile.storyChapter >= ch.id - 1;
-        return (
-          <section key={ch.id} className={`relative overflow-hidden rounded-3xl ring-1 ring-white/15 ${unlocked ? "" : "opacity-55"}`}>
-            <SceneBg scene={ch.scene} />
-            <div className="relative p-3">
-              <div className="flex items-center gap-3">
-                <span className={`font-display flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-xl ring-2 ring-yellow-200/70 ${done ? "bg-emerald-600" : "bg-orange-600"} text-white`}>
-                  {done ? "✓" : ch.id}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <h2 className="font-display text-xl leading-tight text-white drop-shadow-[0_2px_2px_rgba(0,0,0,.85)]">{ch.title}</h2>
-                  <p className="text-sm font-semibold italic leading-snug text-yellow-100/95">
-                    {fillHero(ch.synopsis, heroName)}
-                  </p>
-                  <p className="text-sm font-semibold leading-snug text-white/85">
-                    {ch.sceneName} · {ch.narrative.length + ch.after.length} viñetas
-                    {ch.flashback ? " · Flashback" : ""}
-                    {ch.noBattle ? (
-                      <><br />Capítulo sin combate · Solo historia y diálogos</>
-                    ) : (
-                      <>
-                        <br />Equipo fijo: {ch.team.map((f) => `${storyFighterLabel(f, heroName)} Nv ${f.level}`).join(" · ")}
-                        <br />Rivales: {ch.enemies.map((e) => `${storyFighterLabel(e, heroName)} Nv ${e.level}${e.boss ? " (JEFE)" : ""}`).join(" · ")}
-                      </>
-                    )}
-                  </p>
-                </div>
-              </div>
-              <button type="button" disabled={!unlocked} onClick={() => readChapter(ch)}
-                aria-label={`${ch.noBattle ? "Leer capítulo de diálogo" : "Leer viñetas y luchar"} en el capítulo ${ch.id}: ${ch.title}${done ? ", completado" : unlocked ? "" : ", bloqueado"}`}
-                className="mt-2.5 w-full rounded-2xl bg-white px-4 py-2.5 font-display text-base tracking-wide text-orange-700 disabled:opacity-50">
-                {unlocked ? (done ? "Repetir capítulo" : ch.noBattle ? "Leer capítulo de diálogo" : "Leer viñetas y luchar") : "Bloqueado"}
-              </button>
-              {ch.grantCards.length > 0 && (
-              <div className="mt-2.5 flex flex-wrap items-center gap-2 pb-1">
-                <span className="shrink-0 text-xs font-bold text-yellow-200">Desbloquea:</span>
-                {ch.grantCards.map((id) => {
-                  const o = ownedMap.get(id);
-                  return (
-                    <div key={id} className="w-[88px] shrink-0">
-                      <CardTile card={getCard(id)} heroName={heroName} level={o?.level} owned={!!o}
-                        rarityTier={o?.rarityTier} small
-                        onClick={() => openZoom(getCard(id))} onInfo={() => openInfo(getCard(id))} />
-                    </div>
-                  );
-                })}
-              </div>
-              )}
-            </div>
-          </section>
-        );
-      })}
-      {CHAPTERS.length < SAGA1_TOTAL && (
-      <section aria-label="Capítulos próximos de la Saga 1" className="rounded-3xl bg-[var(--surface)] p-4 ring-1 ring-white/10">
-        <h2 className="font-display text-xl text-orange-300">Saga 1 continúa</h2>
-        <p className="font-semibold text-[var(--dim)]">
-          Capítulos {CHAPTERS.length + 1}-{SAGA1_TOTAL}: próximamente, en las siguientes tandas.
-        </p>
-        <div className="mt-2 flex flex-wrap gap-1.5" aria-hidden>
-          {Array.from({ length: SAGA1_TOTAL - CHAPTERS.length }, (_, i) => (
-            <span key={i} className="flex h-9 w-9 items-center justify-center rounded-full bg-white/8 font-display text-sm text-white/55 ring-1 ring-white/15">
-              {CHAPTERS.length + i + 1}
-            </span>
-          ))}
+      <h1 className="font-display text-3xl text-orange-300">Historia</h1>
+      <section className="relative overflow-hidden rounded-3xl ring-1 ring-orange-300/40">
+        <SceneBg scene="vacio" />
+        <div className="relative p-5 text-center">
+          <BookOpen className="mx-auto text-yellow-200" size={40} aria-hidden />
+          <h2 className="font-display mt-2 text-3xl text-white drop-shadow-[0_2px_3px_rgba(0,0,0,.85)]">
+            Historia en construcción
+          </h2>
+          <p className="mx-auto mt-1 max-w-md font-semibold text-white/90">
+            La historia anterior se ha borrado y una leyenda nueva está en camino,
+            con más trasfondo y personajes nuevos. Mientras tanto, tu colección,
+            tus combates y tu equipo siguen como estaban.
+          </p>
+          <div className="mt-4 flex flex-wrap justify-center gap-2">
+            <button type="button" onClick={() => go("entrenar")}
+              className="rounded-2xl bg-white px-5 py-2.5 font-bold text-orange-700">
+              Entrenar
+            </button>
+            <button type="button" onClick={() => go("invocar")}
+              className="rounded-2xl bg-orange-600 px-5 py-2.5 font-bold text-white">
+              Invocar cartas
+            </button>
+          </div>
         </div>
       </section>
-      )}
     </div>
   );
 }
@@ -1193,9 +824,6 @@ function CardDetail({ card, owned, data, invalidate, setNotice, onClose, openZoo
 
 
 const ACHIEVEMENT_UI: { id: string; label: string; goal: number; stones: number; metric: string }[] = [
-  { id: "historia-3", label: "Completa el capítulo 3 de la historia", goal: 3, stones: 100, metric: "story" },
-  { id: "historia-8", label: "Completa el capítulo 8 de la historia", goal: 8, stones: 200, metric: "story" },
-  { id: "historia-14", label: "Completa el capítulo 14 de la historia", goal: 14, stones: 400, metric: "story" },
   { id: "torre-5", label: "Supera el piso 5 de la torre", goal: 6, stones: 150, metric: "tower" },
   { id: "torre-15", label: "Supera el piso 15 de la torre", goal: 16, stones: 300, metric: "tower" },
   { id: "coleccion-25", label: "Reúne 25 cartas", goal: 25, stones: 150, metric: "cards" },
@@ -1219,8 +847,7 @@ function RewardsPanel({ data, invalidate, setNotice }: {
     onError: (e) => setNotice(String(e)),
   });
   const pity = data.profile.summonPity;
-  const progress = (metric: string) => metric === "story" ? data.profile.storyChapter
-    : metric === "tower" ? data.profile.towerFloor
+  const progress = (metric: string) => metric === "tower" ? data.profile.towerFloor
     : metric === "wins" ? data.profile.wins
     : data.owned.length;
   return (
@@ -1296,7 +923,7 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
       <h1 className="font-display text-3xl text-orange-300">Invocaciones</h1>
       <p className="font-semibold text-[var(--dim)]">
         Tienes <strong className="text-white">{data.profile.stones} gemas</strong>. En summons salen
-        los personajes de Dragon Ball; las cartas de la historia se desbloquean jugando la historia.
+        los personajes de Dragon Ball; las formas del protagonista no salen en summons.
         Rarezas: SR → SSR → UR → LR → Divina. Los duplicados se consumen al instante
         y se convierten en XP de rareza: nunca quedan duplicados en tu colección.
       </p>
