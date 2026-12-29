@@ -10,6 +10,7 @@
 // al repo es por snapshot UTF-8 y la app no tiene permiso de workflows
 // para decodificarlos en CI): la UI los pide solo al pintarlos, los
 // decodifica a blob WebP y los cachea en memoria.
+import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import tailwind from "bun-plugin-tailwind";
@@ -220,6 +221,12 @@ for (const forbidden of ["@hatch/space-sdk", "/home/hatch", "spaceQueryClient"])
 }
 if (!existsSync(join(docs, "assets/main.css"))) throw new Error("Falta docs/assets/main.css");
 
+// Cache-busting: GitHub Pages y los navegadores cachean main.js/main.css
+// porque sus nombres no cambian entre despliegues; el index los referencia
+// con ?v=<hash del contenido> para que cada versión nueva se pida fresca.
+const css = readFileSync(join(docs, "assets/main.css"), "utf8");
+const assetVersion = createHash("sha256").update(bundle).update(css).digest("hex").slice(0, 12);
+
 writeFileSync(join(docs, ".nojekyll"), "");
 writeFileSync(join(docs, "index.html"), `<!doctype html>
 <html lang="es">
@@ -227,18 +234,21 @@ writeFileSync(join(docs, "index.html"), `<!doctype html>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
     <meta name="description" content="Dragon Ball: La Última Leyenda — RPG de batallas por turnos jugable en el navegador. Historia en construcción, 204 cartas, summons y torneo contra IA local. Tu partida se guarda en este navegador." />
     <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./assets/main.css" />
+    <link rel="stylesheet" href="./assets/main.css?v=${assetVersion}" />
     <title>Dragon Ball: La Última Leyenda</title>
   </head>
   <body>
     <div id="root"><p style="font-family:sans-serif;color:#fdba74;background:#070b1e;margin:0;padding:2rem;text-align:center">Cargando tu leyenda…</p></div>
     <noscript>Este juego necesita JavaScript.</noscript>
-    <script type="module" src="./assets/main.js"></script>
+    <script type="module" src="./assets/main.js?v=${assetVersion}"></script>
   </body>
 </html>
 `);
