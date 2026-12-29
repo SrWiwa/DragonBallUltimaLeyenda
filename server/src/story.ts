@@ -212,5 +212,7 @@ export function renderStoryText(
     .replaceAll("{listo}", chica ? "lista" : "listo")
     .replaceAll("{mismo}", chica ? "misma" : "mismo")
     .replaceAll("{preparado}", chica ? "preparada" : "preparado")
+    .replaceAll("{vivo}", chica ? "viva" : "vivo")
+    .replaceAll("{elegido}", chica ? "elegida" : "elegido")
     .replaceAll("{seguro}", chica ? "segura" : "seguro");
 }

@@ -32,6 +32,7 @@ CHAPTERS.forEach((c, i) => {
   }
   if (c.noBattle) {
     check(c.enemies.length === 0, `capítulo sin combate con enemigos ${c.id}`);
+    check(!/combate/i.test(c.kind), `etiqueta contradictoria cap ${c.id}: "${c.kind}" + Solo historia`);
   } else {
     check(c.team.length >= 2 && c.team.length <= 6, `equipo cap ${c.id}: ${c.team.length}`);
     check(c.enemies.length >= 2 && c.enemies.length <= 6, `enemigos cap ${c.id}: ${c.enemies.length}`);
@@ -183,6 +184,14 @@ check(renderStoryText("{art} {ultimo} {saiyan}, {hijo} de Shallot y {nieto} de D
   === "la última saiyana, hija de Shallot y nieta de Daikon", "render género chica");
 check(renderStoryText("{art} {ultimo} {saiyan}, {hijo} de Shallot y {nieto} de Daikon", "A", "chico")
   === "el último saiyan, hijo de Shallot y nieto de Daikon", "render género chico");
+check(renderStoryText("te quería {vivo}, {nieto} {elegido}", "A", "chica")
+  === "te quería viva, nieta elegida", "render vivo/elegido chica");
+// Fugas de género fijo referidas a la protagonista en chica.
+for (const c of CHAPTERS) for (const scene of DIALOGUE[c.id] ?? []) for (const line of scene.lines) {
+  const rendered = renderStoryText(line.text, "Arcamus", "chica");
+  check(!/te quería vivo|la última saiyan\b|mi nieto de elección|nieta elegido|amigo de medio mundo/.test(rendered),
+    `fuga género chica cap ${c.id}: ${rendered.slice(0, 100)}`);
+}
 
 // Banner Personajes Historia: 90 creadas (68 Saga 1 + 22 Saga 2),
 // protagonista fuera, bloqueado al 60. Banner Saga 2: solo sus 22,

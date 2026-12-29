@@ -27,7 +27,7 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "title": "La tortuga vuelve a la orilla",
   "arc": 6,
   "arcTitle": "La paz tiene ring",
-  "kind": "Historia con combate de entrenamiento",
+  "kind": "Historia",
   "level": 60,
   "scene": "paramo",
   "sceneName": "La paz tiene ring",
@@ -84,7 +84,7 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "title": "El general que escucha grietas",
   "arc": 6,
   "arcTitle": "La paz tiene ring",
-  "kind": "Historia con combate de prueba",
+  "kind": "Historia",
   "level": 61,
   "scene": "torneo",
   "sceneName": "La paz tiene ring",
@@ -120,7 +120,7 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "title": "El ángel que miraba desde lejos",
   "arc": 6,
   "arcTitle": "La paz tiene ring",
-  "kind": "Historia con combate de exhibición",
+  "kind": "Historia",
   "level": 62,
   "scene": "torneo",
   "sceneName": "La paz tiene ring",
@@ -327,7 +327,7 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "title": "Citas, guantes y amaneceres",
   "arc": 7,
   "arcTitle": "La familia que vuelve",
-  "kind": "Historia y combate amistoso",
+  "kind": "Historia",
   "level": 69,
   "scene": "ciudad",
   "sceneName": "La familia que vuelve",
@@ -409,7 +409,7 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "title": "El abuelo que se eligió",
   "arc": 7,
   "arcTitle": "La familia que vuelve",
-  "kind": "Historia y combate amistoso con flashback marcado",
+  "kind": "Historia con flashback",
   "level": 71,
   "scene": "paramo",
   "sceneName": "La familia que vuelve",
@@ -5268,7 +5268,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Aka",
-     "text": "Lo sé. Por eso estoy así. — *(respira)* — {hero}, cuando te conocí eras {ultimo} saiyan que se escondía en una montaña. Nadie sabía de dónde venías, y seguimos sin saberlo. Hoy te casas con una mujer que te ha elegido sabiendo quién eres. No sé si estoy orgullosa o aterrada.",
+     "text": "Lo sé. Por eso estoy así. — *(respira)* — {hero}, cuando te conocí eras {ultimo} {saiyan} que se escondía en una montaña. Nadie sabía de dónde venías, y seguimos sin saberlo. Hoy te casas con una mujer que te ha elegido sabiendo quién eres. No sé si estoy orgullosa o aterrada.",
      "art": "aka"
     },
     {
@@ -6569,7 +6569,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Zuke",
-     "text": "Escucha a {art} modelo de familia. Antes eras {ultimo} saiyan y ahora das lecciones.",
+     "text": "Escucha a {art} modelo de familia. Antes eras {ultimo} {saiyan} y ahora das lecciones.",
      "art": "zuke"
     },
     {
@@ -7799,7 +7799,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Yuna",
-     "text": "Y bien que te viene, {ultimo} saiyan. Sin mí seguirías entrenando hasta caerte y llamándolo disciplina.",
+     "text": "Y bien que te viene, {ultimo} {saiyan}. Sin mí seguirías entrenando hasta caerte y llamándolo disciplina.",
      "art": "yuna"
     },
     {
@@ -8312,7 +8312,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Sylthara",
-     "text": "Sube, {ultimo} saiyan. Pero dime: si te multiplico a los tuyos, ¿a quién proteges primero? ¿Al de verdad o al que grita más fuerte?",
+     "text": "Sube, {ultimo} {saiyan}. Pero dime: si te multiplico a los tuyos, ¿a quién proteges primero? ¿Al de verdad o al que grita más fuerte?",
      "art": "sylthara"
     }
    ]
@@ -10007,7 +10007,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Daikon",
-     "text": "Y mi nieto de elección. Y un saiyan. Los saiyans no se quedan mirando la puerta por la que se va su familia. Se les enseña a cruzarla con cabeza, que es distinto.",
+     "text": "Y mi {nieto} de elección. Y {art} {saiyan}. Los saiyans no se quedan mirando la puerta por la que se va su familia. Se les enseña a cruzarla con cabeza, que es distinto.",
      "art": "daikon-purificado"
     },
     {
@@ -13691,7 +13691,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Daikon",
-     "text": "¿Lo ves, {hero}? Ya no eres {ultimo} saiyan de una época extinguida ni un linaje que nadie haya probado: tu origen sigue desconocido y no te hace falta. Eres {padre} de Saito, pareja de Yuna, {nieto} elegido —elegido, no de sangre— de un anciano terco y amigo de medio mundo. La raza saiyana no vuelve como ejército ni por sangre mandona: vuelve como generaciones que eligen.",
+     "text": "¿Lo ves, {hero}? Ya no eres {ultimo} {saiyan} de una época extinguida ni un linaje que nadie haya probado: tu origen sigue desconocido y no te hace falta. Eres {padre} de Saito, pareja de Yuna, {nieto} {elegido} —{elegido}, no de sangre— de un anciano terco y {amigo} de medio mundo. La raza saiyana no vuelve como ejército ni por sangre mandona: vuelve como generaciones que eligen.",
      "art": "daikon-purificado"
     },
     {

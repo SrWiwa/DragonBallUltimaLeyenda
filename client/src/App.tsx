@@ -819,7 +819,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
       {STORY_ARCS.map((arc) => (
         <section key={arc.arc} className="space-y-2">
           <h2 className="font-display text-2xl text-orange-300">
-            Arco {arc.arc} — {arc.title}
+            Arco {arc.arc} — {arc.arc === 1 && gender === "chica" ? "La última saiyana" : arc.title}
             <span className="ml-2 text-base text-[var(--dim)]">Capítulos {arc.from}-{arc.to}</span>
           </h2>
           <div className="space-y-1.5">
