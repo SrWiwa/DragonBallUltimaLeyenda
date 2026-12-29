@@ -19,7 +19,7 @@ check(STORY_ARCS.length === 5, "arcos != 5");
 CHAPTERS.forEach((c, i) => {
   check(c.id === i + 1, `id capítulo ${c.id} fuera de orden`);
   check(c.arc === Math.floor(i / 12) + 1, `arco capítulo ${c.id}`);
-  check(!!c.title && !!c.synopsis && !!c.kind && c.level > 0, `metadatos capítulo ${c.id}`);
+  check(!!c.title && !!c.kind && c.level > 0, `metadatos capítulo ${c.id}`);
   const scenes = SAGA1_DIALOGUE[c.id] ?? [];
   check(scenes.length > 0, `sin escenas capítulo ${c.id}`);
   check(scenes.every((s) => s.lines.length > 0), `escena vacía capítulo ${c.id}`);

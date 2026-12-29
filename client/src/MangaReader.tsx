@@ -138,7 +138,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
     const out: Panel[] = [];
     scenes.forEach((sc, sceneIdx) => {
       const sides = new Map<string, "left" | "right">();
-      sc.lines.forEach((line, lineIdx) => {
+      sc.lines.filter((line) => line.speaker !== "Semilla").forEach((line, lineIdx) => {
         if (!sides.has(line.speaker)) {
           sides.set(line.speaker, sides.size % 2 === 0 ? "left" : "right");
         }
@@ -166,7 +166,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
   if (!panel) return null;
   const render = (t: string) => renderStoryText(t, heroName, gender);
   const speaker = render(panel.speaker);
-  const isNarration = panel.speaker === "Narración" || panel.speaker === "Semilla";
+  const isNarration = panel.speaker === "Narración";
   const artId = panel.effect.art ?? panel.art;
   const artCard = artId ? (() => { try { return getCard(artId); } catch { return null; } })() : null;
   const shout = !isNarration && isShout(panel);

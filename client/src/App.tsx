@@ -710,11 +710,6 @@ function StoryTab({ data, startBattle, invalidate, setNotice, onResult, openZoom
               )
             ) : (
               <>
-                <p className="font-semibold leading-6">
-                  Combate del capítulo con equipo fijo de la historia y niveles parejos
-                  (enemigos a ±1-2, jefe como máximo +2-3).
-                  {selected.battleNote ? ` ${render(selected.battleNote)}` : ""}
-                </p>
                 <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
                   {selected.team.map((f, i) => (
                     <CardTile key={`t-${i}`} card={getCard(f.cardId)} heroName={heroName}
