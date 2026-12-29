@@ -645,6 +645,10 @@ function StoryTab({ data, startBattle, invalidate, setNotice, onResult, openZoom
   const progress = Math.min(CHAPTERS.length, Math.max(0, data.profile.storyChapter));
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [reachedEnd, setReachedEnd] = useState(false);
+  useEffect(() => {
+    document.body.classList.toggle("modal-open", selectedId !== null);
+    return () => document.body.classList.remove("modal-open");
+  }, [selectedId]);
   const selected = selectedId !== null
     ? CHAPTERS.find((c) => c.id === selectedId) ?? null : null;
   const complete = useMutation({
@@ -679,19 +683,22 @@ function StoryTab({ data, startBattle, invalidate, setNotice, onResult, openZoom
     const isLastScene = reachedEnd;
     const render = (text: string) => renderStoryText(text, heroName, gender);
     return (
-      <div className="space-y-4">
+      <div className="fixed inset-0 z-[60] flex flex-col overflow-hidden bg-[#070b1e] px-2 pb-safe pt-safe sm:px-3">
+        <div className="mx-auto flex h-full min-h-0 w-full max-w-4xl flex-col gap-2 py-2 lg:max-w-6xl lg:px-3 xl:max-w-7xl">
         <button type="button" onClick={() => { setSelectedId(null); setReachedEnd(false); }}
-          className="flex items-center gap-1 font-bold text-sky-300">
+          className="flex shrink-0 items-center gap-1 self-start font-bold text-sky-300">
           <ChevronLeft size={18} /> Todos los capítulos
         </button>
         {scenes.length > 0 && (
+          <div className="min-h-0 flex-1">
           <MangaReader key={selected.id} chapterId={selected.id} scene={selected.scene}
             scenes={scenes} heroName={heroName} gender={gender}
             onReachEnd={setReachedEnd} />
+          </div>
         )}
 
         {isLastScene && (
-          <section className="space-y-3 rounded-3xl bg-[var(--surface)] p-4 ring-1 ring-yellow-300/30">
+          <section className="max-h-[44dvh] shrink-0 space-y-3 overflow-y-auto rounded-3xl bg-[var(--surface)] p-4 ring-1 ring-yellow-300/30">
             {selected.noBattle ? (
               done ? (
                 <>
@@ -738,6 +745,7 @@ function StoryTab({ data, startBattle, invalidate, setNotice, onResult, openZoom
             )}
           </section>
         )}
+        </div>
       </div>
     );
   }
@@ -1206,7 +1214,7 @@ function RewardsPanel({ data, invalidate, setNotice }: {
   const pendingStones = missions.reduce((sum, m) => sum + m.pendingStones, 0);
   const pendingZeni = missions.reduce((sum, m) => sum + m.pendingZeni, 0);
   return (
-    <section className="space-y-3 rounded-3xl bg-[var(--surface)] p-4 ring-1 ring-yellow-300/30">
+    <section className="max-h-[44dvh] shrink-0 space-y-3 overflow-y-auto rounded-3xl bg-[var(--surface)] p-4 ring-1 ring-yellow-300/30">
       <div>
         <p className="font-display text-xl text-yellow-200">Garantía SSR+ (pity): {pity}/30</p>
         <div className="mt-1 h-3 overflow-hidden rounded-full bg-black/60 ring-1 ring-white/20">

@@ -177,7 +177,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
     || panel.effect.kind === "explosion";
 
   return (
-    <section className="space-y-3" aria-label="Lector manga">
+    <section className="flex h-full min-h-0 flex-col gap-2" aria-label="Lector manga">
       {/* Viñeta: marco manga grueso, fondo fijo, tocar para avanzar */}
       <div ref={panelRef} role="button" tabIndex={0}
         aria-label={isLast
@@ -188,7 +188,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
           if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") { e.preventDefault(); go(idx + 1); }
           if (e.key === "ArrowLeft") { e.preventDefault(); go(idx - 1); }
         }}
-        className="relative h-[min(74dvh,680px)] min-h-[460px] cursor-pointer select-none overflow-hidden rounded-[4px] bg-black shadow-[8px_8px_0_rgba(0,0,0,.55)] ring-4 ring-black outline-none focus-visible:ring-orange-400 sm:min-h-[520px]">
+        className="relative min-h-0 w-full flex-1 cursor-pointer touch-manipulation select-none overflow-hidden rounded-[4px] bg-black shadow-[8px_8px_0_rgba(0,0,0,.55)] ring-4 ring-black outline-none focus-visible:ring-orange-400">
         <SceneBg scene={scene} blur={false} />
         {/* Trama de puntos manga sobre el fondo (fija, no se mueve) */}
         <span aria-hidden className="absolute inset-0 z-[1] opacity-25"
@@ -198,7 +198,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
 
           {/* Personaje frontal en su lado de la viñeta */}
           {artCard && (
-            <div className={`absolute bottom-0 z-[3] h-[72%] w-[52%] max-w-[320px] ${
+            <div className={`absolute bottom-0 z-[3] h-[66%] w-[52%] max-w-[320px] ${
               panel.side === "left" ? "left-0" : "right-0"} ${shake ? "anim-manga-shake" : ""} ${
               panel.effect.kind === "transformacion" ? "anim-manga-pop" : ""}`}>
               <CharacterArt card={artCard} heroName={heroName} displayName={speaker}
@@ -228,7 +228,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
           {isNarration ? (
             <div className={`absolute inset-x-3 z-[8] border-[3px] border-black bg-[#fff8e1] p-3 text-zinc-900 shadow-[5px_5px_0_rgba(0,0,0,.55)] ${
               "top-3"}`}>
-              <p lang="es" className="max-h-[34dvh] overflow-y-auto break-words text-[16px] font-semibold italic leading-6 [hyphens:auto] sm:text-[17px]">
+              <p lang="es" className="break-words text-[clamp(13px,2.1dvh,17px)] font-semibold italic leading-[1.35] [hyphens:auto]">
                 {render(panel.text)}
               </p>
             </div>
@@ -239,13 +239,13 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
                 thought ? "rounded-[2rem] border-[3px] border-dashed border-black px-5 py-4"
                 : shout ? "rotate-[-1deg] rounded-[2rem] border-4 border-black px-5 py-4"
                 : "rounded-[2rem] border-[3px] border-black px-5 py-4"}`}>
-                <p lang="es" className="font-display break-words text-lg leading-6 text-orange-700 [hyphens:auto]">{speaker}</p>
+                <p lang="es" className="font-display break-words text-[clamp(15px,2.4dvh,20px)] leading-tight text-orange-700 [hyphens:auto]">{speaker}</p>
                 {panel.note && (
                   <p className="text-[13px] font-semibold italic leading-4 text-zinc-500">
                     ({render(panel.note)})
                   </p>
                 )}
-                <p className={`max-h-[38dvh] overflow-y-auto break-words text-[16px] leading-6 [hyphens:auto] sm:text-[17px] ${
+                <p className={`break-words text-[clamp(13px,2.1dvh,17px)] leading-[1.35] [hyphens:auto] ${
                   shout ? "font-black" : "font-semibold"}`}>
                   {render(panel.text)}
                 </p>
@@ -265,39 +265,39 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
       </div>
 
       {/* Controles: anterior/siguiente, saltar escena/capítulo, releer */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex shrink-0 flex-nowrap gap-1.5 sm:gap-2">
         <button type="button" disabled={idx === 0} onClick={() => go(idx - 1)}
-          className="flex items-center gap-1 rounded-2xl bg-white/10 px-4 py-3 font-bold ring-1 ring-white/20 disabled:opacity-40">
+          className="flex items-center gap-1 rounded-2xl bg-white/10 px-2.5 py-2.5 text-sm font-bold ring-1 ring-white/20 disabled:opacity-40 sm:px-4 sm:py-3 sm:text-base">
           <ChevronLeft size={18} /> Anterior
         </button>
         {!isLast ? (
           <button type="button" onClick={() => go(idx + 1)}
-            className="flex flex-1 items-center justify-center gap-1 rounded-2xl bg-[var(--accent)] px-4 py-3 font-bold text-white">
-            Siguiente viñeta <ChevronRight size={18} />
+            className="flex flex-1 items-center justify-center gap-1 min-w-0 rounded-2xl bg-[var(--accent)] px-2.5 py-2.5 text-sm font-bold text-white sm:px-4 sm:py-3 sm:text-base">
+            <span className="truncate">Siguiente viñeta</span> <ChevronRight size={18} />
           </button>
         ) : (
           <button type="button" onClick={() => go(0)}
-            className="flex flex-1 items-center justify-center gap-1 rounded-2xl bg-[var(--accent)] px-4 py-3 font-bold text-white">
-            <RotateCcw size={18} /> Releer capítulo
+            className="flex flex-1 items-center justify-center gap-1 min-w-0 rounded-2xl bg-[var(--accent)] px-2.5 py-2.5 text-sm font-bold text-white sm:px-4 sm:py-3 sm:text-base">
+            <RotateCcw size={18} /> <span className="truncate">Releer capítulo</span>
           </button>
         )}
         {nextSceneStart > idx && (
           <button type="button" onClick={() => go(nextSceneStart)}
-            className="flex items-center gap-1 rounded-2xl bg-white/10 px-3 py-3 font-bold ring-1 ring-white/20"
+            className="flex items-center gap-1 rounded-2xl bg-white/10 px-2.5 py-2.5 text-sm font-bold ring-1 ring-white/20 sm:px-3 sm:py-3 sm:text-base"
             aria-label="Saltar a la siguiente escena">
             <SkipForward size={17} /> Escena
           </button>
         )}
         {!isLast && (
           <button type="button" onClick={() => go(total - 1)}
-            className="flex items-center gap-1 rounded-2xl bg-white/10 px-3 py-3 font-bold ring-1 ring-white/20"
+            className="flex items-center gap-1 rounded-2xl bg-white/10 px-2.5 py-2.5 text-sm font-bold ring-1 ring-white/20 sm:px-3 sm:py-3 sm:text-base"
             aria-label="Saltar al final del capítulo">
             <FastForward size={17} /> Final
           </button>
         )}
         {idx > 0 && !isLast && (
           <button type="button" onClick={() => go(0)}
-            className="flex items-center gap-1 rounded-2xl bg-white/10 px-3 py-3 font-bold ring-1 ring-white/20"
+            className="flex items-center gap-1 rounded-2xl bg-white/10 px-2.5 py-2.5 text-sm font-bold ring-1 ring-white/20 sm:px-3 sm:py-3 sm:text-base"
             aria-label="Releer desde el principio">
             <RotateCcw size={17} /> Releer
           </button>
