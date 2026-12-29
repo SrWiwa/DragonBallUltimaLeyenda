@@ -217,6 +217,8 @@ import a261 from "./assets/thumb/orig/daikon-cell.webp";
 import a262 from "./assets/thumb/orig/daikon-buu.webp";
 import a263 from "./assets/thumb/orig/daikon-moro.webp";
 import a264 from "./assets/thumb/orig/daikon-forma-final.webp";
+import a265 from "./assets/thumb/orig/daikon-purificado.webp";
+import a266 from "./assets/thumb/orig/daikon-ssj-maligno-purificado.webp";
 
 export const ART_THUMB: Record<string, string> = {
   "orig/protagonista-base": a0,
@@ -436,4 +438,6 @@ export const ART_THUMB: Record<string, string> = {
   "orig/daikon-buu": a262,
   "orig/daikon-moro": a263,
   "orig/daikon-forma-final": a264,
+  "orig/daikon-purificado": a265,
+  "orig/daikon-ssj-maligno-purificado": a266,
 };

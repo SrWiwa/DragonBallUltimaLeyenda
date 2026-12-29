@@ -218,6 +218,8 @@ import a261 from "./assets/orig/daikon-cell.webp";
 import a262 from "./assets/orig/daikon-buu.webp";
 import a263 from "./assets/orig/daikon-moro.webp";
 import a264 from "./assets/orig/daikon-forma-final.webp";
+import a265 from "./assets/orig/daikon-purificado.webp";
+import a266 from "./assets/orig/daikon-ssj-maligno-purificado.webp";
 
 
 export const ART: Record<string, string> = {
@@ -438,4 +440,6 @@ export const ART: Record<string, string> = {
   "orig/daikon-buu": a262,
   "orig/daikon-moro": a263,
   "orig/daikon-forma-final": a264,
+  "orig/daikon-purificado": a265,
+  "orig/daikon-ssj-maligno-purificado": a266,
 };

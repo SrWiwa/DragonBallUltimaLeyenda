@@ -51,8 +51,8 @@ function artMap(file, prefix, exportName, expected) {
   const entries = keys.map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(`${prefix}${k}.webp`)},`).join("\n");
   return `export const ${exportName}: Record<string, string> = {\n${entries}\n};\n`;
 }
-write("art.ts", artMap("client/src/art.ts", "art/", "ART", 217)); // 217 artes frontales
-write("art-thumb.ts", artMap("client/src/art-thumb.ts", "art/thumb/", "ART_THUMB", 217));
+write("art.ts", artMap("client/src/art.ts", "art/", "ART", 219)); // 219 artes frontales
+write("art-thumb.ts", artMap("client/src/art-thumb.ts", "art/thumb/", "ART_THUMB", 219));
 
 // ui.tsx: escenas como ficheros art/scenes/*.webp
 let ui = read("client/src/ui.tsx");
@@ -242,7 +242,7 @@ writeFileSync(join(docs, "index.html"), `<!doctype html>
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <meta name="description" content="Dragon Ball: La Última Leyenda — RPG de batallas por turnos jugable en el navegador. Saga 1 de Morgana con 60 capítulos leídos en viñetas manga con efectos de pelea, explosiones, técnicas y transformaciones narrativas, 204 cartas (cada forma y fusión es una carta aparte: en combate no hay transformarse ni fusionarse, salvo eventos guionizados de historia), misiones infinitas, summons (banner Personajes Historia al completar la saga) y torneo contra IA local. Tu partida se guarda en este navegador." />
+    <meta name="description" content="Dragon Ball: La Última Leyenda — RPG de batallas por turnos jugable en el navegador. Saga 1 de Morgana con 60 capítulos leídos en viñetas manga con efectos de pelea, explosiones, técnicas y transformaciones narrativas, 206 cartas (cada forma y fusión es una carta aparte: en combate no hay transformarse ni fusionarse, salvo eventos guionizados de historia), misiones infinitas, summons (banner Personajes Historia al completar la saga) y torneo contra IA local. Tu partida se guarda en este navegador." />
     <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

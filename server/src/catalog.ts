@@ -108,6 +108,8 @@ const HISTORIA: Tuple[] = [
   ["daikon-buu", "Daikon", "ADN Buu", "LR", "AGL", "orig/daikon-buu", 216, "veloz", "Rayo de Transfiguración", "Explosión de Ira", undefined, "gacha"],
   ["daikon-moro", "Daikon", "ADN Moro", "DIVINA", "INT", "orig/daikon-moro", 232, "ki", "Absorción de Energía", "Materialización Mágica", undefined, "gacha"],
   ["daikon-final", "Daikon", "Forma Final", "DIVINA", "STR", "orig/daikon-forma-final", 258, "equilibrado", "Hakai", "Orden de Daikon", undefined, "gacha"],
+  ["daikon-purificado", "Daikon", "Purificado", "LR", "STR", "orig/daikon-purificado", 224, "equilibrado", "Cañón Galick", "Genkidama", undefined, "gacha"],
+  ["daikon-ssj-maligno-purificado", "Daikon", "SSJ Maligno Purificado", "DIVINA", "STR", "orig/daikon-ssj-maligno-purificado", 260, "fisico", "Destello Final", "Puño del Dragón", undefined, "gacha"],
 ];
 
 const REAL: Tuple[] = [
@@ -477,6 +479,8 @@ const FAMILIES: [string, string[]][] = [
   ["zuke", ["Cañón Galick", "Destello Final", "Ataque Big Bang", "Bola de Energía", "Rugido Maligno"]],
   ["korn", ["Garra que Mide", "Ataque Big Bang", "Cañón Galick", "Destello Final"]],
   ["nasu", ["Kamehameha", "Masenko", "Destello Final", "Cañón Galick"]],
+  ["daikon-ssj-maligno-purificado", ["Destello Final", "Puño del Dragón", "Cañón Galick", "Ataque Big Bang", "Genkidama"]],
+  ["daikon-purificado", ["Cañón Galick", "Ataque Big Bang", "Destello Final", "Genkidama", "Kamehameha"]],
   ["daikon", ["Magia Prohibida", "Kamehameha", "Cañón Galick", "Supernova", "Hakai", "Absorción de Energía", "Rayo de Transfiguración", "Orden de Daikon"]],
   ["iwan", ["Hakai", "Energía de la Destrucción", "Esfera de la Destrucción", "Barrera de la Destrucción"]],
   ["helles", ["Hakai", "Energía de la Destrucción", "Esfera de la Destrucción", "Barrera de la Destrucción"]],
@@ -679,7 +683,7 @@ const BASE_RATES: [Rarity, number][] = [["SR", 80], ["SSR", 12.5], ["UR", 5], ["
 // consiguen con la historia. Los personajes creados salen en los banners
 // generales y, además, en su banner propio «Personajes Historia» (las 48
 // cartas creadas de la historia anterior + las 11 de Shallot, Giblet y
-// Shallet = 59 cartas, protagonista fuera), bloqueado hasta completar la
+// Shallet y Daikon purificado = 61 cartas, protagonista fuera), bloqueado hasta completar la
 // Saga 1 entera (capítulo 60).
 export const BANNERS: Banner[] = [
   {
@@ -693,7 +697,7 @@ export const BANNERS: Banner[] = [
   },
   {
     id: "personajes-historia", name: "Personajes Historia",
-    desc: "Solo personajes creados de la historia: Aka, Kaito, Nailo, Glacier, Morgana, Daikon, Shallot, Giblet, Shallet y todos los demás (59 cartas). Se desbloquea al completar la Saga 1 entera.",
+    desc: "Solo personajes creados de la historia: Aka, Kaito, Nailo, Glacier, Morgana, Daikon, Shallot, Giblet, Shallet y todos los demás (61 cartas). Se desbloquea al completar la Saga 1 entera.",
     cost1: 3, cost10: 25,
     pool: (c) => c.origin === "original" && c.obtain === "gacha",
     rates: BASE_RATES, lockedUntilStory: 60,

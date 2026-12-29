@@ -96,6 +96,9 @@ export function cardCategory(card: CardDef): Category {
   if (["freezer", "cooler", "glacier"].some((p) => id.startsWith(p)))
     return CATEGORIES.razaFreezer!;
   if (id === "darko" || id === "narak") return CATEGORIES.namekiano!;
+  // Daikon purificado ya no es maligno: saiyan puro, como su linaje.
+  if (id.startsWith("daikon-purificado") || id.startsWith("daikon-ssj-maligno-purificado"))
+    return CATEGORIES.saiyan!;
   if (id === "c17" || id.startsWith("super-c17")) return CATEGORIES.androide!;
   if (/Maligno|maligno|Corrupto|oscuro|Black/.test(form) || id.startsWith("daikon") ||
       ["zuke", "korn", "nasu", "cellion", "hatchi", "morgana", "baby", "super-baby"].some((p) => id.startsWith(p)) ||
