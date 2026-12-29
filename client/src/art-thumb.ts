@@ -219,6 +219,11 @@ import a263 from "./assets/thumb/orig/daikon-moro.webp";
 import a264 from "./assets/thumb/orig/daikon-forma-final.webp";
 import a265 from "./assets/thumb/orig/daikon-purificado.webp";
 import a266 from "./assets/thumb/orig/daikon-ssj-maligno-purificado.webp";
+import a267 from "./assets/thumb/orig/capitan-escarcha.webp";
+import a268 from "./assets/thumb/orig/granizo.webp";
+import a269 from "./assets/thumb/orig/ventisca.webp";
+import a270 from "./assets/thumb/orig/bruma.webp";
+import a271 from "./assets/thumb/orig/helada.webp";
 
 export const ART_THUMB: Record<string, string> = {
   "orig/protagonista-base": a0,
@@ -440,4 +445,9 @@ export const ART_THUMB: Record<string, string> = {
   "orig/daikon-forma-final": a264,
   "orig/daikon-purificado": a265,
   "orig/daikon-ssj-maligno-purificado": a266,
+  "orig/capitan-escarcha": a267,
+  "orig/granizo": a268,
+  "orig/ventisca": a269,
+  "orig/bruma": a270,
+  "orig/helada": a271,
 };

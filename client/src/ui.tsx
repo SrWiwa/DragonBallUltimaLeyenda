@@ -86,6 +86,7 @@ const CATEGORIES: Record<string, Category> = {
   fusion:    { id: "fusion",    label: "Fusión",          bolt: "#5eead4" },
   maligno:   { id: "maligno",   label: "Maligno",         bolt: "#fca5a5" },
   guerrero:  { id: "guerrero",  label: "Guerrero",        bolt: "#bfdbfe" },
+  exploradoresHielo: { id: "exploradores-hielo", label: "Exploradores de Hielo", bolt: "#a5f3fc" },
 };
 export function cardCategory(card: CardDef): Category {
   const id = card.id; const form = card.form;
@@ -96,6 +97,8 @@ export function cardCategory(card: CardDef): Category {
   if (["freezer", "cooler", "glacier"].some((p) => id.startsWith(p)))
     return CATEGORIES.razaFreezer!;
   if (id === "darko" || id === "narak") return CATEGORIES.namekiano!;
+  if (["capitan-escarcha", "granizo", "ventisca", "bruma", "helada"].includes(id))
+    return CATEGORIES.exploradoresHielo!;
   // Daikon purificado ya no es maligno: saiyan puro, como su linaje.
   if (id.startsWith("daikon-purificado") || id.startsWith("daikon-ssj-maligno-purificado"))
     return CATEGORIES.saiyan!;

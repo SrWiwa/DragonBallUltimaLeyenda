@@ -118,6 +118,12 @@ for (const c of CHAPTERS) {
     for (const line of scene.lines) {
       lines += 1;
       if (line.art) check(CARD_MAP.has(line.art), `arte viñeta inexistente ${line.art} cap ${c.id}`);
+      for (const a of line.arts ?? []) check(CARD_MAP.has(a), `arte grupo inexistente ${a} cap ${c.id}`);
+      // Consistencia de arte: Lapis, Rudo y Kaito siempre con su arte de
+      // carta base aprobado, sin cambios de edad, ropa ni diseño.
+      const fixedArt = { Lapis: "lapis", Rudo: "rudo", Kaito: "kaito" }[line.speaker];
+      if (fixedArt && line.art) check(line.art === fixedArt,
+        `arte inconsistente ${line.speaker}: ${line.art} != ${fixedArt} cap ${c.id}`);
       for (const gender of ["chico", "chica"]) {
         const rendered = renderStoryText(
           `${line.speaker} ${line.note ?? ""} ${line.text}`, "Arcamus", gender);
@@ -135,13 +141,13 @@ check(renderStoryText("{art} {ultimo} {saiyan}, {hijo} de Shallot y {nieto} de D
 check(renderStoryText("{art} {ultimo} {saiyan}, {hijo} de Shallot y {nieto} de Daikon", "A", "chico")
   === "el último saiyan, hijo de Shallot y nieto de Daikon", "render género chico");
 
-// Banner Personajes Historia: 59 creadas, protagonista fuera, bloqueado al 60.
+// Banner Personajes Historia: 66 creadas, protagonista fuera, bloqueado al 60.
 const historia = BANNERS.find((b) => b.id === "personajes-historia");
 check(!!historia, "falta banner personajes-historia");
 check(historia?.name === "Personajes Historia", "nombre del banner");
 check(historia?.lockedUntilStory === 60, "banner no bloqueado hasta el capítulo 60");
 const pool = CARDS.filter(historia.pool);
-check(pool.length === 59, `pool Personajes Historia: ${pool.length} != 59`);
+check(pool.length === 66, `pool Personajes Historia: ${pool.length} != 66`);
 check(pool.every((c) => c.origin === "original" && !c.id.startsWith("hero-")),
   "pool Personajes Historia con cartas no creadas o protagonista");
 for (const rarity of historia.rates.map(([r]) => r)) {

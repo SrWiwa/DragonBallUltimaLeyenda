@@ -135,6 +135,9 @@ const NARRATION_ART: [RegExp, string][] = [
   [/\{hero\}/, "hero-base"], [/\bAka\b/, "aka"], [/\bKaito\b/, "kaito"],
   [/\bNailo\b/, "nailo"], [/\bLapis\b/, "lapis"], [/\bRudo\b/, "rudo"],
   [/\bGlacier\b/, "glacier"], [/\bMorgana\b/, "morgana"],
+  [/\bEscarcha\b/, "capitan-escarcha"], [/\bGranizo\b/, "granizo"],
+  [/\bVentisca\b/, "ventisca"], [/\bBruma\b/, "bruma"],
+  [/\bHelada\b/, "helada"],
   [/\bDaikon\b/, "daikon"], [/\bShallot\b/, "shallot"],
   [/\bGiblet\b/, "giblet"], [/\bShallet\b/, "shallet"],
   [/\bBiru\b/, "biru"], [/\bBills\b/, "bills"], [/\bHatchi\b/, "hatchi"],
@@ -234,7 +237,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
                 return card ? (
                   <div key={id} className="h-full w-[36%] max-w-[260px] shrink">
                     <CharacterArt card={card} heroName={heroName} displayName={card.name}
-                      showLabel={false} className="h-full w-full" />
+                      showLabel={true} className="h-full w-full" />
                   </div>
                 ) : null;
               })}

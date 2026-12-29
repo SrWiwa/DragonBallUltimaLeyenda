@@ -220,6 +220,11 @@ import a263 from "./assets/orig/daikon-moro.webp";
 import a264 from "./assets/orig/daikon-forma-final.webp";
 import a265 from "./assets/orig/daikon-purificado.webp";
 import a266 from "./assets/orig/daikon-ssj-maligno-purificado.webp";
+import a267 from "./assets/orig/capitan-escarcha.webp";
+import a268 from "./assets/orig/granizo.webp";
+import a269 from "./assets/orig/ventisca.webp";
+import a270 from "./assets/orig/bruma.webp";
+import a271 from "./assets/orig/helada.webp";
 
 
 export const ART: Record<string, string> = {
@@ -442,4 +447,9 @@ export const ART: Record<string, string> = {
   "orig/daikon-forma-final": a264,
   "orig/daikon-purificado": a265,
   "orig/daikon-ssj-maligno-purificado": a266,
+  "orig/capitan-escarcha": a267,
+  "orig/granizo": a268,
+  "orig/ventisca": a269,
+  "orig/bruma": a270,
+  "orig/helada": a271,
 };

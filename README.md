@@ -1,6 +1,6 @@
 # Dragon Ball: La Última Leyenda
 
-RPG de batallas por turnos estilo Pokémon ambientado en Dragon Ball: equipo de 6, combate 1 vs 1 con cambios, elección de protagonista chico/chica, 206 cartas (13 formas del protagonista + 132 reales + 11 de Shallot, Giblet y Shallet + 48 creadas de la historia anterior, restauradas, + Daikon Purificado y Daikon SSJ Maligno Purificado), summons gacha con pity y Shenron, entrenamiento/torre contra IA y PvP ranked asíncrono con ligas y temporada mensual. Saga 1 (Saga de Morgana) completa: 60 capítulos en 5 arcos con diálogos completos escena a escena, combates de niveles parejos y recompensas de cartas; misiones infinitas escalonadas con reclamo total; banner «Personajes Historia» (61 cartas creadas) bloqueado hasta completar la saga. Servidor autoritativo: PvE y PvP se resuelven en servidor.
+RPG de batallas por turnos estilo Pokémon ambientado en Dragon Ball: equipo de 6, combate 1 vs 1 con cambios, elección de protagonista chico/chica, 211 cartas (13 formas del protagonista + 132 reales + 11 de Shallot, Giblet y Shallet + 48 creadas de la historia anterior, restauradas, + Daikon Purificado y Daikon SSJ Maligno Purificado + los 5 Exploradores de Hielo), summons gacha con pity y Shenron, entrenamiento/torre contra IA y PvP ranked asíncrono con ligas y temporada mensual. Saga 1 (Saga de Morgana) completa: 60 capítulos en 5 arcos con diálogos completos escena a escena, combates de niveles parejos y recompensas de cartas; misiones infinitas escalonadas con reclamo total; banner «Personajes Historia» (66 cartas creadas) bloqueado hasta completar la saga. Servidor autoritativo: PvE y PvP se resuelven en servidor.
 
 > Proyecto fan sin ánimo de lucro. Dragon Ball y sus personajes pertenecen a sus respectivos titulares; este repositorio no está afiliado ni respaldado por ellos.
 
@@ -44,7 +44,7 @@ Tal cual no funciona en un hosting genérico. Hace falta:
 ## Estructura
 
 - `client/src/` — UI React: `App.tsx` (pantallas), `Battle.tsx` (combate), `ui.tsx` (carta/categorías), `art.ts`/`art-thumb.ts` (mapas de arte), `music.ts` (WebAudio), `assets/` (artes recortados + miniaturas + 4 escenas).
-- `server/src/` — `actions.ts` (23 acciones autoritativas), `catalog.ts` (206 cartas), `story.ts` (Saga 1: 60 capítulos), `story-saga1-dialogue.ts` (diálogos completos), `missions.ts` (misiones infinitas), `engine.ts` (motor + IA), `schema.ts` (6 tablas).
+- `server/src/` — `actions.ts` (23 acciones autoritativas), `catalog.ts` (211 cartas), `story.ts` (Saga 1: 60 capítulos), `story-saga1-dialogue.ts` (diálogos completos), `missions.ts` (misiones infinitas), `engine.ts` (motor + IA), `schema.ts` (6 tablas).
 - `drizzle/` — migraciones SQL.
 - `DISENO.md` — diseño original (en parte desactualizado: hoy solo Ki, sin PP; sin cartas del Dragon Ball clásico).
 - `artes-sueltos/` — nota de equivalencia de los artes sueltos con fondo verde; no se duplican en el repo.
@@ -65,7 +65,7 @@ en su momento, aliados clave y Glacier cuando se une). El protagonista es el
 último saiyan de su universo tras el exterminio de Glacier y no conoce a
 su familia ni su origen; nadie sabe quién es, solo que su ki resulta
 extrañamente familiar. Al completar el capítulo 60 se desbloquea el banner
-«Personajes Historia» (las 61 cartas creadas) y se muestra «SAGA 2 —
+«Personajes Historia» (las 66 cartas creadas) y se muestra «SAGA 2 —
 Continuará...». Las misiones son infinitas y escalonadas, con botón
 «Coger todas las recompensas». Las partidas antiguas sin marca de la Saga 1
 empiezan la historia en el capítulo 0 conservando cartas y monedas; los

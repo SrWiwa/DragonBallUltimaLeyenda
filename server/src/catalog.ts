@@ -1,7 +1,8 @@
 // Catálogo de cartas, ataques y reglas base. Datos puros: lo usan cliente y servidor.
 // Cartas del juego: las 13 formas del protagonista (chico/chica), las 132
-// reales de Dragon Ball, las 11 de Shallot, Giblet y su fusión Shallet y
-// las 48 cartas creadas de la historia anterior, restauradas tal cual
+// reales de Dragon Ball, las 11 de Shallot, Giblet y su fusión Shallet,
+// las 48 cartas creadas de la historia anterior, restauradas tal cual, y
+// los 5 Exploradores de Hielo de Glacier (capítulo 3 y flashbacks)
 // existían antes de borrarse la historia (solo obtain pasa a gacha para
 // que salgan en summons ahora que no hay historia que las desbloquee).
 // C17 Súper usa el recorte limpio del guardabosques (verificado correcto).
@@ -110,6 +111,14 @@ const HISTORIA: Tuple[] = [
   ["daikon-final", "Daikon", "Forma Final", "DIVINA", "STR", "orig/daikon-forma-final", 258, "equilibrado", "Hakai", "Orden de Daikon", undefined, "gacha"],
   ["daikon-purificado", "Daikon", "Purificado", "LR", "STR", "orig/daikon-purificado", 224, "equilibrado", "Cañón Galick", "Genkidama", undefined, "gacha"],
   ["daikon-ssj-maligno-purificado", "Daikon", "SSJ Maligno Purificado", "DIVINA", "STR", "orig/daikon-ssj-maligno-purificado", 260, "fisico", "Destello Final", "Puño del Dragón", undefined, "gacha"],
+  // Exploradores de Hielo: élite de Glacier estilo Fuerza Ginyu, unidad de
+  // castigo de la garra de hielo que arrasó la ciudad de Aka. Diseños
+  // aprobados por Pkm («Perfecto», 2026-12-29). Poder parejo al capítulo 3.
+  ["capitan-escarcha", "Capitán Escarcha", "Exploradores de Hielo", "UR", "INT", "orig/capitan-escarcha", 118, "ki", "Garra de Hielo", "Cero Absoluto", undefined, "gacha"],
+  ["granizo", "Granizo", "Exploradores de Hielo", "SSR", "PHY", "orig/granizo", 110, "tanque", "Puño Avalancha", "Meteoro de Granizo", undefined, "gacha"],
+  ["ventisca", "Ventisca", "Exploradores de Hielo", "SSR", "AGL", "orig/ventisca", 112, "veloz", "Cuchillas de Ventisca", "Tormenta Blanca", undefined, "gacha"],
+  ["bruma", "Bruma", "Exploradores de Hielo", "SSR", "INT", "orig/bruma", 104, "apoyo", "Niebla que Escucha", "Silencio Helado", undefined, "gacha"],
+  ["helada", "Helada", "Exploradores de Hielo", "SSR", "TEQ", "orig/helada", 106, "ki", "Rayo de Escarcha", "Prisión de Cristal", undefined, "gacha"],
 ];
 
 const REAL: Tuple[] = [
@@ -476,6 +485,11 @@ const FAMILIES: [string, string[]][] = [
   ["darkarak", ["Makankosappo Oscuro", "Granada Infernal", "Onda Demoníaca Explosiva", "Masenko"]],
   ["hatchi", ["Control Tecnológico", "Posesión Tsufur", "Bola Mortal de la Venganza"]],
   ["morgana", ["Hechizo de Morgana", "Magia Devuelta", "Telequinesis", "Absorción de Energía"]],
+  ["capitan-escarcha", ["Garra de Hielo", "Rayo Mortal", "Disco de Hielo", "Cero Absoluto"]],
+  ["granizo", ["Puño Avalancha", "Meteoro de Granizo", "Carga de Glaciar"]],
+  ["ventisca", ["Cuchillas de Ventisca", "Zanzoken", "Tormenta Blanca"]],
+  ["bruma", ["Niebla que Escucha", "Kiai", "Silencio Helado"]],
+  ["helada", ["Rayo de Escarcha", "Barrera de Ki", "Prisión de Cristal"]],
   ["zuke", ["Cañón Galick", "Destello Final", "Ataque Big Bang", "Bola de Energía", "Rugido Maligno"]],
   ["korn", ["Garra que Mide", "Ataque Big Bang", "Cañón Galick", "Destello Final"]],
   ["nasu", ["Kamehameha", "Masenko", "Destello Final", "Cañón Galick"]],
@@ -683,7 +697,8 @@ const BASE_RATES: [Rarity, number][] = [["SR", 80], ["SSR", 12.5], ["UR", 5], ["
 // consiguen con la historia. Los personajes creados salen en los banners
 // generales y, además, en su banner propio «Personajes Historia» (las 48
 // cartas creadas de la historia anterior + las 11 de Shallot, Giblet y
-// Shallet y Daikon purificado = 61 cartas, protagonista fuera), bloqueado hasta completar la
+// Shallet, Daikon purificado y los 5 Exploradores de Hielo = 66 cartas,
+// protagonista fuera), bloqueado hasta completar la
 // Saga 1 entera (capítulo 60).
 export const BANNERS: Banner[] = [
   {
@@ -697,7 +712,7 @@ export const BANNERS: Banner[] = [
   },
   {
     id: "personajes-historia", name: "Personajes Historia",
-    desc: "Solo personajes creados de la historia: Aka, Kaito, Nailo, Glacier, Morgana, Daikon, Shallot, Giblet, Shallet y todos los demás (61 cartas). Se desbloquea al completar la Saga 1 entera.",
+    desc: "Solo personajes creados de la historia: Aka, Kaito, Nailo, Glacier, los Exploradores de Hielo, Morgana, Daikon, Shallot, Giblet, Shallet y todos los demás (66 cartas). Se desbloquea al completar la Saga 1 entera.",
     cost1: 3, cost10: 25,
     pool: (c) => c.origin === "original" && c.obtain === "gacha",
     rates: BASE_RATES, lockedUntilStory: 60,
