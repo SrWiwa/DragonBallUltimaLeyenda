@@ -1,6 +1,6 @@
 // API local de la web estática (GitHub Pages): misma superficie que las
 // acciones del Space, pero resuelta en el navegador reutilizando el
-// catálogo, la historia y el motor puros de server/src. La partida vive en
+// catálogo y el motor puros de server/src. La partida vive en
 // localStorage de este navegador. El "PvP ranked" no puede ser real sin
 // servidor: aquí es un torneo contra IA local, etiquetado como tal en la UI,
 // con puntos/liga guardados en la misma partida. Nada finge ser online.
@@ -12,7 +12,6 @@ import {
   getCard, isArtPending, learnedMoves, learnset, maxRarityTier, rarityTierForXp,
   seasonKey, xpForLevel, type Rarity,
 } from "./server/catalog";
-import { CHAPTERS } from "./server/story";
 import {
   aiChoice, createBattle, resolveRound,
   type BattleState, type Choice, type Difficulty, type FighterInput,
@@ -58,9 +57,6 @@ export interface PveRewards {
 }
 
 const ACHIEVEMENTS = [
-  { id: "historia-3", metric: "story", goal: 3, stones: 100 },
-  { id: "historia-8", metric: "story", goal: 8, stones: 200 },
-  { id: "historia-14", metric: "story", goal: 14, stones: 400 },
   { id: "torre-5", metric: "tower", goal: 6, stones: 150 },
   { id: "torre-15", metric: "tower", goal: 16, stones: 300 },
   { id: "coleccion-25", metric: "cards", goal: 25, stones: 150 },
@@ -93,6 +89,19 @@ function load(): Save {
       profile: { ...base.profile, ...(parsed.profile ?? {}) },
       owned: parsed.owned ?? {}, team: parsed.team ?? [],
     };
+    // Migración tras borrar la historia: fuera cartas que ya no existen,
+    // combates guardados con esas cartas y combates de la historia antigua.
+    // El resto de la partida (colección del juego, monedas, equipo) se queda.
+    for (const id of Object.keys(save.owned)) if (!CARD_MAP.has(id)) delete save.owned[id];
+    save.team = save.team.filter((id) => save.owned[id]);
+    const battlePlayable = (s: BattleState | undefined) =>
+      !!s && [...s.a.fighters, ...s.b.fighters].every((f) => CARD_MAP.has(f.cardId));
+    if (save.pve && (save.pve.mode === "story" || !battlePlayable(save.pve.state))) save.pve = null;
+    if (save.pvp && !battlePlayable(save.pvp.state)) save.pvp = null;
+    if (save.profile.heroName && Object.keys(save.owned).length === 0) {
+      grantCard(save, "hero-base", 5);
+      save.team = ["hero-base"];
+    }
     const season = seasonKey();
     if (save.profile.season !== season) {
       save.profile.rankedPoints = 1000 + Math.round((save.profile.rankedPoints - 1000) / 2);
@@ -113,7 +122,7 @@ function requirePlayable(cardId: string) {
   if (isArtPending(cardId)) throw new Error("Esa carta tiene el arte pendiente de corrección y no es jugable todavía. No se te ha cobrado nada.");
 }
 function requireCatalog(cardId: string) {
-  if (!inCatalog(cardId)) throw new Error("Esa carta está retirada momentáneamente hasta que tenga su diseño.");
+  if (!inCatalog(cardId)) throw new Error("Esa carta ya no forma parte del juego.");
 }
 
 function grantCard(save: Save, cardId: string, startLevel = 1) {
@@ -196,33 +205,7 @@ function planPveRewards(
     return grantCard(save, cardId, startLevel);
   };
   if (mode === "story") {
-    const chapter = CHAPTERS.find((c) => c.id === chapterId);
-    if (!chapter) throw new Error("Capítulo desconocido.");
-    const rewardId = chapter.originalId ?? chapter.id;
-    xp = won ? 260 + rewardId * 130 : 90 + rewardId * 30;
-    ballChance = won ? 0.10 : 0.04;
-    const firstClear = won && p.storyChapter === chapter.id - 1;
-    if (firstClear) {
-      p.storyChapter = chapter.id;
-      zeni = chapter.rewardZeni * 3; stones = chapter.rewardStones * 4;
-      reminderBonus += 1;
-      for (const cardId of chapter.grantCards) {
-        const g = grant(cardId, Math.max(5, rewardId * 4));
-        if (g.isNew) grantedCards.push(cardId); else dupeCard = cardId;
-      }
-    } else if (won) {
-      zeni = Math.round(chapter.rewardZeni * 0.8);
-      stones = 15 + rewardId * 2;
-      const missing = chapter.grantCards.filter((id) => !save.owned[id]);
-      if (missing.length) {
-        for (const cardId of missing) { grant(cardId, Math.max(5, rewardId * 4)); grantedCards.push(cardId); }
-      } else if (chapter.grantCards.length) {
-        dupeCard = chapter.grantCards[Math.floor(Math.random() * chapter.grantCards.length)] ?? null;
-        if (dupeCard) grant(dupeCard, 1);
-      }
-    } else {
-      zeni = 600 + rewardId * 150; stones = 8;
-    }
+    throw new Error("La historia está en construcción: ese combate ya no existe.");
   } else if (mode === "training") {
     const mult = { facil: 1, normal: 1.8, dificil: 3.2, extremo: 5.5 }[difficulty];
     xp = Math.round((won ? 300 : 110) * mult);
@@ -285,7 +268,9 @@ export const api = {
   async getState(_args: Record<string, never>) {
     const save = load();
     const p = save.profile;
-    const pvp = save.pvp && (save.pvp.status === "active"
+    const pvp = save.pvp && [...save.pvp.state.a.fighters, ...save.pvp.state.b.fighters]
+        .every((f) => inCatalog(f.cardId))
+      && (save.pvp.status === "active"
       || Date.now() - new Date(save.pvp.updatedAt).getTime() < 1000 * 60 * 60 * 24)
       ? {
           battleId: save.pvp.id, side: "a" as const,
@@ -314,7 +299,7 @@ export const api = {
     if (name.length < 2 || name.length > 18) throw new Error("Elige un nombre de 2 a 18 letras.");
     if (save.profile.achievements.includes("__starter_v1")) return { ok: true };
     if (save.profile.heroName && Object.keys(save.owned).length > 0) return { ok: true };
-    const team = ["hero-base", "aka", "kaito"];
+    const team = ["hero-base"];
     save.profile.heroName = name;
     save.profile.heroGender = args.gender === "chica" ? "chica" : "chico";
     save.profile.zeni += 500000;
@@ -367,7 +352,7 @@ export const api = {
     const save = load();
     requireCatalog(args.cardId);
     requirePlayable(args.cardId);
-    if (save.profile.moveReminders < 1) throw new Error("No tienes objetos recordadores. Se consiguen en la historia y rara vez en combates.");
+    if (save.profile.moveReminders < 1) throw new Error("No tienes objetos recordadores. Se consiguen rara vez en combates.");
     const row = save.owned[args.cardId];
     if (!row) throw new Error("No tienes esa carta.");
     if (!row.forgotten.includes(args.moveId)) throw new Error("Ese ataque no está olvidado.");
@@ -468,22 +453,8 @@ export const api = {
     return { results, stonesLeft: p.stones, dragonBallsLeft: p.dragonBalls };
   },
 
-  async completeStoryChapter(args: { chapterId: number }) {
-    const save = load();
-    if (!save.profile.heroName) throw new Error("Primero crea tu protagonista.");
-    const chapter = CHAPTERS.find((c) => c.id === args.chapterId);
-    if (!chapter || !chapter.noBattle) throw new Error("Ese capítulo no es un capítulo de diálogo.");
-    if (save.profile.storyChapter >= chapter.id) {
-      return { ok: true, firstClear: false, zeni: 0, stones: 0 };
-    }
-    if (save.profile.storyChapter !== chapter.id - 1) {
-      throw new Error("Ese capítulo aún no está desbloqueado: supera antes el anterior.");
-    }
-    save.profile.storyChapter = chapter.id;
-    save.profile.zeni += chapter.rewardZeni;
-    save.profile.stones += chapter.rewardStones;
-    store(save);
-    return { ok: true, firstClear: true, zeni: chapter.rewardZeni, stones: chapter.rewardStones };
+  async completeStoryChapter(_args: { chapterId: number }) {
+    throw new Error("La historia está en construcción.");
   },
 
   async startPveBattle(args: {
@@ -496,28 +467,7 @@ export const api = {
     let difficulty: Difficulty = "normal";
     let chapterId: number | null = null;
     if (args.mode === "story") {
-      const chapter = CHAPTERS.find((c) => c.id === args.chapterId);
-      if (!chapter) throw new Error("Capítulo desconocido.");
-      if (chapter.noBattle) {
-        throw new Error("Ese capítulo es de solo historia y diálogos: no tiene combate.");
-      }
-      if (chapter.id > save.profile.storyChapter + 1) {
-        throw new Error("Ese capítulo aún no está desbloqueado: supera antes el anterior.");
-      }
-      chapterId = chapter.id;
-      difficulty = (chapter.originalId ?? chapter.id) < 6 ? "normal" : (chapter.originalId ?? chapter.id) < 21 ? "dificil" : "extremo";
-      // Equipo fijo pertinente del capítulo, nunca el mazo del jugador,
-      // con techo de transformación de saga/capítulo.
-      const storyFighter = (f: (typeof chapter.team)[number]): FighterInput => {
-        const card = getCard(f.cardId);
-        return {
-          cardId: f.cardId, level: f.level, boss: f.boss, transformCap: f.transformCap,
-          anonymous: !!f.displayLabel,
-          displayName: f.displayLabel ?? (card.name === "{hero}" ? (save.profile.heroName ?? "Protagonista") : card.name),
-        };
-      };
-      playerTeam = chapter.team.map(storyFighter);
-      enemyTeam = chapter.enemies.filter((e) => playableCard(e.cardId)).map(storyFighter);
+      throw new Error("La historia está en construcción.");
     } else if (args.mode === "training") {
       difficulty = args.difficulty ?? "normal";
       const spec = {
@@ -684,8 +634,7 @@ export const api = {
     if (p.achievements.includes(args.achievementId)) throw new Error("Logro ya reclamado.");
     const def = ACHIEVEMENTS.find((a) => a.id === args.achievementId);
     if (!def) throw new Error("Logro desconocido.");
-    const progress = def.metric === "story" ? p.storyChapter
-      : def.metric === "tower" ? p.towerFloor
+    const progress = def.metric === "tower" ? p.towerFloor
       : def.metric === "wins" ? p.wins
       : Object.keys(save.owned).filter(inCatalog).length;
     if (progress < def.goal) throw new Error("Aún no has conseguido este logro.");
@@ -702,8 +651,8 @@ export const api = {
     save.profile.stones = 3000;
     save.profile.moveReminders = 5;
     save.profile.achievements = ["__reset_v13", "__starter_v1"];
-    for (const cardId of ["hero-base", "aka", "kaito"]) grantCard(save, cardId, 5);
-    save.team = ["hero-base", "aka", "kaito"];
+    grantCard(save, "hero-base", 5);
+    save.team = ["hero-base"];
     store(save);
     return { ok: true, alreadyDone: false };
   },

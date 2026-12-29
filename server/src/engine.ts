@@ -22,11 +22,9 @@ import {
 export interface FighterInput {
   cardId: string; level: number; rarityTier?: number; equipped?: string[];
   displayName?: string; boss?: boolean;
-  /** Rival anónimo de historia: se muestra displayName, no el catálogo. */
+  /** Rival anónimo: se muestra displayName, no el catálogo. */
   anonymous?: boolean;
-  /** Techo de transformación en este combate (id de carta): la historia lo
-   *  usa para el techo de cada saga/capítulo (p. ej. en la Saga 1 Aka y
-   *  Kaito no pasan del Kaio-ken y nunca usan el Potencial desatado). */
+  /** Techo de transformación en este combate (id de carta). */
   transformCap?: string;
 }
 export type StatusKind = "quemadura" | "paralisis";
