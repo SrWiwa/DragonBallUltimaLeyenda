@@ -44,15 +44,15 @@ cpSync(join(root, "client/src/music.ts"), join(src, "music.ts"));
 
 // Artes: mapas generados desde los imports originales; cada arte es un
 // fichero webp relativo (art/...) que el navegador pide solo al pintarlo.
-function artMap(file, prefix, exportName) {
+function artMap(file, prefix, exportName, expected) {
   const text = read(file);
-  const keys = [...text.matchAll(/"([^"]+)":\s*a\d+/g)].map((m) => m[1]);
-  if (keys.length !== 217) throw new Error(`${file}: esperaba 217 artes, hay ${keys.length}`);
+  const keys = [...text.matchAll(/"([^"]+)":\s*[ab]\d+/g)].map((m) => m[1]);
+  if (keys.length !== expected) throw new Error(`${file}: esperaba ${expected} artes, hay ${keys.length}`);
   const entries = keys.map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(`${prefix}${k}.webp`)},`).join("\n");
   return `export const ${exportName}: Record<string, string> = {\n${entries}\n};\n`;
 }
-write("art.ts", artMap("client/src/art.ts", "art/", "ART"));
-write("art-thumb.ts", artMap("client/src/art-thumb.ts", "art/thumb/", "ART_THUMB"));
+write("art.ts", artMap("client/src/art.ts", "art/", "ART", 434)); // 217 frontales + 217 espaldas de combate
+write("art-thumb.ts", artMap("client/src/art-thumb.ts", "art/thumb/", "ART_THUMB", 217));
 
 // ui.tsx: escenas como ficheros art/scenes/*.webp
 let ui = read("client/src/ui.tsx");

@@ -286,7 +286,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
           <div className="absolute left-2 top-2 z-20 w-full">
             <Plate fighter={shownFighter(foeFighter, foeSide)} team={foe} align="left" />
           </div>
-          <div className="absolute right-0 top-[7%] z-10 h-[60%] w-[54%]">
+          <div className="absolute right-0 top-[8%] z-10 h-[58%] w-[52%] lg:w-[46%]">
             <div className="relative h-full">
               <CharacterArt key={shownFighter(foeFighter, foeSide).cardId + foe.active} card={fighterCard(shownFighter(foeFighter, foeSide))}
                 displayName={fighterName(foeFighter)} rarityTier={foeFighter.rarityTier} showLabel={false}
@@ -295,11 +295,11 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
             </div>
             <div className="mx-auto -mt-2 h-3.5 w-3/5 rounded-[50%] bg-black/55 blur-[4px]" aria-hidden />
           </div>
-          {/* Tu luchador: grande abajo a la izquierda; su HUD, esquina opuesta */}
-          <div className="absolute bottom-[3%] left-0 z-10 h-[66%] w-[56%]">
+          {/* Tu luchador DE ESPALDAS (el rival, de frente): grande abajo a la izquierda; su HUD, esquina opuesta */}
+          <div className="absolute bottom-[2%] left-0 z-10 h-[68%] w-[58%] lg:w-[50%]">
             <div className="relative h-full">
               <CharacterArt key={shownFighter(myFighter, mySide).cardId + me.active} card={fighterCard(shownFighter(myFighter, mySide))}
-                displayName={fighterName(myFighter)} rarityTier={myFighter.rarityTier} showLabel={false}
+                displayName={fighterName(myFighter)} rarityTier={myFighter.rarityTier} showLabel={false} back
                 className={`h-full w-full ${fighterAnim(mySide, false)}`} />
               {fxOverlay(mySide)}
             </div>

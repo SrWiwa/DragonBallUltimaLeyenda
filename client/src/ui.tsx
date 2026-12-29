@@ -176,11 +176,14 @@ const PARTICLES: [number, number, number][] = [[14, 72, 0], [26, 82, 0.7], [48, 
 
 // Personaje entero con su diseño cerrado (combate, viñetas, inicio).
 // La imagen se agranda a todo el alto disponible: sin recortes visibles.
-export function CharacterArt({ card, heroName, displayName, rarityTier = 0, className = "", showLabel = true, heroGender }: {
+export function CharacterArt({ card, heroName, displayName, rarityTier = 0, className = "", showLabel = true, heroGender, back = false }: {
   card: CardDef; heroName?: string | null; displayName?: string; rarityTier?: number;
   className?: string; showLabel?: boolean; heroGender?: HeroGender;
+  // back: arte de espaldas (tu luchador en combate); si falta, frontal.
+  back?: boolean;
 }) {
-  const artKey = heroArtKey(card, heroGender);
+  const frontalKey = heroArtKey(card, heroGender);
+  const artKey = back && ART[`${frontalKey}-espalda`] ? `${frontalKey}-espalda` : frontalKey;
   const eff = effectiveRarity(card, rarityTier);
   const cat = cardCategory(card);
   const name = displayName ?? cardName(card, heroName ?? null);
