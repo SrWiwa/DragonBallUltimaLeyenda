@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { SafeAreaTopScrim, useSpaceViewer } from "@hatch/space-sdk/client";
 import {
-  BookOpen, ChevronLeft, ChevronRight, Dumbbell, Gem, Home, Layers, Sparkles,
-  Swords, Trophy, Volume2, VolumeX, X,
+  BookOpen, ChevronLeft, ChevronRight, Download, Dumbbell, Gem, Home, Layers, Sparkles,
+  Swords, Trash2, Trophy, Upload, Volume2, VolumeX, X,
 } from "lucide-react";
 import { api, type ApiResponse } from "./api";
 import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
@@ -176,7 +176,7 @@ export function App() {
             {notice} <button type="button" className="ml-2 underline" onClick={() => setNotice("")}>Cerrar</button>
           </p>
         )}
-        {tab === "inicio" && <HomeTab data={data} go={setTab} startBattle={setBattle} openZoom={openZoom} openInfo={setDetail} />}
+        {tab === "inicio" && <HomeTab data={data} go={setTab} startBattle={setBattle} openZoom={openZoom} openInfo={setDetail} invalidate={invalidate} setNotice={setNotice} />}
         {tab === "historia" && <StoryPlaceholder go={setTab} />}
         {tab === "coleccion" && (
           <Collection data={data} invalidate={invalidate} setNotice={setNotice} openZoom={openZoom} openInfo={setDetail} />
@@ -335,9 +335,10 @@ function towerBattle(data: State): BattleSession {
   };
 }
 
-function HomeTab({ data, go, startBattle, openZoom, openInfo }: {
+function HomeTab({ data, go, startBattle, openZoom, openInfo, invalidate, setNotice }: {
   data: State; go: (t: Tab) => void; startBattle: (b: BattleSession) => void;
   openZoom: (c: CardDef) => void; openInfo: (c: CardDef) => void;
+  invalidate: () => void; setNotice: (s: string) => void;
 }) {
   const heroName = data.profile.heroName;
   const ownedMap = new Map(data.owned.map((o) => [o.cardId, o]));
@@ -452,7 +453,156 @@ function HomeTab({ data, go, startBattle, openZoom, openInfo }: {
       <p className="text-center text-sm font-semibold text-[var(--dim)]">
         Zeni solo para entrenar cartas · Gemas para summons · Todo combate da zeni y gemas
       </p>
+
+      <SaveManager invalidate={invalidate} setNotice={setNotice} />
     </div>
+  );
+}
+
+// Exportar / importar / borrar partida. Borrar e importar sobrescriben la
+// partida actual: ambos piden confirmación explícita y cancelar es fácil.
+function SaveManager({ invalidate, setNotice }: {
+  invalidate: () => void; setNotice: (s: string) => void;
+}) {
+  const [msg, setMsg] = useState("");
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleteText, setDeleteText] = useState("");
+  const [pendingImport, setPendingImport] = useState<{ name: string; content: string } | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  const exportSave = useMutation({
+    mutationFn: () => api.exportSave({}),
+    onSuccess: (r) => {
+      const blob = new Blob([r.content], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ultima-leyenda-partida-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      setMsg("Partida exportada. Guarda el fichero en un sitio seguro: con él puedes recuperarla importándola.");
+    },
+    onError: (e) => setNotice(`No se pudo exportar la partida: ${String(e)}`),
+  });
+  const importSave = useMutation({
+    mutationFn: (content: string) => api.importSave({ content }),
+    onSuccess: (r) => {
+      setPendingImport(null);
+      setMsg(r.heroName
+        ? `Partida importada: ${r.heroName} con ${r.cards} cartas. ¡A seguir la leyenda!`
+        : "Partida importada. Crea tu protagonista para empezar.");
+      invalidate();
+    },
+    onError: (e) => {
+      setPendingImport(null);
+      setNotice(`No se pudo importar: ${String(e)} Tu partida actual no se ha tocado.`);
+    },
+  });
+  const deleteSave = useMutation({
+    mutationFn: () => api.deleteSave({}),
+    onSuccess: () => {
+      setConfirmDelete(false);
+      setDeleteText("");
+      invalidate();
+    },
+    onError: (e) => setNotice(`No se pudo borrar la partida: ${String(e)}`),
+  });
+
+  const onFile = async (file: File | undefined) => {
+    if (!file) return;
+    if (file.size > 5_000_000) {
+      setNotice("Ese fichero es demasiado grande para ser una partida (máximo 5 MB). Tu partida actual no se ha tocado.");
+      return;
+    }
+    try {
+      const content = await file.text();
+      JSON.parse(content);
+      setPendingImport({ name: file.name, content });
+    } catch {
+      setNotice("Ese fichero no es un JSON válido. Elige el fichero de partida exportado por el juego. Tu partida actual no se ha tocado.");
+    }
+  };
+
+  return (
+    <section className="rounded-3xl bg-[var(--surface)] p-4 ring-1 ring-white/10" aria-label="Gestionar partida">
+      <h2 className="font-display text-2xl text-orange-300">Tu partida</h2>
+      <p className="mb-3 text-sm font-semibold leading-5 text-[var(--dim)]">
+        Exporta una copia de seguridad en JSON, importa una partida guardada
+        o borra la actual para empezar de cero.
+      </p>
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <button type="button" disabled={exportSave.isPending} onClick={() => exportSave.mutate()}
+          className="flex items-center justify-center gap-2 rounded-2xl bg-[var(--surface2)] px-4 py-3 font-bold ring-1 ring-white/15 disabled:opacity-50">
+          <Download size={18} aria-hidden /> {exportSave.isPending ? "Exportando…" : "Exportar partida"}
+        </button>
+        <button type="button" disabled={importSave.isPending} onClick={() => fileRef.current?.click()}
+          className="flex items-center justify-center gap-2 rounded-2xl bg-[var(--surface2)] px-4 py-3 font-bold ring-1 ring-white/15 disabled:opacity-50">
+          <Upload size={18} aria-hidden /> Importar partida
+        </button>
+        <button type="button" onClick={() => { setDeleteText(""); setConfirmDelete(true); }}
+          className="flex items-center justify-center gap-2 rounded-2xl bg-red-950/60 px-4 py-3 font-bold text-red-300 ring-1 ring-red-500/40">
+          <Trash2 size={18} aria-hidden /> Borrar partida
+        </button>
+      </div>
+      <input ref={fileRef} type="file" accept="application/json,.json" className="hidden"
+        aria-label="Elegir fichero de partida para importar"
+        onChange={(e) => { void onFile(e.target.files?.[0]); e.target.value = ""; }} />
+      {msg && <p role="status" className="mt-3 rounded-2xl bg-emerald-900/60 p-3 font-semibold">{msg}</p>}
+
+      {pendingImport && (
+        <Modal title="Importar partida" onClose={() => setPendingImport(null)}>
+          <div className="space-y-3">
+            <p className="font-semibold leading-6">
+              Vas a importar <strong className="text-yellow-300">{pendingImport.name}</strong>.
+              Esto <strong>sobrescribe tu partida actual</strong>: cartas, gemas, zeni,
+              equipo y progreso pasarán a ser los del fichero. No hay vuelta atrás
+              (exporta antes tu partida si quieres conservarla).
+            </p>
+            <button type="button" disabled={importSave.isPending}
+              onClick={() => importSave.mutate(pendingImport.content)}
+              className="w-full rounded-2xl bg-orange-600 py-3 font-bold text-white disabled:opacity-50">
+              {importSave.isPending ? "Importando…" : "Sí, importar y sobrescribir"}
+            </button>
+            <button type="button" disabled={importSave.isPending} onClick={() => setPendingImport(null)}
+              className="w-full rounded-2xl bg-[var(--surface2)] py-3 font-bold ring-1 ring-white/15 disabled:opacity-50">
+              Cancelar
+            </button>
+          </div>
+        </Modal>
+      )}
+
+      {confirmDelete && (
+        <Modal title="Borrar partida" onClose={() => setConfirmDelete(false)}>
+          <div className="space-y-3">
+            <p className="font-semibold leading-6">
+              Se borrará <strong>todo</strong>: tus cartas, gemas, zeni, equipo,
+              logros y progreso, y volverás a crear protagonista desde cero.
+              <strong className="text-red-300"> No hay vuelta atrás.</strong>
+              {" "}Si quieres conservarla, cancela y exporta antes tu partida.
+            </p>
+            <label className="block font-bold" htmlFor="confirm-borrar">
+              Escribe BORRAR para confirmar
+            </label>
+            <input id="confirm-borrar" value={deleteText} autoComplete="off"
+              onChange={(e) => setDeleteText(e.target.value)}
+              placeholder="BORRAR"
+              className="w-full rounded-2xl bg-black/50 px-4 py-3 text-lg font-bold uppercase text-white ring-1 ring-white/30 outline-none focus:ring-red-400" />
+            <button type="button"
+              disabled={deleteText.trim().toUpperCase() !== "BORRAR" || deleteSave.isPending}
+              onClick={() => deleteSave.mutate()}
+              className="w-full rounded-2xl bg-red-700 py-3 font-bold text-white disabled:opacity-40">
+              {deleteSave.isPending ? "Borrando…" : "Sí, borrar todo"}
+            </button>
+            <button type="button" disabled={deleteSave.isPending} onClick={() => setConfirmDelete(false)}
+              className="w-full rounded-2xl bg-[var(--surface2)] py-3 font-bold ring-1 ring-white/15 disabled:opacity-50">
+              Cancelar, conservar mi partida
+            </button>
+          </div>
+        </Modal>
+      )}
+    </section>
   );
 }
 

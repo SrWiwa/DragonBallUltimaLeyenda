@@ -116,6 +116,139 @@ function store(save: Save) {
   localStorage.setItem(SAVE_KEY, JSON.stringify(save));
 }
 
+// ---- Exportar / importar / borrar partida ----
+// Formato de fichero versionado, el mismo que exporta el servidor del
+// Space: { game, version, exportedAt, save }. La importación valida y
+// sanea todo antes de tocar la partida actual: si algo no cuadra, error
+// claro y la partida guardada queda intacta.
+export const SAVE_FILE_GAME = "dragon-ball-ultima-leyenda";
+export const SAVE_FILE_VERSION = 1;
+
+function isRecord(v: unknown): v is Record<string, unknown> {
+  return typeof v === "object" && v !== null && !Array.isArray(v);
+}
+function clampInt(v: unknown, min: number, max: number, fallback: number): number {
+  const n = typeof v === "number" ? v : Number(v);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, Math.round(n)));
+}
+function stringList(v: unknown, max: number): string[] {
+  if (!Array.isArray(v)) return [];
+  return [...new Set(v.filter((x): x is string => typeof x === "string"))].slice(0, max);
+}
+
+/** Valida y sanea una partida importada. Lanza Error con mensaje claro si
+ *  el fichero no es una partida válida; nunca devuelve media partida. */
+function sanitizeImportedSave(raw: unknown): Save {
+  let data: unknown = raw;
+  if (isRecord(raw) && ("game" in raw || "save" in raw || "version" in raw)) {
+    if (raw.game !== SAVE_FILE_GAME) {
+      throw new Error("Ese fichero no es una partida de Dragon Ball: La Última Leyenda.");
+    }
+    if (raw.version !== SAVE_FILE_VERSION) {
+      throw new Error(`Versión de partida no compatible (${String(raw.version)}). Exporta la partida de nuevo con la versión actual del juego.`);
+    }
+    data = raw.save;
+  }
+  if (!isRecord(data) || !isRecord(data.profile)) {
+    throw new Error("Fichero de partida no válido: falta el perfil del jugador.");
+  }
+  const p = data.profile;
+  const heroNameRaw = p.heroName;
+  if (heroNameRaw !== null && heroNameRaw !== undefined && typeof heroNameRaw !== "string") {
+    throw new Error("Fichero de partida no válido: nombre de protagonista incorrecto.");
+  }
+  const heroName = typeof heroNameRaw === "string" ? heroNameRaw.trim() : null;
+  if (heroName !== null && (heroName.length < 2 || heroName.length > 18)) {
+    throw new Error("Fichero de partida no válido: el nombre del protagonista debe tener entre 2 y 18 letras.");
+  }
+  const base = freshSave();
+  const save: Save = {
+    ...base,
+    profile: {
+      heroName,
+      heroGender: p.heroGender === "chica" ? "chica" : "chico",
+      displayName: typeof p.displayName === "string" ? p.displayName.slice(0, 60) : null,
+      zeni: clampInt(p.zeni, 0, 999_999_999, 0),
+      stones: clampInt(p.stones, 0, 999_999_999, 0),
+      dragonBalls: clampInt(p.dragonBalls, 0, 7, 0),
+      moveReminders: clampInt(p.moveReminders, 0, 9_999, 0),
+      storyChapter: clampInt(p.storyChapter, 0, 999, 0),
+      towerFloor: clampInt(p.towerFloor, 1, 9_999, 1),
+      rankedPoints: clampInt(p.rankedPoints, 0, 99_999, 1000),
+      season: typeof p.season === "string" && /^\d{4}-\d{2}$/.test(p.season) ? p.season : seasonKey(),
+      wins: clampInt(p.wins, 0, 999_999, 0),
+      losses: clampInt(p.losses, 0, 999_999, 0),
+      summonPity: clampInt(p.summonPity, 0, 999, 0),
+      lastDaily: typeof p.lastDaily === "string" && /^\d{4}-\d{2}-\d{2}$/.test(p.lastDaily) ? p.lastDaily : "",
+      achievements: stringList(p.achievements, 100),
+    },
+    owned: {}, team: [], pve: null, pvp: null, nextBattleId: 1,
+  };
+  // Cartas: se acepta el registro local o una lista; las desconocidas
+  // (p. ej. de la historia borrada) se filtran, no rompen la importación.
+  const ownedEntries: [string, unknown][] = isRecord(data.owned)
+    ? Object.entries(data.owned)
+    : Array.isArray(data.owned)
+      ? data.owned.filter(isRecord).map((o) => [String(o.cardId ?? ""), o] as [string, unknown])
+      : [];
+  if (!isRecord(data.owned) && !Array.isArray(data.owned)) {
+    throw new Error("Fichero de partida no válido: falta la colección de cartas.");
+  }
+  for (const [key, value] of ownedEntries) {
+    if (!isRecord(value)) continue;
+    const cardId = typeof value.cardId === "string" ? value.cardId : key;
+    if (!CARD_MAP.has(cardId) || save.owned[cardId]) continue;
+    const card = getCard(cardId);
+    const level = clampInt(value.level, 1, 200, 1);
+    const moveIds = new Set(learnset(card).map((m) => m.id));
+    const validMoves = (v: unknown, max: number) =>
+      stringList(v, 64).filter((id) => moveIds.has(id)).slice(0, max);
+    let equipped = validMoves(value.equipped, 4);
+    if (equipped.length === 0) equipped = defaultEquipped(card, level);
+    save.owned[cardId] = {
+      cardId, level,
+      xp: clampInt(value.xp, 0, 10_000_000, 0),
+      dupes: clampInt(value.dupes, 0, 999_999, 0),
+      rarityXp: clampInt(value.rarityXp, 0, 10_000_000, 0),
+      rarityTier: clampInt(value.rarityTier, 0, maxRarityTier(card), 0),
+      equipped,
+      forgotten: validMoves(value.forgotten, 64).filter((id) => !equipped.includes(id)),
+      pendingLearn: validMoves(value.pendingLearn, 64).filter((id) => !equipped.includes(id)),
+    };
+  }
+  save.team = stringList(data.team, 6).filter((id) => save.owned[id]).slice(0, 6);
+  if (save.profile.heroName && Object.keys(save.owned).length === 0) {
+    grantCard(save, "hero-base", 5);
+    save.team = ["hero-base"];
+  }
+  // Combates guardados: solo se conservan si su estructura es sana y todas
+  // sus cartas siguen en el catálogo; si no, se descartan sin romper nada.
+  const battleOk = (s: unknown): s is BattleState => isRecord(s)
+    && isRecord(s.a) && isRecord(s.b)
+    && Array.isArray(s.a.fighters) && Array.isArray(s.b.fighters)
+    && [...s.a.fighters, ...s.b.fighters].every(
+      (f) => isRecord(f) && typeof f.cardId === "string" && CARD_MAP.has(f.cardId));
+  if (isRecord(data.pve) && data.pve.mode !== "story" && battleOk(data.pve.state)) {
+    save.pve = data.pve as unknown as PveSave;
+  }
+  if (isRecord(data.pvp) && battleOk(data.pvp.state)) {
+    save.pvp = data.pvp as unknown as PvpSave;
+  }
+  const maxBattleId = Math.max(save.pve?.id ?? 0, save.pvp?.id ?? 0);
+  save.nextBattleId = Math.max(maxBattleId + 1, clampInt(data.nextBattleId, 1, 999_999_999, 1));
+  return save;
+}
+
+function exportSaveFile(save: Save): string {
+  return JSON.stringify({
+    game: SAVE_FILE_GAME,
+    version: SAVE_FILE_VERSION,
+    exportedAt: new Date().toISOString(),
+    save,
+  }, null, 2);
+}
+
 function inCatalog(cardId: string) { return CARD_MAP.has(cardId); }
 function playableCard(cardId: string) { return inCatalog(cardId) && !isArtPending(cardId); }
 function requirePlayable(cardId: string) {
@@ -642,6 +775,29 @@ export const api = {
     p.stones += def.stones;
     store(save);
     return { stones: def.stones };
+  },
+
+  async exportSave(_args: Record<string, never>) {
+    return { ok: true, content: exportSaveFile(load()) };
+  },
+
+  async importSave(args: { content: string }) {
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(args.content);
+    } catch {
+      throw new Error("Ese fichero no es un JSON válido. Elige el fichero de partida exportado por el juego.");
+    }
+    // Validar y sanear todo antes de sobrescribir: si falla, la partida
+    // actual queda intacta.
+    const save = sanitizeImportedSave(parsed);
+    store(save);
+    return { ok: true, heroName: save.profile.heroName, cards: Object.keys(save.owned).length };
+  },
+
+  async deleteSave(_args: Record<string, never>) {
+    localStorage.removeItem(SAVE_KEY);
+    return { ok: true };
   },
 
   async resetSave(args: { heroName: string }) {

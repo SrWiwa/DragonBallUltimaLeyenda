@@ -1,5 +1,5 @@
 import { defineAction, z, type ActionsModule, type Ctx } from "@hatch/space-sdk";
-import { and, asc, desc, eq, isNull, ne, sql, type SQL } from "drizzle-orm";
+import { and, asc, desc, eq, isNull, ne, or, sql, type SQL } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import * as schema from "./schema";
 import {
@@ -528,6 +528,161 @@ async function createHeroOnce(
   }
 }
 
+// ---- Exportar / importar / borrar partida ----
+// Mismo formato de fichero versionado que la web local:
+// { game, version, exportedAt, save: { profile, owned, team, pve, pvp,
+// nextBattleId } }. Una partida exportada en la web se puede importar en
+// el Space y al revés; los combates en curso no viajan al servidor
+// (pve/pvp se exportan a null y al importar se descartan).
+const SAVE_FILE_GAME = "dragon-ball-ultima-leyenda";
+const SAVE_FILE_VERSION = 1;
+
+function requireOwner(ctx: Ctx) {
+  // Solo el propietario verificado (o su Muse actuando por él): ningún
+  // colaborador, invitado o grupo puede exportar, importar ni borrar.
+  if (viewerKey(ctx).key !== "owner") {
+    throw new Error("Solo el propietario del espacio puede gestionar su partida.");
+  }
+}
+
+function isRecord(v: unknown): v is Record<string, unknown> {
+  return typeof v === "object" && v !== null && !Array.isArray(v);
+}
+function clampInt(v: unknown, min: number, max: number, fallback: number): number {
+  const n = typeof v === "number" ? v : Number(v);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, Math.round(n)));
+}
+function stringList(v: unknown, max: number): string[] {
+  if (!Array.isArray(v)) return [];
+  return [...new Set(v.filter((x): x is string => typeof x === "string"))].slice(0, max);
+}
+
+interface SanitizedSave {
+  profile: {
+    heroName: string | null; heroGender: "chico" | "chica"; displayName: string | null;
+    zeni: number; stones: number; dragonBalls: number; moveReminders: number;
+    storyChapter: number; towerFloor: number; rankedPoints: number; season: string;
+    wins: number; losses: number; summonPity: number; lastDaily: string;
+    achievements: string[];
+  };
+  owned: {
+    cardId: string; level: number; xp: number; dupes: number;
+    rarityXp: number; rarityTier: number;
+    equipped: string[]; forgotten: string[]; pendingLearn: string[];
+  }[];
+  team: string[];
+}
+
+/** Valida y sanea una partida importada antes de tocar la DB: si el
+ *  fichero no cuadra, error claro y la partida actual queda intacta.
+ *  Las cartas desconocidas se filtran. */
+function sanitizeImportedSave(raw: unknown): SanitizedSave {
+  let data: unknown = raw;
+  if (isRecord(raw) && ("game" in raw || "save" in raw || "version" in raw)) {
+    if (raw.game !== SAVE_FILE_GAME) {
+      throw new Error("Ese fichero no es una partida de Dragon Ball: La Última Leyenda.");
+    }
+    if (raw.version !== SAVE_FILE_VERSION) {
+      throw new Error(`Versión de partida no compatible (${String(raw.version)}). Exporta la partida de nuevo con la versión actual del juego.`);
+    }
+    data = raw.save;
+  }
+  if (!isRecord(data) || !isRecord(data.profile)) {
+    throw new Error("Fichero de partida no válido: falta el perfil del jugador.");
+  }
+  if (!isRecord(data.owned) && !Array.isArray(data.owned)) {
+    throw new Error("Fichero de partida no válido: falta la colección de cartas.");
+  }
+  const p = data.profile;
+  if (p.heroName !== null && p.heroName !== undefined && typeof p.heroName !== "string") {
+    throw new Error("Fichero de partida no válido: nombre de protagonista incorrecto.");
+  }
+  const heroName = typeof p.heroName === "string" ? p.heroName.trim() : null;
+  if (heroName !== null && (heroName.length < 2 || heroName.length > 18)) {
+    throw new Error("Fichero de partida no válido: el nombre del protagonista debe tener entre 2 y 18 letras.");
+  }
+  const ownedEntries: [string, unknown][] = isRecord(data.owned)
+    ? Object.entries(data.owned)
+    : (data.owned as unknown[]).filter(isRecord)
+      .map((o) => [String(o.cardId ?? ""), o] as [string, unknown]);
+  const owned: SanitizedSave["owned"] = [];
+  const seen = new Set<string>();
+  for (const [key, value] of ownedEntries) {
+    if (!isRecord(value)) continue;
+    const cardId = typeof value.cardId === "string" ? value.cardId : key;
+    if (!CARD_MAP.has(cardId) || seen.has(cardId)) continue;
+    seen.add(cardId);
+    const card = getCard(cardId);
+    const level = clampInt(value.level, 1, 200, 1);
+    const moveIds = new Set(learnset(card).map((m) => m.id));
+    const validMoves = (v: unknown, max: number) =>
+      stringList(v, 64).filter((id) => moveIds.has(id)).slice(0, max);
+    let equipped = validMoves(value.equipped, 4);
+    if (equipped.length === 0) equipped = defaultEquipped(card, level);
+    owned.push({
+      cardId, level,
+      xp: clampInt(value.xp, 0, 10_000_000, 0),
+      dupes: clampInt(value.dupes, 0, 999_999, 0),
+      rarityXp: clampInt(value.rarityXp, 0, 10_000_000, 0),
+      rarityTier: clampInt(value.rarityTier, 0, maxRarityTier(card), 0),
+      equipped,
+      forgotten: validMoves(value.forgotten, 64).filter((id) => !equipped.includes(id)),
+      pendingLearn: validMoves(value.pendingLearn, 64).filter((id) => !equipped.includes(id)),
+    });
+  }
+  let team = stringList(data.team, 6).filter((id) => seen.has(id)).slice(0, 6);
+  if (heroName && owned.length === 0) {
+    const card = getCard("hero-base");
+    const equipped = defaultEquipped(card, 5);
+    owned.push({
+      cardId: "hero-base", level: 5, xp: 0, dupes: 0, rarityXp: 0, rarityTier: 0,
+      equipped,
+      forgotten: learnedMoves(card, 5).map((m) => m.id).filter((id) => !equipped.includes(id)),
+      pendingLearn: [],
+    });
+    team = ["hero-base"];
+  }
+  return {
+    profile: {
+      heroName,
+      heroGender: p.heroGender === "chica" ? "chica" : "chico",
+      displayName: typeof p.displayName === "string" ? p.displayName.slice(0, 60) : null,
+      zeni: clampInt(p.zeni, 0, 999_999_999, 0),
+      stones: clampInt(p.stones, 0, 999_999_999, 0),
+      dragonBalls: clampInt(p.dragonBalls, 0, 7, 0),
+      moveReminders: clampInt(p.moveReminders, 0, 9_999, 0),
+      storyChapter: clampInt(p.storyChapter, 0, 999, 0),
+      towerFloor: clampInt(p.towerFloor, 1, 9_999, 1),
+      rankedPoints: clampInt(p.rankedPoints, 0, 99_999, 1000),
+      season: typeof p.season === "string" && /^\d{4}-\d{2}$/.test(p.season) ? p.season : seasonKey(),
+      wins: clampInt(p.wins, 0, 999_999, 0),
+      losses: clampInt(p.losses, 0, 999_999, 0),
+      summonPity: clampInt(p.summonPity, 0, 999, 0),
+      lastDaily: typeof p.lastDaily === "string" && /^\d{4}-\d{2}-\d{2}$/.test(p.lastDaily) ? p.lastDaily : "",
+      achievements: stringList(p.achievements, 100),
+    },
+    owned, team,
+  };
+}
+
+/** Borra todo lo ligado a la partida en statements de una transacción:
+ *  cartas, equipo, cola y combates, y los reclamos del perfil (para que
+ *  crear protagonista de nuevo vuelva a entregar moneda y equipo). */
+function wipeSaveStmts(db: Db, profileId: string): Stmt[] {
+  return [
+    db.delete(schema.ownedCards).where(eq(schema.ownedCards.profileId, profileId)),
+    db.delete(schema.teamSlots).where(eq(schema.teamSlots.profileId, profileId)),
+    db.delete(schema.pvpQueue).where(eq(schema.pvpQueue.profileId, profileId)),
+    db.delete(schema.pveBattles).where(eq(schema.pveBattles.profileId, profileId)),
+    db.delete(schema.pvpBattles).where(or(
+      eq(schema.pvpBattles.aProfile, profileId),
+      eq(schema.pvpBattles.bProfile, profileId),
+    )),
+    db.delete(schema.rewardClaims).where(sql`
+      id like ${`%:${profileId}`} or id like ${`%:${profileId}:%`}`),
+  ];
+}
 
 export const Actions = {
   getState: defineAction({
@@ -1480,6 +1635,116 @@ export const Actions = {
       if (won.length === 0) throw new Error("Logro ya reclamado.");
       ctx.invalidateQueries();
       return { stones: def.stones };
+    },
+  }),
+
+  exportSave: defineAction({
+    description: "Exporta la partida completa del propietario como fichero JSON versionado (compatible con la web).",
+    request: z.object({}),
+    response: z.object({ ok: z.boolean(), content: z.string() }),
+    async handler(ctx) {
+      const db = ctx.db<typeof schema>();
+      requireOwner(ctx);
+      const profile = await ensureProfile(ctx);
+      const ownedRows = (await db.select().from(schema.ownedCards)
+        .where(eq(schema.ownedCards.profileId, profile.id)))
+        .filter((o) => inCatalog(o.cardId));
+      const slots = await db.select().from(schema.teamSlots)
+        .where(eq(schema.teamSlots.profileId, profile.id)).orderBy(asc(schema.teamSlots.slot));
+      const owned: Record<string, unknown> = {};
+      for (const o of ownedRows) {
+        owned[o.cardId] = {
+          cardId: o.cardId, level: o.level, xp: o.xp, dupes: o.dupes,
+          rarityXp: o.rarityXp, rarityTier: o.rarityTier,
+          equipped: JSON.parse(o.equipped) as string[],
+          forgotten: JSON.parse(o.forgotten) as string[],
+          pendingLearn: JSON.parse(o.pendingLearn) as string[],
+        };
+      }
+      const pub = publicProfile(profile);
+      const content = JSON.stringify({
+        game: SAVE_FILE_GAME,
+        version: SAVE_FILE_VERSION,
+        exportedAt: new Date().toISOString(),
+        save: {
+          profile: {
+            heroName: pub.heroName, heroGender: pub.heroGender, displayName: pub.displayName,
+            zeni: pub.zeni, stones: pub.stones, dragonBalls: pub.dragonBalls,
+            moveReminders: pub.moveReminders, storyChapter: pub.storyChapter,
+            towerFloor: pub.towerFloor, rankedPoints: pub.rankedPoints, season: pub.season,
+            wins: pub.wins, losses: pub.losses, summonPity: pub.summonPity,
+            lastDaily: profile.lastDaily, achievements: pub.achievements,
+          },
+          owned,
+          team: slots.map((s) => s.cardId).filter((id) => owned[id]),
+          pve: null, pvp: null, nextBattleId: 1,
+        },
+      }, null, 2);
+      return { ok: true, content };
+    },
+  }),
+
+  importSave: defineAction({
+    description: "Importa una partida exportada (JSON versionado) sobrescribiendo la del propietario. Valida todo antes de tocar la DB.",
+    request: z.object({ content: z.string().min(2).max(5_000_000) }),
+    response: z.object({
+      ok: z.boolean(), heroName: z.string().nullable(), cards: z.number(),
+    }),
+    async handler(ctx, args) {
+      const db = ctx.db<typeof schema>();
+      requireOwner(ctx);
+      const profile = await ensureProfile(ctx);
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(args.content);
+      } catch {
+        throw new Error("Ese fichero no es un JSON válido. Elige el fichero de partida exportado por el juego.");
+      }
+      // Validar y sanear todo antes de escribir: si falla, no se toca nada.
+      const save = sanitizeImportedSave(parsed);
+      await runBatch(db, [
+        ...wipeSaveStmts(db, profile.id),
+        db.update(schema.profiles).set({
+          ...save.profile,
+          achievements: JSON.stringify(save.profile.achievements),
+          updatedAt: new Date(),
+        }).where(eq(schema.profiles.id, profile.id)),
+        ...save.owned.map((o) => db.insert(schema.ownedCards).values({
+          profileId: profile.id, cardId: o.cardId, level: o.level, xp: o.xp,
+          dupes: o.dupes, rarityXp: o.rarityXp, rarityTier: o.rarityTier,
+          equipped: JSON.stringify(o.equipped),
+          forgotten: JSON.stringify(o.forgotten),
+          pendingLearn: JSON.stringify(o.pendingLearn),
+          version: 0,
+        })),
+        ...save.team.map((cardId, slot) => db.insert(schema.teamSlots)
+          .values({ profileId: profile.id, slot, cardId })),
+      ]);
+      ctx.invalidateQueries();
+      return { ok: true, heroName: save.profile.heroName, cards: save.owned.length };
+    },
+  }),
+
+  deleteSave: defineAction({
+    description: "Borra por completo la partida del propietario (cartas, equipo, monedas, logros y combates) y vuelve a la creación de protagonista. Se puede repetir.",
+    request: z.object({}),
+    response: z.object({ ok: z.boolean() }),
+    async handler(ctx) {
+      const db = ctx.db<typeof schema>();
+      requireOwner(ctx);
+      const profile = await ensureProfile(ctx);
+      await runBatch(db, [
+        ...wipeSaveStmts(db, profile.id),
+        db.update(schema.profiles).set({
+          heroName: null, heroGender: "chico", zeni: 0, stones: 0,
+          dragonBalls: 0, moveReminders: 0, storyChapter: 0, towerFloor: 1,
+          rankedPoints: 1000, season: seasonKey(), wins: 0, losses: 0,
+          summonPity: 0, lastDaily: "", achievements: "[]",
+          updatedAt: new Date(),
+        }).where(eq(schema.profiles.id, profile.id)),
+      ]);
+      ctx.invalidateQueries();
+      return { ok: true };
     },
   }),
 
