@@ -1427,7 +1427,7 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
               Invocar x10 · <Gem size={16} /> {b.cost10}
             </button>
           </div>
-          <p className="mt-1.5 text-xs font-semibold text-[var(--dim)]">La multi x10 garantiza al menos un SR y sale más barata que 10 tiradas sueltas. Revelación carta a carta. Pity SSR+ cada 30 tiradas, compartido entre banners.</p>
+          <p className="mt-1.5 text-xs font-semibold text-[var(--dim)]">La multi x10 garantiza al menos un SR. Revelación carta a carta. Pity SSR+ cada 30 tiradas, compartido entre banners.</p>
         </section>
         );
       })}

@@ -777,24 +777,24 @@ const BASE_RATES: [Rarity, number][] = [["SR", 80], ["SSR", 12.5], ["UR", 5], ["
 export const BANNERS: Banner[] = [
   {
     id: "leyendas", name: "Leyendas", desc: "Héroes y villanos de Dragon Ball, Shallot, Giblet y Shallet.",
-    cost1: 3, cost10: 25, pool: (c) => c.obtain === "gacha", rates: BASE_RATES,
+    cost1: 10, cost10: 100, pool: (c) => c.obtain === "gacha", rates: BASE_RATES,
   },
   {
     id: "divino", name: "Banner Divino", desc: "Probabilidades altas de UR, LR y rareza Divina.",
-    cost1: 6, cost10: 50, pool: (c) => c.obtain === "gacha",
+    cost1: 10, cost10: 100, pool: (c) => c.obtain === "gacha",
     rates: [["SR", 30], ["SSR", 34], ["UR", 22], ["LR", 11], ["DIVINA", 3]],
   },
   {
     id: "personajes-historia", name: "Personajes Historia",
     desc: "Solo personajes creados de la historia: Aka, Kai, Kaito, Kaio del Norte, Nailo, Glacier, los Exploradores de Hielo, Morgana, Daikon, Shallot, Giblet, Shallet, los de la Saga 2 y todos los demás (90 cartas). Se desbloquea al completar la Saga 1 entera.",
-    cost1: 3, cost10: 25,
+    cost1: 10, cost10: 100,
     pool: (c) => c.origin === "original" && c.obtain === "gacha",
     rates: BASE_RATES, lockedUntilStory: 60, lockedUntilSaga: 1,
   },
   {
     id: "saga-2", name: "Saga 2",
     desc: "Solo personajes de la Saga 2: General Luno, Escaro, Kameshi, Yuna, Saito en todas sus etapas, el ejército demoníaco de Gomahra, Gomahra Tercer Ojo, Zakuro y Naraka (22 cartas). Se desbloquea al completar la Saga 2 entera.",
-    cost1: 30, cost10: 300,
+    cost1: 10, cost10: 100,
     pool: (c) => SAGA2_CARD_IDS.has(c.id),
     rates: BASE_RATES, lockedUntilStory: 120, lockedUntilSaga: 2,
   },
