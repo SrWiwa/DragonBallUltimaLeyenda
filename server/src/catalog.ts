@@ -2,7 +2,8 @@
 // Cartas del juego: las 13 formas del protagonista (chico/chica), las 132
 // reales de Dragon Ball, las 11 de Shallot, Giblet y su fusión Shallet,
 // las 48 cartas creadas de la historia anterior, restauradas tal cual, y
-// los 5 Exploradores de Hielo de Glacier (capítulo 3 y flashbacks)
+// los 5 Exploradores de Hielo de Glacier (capítulo 3 y flashbacks),
+// Kaito (fusión de Kai y Kaio del Norte) y Kaio del Norte
 // existían antes de borrarse la historia (solo obtain pasa a gacha para
 // que salgan en summons ahora que no hay historia que las desbloquee).
 // C17 Súper usa el recorte limpio del guardabosques (verificado correcto).
@@ -64,9 +65,9 @@ const HISTORIA: Tuple[] = [
   ["aka", "Aka", "Base", "SR", "TEQ", "orig/aka-base", 98, "veloz", "Trenza al Viento", "Kamehameha", "aka-kaioken", "gacha"],
   ["aka-potencial", "Aka", "Potencial desatado", "SSR", "TEQ", "orig/aka-potencial", 126, "ki", "Kamehameha", "Genkidama", undefined, "gacha"],
   ["aka-kaioken", "Aka", "Kaio-ken", "UR", "STR", "orig/aka-kaioken", 150, "veloz", "Kaio-ken x10", "Kamehameha", undefined, "gacha"],
-  ["kaito", "Kaito", "Base", "SR", "PHY", "orig/kaito-base", 98, "equilibrado", "Kaio-ken", "Kamehameha", "kaito-kaioken", "gacha"],
-  ["kaito-potencial", "Kaito", "Potencial desatado", "SSR", "PHY", "orig/kaito-potencial", 126, "fisico", "Kamehameha", "Genkidama", undefined, "gacha"],
-  ["kaito-kaioken", "Kaito", "Kaio-ken", "UR", "STR", "orig/kaito-kaioken", 154, "fisico", "Kaio-ken x20", "Kamehameha", undefined, "gacha"],
+  ["kaito", "Kai", "Base", "SR", "PHY", "orig/kaito-base", 98, "equilibrado", "Kaio-ken", "Kamehameha", "kaito-kaioken", "gacha"],
+  ["kaito-potencial", "Kai", "Potencial desatado", "SSR", "PHY", "orig/kaito-potencial", 126, "fisico", "Kamehameha", "Genkidama", undefined, "gacha"],
+  ["kaito-kaioken", "Kai", "Kaio-ken", "UR", "STR", "orig/kaito-kaioken", 154, "fisico", "Kaio-ken x20", "Kamehameha", undefined, "gacha"],
   ["nailo", "Nailo", "Base", "SR", "INT", "orig/nailo-base", 100, "apoyo", "Makankosappo", "Granada Infernal", "nailo-potencial", "gacha"],
   ["nailo-potencial", "Nailo", "Potencial desatado", "SSR", "INT", "orig/nailo-potencial", 130, "ki", "Brazo Elástico", "Makankosappo", undefined, "gacha"],
   ["nailo-orange", "Nailo", "Orange", "UR", "PHY", "orig/nailo-orange", 158, "tanque", "Puño Gigante", "Makankosappo", undefined, "gacha"],
@@ -119,6 +120,11 @@ const HISTORIA: Tuple[] = [
   ["ventisca", "Ventisca", "Exploradores de Hielo", "SSR", "AGL", "orig/ventisca", 112, "veloz", "Cuchillas de Ventisca", "Tormenta Blanca", undefined, "gacha"],
   ["bruma", "Bruma", "Exploradores de Hielo", "SSR", "INT", "orig/bruma", 104, "apoyo", "Niebla que Escucha", "Silencio Helado", undefined, "gacha"],
   ["helada", "Helada", "Exploradores de Hielo", "SSR", "TEQ", "orig/helada", 106, "ki", "Rayo de Escarcha", "Prisión de Cristal", undefined, "gacha"],
+  // Kai y Kaio del Norte: el humano es Kai; fusionado con Kaio del Norte
+  // es Kaito (diseño azul con antenas) hasta separarse en el capítulo 50.
+  // Los ids kaito* de Kai se conservan para no romper partidas guardadas.
+  ["kaito-fusion", "Kaito", "Fusión de Kai y Kaio", "UR", "TEQ", "orig/kaito-fusion", 174, "equilibrado", "Barrera de Ki", "Genkidama", undefined, "gacha"],
+  ["kaio-del-norte", "Kaio del Norte", "Guardián del Otro Mundo", "UR", "INT", "orig/kaio-del-norte", 160, "apoyo", "Kaio-ken", "Genkidama", undefined, "gacha"],
 ];
 
 const REAL: Tuple[] = [
@@ -471,6 +477,8 @@ const FAMILIES: [string, string[]][] = [
   ["shallet", ["Cañón Salvaje", "Kamehameha Final", "Big Bang Kamehameha", "Puño de la Fusión", "Blue Dark Absoluto"]],
   ["aka", ["Trenza al Viento", "Kaio-ken", "Kamehameha", "Taiyoken", "Genkidama"]],
   ["kaito", ["Kaio-ken", "Kamehameha", "Taiyoken", "Genkidama"]],
+  ["kaito-fusion", ["Barrera de Ki", "Kaio-ken", "Kamehameha", "Taiyoken", "Genkidama"]],
+  ["kaio-del-norte", ["Kaio-ken", "Genkidama", "Taiyoken", "Kamehameha"]],
   ["nailo", ["Makankosappo", "Granada Infernal", "Masenko", "Brazo Elástico", "Curación"]],
   ["glacier", ["Rayo Mortal", "Disco Cortante", "Andanada de Rayo Mortal", "Bola Mortal", "Supernova"]],
   ["lapis-rudo", ["Barrera de Energía", "Kienzan", "Danza Acelerada", "Golpe Eléctrico Supremo", "Onda de Hermanos"]],
@@ -697,7 +705,8 @@ const BASE_RATES: [Rarity, number][] = [["SR", 80], ["SSR", 12.5], ["UR", 5], ["
 // consiguen con la historia. Los personajes creados salen en los banners
 // generales y, además, en su banner propio «Personajes Historia» (las 48
 // cartas creadas de la historia anterior + las 11 de Shallot, Giblet y
-// Shallet, Daikon purificado y los 5 Exploradores de Hielo = 66 cartas,
+// Shallet, Daikon purificado, los 5 Exploradores de Hielo, Kaito
+// (fusión de Kai y Kaio) y Kaio del Norte = 68 cartas,
 // protagonista fuera), bloqueado hasta completar la
 // Saga 1 entera (capítulo 60).
 export const BANNERS: Banner[] = [
@@ -712,7 +721,7 @@ export const BANNERS: Banner[] = [
   },
   {
     id: "personajes-historia", name: "Personajes Historia",
-    desc: "Solo personajes creados de la historia: Aka, Kaito, Nailo, Glacier, los Exploradores de Hielo, Morgana, Daikon, Shallot, Giblet, Shallet y todos los demás (66 cartas). Se desbloquea al completar la Saga 1 entera.",
+    desc: "Solo personajes creados de la historia: Aka, Kai, Kaito, Kaio del Norte, Nailo, Glacier, los Exploradores de Hielo, Morgana, Daikon, Shallot, Giblet, Shallet y todos los demás (68 cartas). Se desbloquea al completar la Saga 1 entera.",
     cost1: 3, cost10: 25,
     pool: (c) => c.origin === "original" && c.obtain === "gacha",
     rates: BASE_RATES, lockedUntilStory: 60,

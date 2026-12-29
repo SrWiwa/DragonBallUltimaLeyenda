@@ -108,7 +108,7 @@ export function cardCategory(card: CardDef): Category {
       ["cell-base", "cell", "moro", "moro-androide", "moro-merus", "gas", "gas-full", "gas-esqueletico", "zamasu", "goku-black"].includes(id))
     return CATEGORIES.maligno!;
   if (/Dios|Ángel|Hakaishin|Ultra|Beast|divina|Destrucción|Purificado|Rey de Todo/.test(form) ||
-      ["zeno", "whis", "vados", "merus", "biru", "biru-destruccion", "nailo-dios", "shin-adulto"].includes(id))
+      ["zeno", "whis", "vados", "merus", "biru", "biru-destruccion", "nailo-dios", "shin-adulto", "kaio-del-norte"].includes(id))
     return CATEGORIES.divino!;
   if (["nailo", "piccolo"].some((p) => id.startsWith(p))) return CATEGORIES.namekiano!;
   if (["lapis", "rudo", "c18"].some((p) => id.startsWith(p))) return CATEGORIES.androide!;

@@ -225,6 +225,8 @@ import a268 from "./assets/orig/granizo.webp";
 import a269 from "./assets/orig/ventisca.webp";
 import a270 from "./assets/orig/bruma.webp";
 import a271 from "./assets/orig/helada.webp";
+import a272 from "./assets/orig/kaito-fusion.webp";
+import a273 from "./assets/orig/kaio-del-norte.webp";
 
 
 export const ART: Record<string, string> = {
@@ -452,4 +454,6 @@ export const ART: Record<string, string> = {
   "orig/ventisca": a269,
   "orig/bruma": a270,
   "orig/helada": a271,
+  "orig/kaito-fusion": a272,
+  "orig/kaio-del-norte": a273,
 };

@@ -224,6 +224,8 @@ import a268 from "./assets/thumb/orig/granizo.webp";
 import a269 from "./assets/thumb/orig/ventisca.webp";
 import a270 from "./assets/thumb/orig/bruma.webp";
 import a271 from "./assets/thumb/orig/helada.webp";
+import a272 from "./assets/thumb/orig/kaito-fusion.webp";
+import a273 from "./assets/thumb/orig/kaio-del-norte.webp";
 
 export const ART_THUMB: Record<string, string> = {
   "orig/protagonista-base": a0,
@@ -450,4 +452,6 @@ export const ART_THUMB: Record<string, string> = {
   "orig/ventisca": a269,
   "orig/bruma": a270,
   "orig/helada": a271,
+  "orig/kaito-fusion": a272,
+  "orig/kaio-del-norte": a273,
 };

@@ -132,7 +132,8 @@ function EffectLayers({ effect, side, hasArt }: { effect: StoryEffect; side: "le
 // Narración sin arte: si el texto habla de un personaje, ese personaje se
 // ve en la viñeta (el primero nombrado). Sin personaje nombrado, paisaje.
 const NARRATION_ART: [RegExp, string][] = [
-  [/\{hero\}/, "hero-base"], [/\bAka\b/, "aka"], [/\bKaito\b/, "kaito"],
+  [/\{hero\}/, "hero-base"], [/\bAka\b/, "aka"], [/\bKaito\b/, "kaito-fusion"],
+  [/\bKaio del Norte\b/, "kaio-del-norte"], [/\bKai\b/, "kaito"],
   [/\bNailo\b/, "nailo"], [/\bLapis\b/, "lapis"], [/\bRudo\b/, "rudo"],
   [/\bGlacier\b/, "glacier"], [/\bMorgana\b/, "morgana"],
   [/\bEscarcha\b/, "capitan-escarcha"], [/\bGranizo\b/, "granizo"],
