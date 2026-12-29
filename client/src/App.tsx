@@ -684,40 +684,6 @@ function StoryTab({ data, startBattle, invalidate, setNotice, onResult, openZoom
           className="flex items-center gap-1 font-bold text-sky-300">
           <ChevronLeft size={18} /> Todos los capítulos
         </button>
-        <section className="relative overflow-hidden rounded-3xl ring-1 ring-orange-300/40">
-          <SceneBg scene={selected.scene} />
-          <div className="relative p-4">
-            <p className="text-sm font-bold uppercase tracking-wide text-white/85">
-              Arco {selected.arc} · {selected.arcTitle} · Capítulo {selected.id}/{CHAPTERS.length}
-            </p>
-            <h1 className="font-display text-4xl leading-9 text-white drop-shadow-[0_3px_3px_rgba(0,0,0,.85)]">
-              {selected.title}
-            </h1>
-            <p className="mt-1 font-bold text-yellow-200">
-              {selected.kind} · Nivel recomendado {selected.level} · {selected.sceneName}
-              {done ? " · Completado" : selected.id === progress + 1 ? " · Siguiente capítulo" : ""}
-            </p>
-            <p className="mt-2 font-semibold leading-6 text-white/92">{render(selected.synopsis)}</p>
-            <p className="mt-2 text-sm font-semibold text-white/85">
-              Personajes: {render(selected.characters)}
-            </p>
-            <p className="mt-1 text-sm font-bold text-emerald-200">
-              Recompensa primera vez: {render(selected.rewardText)} · +{selected.rewardStones} gemas
-              {" "}· +{selected.rewardZeni.toLocaleString("es")} zeni
-            </p>
-            {selected.grantCards.length > 0 && (
-              <div className="mt-3 flex flex-wrap gap-2">
-                {selected.grantCards.map((id) => (
-                  <div key={id} className="w-20">
-                    <CardTile card={getCard(id)} heroName={heroName} small
-                      onClick={() => openZoom(getCard(id))} />
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-
         {scenes.length > 0 && (
           <MangaReader key={selected.id} chapterId={selected.id} scene={selected.scene}
             scenes={scenes} heroName={heroName} gender={gender}

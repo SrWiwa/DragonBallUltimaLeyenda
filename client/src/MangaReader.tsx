@@ -24,17 +24,19 @@ const PARTICLES: [number, number, number, number][] = [
   [66, 82, 0.08, 7], [78, 87, 0.16, 5], [88, 76, 0.02, 8], [45, 92, 0.26, 5],
 ];
 
-function EffectLayers({ effect, side }: { effect: StoryEffect; side: "left" | "right" }) {
+function EffectLayers({ effect, side, hasArt }: { effect: StoryEffect; side: "left" | "right"; hasArt: boolean }) {
+  // Sin personaje en la viñeta no hay efecto de ki flotando en el fondo:
+  // solo el tono serio (oscurecer/aclarar) puede ir sin personaje.
+  if (!hasArt && effect.kind !== "serio") return null;
   const color = effect.color ?? "#facc15";
   const charSide = side === "left" ? "left-[4%]" : "right-[4%]";
-  const awaySide = side === "left" ? "right-[6%]" : "left-[6%]";
   switch (effect.kind) {
     case "pelea":
       return (
         <>
           <span aria-hidden className="anim-manga-speed absolute inset-0 z-[1]"
             style={{ background: "repeating-conic-gradient(from -90deg at 50% 55%, rgba(255,255,255,.30) 0deg 2deg, transparent 2deg 11deg)" }} />
-          <span aria-hidden className={`anim-manga-impact absolute top-[34%] z-[2] h-32 w-32 ${awaySide}`}
+          <span aria-hidden className={`anim-manga-impact absolute top-[30%] z-[2] h-32 w-32 ${charSide}`}
             style={{ background: "repeating-conic-gradient(from 0deg, rgba(255,236,170,.95) 0deg 10deg, transparent 10deg 26deg)", borderRadius: "50%", filter: "drop-shadow(0 0 16px rgba(255,170,0,.9))" }} />
         </>
       );
@@ -43,7 +45,7 @@ function EffectLayers({ effect, side }: { effect: StoryEffect; side: "left" | "r
         <>
           <span aria-hidden className="anim-manga-speed absolute inset-0 z-[1]"
             style={{ background: "repeating-conic-gradient(from -90deg at 50% 50%, rgba(255,255,255,.38) 0deg 2deg, transparent 2deg 9deg)" }} />
-          <span aria-hidden className="anim-manga-impact absolute left-1/2 top-[42%] z-[2] h-44 w-44 -translate-x-1/2 -translate-y-1/2"
+          <span aria-hidden className="anim-manga-impact absolute top-[38%] z-[2] h-44 w-44 ${charSide}"
             style={{ background: "repeating-conic-gradient(from 12deg, rgba(255,240,190,.98) 0deg 9deg, transparent 9deg 24deg)", borderRadius: "50%", filter: "drop-shadow(0 0 22px rgba(255,150,0,.95))" }} />
           <span aria-hidden className="anim-manga-flash absolute inset-0 z-[2] bg-white" />
         </>
@@ -52,8 +54,8 @@ function EffectLayers({ effect, side }: { effect: StoryEffect; side: "left" | "r
       return (
         <>
           <span aria-hidden className="anim-manga-flash absolute inset-0 z-[2]"
-            style={{ background: "radial-gradient(circle at 50% 55%, rgba(255,255,230,.98), rgba(255,170,40,.75) 42%, transparent 72%)" }} />
-          <span aria-hidden className="anim-manga-ring absolute left-1/2 top-[55%] z-[2] h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full border-[6px] border-orange-200/90"
+            style={{ background: `radial-gradient(circle at ${side === "left" ? "26%" : "74%"} 55%, rgba(255,255,230,.98), rgba(255,170,40,.75) 42%, transparent 72%)` }} />
+          <span aria-hidden className="anim-manga-ring absolute top-[45%] z-[2] h-40 w-40 rounded-full border-[6px] border-orange-200/90 ${charSide}"
             style={{ boxShadow: "0 0 34px rgba(255,140,0,.9), inset 0 0 24px rgba(255,140,0,.7)" }} />
           {PARTICLES.map(([x, y, delay, size], i) => (
             <span key={i} aria-hidden className="anim-manga-particle absolute z-[2] rounded-full"
@@ -175,22 +177,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
     || panel.effect.kind === "explosion";
 
   return (
-    <section className="space-y-3" aria-label={`Lector manga, viñeta ${idx + 1} de ${total}`}>
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="font-display min-w-0 truncate text-2xl text-orange-300">
-          {panel.sceneTitle || `Escena ${panel.sceneIdx + 1}`}
-        </h2>
-        <span className="shrink-0 text-sm font-bold text-[var(--dim)]">
-          Escena {panel.sceneIdx + 1}/{scenes.length} · Viñeta {idx + 1}/{total}
-        </span>
-      </div>
-      <div className="h-2 overflow-hidden rounded-full bg-black/60 ring-1 ring-white/20"
-        role="progressbar" aria-valuenow={idx + 1} aria-valuemin={1} aria-valuemax={total}
-        aria-label="Progreso de lectura del capítulo">
-        <div className="h-full bg-gradient-to-r from-orange-500 to-yellow-300 transition-all"
-          style={{ width: `${((idx + 1) / Math.max(1, total)) * 100}%` }} />
-      </div>
-
+    <section className="space-y-3" aria-label="Lector manga">
       {/* Viñeta: marco manga grueso, fondo fijo, tocar para avanzar */}
       <div ref={panelRef} role="button" tabIndex={0}
         aria-label={isLast
@@ -201,13 +188,13 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
           if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") { e.preventDefault(); go(idx + 1); }
           if (e.key === "ArrowLeft") { e.preventDefault(); go(idx - 1); }
         }}
-        className="relative h-[min(62dvh,560px)] min-h-[420px] cursor-pointer select-none overflow-hidden rounded-[4px] bg-black shadow-[8px_8px_0_rgba(0,0,0,.55)] ring-4 ring-black outline-none focus-visible:ring-orange-400 sm:min-h-[460px]">
+        className="relative h-[min(74dvh,680px)] min-h-[460px] cursor-pointer select-none overflow-hidden rounded-[4px] bg-black shadow-[8px_8px_0_rgba(0,0,0,.55)] ring-4 ring-black outline-none focus-visible:ring-orange-400 sm:min-h-[520px]">
         <SceneBg scene={scene} blur={false} />
         {/* Trama de puntos manga sobre el fondo (fija, no se mueve) */}
         <span aria-hidden className="absolute inset-0 z-[1] opacity-25"
           style={{ backgroundImage: "radial-gradient(rgba(0,0,0,.55) 1px, transparent 1.4px)", backgroundSize: "7px 7px" }} />
         <div key={idx} className="absolute inset-0">
-          <EffectLayers effect={panel.effect} side={panel.side} />
+          <EffectLayers effect={panel.effect} side={panel.side} hasArt={!!artCard} />
 
           {/* Personaje frontal en su lado de la viñeta */}
           {artCard && (
@@ -220,7 +207,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
           )}
 
           {/* Rótulo de técnica / forma, estilo manga, sin tapar el bocadillo */}
-          {panel.effect.label && (
+          {panel.effect.label && artCard && (
             <p aria-hidden className={`anim-manga-label font-display absolute bottom-[4%] z-[6] max-w-[86%] -rotate-2 px-3 py-1 text-3xl leading-none text-white sm:text-4xl ${
               panel.side === "left" ? "right-[3%] text-right" : "left-[3%]"}`}
               style={{ textShadow: `3px 3px 0 #000, -2px -2px 0 #000, 0 0 22px ${panel.effect.color ?? "#facc15"}` }}>
@@ -229,7 +216,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
           )}
 
           {/* Onomatopeya en la esquina libre */}
-          {panel.effect.onomatopoeia && !panel.effect.label && (
+          {panel.effect.onomatopoeia && !panel.effect.label && artCard && (
             <p aria-hidden className={`anim-manga-ono font-display absolute bottom-[6%] z-[6] -rotate-6 text-5xl leading-none text-yellow-300 sm:text-6xl ${
               panel.side === "left" ? "right-[5%]" : "left-[5%]"}`}
               style={{ textShadow: "3px 3px 0 #7c2d12, -2px -2px 0 #000, 0 0 24px rgba(255,150,0,.8)" }}>
@@ -237,35 +224,28 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
             </p>
           )}
 
-          {/* Cartela de escena al empezar cada escena */}
-          {panel.firstOfScene && panel.sceneTitle && (
-            <p className="absolute left-3 top-3 z-[7] max-w-[70%] -rotate-1 border-[3px] border-black bg-amber-100 px-2.5 py-1 font-display text-lg leading-tight text-zinc-900 shadow-[4px_4px_0_rgba(0,0,0,.6)]">
-              {panel.sceneTitle}
-            </p>
-          )}
-
           {/* Bocadillo / cartela de narración: siempre por encima de efectos */}
           {isNarration ? (
             <div className={`absolute inset-x-3 z-[8] border-[3px] border-black bg-[#fff8e1] p-3 text-zinc-900 shadow-[5px_5px_0_rgba(0,0,0,.55)] ${
-              panel.firstOfScene && panel.sceneTitle ? "top-16" : "top-3"}`}>
-              <p className="max-h-[26dvh] overflow-y-auto text-[17px] font-semibold italic leading-6">
+              "top-3"}`}>
+              <p lang="es" className="max-h-[34dvh] overflow-y-auto break-words text-[16px] font-semibold italic leading-6 [hyphens:auto] sm:text-[17px]">
                 {render(panel.text)}
               </p>
             </div>
           ) : (
-            <div className={`absolute top-3 z-[8] max-w-[82%] sm:max-w-[68%] ${
+            <div className={`absolute top-3 z-[8] w-fit max-w-[92%] sm:max-w-[72%] ${
               panel.side === "left" ? "left-3" : "right-3"}`}>
               <div className={`relative bg-white p-3 text-zinc-900 shadow-[5px_5px_0_rgba(0,0,0,.55)] ${
-                thought ? "rounded-[38%] border-[3px] border-dashed border-black px-5"
-                : shout ? "rotate-[-1deg] rounded-[46%] border-4 border-black px-5"
-                : "rounded-[42%] border-[3px] border-black px-5"}`}>
-                <p className="font-display text-lg leading-5 text-orange-700">{speaker}</p>
+                thought ? "rounded-[2rem] border-[3px] border-dashed border-black px-5 py-4"
+                : shout ? "rotate-[-1deg] rounded-[2rem] border-4 border-black px-5 py-4"
+                : "rounded-[2rem] border-[3px] border-black px-5 py-4"}`}>
+                <p lang="es" className="font-display break-words text-lg leading-6 text-orange-700 [hyphens:auto]">{speaker}</p>
                 {panel.note && (
                   <p className="text-[13px] font-semibold italic leading-4 text-zinc-500">
                     ({render(panel.note)})
                   </p>
                 )}
-                <p className={`max-h-[30dvh] overflow-y-auto text-[17px] leading-6 ${
+                <p className={`max-h-[38dvh] overflow-y-auto break-words text-[16px] leading-6 [hyphens:auto] sm:text-[17px] ${
                   shout ? "font-black" : "font-semibold"}`}>
                   {render(panel.text)}
                 </p>
