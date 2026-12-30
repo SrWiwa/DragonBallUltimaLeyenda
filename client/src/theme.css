@@ -244,3 +244,7 @@ body {
 @media (max-width: 640px) {
   .battle-pill { font-size: 1.05rem !important; padding: .45rem .8rem !important; }
 }
+@keyframes panel-enter { from { opacity:0; transform: scale(1.06); } to { opacity:1; transform: scale(1); } }
+.manga-panel-anim { animation: panel-enter .6s ease-out both; }
+@keyframes bubble-pop { 0% { opacity:0; transform: translateY(14px) scale(.92); } 100% { opacity:1; transform:none; } }
+.anim-bubble-pop { animation: bubble-pop .45s cubic-bezier(.2,1.5,.4,1) both; }

@@ -404,7 +404,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
         {/* Trama de puntos manga sobre el fondo (fija, no se mueve) */}
         <span aria-hidden className="absolute inset-0 z-[1] opacity-25"
           style={{ backgroundImage: "radial-gradient(rgba(0,0,0,.55) 1px, transparent 1.4px)", backgroundSize: "7px 7px" }} />
-        <div key={idx} className="absolute inset-0">
+        <div key={idx} className="manga-panel-anim absolute inset-0">
           <EffectLayers effect={panel.effect} side={panel.side} hasArt={!!artCard} />
 
           {/* Grupo de personajes nombrados en la narración, todos visibles */}

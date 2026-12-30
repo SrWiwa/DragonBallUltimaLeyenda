@@ -307,7 +307,7 @@ export function CardTile({ card, heroName, level, owned = true, dupes = 0, rarit
           style={{ filter: "blur(14px) saturate(1.5) brightness(.72)" }} />
         <div aria-hidden className="absolute inset-0" style={{
           background:
-            "repeating-conic-gradient(from -90deg at 50% 112%, rgba(255,255,255,.15) 0deg 3deg, transparent 3deg 11deg)," +
+            
             "radial-gradient(85% 52% at 50% 6%, rgba(255,255,255,.34), transparent 62%)," +
             "linear-gradient(180deg, transparent 46%, rgba(0,0,0,.42) 78%, rgba(0,0,0,.72))",
         }} />
