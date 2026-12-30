@@ -408,15 +408,15 @@ function panelScene(chapterId: number, sceneIdx: number, title: string, fallback
   return fallback;
 }
 
-export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReachEnd }: {
-  chapterId: number; scene: SceneId; scenes: StoryScene[];
+export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReachEnd, sceneOffset = 0 }: {
+  chapterId: number; scene: SceneId; scenes: StoryScene[]; sceneOffset?: number;
   heroName: string | null; gender: "chico" | "chica";
   /** Se llama cuando la lectura llega a la última viñeta (o se salta a ella). */
   onReachEnd: (reached: boolean) => void;
 }) {
   const panels = useMemo<Panel[]>(() => {
     const out: Panel[] = [];
-    scenes.forEach((sc, sceneIdx) => {
+    scenes.forEach((sc, sceneIdx0) => { const sceneIdx = sceneIdx0 + sceneOffset;
       const sides = new Map<string, "left" | "right">();
       sc.lines.filter((line) => line.speaker !== "Semilla" && !isMetaLine(line.speaker, line.text)).forEach((line, lineIdx) => {
         const sideKey = displaySpeaker(line.speaker);
@@ -448,7 +448,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
       });
     });
     return out;
-  }, [chapterId, scene, scenes, gender]);
+  }, [chapterId, scene, scenes, gender, sceneOffset]);
 
   const [idx, setIdx] = useState(0);
   const panelRef = useRef<HTMLDivElement>(null);

@@ -106,6 +106,7 @@ export function App() {
         lines.push("¡Has completado la Saga 1 entera! Banner «Personajes Historia» desbloqueado en Invocar.");
         lines.push("La Saga 2, el Reino Demoníaco, ya te espera en Historia.");
       }
+      if (r.won) sessionStorage.setItem("db-post-chapter", String(r.chapterId));
       setTab("historia");
     }
     setBattle(null);
@@ -615,7 +616,13 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
   const heroName = data.profile.heroName;
   const gender = data.profile.heroGender ?? "chico";
   const progress = Math.min(CHAPTERS.length, Math.max(0, data.profile.storyChapter));
-  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [selectedId, setSelectedId] = useState<number | null>(() => {
+    const v = sessionStorage.getItem("db-post-chapter");
+    return v ? Number(v) : null;
+  });
+  const [phase, setPhase] = useState<"pre" | "post">(() =>
+    sessionStorage.getItem("db-post-chapter") ? "post" : "pre");
+  useEffect(() => { sessionStorage.removeItem("db-post-chapter"); }, []);
   const [arcSel, setArcSel] = useState(() => (STORY_ARCS.find((a) => data.profile.storyChapter < a.to) ?? STORY_ARCS[STORY_ARCS.length - 1]!).arc);
   const [reachedEnd, setReachedEnd] = useState(false);
   useEffect(() => {
@@ -662,13 +669,18 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
   if (selected) {
     const scenes = SAGA1_DIALOGUE[selected.id] ?? SAGA2_DIALOGUE[selected.id] ?? SAGA3_DIALOGUE[selected.id] ?? SAGA4_DIALOGUE[selected.id] ?? SAGA5_DIALOGUE[selected.id] ?? [];
     const done = selected.id <= progress;
+    // El combate jugable va antes de la narración que lo resuelve:
+    // primera escena (presentación), combate, y después el resto.
+    const splitAt = selected.noBattle || scenes.length < 2 ? scenes.length
+      : selected.id === 40 ? 2 : 1;
+    const shownScenes = phase === "pre" ? scenes.slice(0, splitAt) : scenes.slice(splitAt);
     const isLastScene = reachedEnd;
     const render = (text: string) => renderStoryText(text, heroName, gender);
     return (
       <div className="fixed inset-0 z-[60] flex flex-col overflow-hidden bg-[#070b1e] px-2 pb-safe pt-safe sm:px-3">
         <div className="mx-auto flex h-full min-h-0 w-full max-w-4xl flex-col gap-2 py-2 lg:max-w-6xl lg:px-3 xl:max-w-7xl">
         <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1">
-          <button type="button" onClick={() => { setSelectedId(null); setReachedEnd(false); }}
+          <button type="button" onClick={() => { setSelectedId(null); setReachedEnd(false); setPhase("pre"); }}
             className="flex items-center gap-1 font-bold text-sky-300">
             <ChevronLeft size={18} /> Todos los capítulos
           </button>
@@ -679,7 +691,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
               ["mas", "Ranked", Trophy],
             ] as [Tab, string, typeof Home][]).map(([id, label, Icon]) => (
               <button key={id} type="button" aria-label={label}
-                onClick={() => { setSelectedId(null); setReachedEnd(false); go(id); }}
+                onClick={() => { setSelectedId(null); setReachedEnd(false); setPhase("pre"); go(id); }}
                 className="flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-xs font-bold text-white ring-1 ring-white/20">
                 <Icon size={14} aria-hidden />{label}
               </button>
@@ -688,8 +700,9 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
         </div>
         {scenes.length > 0 && (
           <div className="min-h-0 flex-1">
-          <MangaReader key={selected.id} chapterId={selected.id} scene={selected.scene}
-            scenes={scenes} heroName={heroName} gender={gender}
+          <MangaReader key={`${selected.id}-${phase}`} chapterId={selected.id} scene={selected.scene}
+            scenes={shownScenes} sceneOffset={phase === "post" ? splitAt : 0}
+            heroName={heroName} gender={gender}
             onReachEnd={setReachedEnd} />
           </div>
         )}
@@ -705,11 +718,11 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
                 )}
               </p>
             )}
-            {selected.noBattle ? (
+            {selected.noBattle || phase === "post" ? (
               done ? (
                 <>
                   <p className="font-semibold">Capítulo ya completado. Puedes releerlo cuando quieras.</p>
-                  <button type="button" onClick={() => { setSelectedId(null); setReachedEnd(false); }}
+                  <button type="button" onClick={() => { setSelectedId(null); setReachedEnd(false); setPhase("pre"); }}
                     className="w-full rounded-2xl bg-[var(--accent)] py-3.5 font-bold text-white">
                     Volver a los capítulos
                   </button>
@@ -791,7 +804,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
             : `Rivales Nv ${Math.min(...rivalLevels)}${Math.max(...rivalLevels) > Math.min(...rivalLevels) ? `-${Math.max(...rivalLevels)}` : ""} · Combate`;
           return (
             <button key={chapter.id} type="button" disabled={!unlocked}
-              onClick={() => { setSelectedId(chapter.id); setReachedEnd(false); }}
+              onClick={() => { setSelectedId(chapter.id); setReachedEnd(false); setPhase("pre"); }}
               aria-label={unlocked ? `Capítulo ${chapter.id}: ${renderStoryText(chapter.title, heroName, gender)}` : `Capítulo ${chapter.id} bloqueado: completa el ${chapter.id - 1}`}
               className={`flex items-center gap-2 rounded-2xl p-2 text-left ring-1 ${done ? "bg-emerald-950/55 ring-emerald-400/35" : unlocked ? "bg-[var(--surface)] ring-orange-300/45" : "bg-[var(--surface)] opacity-55 ring-white/10"}`}>
               <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-display ${done ? "bg-emerald-600 text-white" : unlocked ? "bg-orange-600 text-white" : "bg-white/10"}`}>
