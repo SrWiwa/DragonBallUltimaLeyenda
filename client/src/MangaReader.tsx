@@ -364,9 +364,17 @@ const SAGA3_SCENE_BG: Record<number, SceneId[]> = {
   149: ["paramo", "paramo", "casa"],
   150: ["casa", "templo", "paramo", "demonio", "capital", "casa"],
 };
+// Fondo por escena Saga 4: cortes donde el título no nombra el lugar.
+// 151 pasa de casa a la capital/puerto en la escena 3 («Sin nave, sin
+// aviso»): sin esto caía al fallback casa del capítulo.
+const SAGA4_SCENE_BG: Record<number, SceneId[]> = {
+  151: ["casa", "casa", "capital"],
+};
 function panelScene(chapterId: number, sceneIdx: number, title: string, fallback: SceneId): SceneId {
   const t = title.toLowerCase();
   if (chapterId >= 151) {
+    const saga4 = SAGA4_SCENE_BG[chapterId]?.[sceneIdx];
+    if (saga4) return saga4;
     // La noche manda sobre el título: en el 167 «La ciudad se apaga» y
     // «Protocolos y familia» no pueden pisar el torneo-noche con fondos
     // soleados de capital/casa.
