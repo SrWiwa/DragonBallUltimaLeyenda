@@ -1061,7 +1061,7 @@ function CardDetail({ card, owned, data, invalidate, setNotice, onClose, openZoo
                   {forgotten.map((id) => (
                     <div key={id} className="rounded-xl bg-[var(--surface2)] px-3 py-2 ring-1 ring-white/10">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="min-w-0 text-sm font-bold leading-snug">{moveLine(id)}</span>
+                        <span className="min-w-0 text-xs font-bold leading-snug sm:text-sm">{moveLine(id)}</span>
                         <button type="button" disabled={data.profile.moveReminders < 1 || remind.isPending}
                           aria-label={`Recordar ${moveName(card, id)} con un objeto recordador`}
                           onClick={() => {
@@ -1187,9 +1187,9 @@ function RewardsPanel({ data, invalidate, setNotice }: {
               : "Coger todas las recompensas (ninguna pendiente)"}
         </button>
         {missions.map((m) => (
-          <div key={m.def.id} className="rounded-xl bg-[var(--surface2)] px-3 py-1.5 ring-1 ring-white/10">
+          <div key={m.def.id} className="rounded-xl bg-[var(--surface2)] px-2.5 py-1 ring-1 ring-white/10">
             <div className="flex items-center justify-between gap-2">
-              <span className="min-w-0 text-sm font-bold leading-snug">
+              <span className="min-w-0 text-xs font-bold leading-snug sm:text-sm">
                 {m.def.label} · <span className="text-yellow-200">Nivel {m.level}</span>
                 <span className="block text-[var(--dim)]">
                   Progreso {Math.min(m.progress, m.goal)}/{m.goal} {m.def.unit}
