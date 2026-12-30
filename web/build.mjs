@@ -239,6 +239,28 @@ if (!existsSync(join(docs, "assets/main.css"))) throw new Error("Falta docs/asse
 const css = readFileSync(join(docs, "assets/main.css"), "utf8");
 const assetVersion = createHash("sha256").update(bundle).update(css).digest("hex").slice(0, 12);
 
+// Icono del juego (collage aprobado por Jesús): viaja en base64 como el
+// resto del arte (snapshot UTF-8) y se incrusta como data URI, así el
+// favicon, el apple-touch-icon y el manifest no necesitan binarios.
+const icon192 = readFileSync(join(webDir, "icon-192.webp.txt"), "utf8").trim();
+const icon512 = readFileSync(join(webDir, "icon-512.webp.txt"), "utf8").trim();
+const icon192Uri = `data:image/webp;base64,${icon192}`;
+const icon512Uri = `data:image/webp;base64,${icon512}`;
+writeFileSync(join(docs, "manifest.webmanifest"), JSON.stringify({
+  name: "Dragon Ball: La Última Leyenda",
+  short_name: "Dragon Ball",
+  lang: "es",
+  start_url: ".",
+  scope: ".",
+  display: "standalone",
+  background_color: "#070b1e",
+  theme_color: "#070b1e",
+  icons: [
+    { src: icon192Uri, sizes: "192x192", type: "image/webp", purpose: "any" },
+    { src: icon512Uri, sizes: "512x512", type: "image/webp", purpose: "any" },
+  ],
+}, null, 2) + "\n");
+
 writeFileSync(join(docs, ".nojekyll"), "");
 writeFileSync(join(docs, "index.html"), `<!doctype html>
 <html lang="es">
@@ -250,7 +272,13 @@ writeFileSync(join(docs, "index.html"), `<!doctype html>
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
     <meta name="description" content="Dragon Ball: La Última Leyenda — RPG de batallas por turnos jugable en el navegador. Sagas 1-4 con 210 capítulos leídos en viñetas manga con efectos de pelea, explosiones, técnicas y transformaciones narrativas, 283 cartas (cada forma y fusión es una carta aparte: en combate no hay transformarse ni fusionarse, salvo eventos guionizados de historia), misiones infinitas, summons con banners de historia bloqueados hasta completar su saga y torneo contra IA local. Tu partida se guarda en este navegador." />
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/webp" sizes="192x192" href="${icon192Uri}" />
+    <link rel="apple-touch-icon" sizes="192x192" href="${icon192Uri}" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#070b1e" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Dragon Ball" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
