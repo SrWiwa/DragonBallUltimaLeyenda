@@ -114,7 +114,7 @@ export const CHAPTERS_SAGA4: Chapter[] = [
    {
     "cardId": "nyxara",
     "level": 122,
-    "displayLabel": "Hechicero sin origen"
+    "displayLabel": "Hechicera sin origen"
    },
    {
     "cardId": "vharos",
@@ -174,7 +174,7 @@ export const CHAPTERS_SAGA4: Chapter[] = [
     "cardId": "zhalia",
     "level": 124,
     "boss": true,
-    "displayLabel": "Soldado sin origen"
+    "displayLabel": "Capitana sin origen"
    }
   ],
   "rewardStones": 239,
@@ -212,7 +212,7 @@ export const CHAPTERS_SAGA4: Chapter[] = [
    {
     "cardId": "nyxara",
     "level": 122,
-    "displayLabel": "Hechicero sin origen"
+    "displayLabel": "Hechicera sin origen"
    },
    {
     "cardId": "orvath",
@@ -270,7 +270,7 @@ export const CHAPTERS_SAGA4: Chapter[] = [
    {
     "cardId": "gorath",
     "level": 123,
-    "displayLabel": "Soldado sin origen"
+    "displayLabel": "Capitán sin origen"
    },
    {
     "cardId": "nyxara",
@@ -281,7 +281,7 @@ export const CHAPTERS_SAGA4: Chapter[] = [
     "cardId": "velkor",
     "level": 125,
     "boss": true,
-    "displayLabel": "Capitán sin origen"
+    "displayLabel": "Soldado de élite sin origen"
    }
   ],
   "rewardStones": 245,
@@ -328,7 +328,7 @@ export const CHAPTERS_SAGA4: Chapter[] = [
    {
     "cardId": "nyxara",
     "level": 124,
-    "displayLabel": "Hechicero sin origen"
+    "displayLabel": "Hechicera sin origen"
    },
    {
     "cardId": "velkor",
@@ -371,6 +371,10 @@ export const CHAPTERS_SAGA4: Chapter[] = [
    {
     "cardId": "kael",
     "level": 128
+   },
+   {
+    "cardId": "joven-saito-ssj2",
+    "level": 126
    }
   ],
   "enemies": [
@@ -380,9 +384,9 @@ export const CHAPTERS_SAGA4: Chapter[] = [
     "displayLabel": "Hechicera sin origen"
    },
    {
-    "cardId": "nyxara",
+    "cardId": "soldado-raso-glacier",
     "level": 124,
-    "displayLabel": "Hechicero sin origen"
+    "displayLabel": "Soldado sin origen"
    },
    {
     "cardId": "orvath",
@@ -449,7 +453,7 @@ export const CHAPTERS_SAGA4: Chapter[] = [
    {
     "cardId": "gorath",
     "level": 125,
-    "displayLabel": "Soldado de élite sin origen"
+    "displayLabel": "Capitán sin origen"
    },
    {
     "cardId": "orvath",
@@ -460,7 +464,7 @@ export const CHAPTERS_SAGA4: Chapter[] = [
     "cardId": "zhalia",
     "level": 127,
     "boss": true,
-    "displayLabel": "Capitán sin origen"
+    "displayLabel": "Soldada de élite sin origen"
    }
   ],
   "rewardStones": 254,
@@ -500,25 +504,25 @@ export const CHAPTERS_SAGA4: Chapter[] = [
   ],
   "enemies": [
    {
-    "cardId": "nyxara",
+    "cardId": "soldado-raso-glacier",
     "level": 124,
-    "displayLabel": "Hechicero sin origen"
+    "displayLabel": "Soldado sin origen"
    },
    {
     "cardId": "nyxara",
     "level": 125,
-    "displayLabel": "Hechicera sin origen"
+    "displayLabel": "Nyxara (proyección)"
    },
    {
     "cardId": "gorath",
     "level": 126,
-    "displayLabel": "Capitán sin origen"
+    "displayLabel": "Gorath (proyección)"
    },
    {
     "cardId": "vharos",
     "level": 128,
     "boss": true,
-    "displayLabel": "Gran hechicero sin origen"
+    "displayLabel": "Vharos (proyección)"
    }
   ],
   "rewardStones": 257,
@@ -563,7 +567,7 @@ export const CHAPTERS_SAGA4: Chapter[] = [
     "displayLabel": "Soldado de Zhalia"
    },
    {
-    "cardId": "velkor",
+    "cardId": "soldado-raso-glacier",
     "level": 125,
     "displayLabel": "Soldado de Zhalia"
    },
@@ -610,7 +614,7 @@ export const CHAPTERS_SAGA4: Chapter[] = [
   ],
   "enemies": [
    {
-    "cardId": "gorath",
+    "cardId": "soldado-raso-glacier",
     "level": 126,
     "displayLabel": "Soldado de Zhalia"
    },
@@ -663,14 +667,14 @@ export const CHAPTERS_SAGA4: Chapter[] = [
   ],
   "enemies": [
    {
-    "cardId": "orvath",
+    "cardId": "kaito-kaioken",
     "level": 126,
-    "displayLabel": "Hechicero de Orvath"
+    "displayLabel": "Kai falso"
    },
    {
-    "cardId": "nyxara",
+    "cardId": "kaito-kaioken",
     "level": 127,
-    "displayLabel": "Hechicero de Orvath"
+    "displayLabel": "Kai falso"
    },
    {
     "cardId": "orvath",
@@ -707,9 +711,9 @@ export const CHAPTERS_SAGA4: Chapter[] = [
   ],
   "enemies": [
    {
-    "cardId": "nyxara",
+    "cardId": "soldado-raso-glacier",
     "level": 127,
-    "displayLabel": "Hechicera de Orvath"
+    "displayLabel": "Soldado de Orvath"
    },
    {
     "cardId": "orvath",
@@ -752,14 +756,14 @@ export const CHAPTERS_SAGA4: Chapter[] = [
   ],
   "enemies": [
    {
-    "cardId": "nyxara",
+    "cardId": "soldado-raso-glacier",
     "level": 127,
-    "displayLabel": "Hechicero de Vharos"
+    "displayLabel": "Soldado de Vharos"
    },
    {
-    "cardId": "orvath",
+    "cardId": "soldado-raso-glacier",
     "level": 128,
-    "displayLabel": "Hechicero de Vharos"
+    "displayLabel": "Soldado de Vharos"
    },
    {
     "cardId": "vharos",
@@ -800,9 +804,9 @@ export const CHAPTERS_SAGA4: Chapter[] = [
   ],
   "enemies": [
    {
-    "cardId": "vharos",
+    "cardId": "soldado-raso-glacier",
     "level": 128,
-    "displayLabel": "Hechicero de Vharos"
+    "displayLabel": "Soldado de Vharos"
    },
    {
     "cardId": "vharos",
@@ -845,12 +849,12 @@ export const CHAPTERS_SAGA4: Chapter[] = [
   ],
   "enemies": [
    {
-    "cardId": "nyxara",
+    "cardId": "soldado-raso-glacier",
     "level": 128,
-    "displayLabel": "Hechicera de Nyxara"
+    "displayLabel": "Soldado de Nyxara"
    },
    {
-    "cardId": "gorath",
+    "cardId": "soldado-raso-glacier",
     "level": 129,
     "displayLabel": "Soldado de Nyxara"
    },
@@ -889,7 +893,7 @@ export const CHAPTERS_SAGA4: Chapter[] = [
   ],
   "enemies": [
    {
-    "cardId": "zhalia",
+    "cardId": "soldado-raso-glacier",
     "level": 129,
     "displayLabel": "Soldado de Nyxara"
    },
@@ -939,7 +943,7 @@ export const CHAPTERS_SAGA4: Chapter[] = [
     "displayLabel": "Soldado de Gorath"
    },
    {
-    "cardId": "velkor",
+    "cardId": "soldado-raso-glacier",
     "level": 129,
     "displayLabel": "Soldado de Gorath"
    },
@@ -982,7 +986,7 @@ export const CHAPTERS_SAGA4: Chapter[] = [
   ],
   "enemies": [
    {
-    "cardId": "gorath",
+    "cardId": "soldado-raso-glacier",
     "level": 130,
     "displayLabel": "Soldado de Gorath"
    },
@@ -1437,6 +1441,10 @@ export const CHAPTERS_SAGA4: Chapter[] = [
    {
     "cardId": "kael",
     "level": 139
+   },
+   {
+    "cardId": "naraka-potencial",
+    "level": 139
    }
   ],
   "enemies": [
@@ -1599,12 +1607,12 @@ export const CHAPTERS_SAGA4: Chapter[] = [
   "enemies": [
    {
     "cardId": "goku-blue",
-    "level": 142,
+    "level": 141,
     "boss": true
    },
    {
     "cardId": "vegeta-blue",
-    "level": 142,
+    "level": 141,
     "boss": true
    }
   ],
@@ -1641,7 +1649,7 @@ export const CHAPTERS_SAGA4: Chapter[] = [
   "enemies": [
    {
     "cardId": "vegeta-blue",
-    "level": 144,
+    "level": 142,
     "boss": true
    }
   ],
@@ -1675,7 +1683,7 @@ export const CHAPTERS_SAGA4: Chapter[] = [
   "enemies": [
    {
     "cardId": "goku-blue",
-    "level": 144,
+    "level": 142,
     "boss": true
    }
   ],
@@ -1732,12 +1740,12 @@ export const CHAPTERS_SAGA4: Chapter[] = [
   "enemies": [
    {
     "cardId": "shallot-blue",
-    "level": 144,
+    "level": 143,
     "boss": true
    },
    {
     "cardId": "giblet-god",
-    "level": 144,
+    "level": 143,
     "boss": true
    }
   ],
@@ -2378,7 +2386,7 @@ export const CHAPTERS_SAGA4: Chapter[] = [
  },
  {
   "id": 204,
-  "title": "Lo que Jiren calló",
+  "title": "Lo que Kael decide",
   "arc": 21,
   "arcTitle": "Morgana divina",
   "kind": "Historia",
@@ -2876,7 +2884,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "¡Aka, por tu izquierda! ¡Ese lleva una red de energía!",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     },
     {
      "speaker": "Lapis",
@@ -2896,7 +2904,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "Eso no es una respuesta, es una frase para camiseta.",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     },
     {
      "speaker": "Capitán sin origen",
@@ -3061,7 +3069,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "¡Ahora sí que brilla todo! ¡Kael, la escalera se está partiendo!",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     },
     {
      "speaker": "Kael",
@@ -3076,7 +3084,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "Precisión, vale. ¡Masenko!",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     },
     {
      "speaker": "Narración",
@@ -3091,7 +3099,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "¡Dejad de llamarme cachorro, que ya peino canas en el alma!",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     }
    ]
   },
@@ -3174,7 +3182,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Merus",
-     "text": "La costura es una runa de retorno. Al romperse, el cuerpo vuelve a su origen. Sea cual sea.",
+     "text": "La costura es una runa de retorno. Al romperse, lo que sea que vino vuelve a su origen... si es que el cuerpo estuvo aquí alguna vez, y no solo una proyección.",
      "art": "merus"
     },
     {
@@ -3401,7 +3409,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "¡Pescadores a salvo! ¡Ahora sí, a por el de las nubes!",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     },
     {
      "speaker": "Aka",
@@ -3421,12 +3429,12 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "Puedo llegar volando y con estilo. ¡Mirad y aprended!",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     },
     {
      "speaker": "Narración",
      "text": "Saito arranca la runa de la boya. La tormenta se desinfla como un globo pinchado.",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     },
     {
      "speaker": "Hechicero sin origen",
@@ -3581,7 +3589,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "¡Rudo, la puerta trasera! ¡Quieren rodear el patio!",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     },
     {
      "speaker": "Rudo",
@@ -3600,7 +3608,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Kai pelea sin aura y sin gritos: pasos cortos, manos exactas, soldados cayendo como fichas.",
+     "text": "Kai pelea sin encender aún su Kaio-ken y sin gritos: pasos cortos, manos exactas, soldados cayendo como fichas.",
      "art": "kaito"
     }
    ]
@@ -3741,7 +3749,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "¡{padre}, protejo la salida! ¡Que nadie caiga de aquí arriba!",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     },
     {
      "speaker": "{hero}",
@@ -3920,8 +3928,8 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Saito",
-     "text": "¡Hechiceros en las columnas otra vez! ¡Vienen a cortar la señal!",
-     "art": "joven-saito"
+     "text": "¡Hechiceros en las columnas otra vez, y un soldado cubriéndolos! ¡Vienen a cortar la señal!",
+     "art": "joven-saito-ssj2"
     },
     {
      "speaker": "Aka",
@@ -4070,7 +4078,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kai",
-     "text": "¡Oigo algo! ¡Kaio está empujando la voz a través de la cúpula!",
+     "text": "¡Desde la Atalaya os oigo por el vínculo! ¡Kaio está empujando la voz a través de la cúpula!",
      "art": "kaito"
     },
     {
@@ -4096,7 +4104,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "¡Kael, el hechicero de la fuente está rehaciendo el círculo!",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     },
     {
      "speaker": "Kael",
@@ -4105,7 +4113,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{hero}",
-     "text": "¡Kai, ahora! ¡La cúpula se abre!",
+     "text": "¡Kai, ahora! ¡La cúpula se abre, empuja con él desde la Atalaya!",
      "art": "hero-base"
     },
     {
@@ -4156,7 +4164,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kaio del Norte",
-     "text": "¡Mañana os lo cuento todo con calma! ¡Hoy, a descansar, que mañana empieza lo serio!",
+     "text": "¡Y ojo: los capitanes y hechiceros sin origen que habéis peleado eran proyecciones de sus súbditos a través de las grietas, no ellos en persona! ¡Mañana os doy sus nombres con calma!",
      "art": "kaio-del-norte"
     },
     {
@@ -4199,7 +4207,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kaio del Norte",
-     "text": "Exacto. Y sus súbditos importantes ya están en camino. Hechiceros y soldados con nombre propio.",
+     "text": "Exacto. Y escuchad los nombres, que ya es hora: sus soldados son Zhalia, Gorath y Velkor; sus hechiceros, Orvath, Nyxara y Vharos. Hasta hoy solo habéis peleado contra proyecciones suyas; los de verdad vienen ahora, de uno en uno.",
      "art": "kaio-del-norte"
     },
     {
@@ -4240,11 +4248,11 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Un gran hechicero sin origen aparece sobre la roca mayor, con soldados a ambos lados.",
+     "text": "Sobre la roca mayor se forma la última proyección: Vharos, con las proyecciones de Gorath y Nyxara y un soldado a ambos lados.",
      "art": "vharos"
     },
     {
-     "speaker": "Gran hechicero sin origen",
+     "speaker": "Vharos (proyección)",
      "text": "La dueña os manda un saludo, {saiyan}. Y una advertencia: sus súbditos ya pisan vuestro mundo.",
      "art": "vharos"
     },
@@ -4254,14 +4262,14 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Gran hechicero sin origen",
-     "text": "Saber su nombre no os salvará de sus manos. Yo soy solo la primera mano.",
+     "speaker": "Vharos (proyección)",
+     "text": "Saber su nombre no os salvará de sus manos. Esta proyección es solo la primera mano; mi cuerpo aún no ha cruzado.",
      "art": "vharos"
     },
     {
      "speaker": "Saito",
      "text": "Pues la primera mano se va a llevar el primer puñetazo. ¡Kael, por la izquierda!",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     },
     {
      "speaker": "Kael",
@@ -4284,7 +4292,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-ssj4-lb"
     },
     {
-     "speaker": "Gran hechicero sin origen",
+     "speaker": "Vharos (proyección)",
      "text": "¡La lista no decía que pelearais así, juntos!",
      "art": "vharos"
     },
@@ -4311,7 +4319,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Aka",
-     "text": "¿Buscándonos? Perfecto. Que vengan. Yo les espero con el Kaioken caliente.",
+     "text": "Por radio: ¿Buscándonos? Perfecto. Que vengan. Yo les espero con el Kaioken caliente.",
      "art": "aka"
     },
     {
@@ -4326,12 +4334,12 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Lapis",
-     "text": "Sensores en todo el planeta, Rudo y yo de guardia permanente. Que intenten aparecer sin avisar.",
+     "text": "Por radio: sensores en todo el planeta, Rudo y yo de guardia permanente. Que intenten aparecer sin avisar.",
      "art": "lapis"
     },
     {
      "speaker": "Rudo",
-     "text": "Guardia permanente con bocadillos. Es mi condición y no negocio.",
+     "text": "Por radio: guardia permanente con bocadillos. Es mi condición y no negocio.",
      "art": "rudo"
     },
     {
@@ -4374,12 +4382,12 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Aka",
-     "text": "Pues tu señora se ha quedado corta en la medida. ¿Y tú quién eres, soldado con nombre?",
+     "text": "Pues tu señora se ha quedado corta en la medida. Tu armadura me suena de las proyecciones... ¿Y tú quién eres, soldado con nombre?",
      "art": "aka"
     },
     {
      "speaker": "Zhalia",
-     "text": "Zhalia, capitana de la guardia de Morgana. Mi proyección ha venido a comprobar si la lista exagera.",
+     "text": "Zhalia, capitana de la guardia de Morgana. He venido en persona, no como las proyecciones que os han tanteado, a comprobar si la lista exagera.",
      "art": "zhalia"
     },
     {
@@ -4431,7 +4439,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "¡Aka, el puesto de fruta! ¡Hay una abuela detrás!",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     },
     {
      "speaker": "Narración",
@@ -4501,7 +4509,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kael",
-     "text": "Yo vigilaré el páramo. Si trae trampa, la trampa tendrá que pasar por mí.",
+     "text": "Llego tarde a esta pelea, pero vigilaré el páramo. Si trae trampa, la trampa tendrá que pasar por mí.",
      "art": "kael"
     },
     {
@@ -4596,7 +4604,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "¡Aka, el tercer giro! ¡Por abajo, como en el entrenamiento!",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     },
     {
      "speaker": "Narración",
@@ -4699,12 +4707,12 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Orvath",
-     "text": "Kai. El humano. El que pelea sin transformarse, sin aura, sin nada. Qué espécimen tan... pobre.",
+     "text": "Kai. El humano. El que pelea sin transformarse, sin forma dorada, sin nada. Qué espécimen tan... pobre.",
      "art": "orvath"
     },
     {
      "speaker": "Kai",
-     "text": "Pobre, dice. Orvath, ¿no? Kaio nos dio vuestros nombres. El tuyo suena a mueble antiguo.",
+     "text": "Pobre, dice. Orvath, ¿no? Kaio nos dio vuestros nombres, y tu proyección ya me miró así en el templo. El tuyo suena a mueble antiguo.",
      "art": "kaito"
     },
     {
@@ -4716,6 +4724,16 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
      "speaker": "Saito",
      "text": "¡Esa puerta suena como mi casa! ¡Y esa otra como el templo!",
      "art": "joven-saito"
+    },
+    {
+     "speaker": "Lapis",
+     "text": "Las puertas no tienen bisagras ni sensores, Kai. Solo runas. No crucéis ninguna sin que yo la marque.",
+     "art": "lapis"
+    },
+    {
+     "speaker": "Kael",
+     "text": "Yo guardo la salida real del dojo. Que ninguna puerta falsa os saque de aquí.",
+     "art": "kael"
     },
     {
      "speaker": "Orvath",
@@ -4776,7 +4794,12 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "¡Kai, el de la izquierda lleva tu misma cara de concentración!",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
+    },
+    {
+     "speaker": "Aka",
+     "text": "¡Ese Kai falso me ha guiñado un ojo! ¿Lo rompo, Kai, o lo dejas para tu colección?",
+     "art": "aka"
     },
     {
      "speaker": "Kai",
@@ -4801,7 +4824,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    ]
   },
   {
-   "title": "Escena 3 — Sin aura, sin miedo",
+   "title": "Escena 3 — Sin forma, sin miedo",
    "flashback": false,
    "lines": [
     {
@@ -4811,12 +4834,12 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Saito",
-     "text": "Kai, ¿no te da rabia? Todos tenemos formas, auras, transformaciones... y tú peleas a pelo.",
+     "text": "Kai, ¿no te da rabia? Todos tenemos formas y transformaciones... y tú solo tienes tu Kaio-ken, que ni forma es.",
      "art": "joven-saito"
     },
     {
      "speaker": "Kai",
-     "text": "¿Rabia? Saito, yo elegí este camino. Ser humano a secas es mi técnica secreta.",
+     "text": "¿Rabia? Saito, yo elegí este camino. El Kaio-ken es una técnica, no una forma prestada. Ser humano sin transformarme es mi técnica secreta.",
      "art": "kaito"
     },
     {
@@ -4831,7 +4854,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Aka",
-     "text": "Por radio: Kai, ¿estás entero? Zhalia ya cayó. Te toca a ti, humano.",
+     "text": "Kai, ¿estás entero? Zhalia ya cayó. Te toca a ti, humano.",
      "art": "aka"
     },
     {
@@ -4981,7 +5004,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Orvath",
-     "text": "Un humano... sin aura... me ha ganado escuchando el suelo.",
+     "text": "Un humano... sin transformarse... me ha ganado escuchando el suelo.",
      "art": "orvath"
     },
     {
@@ -5011,12 +5034,12 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Saito",
-     "text": "Por radio: ¡Kai, lo has hecho! ¡El humano a secas ha tumbado a un hechicero de Morgana!",
+     "text": "Por radio: ¡Kai, lo has hecho! ¡El humano sin transformarse ha tumbado a un hechicero de Morgana!",
      "art": "joven-saito"
     },
     {
      "speaker": "Kai",
-     "text": "Humano a secas, Saito. Y a mucha honra. ¿Quién es el siguiente?",
+     "text": "Humano sin transformarme, Saito. Mi Kaio-ken es técnica, no una forma prestada. Y a mucha honra. ¿Quién es el siguiente?",
      "art": "kaito"
     },
     {
@@ -5049,7 +5072,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Nailo",
-     "text": "Vharos. Tu magia huele a invierno y a biblioteca cerrada. ¿Por qué envenenas un jardín?",
+     "text": "Vharos. En persona hueles aún más a invierno y a biblioteca cerrada que tu proyección. ¿Por qué envenenas un jardín?",
      "art": "nailo"
     },
     {
@@ -5106,7 +5129,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "¡Nailo, el círculo del estanque se está abriendo!",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     },
     {
      "speaker": "Kai",
@@ -5126,7 +5149,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Narración",
      "text": "Nailo respira hondo y su aura naranja calienta el jardín como un amanecer pequeño.",
-     "art": "nailo"
+     "art": "nailo-orange"
     },
     {
      "speaker": "Nailo",
@@ -5228,6 +5251,11 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "rudo"
     },
     {
+     "speaker": "Kael",
+     "text": "Yo cubro la aldea y el puente. Que el soldado de Vharos no baje por la orilla.",
+     "art": "kael"
+    },
+    {
      "speaker": "Vharos",
      "text": "Androides y un namekiano contra el invierno de Morgana. Qué lista tan triste.",
      "art": "vharos"
@@ -5261,7 +5289,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Narración",
      "text": "El aura de Nailo cambia: más grande, más antigua, como una montaña que respira. La ola duda.",
-     "art": "nailo"
+     "art": "nailo-dios"
     },
     {
      "speaker": "Vharos",
@@ -5384,7 +5412,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Lapis",
-     "text": "Aburrida y con visión nocturna, Nyxara. Tus sombras se ven de maravilla.",
+     "text": "Aburrida y con visión nocturna, Nyxara. Tu proyección ya apagó farolas en la Atalaya; en persona, tus sombras se ven de maravilla.",
      "art": "lapis"
     },
     {
@@ -5449,9 +5477,14 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "rudo"
     },
     {
+     "speaker": "Kael",
+     "text": "Callejón cubierto: los soldados de Nyxara ya no agarran a nadie por los tobillos.",
+     "art": "kael"
+    },
+    {
      "speaker": "Saito",
      "text": "¡La gente está fuera! ¡Lapis, la sombra grande se está deshaciendo por los bordes!",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     },
     {
      "speaker": "Lapis",
@@ -5714,7 +5747,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Rudo",
-     "text": "Mi barrera y yo estamos muy unidos, Gorath. Y el puente también, que lo acaban de inaugurar.",
+     "text": "Mi barrera y yo estamos muy unidos, Gorath. En persona eres aún más grande que tu proyección, por cierto. Y el puente también, que lo acaban de inaugurar.",
      "art": "rudo"
     },
     {
@@ -5776,7 +5809,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "¡Obreros a salvo! ¡Rudo, Gorath está cargando otro golpe!",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     },
     {
      "speaker": "Gorath",
@@ -5951,7 +5984,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "¡Gorath está de rodillas! ¡Rudo lo ha hecho!",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     },
     {
      "speaker": "Kael",
@@ -6044,7 +6077,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{hero}",
-     "text": "Tu estandarte está clavado en ruinas, Velkor. Morgana os mandó a morir lejos de ella y ni siquiera mira.",
+     "text": "Tu estandarte está clavado en ruinas, Velkor. Por fin en persona, y no como la proyección que nos tanteó. Morgana os mandó a morir lejos de ella y ni siquiera mira.",
      "art": "hero-ssj4-lb"
     },
     {
@@ -6141,7 +6174,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "Ya lo sé. Por eso quiero que me pegue a mí y no a los demás.",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     }
    ]
   },
@@ -7527,7 +7560,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "¡Nailaro! ¡Ese golpe ha sido increíble! ¡Serath está retrocediendo!",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     },
     {
      "speaker": "Naraka",
@@ -7975,8 +8008,43 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Morgana",
-     "text": "El perdón no existe en mi ejército, Serath. Pero aún me sois útiles. Retiraos.",
+     "text": "El perdón no existe en mi ejército, Serath. Pero aún me sois útiles. Probadlos una vez más, con lo que os queda, y retiraos.",
      "art": "morgana"
+    },
+    {
+     "speaker": "Kaitha",
+     "text": "¡Como ordenes, Morgana! ¡Dorgath, por la izquierda, que Nailaro no nos cierre el paso!",
+     "art": "kaitha"
+    },
+    {
+     "speaker": "Dorgath",
+     "text": "¡Dorgath carga aunque le duela todo! ¡Apartaos, namekianos!",
+     "art": "dorgath"
+    },
+    {
+     "speaker": "Naraka",
+     "text": "Naraka desata su potencial y frena a Dorgath. La élite herida no pasa de este borde.",
+     "art": "naraka-potencial"
+    },
+    {
+     "speaker": "Nailaro",
+     "text": "Kaitha, tu hoja busca a Kael y encuentra mi brazo. Hoy no cobras ninguna pieza.",
+     "art": "nailaro"
+    },
+    {
+     "speaker": "Saito",
+     "text": "¡Serath, a mí! ¡En Super Saiyan 2 te aguanto hasta que {hero} te eche de la grieta!",
+     "art": "joven-saito-ssj2"
+    },
+    {
+     "speaker": "{hero}",
+     "text": "Serath, retrocede. Vuestra élite ya cayó una vez hoy; no la hagáis caer dos veces por orgullo.",
+     "art": "hero-ssj4-lb"
+    },
+    {
+     "speaker": "Serath",
+     "text": "Morgana, nos empujan fuera del borde. La proyección se agrieta si seguimos forzándola.",
+     "art": "serath"
     },
     {
      "speaker": "{hero}",
@@ -8101,6 +8169,16 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
      "speaker": "Vegeta",
      "text": "Aprender no se regala, Kakarotto. Primero que demuestre que merece nuestro tiempo.",
      "art": "vegeta-blue"
+    },
+    {
+     "speaker": "Vegeta",
+     "text": "Y escucha esto, {hero}: traemos el Blue contenido a la altura de tu Limit Breaker. La grieta se alimenta del ki divino extranjero; si lo soltamos entero aquí, Morgana lo usará para empujar el sello.",
+     "art": "vegeta-blue"
+    },
+    {
+     "speaker": "Goku",
+     "text": "Por eso entrenamos a tu techo, no por encima de ti. El que tiene que plantarle cara a Morgana eres tú, y nadie te va a robar ese golpe.",
+     "art": "goku-blue"
     },
     {
      "speaker": "Saito",
@@ -8249,7 +8327,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Vegeta",
-     "text": "Otra vez, {hero}. Tu ki se ha escapado en el tercer golpe. Otra vez.",
+     "text": "Otra vez, {hero}. Peleo contenido a tu techo y aun así tu ki se ha escapado en el tercer golpe. Otra vez.",
      "art": "vegeta-blue"
     },
     {
@@ -8419,7 +8497,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Goku",
-     "text": "Hoy entrenas conmigo, {hero}. Nada de gritar. Solo respirar y escuchar.",
+     "text": "Hoy entrenas conmigo, {hero}, y yo peleo contenido a tu techo para no alimentar la grieta. Nada de gritar. Solo respirar y escuchar.",
      "art": "goku-blue"
     },
     {
@@ -8654,6 +8732,16 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "giblet-god"
     },
     {
+     "speaker": "Shallot",
+     "text": "Arde contenido, Giblet. Al cruzar, la grieta tiró de mi ki como si quisiera beberlo; si suelto el Blue entero en este mundo, Morgana notará cada gota y el sello lo pagará.",
+     "art": "shallot-blue"
+    },
+    {
+     "speaker": "Giblet",
+     "text": "Entonces peleamos a la altura de {hero} hasta que su propio ki divino marque el techo. Nada de superar al de casa en su propia guerra.",
+     "art": "giblet-god"
+    },
+    {
      "speaker": "{hero}",
      "text": "Ese ki... es como el mío, pero divino. ¿Quiénes sois?",
      "art": "hero-ssj4-lb"
@@ -8780,7 +8868,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "¡Yo también peleo! ¡Kael y yo cubrimos a {hero}!",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     },
     {
      "speaker": "Kael",
@@ -8794,7 +8882,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Shallot",
-     "text": "{hero}, voy. Blue contra Limit Breaker. Enséñame tu techo.",
+     "text": "{hero}, voy. Blue contenido contra Limit Breaker, a tu techo y ni un paso por encima. Enséñame hasta dónde llegas.",
      "art": "shallot-blue"
     },
     {
@@ -8831,7 +8919,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "¡Kael, el aura de {hero} parpadea en rojo otra vez!",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     },
     {
      "speaker": "Kael",
@@ -9051,7 +9139,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Goku",
-     "text": "{hero}, no lo fuerces. El Dios viene con calma, no con desesperación.",
+     "text": "{hero}, no lo fuerces. Vegeta y yo no podemos soltar el Blue aquí sin abrirle camino a Morgana; el Dios viene con calma, no con desesperación.",
      "art": "goku-blue"
     },
     {
@@ -9066,7 +9154,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Giblet",
-     "text": "Mi God y el Blue de Shallot te cubren. Encuentra tu lago, {hero}.",
+     "text": "Mi God y el Blue de Shallot, contenidos para no alimentar el sello, te cubren. El golpe que la eche tiene que ser tuyo: encuentra tu lago, {hero}.",
      "art": "giblet-god"
     },
     {
@@ -9133,8 +9221,23 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "morgana"
     },
     {
+     "speaker": "Kaitha",
+     "text": "¡Dorgath, a por Saito y Kael! ¡Si el Dios despierta, que despierte mirando cómo caen los suyos!",
+     "art": "kaitha"
+    },
+    {
+     "speaker": "Dorgath",
+     "text": "¡Dorgath rompe el muro antes de que el pelo rojo se quede!",
+     "art": "dorgath"
+    },
+    {
+     "speaker": "Saito",
+     "text": "¡Ni lo sueñes, Dorgath! ¡Kael y yo aguantamos en Super Saiyan 2 hasta que {hero} abra los ojos!",
+     "art": "joven-saito-ssj2"
+    },
+    {
      "speaker": "Shallot",
-     "text": "Morgana, si tocas a mi familia, mi Blue te perseguirá entre universos.",
+     "text": "Morgana, desde el perímetro y con el Blue contenido para no alimentar tu sello te lo digo: si tocas a mi familia, te perseguiré entre universos.",
      "art": "shallot-blue"
     },
     {
@@ -9166,7 +9269,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "Tu aura... ya no es dorada ni de bestia. Es roja y tranquila.",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     },
     {
      "speaker": "Goku",
@@ -9222,7 +9325,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "¡{hero} lo ha hecho! ¡Ki divino de verdad, sin prisa y sin odio!",
-     "art": "joven-saito"
+     "art": "joven-saito-ssj2"
     },
     {
      "speaker": "Goku",
@@ -9289,7 +9392,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Shallot",
-     "text": "Mi Blue cubre el otro lado, {hero}. Tú concéntrate en Morgana.",
+     "text": "Mi Blue, contenido para no darle de comer a su sello, cubre el otro lado, {hero}. Tú concéntrate en Morgana: el golpe decisivo es tuyo.",
      "art": "shallot-blue"
     },
     {
@@ -9301,6 +9404,16 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
      "speaker": "Nailaro",
      "text": "La Tierra y Namek también empujan, {hero}. Nailaro está contigo.",
      "art": "nailaro"
+    },
+    {
+     "speaker": "Kaitha",
+     "text": "¡Serath, Dorgath, el muro tiene un lado débil: el chico! ¡Por ahí!",
+     "art": "kaitha"
+    },
+    {
+     "speaker": "Dorgath",
+     "text": "¡Dorgath entra por el chico y rompe la familia por dentro!",
+     "art": "dorgath"
     },
     {
      "speaker": "Morgana",
@@ -9495,7 +9608,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Vegeta",
-     "text": "Basta de charla. Goku y yo atacaremos a la vez. Si tu ki divino es de verdad, aguantarás sin retroceder.",
+     "text": "Basta de charla. Goku y yo atacaremos a la vez, contenidos a tu God y ni una gota por encima: la grieta aún escucha el ki extranjero. Si tu ki divino es de verdad, aguantarás sin retroceder.",
      "art": "vegeta-blue"
     },
     {
@@ -9645,7 +9758,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "¡Yo traigo arroz! Bueno, lo trae {conyuge}. Yo traigo el apetito, que también cuenta.",
-     "art": "joven-saito-ssj2"
+     "art": "joven-saito"
     },
     {
      "speaker": "{conyuge}",
@@ -9675,7 +9788,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Serath",
-     "text": "No rompáis nada sin orden. Morgana quiere datos, no escombros bonitos.",
+     "text": "Yo miro desde el umbral, sin entrar. No rompáis nada sin orden: Morgana quiere datos, no escombros bonitos.",
      "art": "serath"
     },
     {
@@ -9695,7 +9808,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Goku",
-     "text": "Vegeta, espera. Si {hero} pelea en solitario, aprende más. Nosotros vigilamos que no hagan trampas.",
+     "text": "Vegeta, espera. Si {hero} pelea en solitario, aprende más. Nosotros vigilamos que no hagan trampas, contenidos a su techo y sellando la puerta: si soltamos el Blue, Morgana aprende más de la grieta que de {hero}.",
      "art": "goku-blue"
     },
     {
@@ -9762,7 +9875,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "¿Y si Glacier encuentra lo que busca antes que nosotros?",
-     "art": "joven-saito-ssj2"
+     "art": "joven-saito"
     },
     {
      "speaker": "{hero}",
@@ -9796,6 +9909,16 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
      "speaker": "Kaitha",
      "text": "Morgana conoce el sitio donde duerme un poder de tu propia sangre. Oro enterrado, lo llama.",
      "art": "kaitha"
+    },
+    {
+     "speaker": "Zhalia",
+     "text": "Glacier, Gorath y yo guardamos el perímetro. Si Serath y Kaitha se pasan de listos, no salen del páramo.",
+     "art": "zhalia"
+    },
+    {
+     "speaker": "Gorath",
+     "text": "Perímetro cerrado, Glacier. La prueba es tuya; las salidas son nuestras.",
+     "art": "gorath"
     },
     {
      "speaker": "Glacier",
@@ -9936,6 +10059,16 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
      "speaker": "Glacier",
      "text": "Estas cápsulas... Mi linaje guardaba cuerpos como quien guarda armas. Qué familia tan práctica.",
      "art": "glacier-final"
+    },
+    {
+     "speaker": "Glacier",
+     "text": "Zhalia, Gorath, Velkor: guardad la entrada y que nadie interrumpa. Kaitha, tú a la consola; si peleas hoy, que sea contra las máquinas.",
+     "art": "glacier-final"
+    },
+    {
+     "speaker": "Velkor",
+     "text": "Entrada sellada, Glacier. Lo que despierte ahí dentro, que despierte mirándote a ti.",
+     "art": "velkor"
     },
     {
      "speaker": "Dorgath",
@@ -10105,22 +10238,22 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Kai",
      "text": "¿Oro dentro? Suena a que Glacier ha subido de nivel y nosotros a mirar el cartel.",
-     "art": "kaito"
+     "art": "kaito-kaioken"
     },
     {
      "speaker": "Lapis",
      "text": "Kai, si Glacier viene a la ciudad, tu trabajo es evacuar, no comentar el partido.",
-     "art": "lapis"
+     "art": "lapis-super"
     },
     {
      "speaker": "Rudo",
      "text": "Evacuar y luego volver. Yo no dejo mi calle sin pelear, Lapis.",
-     "art": "rudo"
+     "art": "rudo-super"
     },
     {
      "speaker": "Aka",
      "text": "Rudo, tu calle tiene tres puestos de fideos y un gato. Pelea por la gente, no por los fideos.",
-     "art": "aka"
+     "art": "aka-kaioken"
     },
     {
      "speaker": "{conyuge}",
@@ -10232,7 +10365,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Kai",
      "text": "La plaza está vacía, {hero}. Lapis y Rudo han sacado a todo el mundo. Aka vigila el puente.",
-     "art": "kaito"
+     "art": "kaito-kaioken"
     },
     {
      "speaker": "Glacier",
@@ -10451,6 +10584,11 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
      "speaker": "Kael",
      "text": "De acuerdo. Pero Glacier es mío hasta que ponga en peligro algo más que mi orgullo.",
      "art": "kael"
+    },
+    {
+     "speaker": "Nailaro",
+     "text": "Naraka y yo no entramos en el duelo, Kael: sostenemos el vacío para que la grieta no se trague a nadie mientras peleáis.",
+     "art": "nailaro"
     },
     {
      "speaker": "Glacier",
@@ -10735,7 +10873,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "Poco. Soñé con el oro de Glacier apagándose. Kael, ¿de verdad no quisiste matarlo?",
-     "art": "joven-saito-ssj2"
+     "art": "joven-saito"
     },
     {
      "speaker": "Kael",
@@ -10830,6 +10968,36 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "naraka-potencial"
     },
     {
+     "speaker": "Serath",
+     "text": "¡Kaitha, ahora! ¡Si Kael no se entrega, que la plaza aprenda el precio!",
+     "art": "serath"
+    },
+    {
+     "speaker": "Kaitha",
+     "text": "¡Voy a por el chico, Serath! ¡A ver si el Dios elige entre su familia y su llave!",
+     "art": "kaitha"
+    },
+    {
+     "speaker": "Saito",
+     "text": "¡En Super Saiyan 2 no me apartas de Kael, Kaitha! ¡Este golpe es por amenazar mi ciudad!",
+     "art": "joven-saito-ssj2"
+    },
+    {
+     "speaker": "{hero}",
+     "text": "Serath, tu puño contra mi God y ni un paso más. Kai, plaza despejada; nosotros cerramos esto aquí.",
+     "art": "hero-god"
+    },
+    {
+     "speaker": "Kai",
+     "text": "¡Kaioken y plaza vacía, {hero}! ¡Lapis, Rudo y Aka sacan a la gente; vosotros echad a las élites!",
+     "art": "kaito-kaioken"
+    },
+    {
+     "speaker": "Kael",
+     "text": "Kaitha, retrocede. No voy a entregarme y no voy a dejar que cobres mi silencio con inocentes.",
+     "art": "kael"
+    },
+    {
      "speaker": "Nailaro",
      "text": "Kael, acércate a la plaza. Tu presencia la calma. Ya no es teoría, es un hecho que he visto tres veces.",
      "art": "nailaro"
@@ -10868,7 +11036,18 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
      "speaker": "{hero}",
      "text": "Serath, te has ido de la lengua. Ahora Morgana tendrá que explicar qué quiere de Kael.",
      "art": "hero-god"
+    },
+    {
+     "speaker": "Serath",
+     "text": "Kaitha, retirada. Hemos cobrado un dato y pagado con dos élites magulladas; Morgana querrá oírlo de mi boca.",
+     "art": "serath"
+    },
+    {
+     "speaker": "Kaitha",
+     "text": "Retirada, sí. Pero la próxima vez, {hero}, no habrá plaza que proteger: habrá una puerta que abrir.",
+     "art": "kaitha"
     }
+
    ]
   }
  ],
@@ -10880,17 +11059,17 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Zuke",
      "text": "La capital ha cerrado las puertas del cielo, {hero}. Ni una nave entra sin que Korn la huela antes.",
-     "art": "zuke"
+     "art": "zuke-ssj"
     },
     {
      "speaker": "Korn",
      "text": "Yo no huelo naves, Zuke. Leo trayectorias. Y la de Dorgath viene directa al palacio.",
-     "art": "korn"
+     "art": "korn-ssj"
     },
     {
      "speaker": "Nasu",
      "text": "Dorgath y Serath juntos. Morgana ya no manda recados, manda martillos.",
-     "art": "nasu"
+     "art": "nasu-ssj"
     },
     {
      "speaker": "{hero}",
@@ -10909,7 +11088,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Shallot",
-     "text": "{hero}, Giblet y yo cubrimos el puerto aéreo. Ninguna élite pasará sin saludar a mi linaje.",
+     "text": "{hero}, Giblet y yo cubrimos el puerto aéreo con el ki contenido a tu techo, para no alimentar el sello. Ninguna élite pasará sin saludar a mi linaje.",
      "art": "shallot-blue"
     },
     {
@@ -10981,8 +11160,18 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Kaitha",
-     "text": "Serath, Glacier no responde. Morgana lo llamó dos veces y el páramo contestó con silencio.",
+     "text": "Serath, por comunicador: Glacier no responde. Morgana lo llamó dos veces y el páramo contestó con silencio.",
      "art": "kaitha"
+    },
+    {
+     "speaker": "Nailaro",
+     "text": "Dorgath, tu puño se queda en mi palma y tu armadura en el suelo de la capital. Aquí no firmas ruinas.",
+     "art": "nailaro"
+    },
+    {
+     "speaker": "{hero}",
+     "text": "Serath, mi God empuja tu línea fuera del palacio. La capital aguanta porque peleamos juntos, no porque Kael se esconda.",
+     "art": "hero-god"
     },
     {
      "speaker": "Serath",
@@ -11050,22 +11239,22 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Kai",
      "text": "Tres élites contra nosotros. Por fin una noche con algo de emoción, aunque sea sin palomitas.",
-     "art": "kaito"
+     "art": "kaito-kaioken"
     },
     {
      "speaker": "Lapis",
      "text": "Kai, tu emoción me preocupa. Rudo, Aka, vigilad las gradas. Nadie entra por sorpresa.",
-     "art": "lapis"
+     "art": "lapis-super"
     },
     {
      "speaker": "Rudo",
      "text": "Gradas limpias, Lapis. Si alguien entra, lo saludo con el puño y luego pregunto.",
-     "art": "rudo"
+     "art": "rudo-super"
     },
     {
      "speaker": "Aka",
      "text": "Ese orden me gusta, Rudo. Primero proteger, luego preguntar. Kael nos ha pegado su manía.",
-     "art": "aka"
+     "art": "aka-kaioken"
     },
     {
      "speaker": "Kael",
@@ -11112,6 +11301,21 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
      "speaker": "{hero}",
      "text": "Saito, a mi lado. Kael, no te separes. Hoy las élites caen juntas o no caen.",
      "art": "hero-god"
+    },
+    {
+     "speaker": "Shallot",
+     "text": "Yo cierro la grada alta con el Blue contenido a tu techo, {hero}: si lo suelto entero, la grieta le sirve la cena a Morgana.",
+     "art": "shallot-blue"
+    },
+    {
+     "speaker": "Naraka",
+     "text": "Naraka desata su potencial contra Dorgath. La llave no se toca, la familia no se rompe.",
+     "art": "naraka-potencial"
+    },
+    {
+     "speaker": "Nailaro",
+     "text": "Y Nailaro cose el ring para que ninguna élite salga con Kael por una grieta. Pelead, que el suelo aguanta.",
+     "art": "nailaro"
     },
     {
      "speaker": "Serath",
@@ -11172,12 +11376,12 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Kai",
      "text": "Pues que tu maestro aparezca pronto, Kael. Porque Morgana no va a esperar a que hagamos los deberes.",
-     "art": "kaito"
+     "art": "kaito-kaioken"
     },
     {
      "speaker": "Lapis",
      "text": "Kai tiene razón otra vez. Odio cuando pasa, pero hay que prepararse para Morgana en persona.",
-     "art": "lapis"
+     "art": "lapis-super"
     }
    ]
   }
@@ -11242,6 +11446,31 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
      "speaker": "Morgana",
      "text": "Kael... mi pieza preciosa. Tanto tiempo buscándote y estabas protegiendo críos saiyans.",
      "art": "morgana"
+    },
+    {
+     "speaker": "Serath",
+     "text": "Morgana, déjame probarlo aquí mismo. Si Kael es la puerta, que la puerta sangre un poco antes de abrirse.",
+     "art": "serath"
+    },
+    {
+     "speaker": "Naraka",
+     "text": "¡Serath carga contra Kael! Naraka lo frena con su potencial; el sello no se cobra a nadie hoy.",
+     "art": "naraka-potencial"
+    },
+    {
+     "speaker": "{hero}",
+     "text": "Serath, mi God contra tu puño y ni un paso hacia Kael. Si Morgana quiere salir, que lo intente mirándome a mí.",
+     "art": "hero-god"
+    },
+    {
+     "speaker": "Kael",
+     "text": "Y yo no me aparto, Serath. Mi ki calma el sello porque protejo, no porque obedezca a Morgana.",
+     "art": "kael"
+    },
+    {
+     "speaker": "Serath",
+     "text": "Morgana, el God de {hero} y la calma de Kael me echan del umbral. La proyección no aguanta otro asalto.",
+     "art": "serath"
     },
     {
      "speaker": "Kael",
@@ -11313,6 +11542,11 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
      "speaker": "Morgana",
      "text": "Familia... qué palabra tan pequeña para lo que viene. Preparaos, {saiyan} de ki divino. Mi forma divina os espera.",
      "art": "morgana"
+    },
+    {
+     "speaker": "Serath",
+     "text": "Me retiro herido, Morgana, pero el sello ya respira distinto. Que tu forma divina acabe lo que mi puño no pudo.",
+     "art": "serath"
     },
     {
      "speaker": "Saito",
@@ -11446,7 +11680,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Kaio del Norte",
-     "text": "Morgana quiere a Kael para salir del sello sin romperlo. Si rompe el sello, pierde poder. Si cruza por el ancla, sale entera.",
+     "text": "Morgana quiere a Kael para salir del sello sin romperlo y salir entera. Si fuerza la salida sin su ancla, saldrá incompleta: parte de su poder quedará tras el sello y su forma divina se agrietará hasta completarse con él o apagarse.",
      "art": "kaio-del-norte"
     },
     {
@@ -11486,7 +11720,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{hero}",
-     "text": "Juntos y con cabeza. Y que Jiren nos encuentre peleando, no esperando.",
+     "text": "Volvemos a casa por la grieta que Kael mantiene quieta. Y que Jiren nos encuentre peleando, no esperando.",
      "art": "hero-god"
     }
    ]
@@ -11494,7 +11728,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
  ],
  "204": [
   {
-   "title": "Escena 1 — Recuerdo: un niño y las grietas",
+   "title": "Escena 1 — Recuerdo: quedarse",
    "flashback": true,
    "lines": [
     {
@@ -11514,17 +11748,17 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Jiren",
-     "text": "Soy Jiren. Y no huyo de un niño que me recuerda a mí mismo a tu edad.",
+     "text": "Soy Jiren. Las grietas se abren porque aún no sabes sostener tu ki. Respira y míralas sin huir.",
      "art": "jiren"
     },
     {
      "speaker": "Kael",
-     "text": "¿A ti? Tú eres enorme y silencioso. Yo solo soy un crío con miedo.",
+     "text": "¿Y si no puedo? Todos dicen que la raja viene conmigo, maestro.",
      "art": "kael-nino"
     },
     {
      "speaker": "Jiren",
-     "text": "Yo también fui un crío solo con un poder que nadie entendía. Por eso te entrenaré.",
+     "text": "Puedes. No hoy entero y no solo. Me quedo hasta que aprendas a sostenerte.",
      "art": "jiren"
     },
     {
@@ -11545,12 +11779,12 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    ]
   },
   {
-   "title": "Escena 2 — Recuerdo: el entrenamiento del silencio",
+   "title": "Escena 2 — Recuerdo: elegir",
    "flashback": true,
    "lines": [
     {
      "speaker": "Jiren",
-     "text": "Aguanta, Kael. Tu ki es raro, Kael, pero tu corazón debe aquietarse primero.",
+     "text": "Aguanta, Kael. No empujes la grieta: deja que pase a tu alrededor sin llevarte.",
      "art": "jiren"
     },
     {
@@ -11575,38 +11809,38 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kael",
-     "text": "¿Por qué no me cuentas todo, maestro? Siempre hablas a medias.",
+     "text": "¿Y si un día decidir es quedarme en la puerta aunque todos quieran apartarme?",
      "art": "kael-nino"
     },
     {
      "speaker": "Jiren",
-     "text": "Porque un niño que carga demasiado pronto se hunde. Crece primero, Kael.",
+     "text": "Entonces te quedas, pero no solo. Un protector también acepta manos a su lado.",
      "art": "jiren"
     },
     {
      "speaker": "Kael",
-     "text": "Crecí, maestro. Y el peso llegó igual, con nombre de Morgana.",
+     "text": "¿Aunque tiemble, maestro?",
      "art": "kael-nino"
     },
     {
      "speaker": "Jiren",
-     "text": "Entonces aguanta, Kael. Como te enseñé. Sin odiar, sin vengar, sin huir.",
+     "text": "Aunque tiembles. Temblar no es huir, Kael.",
      "art": "jiren"
     }
    ]
   },
   {
-   "title": "Escena 3 — De vuelta al presente",
+   "title": "Escena 3 — Kael decide",
    "flashback": false,
    "lines": [
     {
      "speaker": "{hero}",
-     "text": "Kael, nos has contado tu infancia y ya entiendo tu calma de otra manera.",
+     "text": "Kael, no hace falta repetir lo que Kaio nos contó. Dinos qué has decidido.",
      "art": "hero-god"
     },
     {
      "speaker": "Kael",
-     "text": "Jiren me entrenó por mi ki y porque le recordaba a él pequeño. Las dos cosas son verdad.",
+     "text": "Que no me esconderé ni seré cebo a ciegas. Me pondré en el umbral del sello, en el Reino Demoníaco, con vosotros, y mantendré quieta la grieta para que Morgana no salga entera.",
      "art": "kael"
     },
     {
@@ -11621,17 +11855,17 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{conyuge}",
-     "text": "Kael, gracias por contarlo. Los secretos pesan menos cuando la familia los carga contigo.",
+     "text": "Entonces cada uno a su sitio: Kael en el umbral, {hero} a su lado y Saito conmigo. Nadie decide solo.",
      "art": "yuna"
     },
     {
      "speaker": "Kai",
-     "text": "Vale, ancla, Jiren, Morgana divina. ¿Alguien más tiene un secreto enorme o podemos cenar?",
+     "text": "Vale, umbral y familia. ¿Y Glacier? Morgana aún puede cobrarle el favor del oro.",
      "art": "kaito"
     },
     {
      "speaker": "Lapis",
-     "text": "Kai, cena tú. Los demás preparamos la defensa. Morgana no espera a los postres.",
+     "text": "A Glacier lo vigilamos: su ki dorado sigue en el páramo. Si se mueve hacia una grieta, lo sabremos antes de que llegue.",
      "art": "lapis"
     },
     {
@@ -11641,7 +11875,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kael",
-     "text": "Mañana Morgana empujará el sello. Y Jiren lo sentirá. Lo sé como sé respirar.",
+     "text": "Mañana cruzamos al Reino Demoníaco por la grieta mayor, atravesando el Vacío. Si Morgana empuja, que me encuentre eligiendo, no escondido. Y Jiren lo sentirá.",
      "art": "kael"
     }
    ]
@@ -11653,13 +11887,13 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    "flashback": false,
    "lines": [
     {
-     "speaker": "Morgana",
-     "text": "Kael, ancla mía, siente cómo empujo. Tu ki tiembla porque sabe que soy su destino.",
-     "art": "morgana"
+     "speaker": "Narración",
+     "text": "La grieta mayor os deja en el Reino Demoníaco tras cruzar el Vacío. El sello de Morgana se alza al fondo y las grietas menores laten a los lados como venas.",
+     "art": "kael"
     },
     {
      "speaker": "Kael",
-     "text": "Mi ki no tiene destino, Morgana. Tiene dueño, y soy yo.",
+     "text": "Estoy en el umbral, Morgana, como decidí. Mi ki tiene dueño, y soy yo.",
      "art": "kael"
     },
     {
@@ -11679,17 +11913,17 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Serath",
-     "text": "Morgana, las élites estamos listas. Kaitha y Dorgath guardan las grietas menores.",
+     "text": "Morgana, las élites estamos listas. Y Glacier ha contestado por fin: viene a pagar el favor, no a servirte.",
      "art": "serath"
     },
     {
      "speaker": "Kaitha",
-     "text": "Guardadas y aburridas, Morgana. Danos a Kael y acabamos esto hoy.",
+     "text": "Cóbraselo ahora, Morgana: que golpee el sello desde fuera y nos abra el paso.",
      "art": "kaitha"
     },
     {
      "speaker": "Dorgath",
-     "text": "Yo cargo con Kael, Morgana. Solo dime cuándo y hacia dónde.",
+     "text": "Yo guardo la grieta menor, Morgana. Si Kael intenta huir por el Vacío, me encuentra a mí.",
      "art": "dorgath"
     },
     {
@@ -11725,7 +11959,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Morgana",
-     "text": "Qué listo es mi ancla. Pero si transformo mi poder, ni tu calma podrá negarme el paso, Kael.",
+     "text": "Si Glacier agrieta el sello y yo fuerzo el paso, saldré aunque sea a pedazos. Luego tu ancla me completará, Kael.",
      "art": "morgana"
     },
     {
@@ -11735,7 +11969,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Morgana",
-     "text": "Es evolución, crío. Morgana divina no pedirá permiso a un ancla ni a un {saiyan} de ki divino.",
+     "text": "Es evolución, crío. Morgana divina no pedirá permiso a un ancla ni a {art} {saiyan} de ki divino.",
      "art": "morgana"
     },
     {
@@ -11756,47 +11990,47 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Kael",
-     "text": "Esperad. Siento un ki enorme acercándose. Silencioso, ordenado, imposible de confundir.",
+     "text": "Esperad. Siento un ki dorado acercándose por la grieta menor. Es Glacier, y viene directo al sello.",
      "art": "kael"
     },
     {
      "speaker": "{hero}",
-     "text": "¿Glacier otra vez? No, este ki no es oro ni hielo. Es como una montaña que camina.",
+     "text": "Glacier, Morgana te cobra el favor del oro. ¿Has venido a servirla o a cerrar tu deuda?",
      "art": "hero-god"
     },
     {
-     "speaker": "Saito",
-     "text": "Kael, tienes la cara de cuando hablas de tu maestro. ¿Es él? ¿Es Jiren?",
-     "art": "joven-saito-ssj2"
-    },
-    {
-     "speaker": "Kael",
-     "text": "Es Jiren, Saito. Ha sentido el sello temblar y viene. Como prometió sin prometerlo nunca.",
-     "art": "kael"
+     "speaker": "Glacier",
+     "text": "Morgana, cobras el favor: un golpe al sello, desde fuera. Ni uno más. No soy tu élite ni tu perro.",
+     "art": "glacier-dorado"
     },
     {
      "speaker": "Morgana",
-     "text": "Jiren... El maestro del ancla. Qué oportuno y qué molesto.",
+     "text": "Un golpe basta, Glacier. Agrieta mi prisión y tu deuda muere con el eco.",
      "art": "morgana"
     },
     {
-     "speaker": "Serath",
-     "text": "Morgana, si Jiren entra en la pelea, las élites no bastamos. Necesitamos tu forma divina ya.",
-     "art": "serath"
+     "speaker": "Narración",
+     "text": "El puño dorado de Glacier raja el sello, pero la calma de Kael impide que se abra entero: queda una grieta estrecha, insuficiente para salir completa.",
+     "art": "glacier-dorado"
     },
     {
-     "speaker": "Morgana",
-     "text": "La tendréis, Serath. Y Jiren verá cómo su ancla me abre el camino o muere negándose.",
-     "art": "morgana"
+     "speaker": "Glacier",
+     "text": "Deuda pagada, Morgana. Si vuelves a llamarme, vendré como enemigo. Me retiro al páramo; que vuestros sensores me sigan si quieren.",
+     "art": "glacier-dorado"
+    },
+    {
+     "speaker": "{hero}",
+     "text": "Déjalo ir, Kael. Su deuda con Morgana queda cerrada y sabemos dónde estará. Nuestro problema es la raja del sello.",
+     "art": "hero-god"
     },
     {
      "speaker": "Kael",
-     "text": "No moriré negándome, Morgana. Viviré protegiendo. Es lo que Jiren me enseñó.",
+     "text": "Y siento otro ki, enorme y silencioso, acercándose por el Vacío hacia la grieta mayor. Es Jiren, Saito.",
      "art": "kael"
     },
     {
      "speaker": "{hero}",
-     "text": "Entonces que venga Jiren y que venga Morgana divina. Esta familia no se mueve de aquí.",
+     "text": "Kaitha se retira por la grieta menor al Vacío para ensanchar la raja desde el otro lado. La seguimos, salimos al encuentro de Jiren y cerramos esa boca.",
      "art": "hero-god"
     }
    ]
@@ -11808,23 +12042,23 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    "flashback": false,
    "lines": [
     {
-     "speaker": "Jiren",
-     "text": "Kael. Has crecido. Y sigues de pie entre el peligro y los tuyos, como te enseñé.",
+     "speaker": "Narración",
+     "text": "Cruzáis la grieta menor del Reino Demoníaco al Vacío tras Kaitha. Al otro lado, Jiren ya sostiene la boca de la grieta con su sola presencia.",
      "art": "jiren"
     },
     {
      "speaker": "Kael",
-     "text": "Maestro. Sabía que vendrías cuando el sello temblara. Nunca fallas, aunque nunca prometas.",
+     "text": "Maestro. Has llegado por el Vacío antes que nosotros. Kaitha quiere ensanchar desde aquí la raja que Glacier hizo en el sello.",
      "art": "kael"
     },
     {
      "speaker": "Jiren",
-     "text": "Te entrené porque tu ki estabiliza grietas, Kael. Y porque eras un niño solo, como fui yo.",
+     "text": "No vengo a contarte tu pasado, Kael. Vengo a sostener esta boca contigo: si Morgana fuerza la raja sin tu consentimiento, saldrá incompleta y cada minuto fuera le costará poder.",
      "art": "jiren"
     },
     {
      "speaker": "{hero}",
-     "text": "Jiren, soy {hero}. Gracias por cuidar a Kael cuando nadie más se quedaba.",
+     "text": "Jiren, soy {hero}. Glacier ya pagó su favor con ese golpe y se retiró al páramo. No servirá a Morgana otra vez.",
      "art": "hero-god"
     },
     {
@@ -11844,7 +12078,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Morgana",
-     "text": "Jiren, maestro del ancla. Ven a ver cómo tu alumno me abre el sello o cae negándose.",
+     "text": "Jiren, maestro del ancla. Desde el otro lado de esta grieta verás cómo tu alumno me completa o cae negándose.",
      "art": "morgana"
     },
     {
@@ -11860,17 +12094,17 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Serath",
-     "text": "Morgana, Jiren, Kael y {art} {saiyan} de ki divino juntos. Esto ya no es una captura, es una guerra.",
+     "text": "He cruzado tras Kaitha desde el Reino Demoníaco, Morgana. Jiren, Kael y {art} {saiyan} de ki divino juntos: esto ya no es una captura, es una guerra.",
      "art": "serath"
     },
     {
      "speaker": "Kaitha",
-     "text": "Pues guerra, Serath. Yo no he venido a mirar cómo Jiren nos ignora con esa cara de piedra.",
+     "text": "Pues guerra, Serath. Dorgath guarda el otro lado y yo ensancho la raja desde el Vacío, aunque Jiren nos ignore con esa cara de piedra.",
      "art": "kaitha"
     },
     {
      "speaker": "Dorgath",
-     "text": "Yo cargo con quien sea, Morgana. Aunque Jiren pese como tres montañas y media.",
+     "text": "Yo me quedo en el Reino Demoníaco guardando la grieta menor, Morgana. Que nadie vuelva sin tu orden.",
      "art": "dorgath"
     },
     {
@@ -11911,12 +12145,12 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Naraka",
-     "text": "¡El sello cruje! Naraka siente a Morgana transformándose dentro, con un ki divino oscuro y enorme.",
+     "text": "¡El sello cruje al otro lado, en el Reino Demoníaco! Naraka siente a Morgana transformándose y empujando por la raja de Glacier.",
      "art": "naraka-potencial"
     },
     {
      "speaker": "Nailaro",
-     "text": "No cruje por Kael, cruje por ella. Morgana está rompiendo sus propios límites desde dentro.",
+     "text": "Si fuerza la raja sin Kael, saldrá incompleta, con parte de su poder atrapada tras el sello. Por eso quiere tocar al ancla en cuanto salga.",
      "art": "nailaro"
     },
     {
@@ -11931,7 +12165,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kael",
-     "text": "Maestro, si Morgana sale entera, ¿podremos con ella entre los tres?",
+     "text": "Maestro, si sale incompleta pero divina, ¿podremos con ella entre los tres?",
      "art": "kael"
     },
     {
@@ -11941,7 +12175,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Morgana",
-     "text": "¡Sentid mi forma divina, ancla y maestro! ¡Morgana ya no pide paso, lo toma!",
+     "text": "¡Sentid mi forma divina al otro lado de la grieta! ¡Morgana ya no pide paso, lo toma aunque sea a pedazos!",
      "art": "morgana"
     },
     {
@@ -11951,7 +12185,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kael",
-     "text": "No nos caemos, Saito. Aguantar es nuestro oficio. Y hoy lo ejercemos juntos.",
+     "text": "Volvemos al Reino Demoníaco por la grieta mayor antes de que fuerce la raja. Yo la mantengo quieta; cruzad pegados a mí para que el Vacío no nos separe.",
      "art": "kael"
     }
    ]
@@ -11963,23 +12197,23 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    "flashback": false,
    "lines": [
     {
-     "speaker": "Morgana",
-     "text": "Miradme bien. Sin libro, sin sello que me pese, con un ki divino que recorre mi cuerpo hasta los pies.",
+     "speaker": "Narración",
+     "text": "De vuelta en el Reino Demoníaco, Morgana fuerza la raja de Glacier y sale sin el ancla: divina, enorme... y agrietada de pies a cabeza.",
      "art": "morgana-divina"
     },
     {
      "speaker": "{hero}",
-     "text": "Morgana divina... Tu ki es enorme, pero sigue oliendo a venganza, no a divinidad.",
+     "text": "Morgana divina, pero no entera. Tu aura tiene grietas y parte de tu ki sigue atrapada tras el sello.",
      "art": "hero-god"
     },
     {
      "speaker": "Morgana",
-     "text": "La venganza también puede ser divina, saiyan. Pregúntale a tu linaje exterminado.",
+     "text": "La venganza también puede ser divina, {art} {saiyan}. Y cuando toque a Kael, mi ancla me completará.",
      "art": "morgana-divina"
     },
     {
      "speaker": "Kael",
-     "text": "No toques a su linaje, Morgana. Glacier ya pagó por eso y tú pagarás por lo tuyo.",
+     "text": "Glacier pagó su favor y se fue, Morgana. Yo no te completaré: mi calma es mía y la uso para negarte.",
      "art": "kael"
     },
     {
@@ -12030,22 +12264,22 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kael",
-     "text": "La grieta se cierra conmigo cerca, Morgana. Tu salida limpia se ha acabado. Ahora peleas como todos.",
+     "text": "Cada golpe tuyo ensancha tus grietas, Morgana. Sin ancla, tu forma divina se deshace mientras peleas.",
      "art": "kael"
     },
     {
      "speaker": "Morgana",
-     "text": "¡Ancla insolente! ¡Tu calma me niega el paso y tu maestro me niega la victoria!",
+     "text": "¡Ancla insolente! ¡Tu calma me niega completarme y tu maestro me niega la victoria!",
      "art": "morgana-divina"
     },
     {
      "speaker": "Naraka",
-     "text": "Naraka siente el sello cerrándose detrás de Morgana. Ya no puede volver a esconderse.",
+     "text": "Naraka siente el sello cerrándose detrás de Morgana con parte de su poder dentro. Ya no puede volver a esconderse ni a recuperarlo.",
      "art": "naraka-potencial"
     },
     {
      "speaker": "Nailaro",
-     "text": "Está fuera y está entera, pero ya no tiene puerta de vuelta. Si cae, cae de verdad.",
+     "text": "Está fuera incompleta y sin puerta de vuelta. Si no se completa con Kael, se apagará; si cae, cae de verdad.",
      "art": "nailaro"
     },
     {
@@ -12076,7 +12310,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kael",
-     "text": "Maestro, su aura crece otra vez. Si sigue así, ni entre los tres bastará.",
+     "text": "Maestro, su aura se agrieta y busca la grieta menor: en el Vacío el sello tirará menos de ella.",
      "art": "kael"
     },
     {
@@ -12086,7 +12320,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Morgana",
-     "text": "¿Fondo, {saiyan} de ki divino? Yo soy el océano oscuro. Tú eres una vela con familia.",
+     "text": "¿Fondo, {art} {saiyan} de ki divino? Cruzaré al Vacío, tocaré a Kael y me completaré lejos del sello.",
      "art": "morgana-divina"
     },
     {
@@ -12106,7 +12340,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kael",
-     "text": "{hero}, respira conmigo. Calma primero, golpe después. Como Jiren me enseñó de niño.",
+     "text": "La seguimos por la grieta menor al Vacío, pegados a mi calma para que no nos separe. Y no dejéis que me toque: si me usa de ancla, se completa.",
      "art": "kael"
     }
    ]
@@ -12118,8 +12352,8 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    "flashback": false,
    "lines": [
     {
-     "speaker": "Morgana",
-     "text": "¡Caed de una vez, trío solemne! ¡Mi forma divina no conoce el cansancio!",
+     "speaker": "Narración",
+     "text": "Morgana cruza la grieta menor del Reino Demoníaco al Vacío y la familia la sigue pegada a la calma de Kael. Serath cruza tras ella para cubrirla; Goku, Vegeta y Daikon guardan la boca de la grieta.",
      "art": "morgana-divina"
     },
     {
@@ -12159,7 +12393,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Morgana",
-     "text": "¿Azul? ¿Un ki divino azul contra mi forma divina? ¡No me harás sombra, {saiyan} de ki familiar!",
+     "text": "¿Azul? ¿Un ki divino azul contra mi forma divina agrietada? ¡Tocaré a Kael, me completaré y no me harás sombra, {art} {saiyan}!",
      "art": "morgana-divina"
     }
    ]
@@ -12175,7 +12409,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Morgana",
-     "text": "¡Mi ki divino oscuro te apagará, saiyan azul! ¡Nadie me niega el paso dos veces!",
+     "text": "¡Mi ki divino oscuro te apagará, {art} {saiyan} azul! ¡Nadie me niega completarme dos veces!",
      "art": "morgana-divina"
     },
     {
@@ -12185,7 +12419,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kael",
-     "text": "Maestro, con {hero} así, Morgana retrocede. Por primera vez retrocede de verdad.",
+     "text": "Maestro, con {hero} así, Morgana retrocede y sus grietas se ensanchan. No ha podido tocarme ni completarse.",
      "art": "kael"
     },
     {
@@ -12210,7 +12444,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Morgana",
-     "text": "¡No lloréis aún, linaje maldito! ¡Mi forma divina aún tiene un último truco!",
+     "text": "¡No lloréis aún, linaje maldito! ¡Si no me completo con el ancla, me llevaré al ancla conmigo!",
      "art": "morgana-divina"
     }
    ]
@@ -12221,12 +12455,12 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Morgana",
-     "text": "¡Si no puedo cruzar por el ancla, romperé el ancla y cruzaré por las ruinas!",
+     "text": "¡Ven aquí, Kael! ¡Un solo contacto con mi ancla y mi forma divina quedará entera!",
      "art": "morgana-divina"
     },
     {
      "speaker": "Kael",
-     "text": "No me rompes, Morgana. Mi ki estabiliza grietas y mi corazón estabiliza mi sitio: entre tú y los míos.",
+     "text": "No me tocas, Morgana. Mi ki estabiliza grietas y mi corazón estabiliza mi sitio: entre tú y los míos, sin completarte.",
      "art": "kael"
     },
     {
@@ -12241,27 +12475,27 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Morgana",
-     "text": "¡Mi aura se rompe! ¡Mi forma divina se agrieta como el sello que me guardaba!",
+     "text": "¡Mi aura se rompe! ¡Sin ancla, mi forma divina incompleta se agrieta como el sello que me guardaba!",
      "art": "morgana-divina"
     },
     {
      "speaker": "Naraka",
-     "text": "Naraka siente a Morgana caer por dentro. Su ki divino oscuro se apaga sin puerta de vuelta.",
+     "text": "Naraka siente a Morgana caer por dentro. Lo que dejó tras el sello ya no puede volver a ella, y lo que trajo se apaga.",
      "art": "naraka-potencial"
     },
     {
      "speaker": "Nailaro",
-     "text": "El sello ya no existe para ella. Si cae ahora, cae para siempre. Sin truco, sin regreso.",
+     "text": "En el Vacío el sello tira menos, pero su forma incompleta se deshace igual. Si cae ahora, cae para siempre.",
      "art": "nailaro"
     },
     {
      "speaker": "Saito",
-     "text": "{hero}, Kael, Jiren, un golpe más. Solo uno más y se acaba la pesadilla.",
+     "text": "¡Kaitha y Dorgath cruzan las grietas menores desde el Reino Demoníaco! ¡Vienen a cubrir a Morgana en el Vacío!",
      "art": "joven-saito-ssj2"
     },
     {
      "speaker": "{hero}",
-     "text": "Un golpe más, Saito. Y lo damos juntos, como todo lo importante en esta familia.",
+     "text": "Un golpe más, Saito, con las élites o sin ellas. Y lo damos juntos, como todo lo importante en esta familia.",
      "art": "hero-blue"
     }
    ]
@@ -12289,7 +12523,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Morgana",
-     "text": "¡No! ¡Soy Morgana divina! ¡No caigo ante un ancla, un maestro y un saiyan azul!",
+     "text": "¡No! ¡Soy Morgana divina! ¡No caigo incompleta ante un ancla que se niega, un maestro y {art} {saiyan} azul!",
      "art": "morgana-divina"
     },
     {
@@ -12298,19 +12532,19 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "shallot-blue"
     },
     {
-     "speaker": "Giblet",
-     "text": "¡Y el mío, {hero}! ¡Shallot y Giblet, hermanos otra vez, contra la hechicera!",
-     "art": "giblet-god"
+     "speaker": "Kaitha",
+     "text": "Serath, cubre a Morgana. Dorgath y yo aguantamos las grietas menores para que nadie la encierre en el Vacío.",
+     "art": "kaitha"
     },
     {
      "speaker": "Goku",
-     "text": "¡Vegeta, ahora! ¡Nuestro ki con el de {hero}, sin robarle el momento!",
+     "text": "¡Todos, ahora! ¡Nuestro ki con el de {hero}, sin robarle el momento!",
      "art": "goku-blue"
     },
     {
-     "speaker": "Vegeta",
-     "text": "¡Kakarotto, por una vez hablamos el mismo idioma! ¡{hero}, acaba con ella!",
-     "art": "vegeta-blue"
+     "speaker": "Dorgath",
+     "text": "¡Aguanto, Kaitha! ¡Aunque el azul de {hero} pese como tres montañas y media!",
+     "art": "dorgath"
     },
     {
      "speaker": "Saito",
@@ -12350,12 +12584,12 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Nailaro",
-     "text": "Su ki se apaga del todo. No queda sombra, ni eco, ni semilla. Morgana ha muerto.",
+     "text": "Su ki se apaga del todo. No queda sombra, ni eco, ni semilla. Morgana ha muerto, y Serath cayó cubriéndola: no quiso rendirse y su ki también se ha apagado.",
      "art": "nailaro"
     },
     {
      "speaker": "Naraka",
-     "text": "Naraka siente las grietas dormir por fin. Sin Morgana empujando, el vacío descansa.",
+     "text": "Naraka siente las grietas dormir por fin. Kaitha y Dorgath están vivos y heridos, han soltado las armas y se rinden; ya no tienen a quién obedecer.",
      "art": "naraka-potencial"
     },
     {
@@ -12401,7 +12635,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Giblet",
-     "text": "Y Daikon ya está contando la historia a quien pase. Prepárate para ser leyenda familiar, Jiren.",
+     "text": "Kaitha y Dorgath cruzarán de vuelta al Reino Demoníaco custodiados por Naraka y Nailaro. Allí responderán por lo que hicieron, sin Morgana que los mande.",
      "art": "giblet-god"
     },
     {
@@ -12416,7 +12650,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Goku",
-     "text": "Vegeta, déjale cenar tranquilo. Hoy {hero}, Kael y Jiren han salvado todos los universos.",
+     "text": "Y Glacier sigue localizado en el páramo, con su deuda pagada. Hoy no lo perseguimos: hoy cenamos y cerramos las grietas.",
      "art": "goku-blue"
     }
    ]
@@ -12480,12 +12714,12 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Naraka",
-     "text": "Naraka vuelve a su tierra con el potencial desatado y las grietas dormidas. Gracias por pelear conmigo.",
+     "text": "Naraka vuelve al Reino Demoníaco a custodiar a Kaitha y Dorgath, con las grietas dormidas. Gracias por pelear conmigo.",
      "art": "naraka-potencial"
     },
     {
      "speaker": "Nailaro",
-     "text": "Yo vuelvo a la Atalaya. Las baldosas me esperan y el templo ya no suena a guerra.",
+     "text": "Yo cierro las grietas menores y dejo una marca donde cayó Serath. Ni élite ni Morgana volverán por ahí.",
      "art": "nailaro"
     },
     {
@@ -12531,12 +12765,12 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Saito",
-     "text": "Kael, ¿crees que Glacier está bien? Perdió, dudó y desapareció. Casi me preocupa el exterminador.",
+     "text": "Kael, Glacier pagó su favor, se retiró al páramo y Lapis lo tiene localizado. ¿Crees que se quedará quieto?",
      "art": "joven-saito"
     },
     {
      "speaker": "Kael",
-     "text": "Glacier piensa, Saito. Y un exterminador que piensa puede volverse algo nuevo, para bien o para mal.",
+     "text": "Su deuda con Morgana está cerrada, Saito, pero Glacier piensa. Y un exterminador que piensa puede volverse algo nuevo, para bien o para mal.",
      "art": "kael"
     },
     {
