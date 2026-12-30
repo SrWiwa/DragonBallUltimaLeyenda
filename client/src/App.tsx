@@ -383,7 +383,10 @@ function HomeTab({ data }: {
   const heroOwned = [...data.owned]
     .filter((o) => o.cardId.startsWith("hero-"))
     .sort((a, b) => getCard(b.cardId).power - getCard(a.cardId).power)[0];
-  const heroCard = heroOwned ? getCard(heroOwned.cardId) : getCard("hero-base");
+  const [homeId, setHomeId] = useState(() => localStorage.getItem("db-home-card") ?? "");
+  const homeOwned = data.owned.find((o) => o.cardId === homeId);
+  const heroCard = homeOwned ? getCard(homeOwned.cardId) : heroOwned ? getCard(heroOwned.cardId) : getCard("hero-base");
+  const shownName = homeOwned ? cardName(heroCard, heroName) : heroName;
   return (
     <section className="relative -mx-3 -mt-2 h-full overflow-hidden lg:-mx-6">
       <div className="anim-home-zoom absolute inset-0"><SceneBg scene="vacio" blur={false} /></div>
@@ -394,10 +397,18 @@ function HomeTab({ data }: {
             background: "radial-gradient(circle,#fffbe6,#f59e0b 70%,transparent)", boxShadow: "0 0 12px 3px rgba(245,158,11,.85)" }} />
       ))}
       <div className="relative flex h-full items-end justify-center gap-2 px-4 pb-2">
-        <h1 className="font-display mb-[8%] text-7xl leading-none text-white drop-shadow-[0_5px_5px_rgba(0,0,0,.95)] lg:text-9xl">{heroName}</h1>
-        <CharacterArt card={heroCard} heroName={heroName} rarityTier={heroOwned?.rarityTier ?? 0} showLabel={false}
+        <h1 className="font-display mb-[8%] text-7xl leading-none text-white drop-shadow-[0_5px_5px_rgba(0,0,0,.95)] lg:text-9xl">{shownName}</h1>
+        <CharacterArt card={heroCard} heroName={heroName} rarityTier={(homeOwned ?? heroOwned)?.rarityTier ?? 0} showLabel={false}
           className="anim-floaty h-[88%] w-auto shrink-0" />
       </div>
+      <select aria-label="Personaje de la pantalla principal" value={homeOwned ? homeId : ""}
+        onChange={(e) => { setHomeId(e.target.value); localStorage.setItem("db-home-card", e.target.value); }}
+        className="absolute right-3 top-3 z-20 max-w-[220px] rounded-full bg-black/55 px-3 py-1.5 text-sm font-bold text-white ring-1 ring-white/30">
+        <option value="">{heroName} (protagonista)</option>
+        {[...data.owned].sort((a, b) => getCard(b.cardId).power - getCard(a.cardId).power).map((o) => (
+          <option key={o.cardId} value={o.cardId}>{cardName(getCard(o.cardId), heroName)} · {getCard(o.cardId).form}</option>
+        ))}
+      </select>
     </section>
   );
 }
