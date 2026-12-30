@@ -712,7 +712,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
                   Equipo de historia de este capítulo ({selected.team.length}): luchan estos
                   personajes por guion. Tu equipo propio de Equipo va {data.team.length}/6 y no se toca.
                 </p>
-                <div className="grid grid-cols-6 gap-1.5 sm:gap-2">
+                <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6 sm:gap-2">
                   {spouseFighters(selected.team, gender).map((f, i) => (
                     <CardTile key={`t-${i}`} card={getCard(f.cardId)} heroName={heroName}
                       level={f.level} small onClick={() => openZoom(getCard(f.cardId))} />
@@ -832,7 +832,7 @@ function Collection({ mode, data, invalidate, setNotice, openZoom, openInfo }: {
     <div className="flex h-full min-h-0 flex-col gap-2">
       <section className="shrink-0">
         <h1 className="font-display text-xl text-orange-300 sm:text-2xl">Tu mazo ({team.length}/6) · Cartas ({data.owned.length}/{visibleCards.length})</h1>
-        <div className="grid grid-cols-6 gap-1.5 sm:gap-2">
+        <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6 sm:gap-2">
           {team.map((id) => {
             const o = ownedMap.get(id);
             return (
@@ -841,7 +841,7 @@ function Collection({ mode, data, invalidate, setNotice, openZoom, openInfo }: {
                   dupes={o?.dupes} pending={(o?.pendingLearn.length ?? 0) > 0} small
                   onClick={() => openZoom(getCard(id))} onInfo={() => openInfo(getCard(id))} />
                 <button type="button" onClick={() => toggleTeam(id)} aria-label={`Quitar a ${cardName(getCard(id), heroName)} del equipo`}
-                  className="absolute right-1 top-1 z-30 flex h-7 w-7 items-center justify-center rounded-full bg-red-600 font-bold text-white shadow">✕</button>
+                  className="absolute right-1 top-1 z-30 flex h-6 w-6 text-xs items-center justify-center rounded-full bg-red-600 font-bold text-white shadow">✕</button>
               </div>
             );
           })}
@@ -851,7 +851,7 @@ function Collection({ mode, data, invalidate, setNotice, openZoom, openInfo }: {
         </div>
       </section>
       <section className="flex min-h-0 flex-1 flex-col gap-2">
-        <div className="flex gap-1.5 overflow-x-auto pb-1">
+        <div className="grid grid-cols-2 gap-1.5 pb-1 sm:flex">
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar carta…" aria-label="Buscar carta"
             className="min-w-0 flex-1 basis-40 rounded-2xl bg-[var(--surface)] px-3 py-2 font-semibold ring-1 ring-white/15 outline-none" />
           <select value={rarity} onChange={(e) => setRarity(e.target.value as Rarity | "")} aria-label="Filtrar por rareza"
@@ -888,7 +888,7 @@ function Collection({ mode, data, invalidate, setNotice, openZoom, openInfo }: {
                   onClick={() => openZoom(c)} onInfo={() => openInfo(c)} />
                 {o && !team.includes(c.id) && (
                   <button type="button" onClick={() => toggleTeam(c.id)} aria-label={`Añadir a ${cardName(c, heroName)} al equipo`}
-                    className="absolute right-1 top-1 z-30 flex h-7 w-7 items-center justify-center rounded-full bg-emerald-600 font-bold text-white shadow">+</button>
+                    className="absolute right-1 top-1 z-30 flex h-6 w-6 text-xs items-center justify-center rounded-full bg-emerald-600 font-bold text-white shadow">+</button>
                 )}
                 {team.includes(c.id) && (
                   <span className="absolute left-1 top-[15%] z-20 rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-bold text-white">EQUIPO</span>
