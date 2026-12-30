@@ -3,7 +3,9 @@ import { and, asc, desc, eq, isNull, ne, or, sql, type SQL } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import * as schema from "./schema";
 import {
-  BANNERS, CARDS, CARD_MAP, RARITY_ORDER, bannerLockMessage, isBannerLocked, RARITY_XP_PER_DUPE, defaultEquipped, getCard,
+  BANNERS, CARDS, CARD_MAP, RARITY_ORDER, bannerLockMessage, bannerPoolForGender, canonicalCardIdForGender,
+  canonicalTeamForGender, isBannerLocked, isCardVisibleForGender, isChosenCounterpartCard,
+  mergeChosenCounterpartOwned, RARITY_XP_PER_DUPE, defaultEquipped, getCard,
   heroNameFor, leagueFor, learnedMoves, learnset, maxRarityTier, rarityTierForXp, seasonKey, xpForLevel,
   type Rarity,
 } from "./catalog";
@@ -105,7 +107,72 @@ async function ensureProfile(ctx: Ctx) {
     }
     profile = { ...profile, storyChapter: 0 };
   }
+  if (canWrite) await migrateChosenCounterpart(db, profile);
   return profile;
+}
+
+/** Sin doble protagonista en DB: funde la contraparte elegida (Shara si
+ *  chica, Shion si chico) en hero-* con máximos de nivel/dupes/rareza y
+ *  reescribe el equipo sin duplicados. La opuesta queda invocable. */
+async function migrateChosenCounterpart(
+  db: Db, profile: typeof schema.profiles.$inferSelect,
+) {
+  const gender = profile.heroGender === "chica" ? "chica" as const : "chico" as const;
+  const rows = await db.select().from(schema.ownedCards)
+    .where(eq(schema.ownedCards.profileId, profile.id));
+  const chosen = rows.filter((o) => isChosenCounterpartCard(o.cardId, gender));
+  const slots = await db.select().from(schema.teamSlots)
+    .where(eq(schema.teamSlots.profileId, profile.id)).orderBy(asc(schema.teamSlots.slot));
+  const team = canonicalTeamForGender(slots.map((x) => x.cardId), gender);
+  const teamChanged = team.length !== slots.length
+    || team.some((id, i) => id !== slots[i]?.cardId);
+  if (chosen.length === 0 && !teamChanged) return;
+  const parsed = rows.filter((o) => inCatalog(o.cardId)).map((o) => ({
+    cardId: o.cardId, level: o.level, xp: o.xp, dupes: o.dupes,
+    rarityXp: o.rarityXp, rarityTier: o.rarityTier,
+    equipped: JSON.parse(o.equipped) as string[],
+    forgotten: JSON.parse(o.forgotten) as string[],
+    pendingLearn: JSON.parse(o.pendingLearn) as string[],
+  }));
+  const merged = new Map(mergeChosenCounterpartOwned(parsed, gender).map((o) => [o.cardId, o]));
+  const stmts: Stmt[] = [];
+  for (const row of chosen) {
+    const heroId = canonicalCardIdForGender(row.cardId, gender);
+    const hero = rows.find((o) => o.cardId === heroId);
+    const next = merged.get(heroId)!;
+    if (hero) {
+      stmts.push(db.update(schema.ownedCards).set({
+        level: next.level, xp: next.xp, dupes: next.dupes,
+        rarityXp: next.rarityXp, rarityTier: next.rarityTier,
+        equipped: JSON.stringify(next.equipped),
+        forgotten: JSON.stringify(next.forgotten),
+        pendingLearn: JSON.stringify(next.pendingLearn),
+        version: hero.version + 1,
+      }).where(and(
+        eq(schema.ownedCards.id, hero.id),
+        eq(schema.ownedCards.version, hero.version),
+      )));
+    } else {
+      stmts.push(db.insert(schema.ownedCards).values({
+        profileId: profile.id, cardId: heroId, level: next.level, xp: next.xp,
+        dupes: next.dupes, rarityXp: next.rarityXp, rarityTier: next.rarityTier,
+        equipped: JSON.stringify(next.equipped),
+        forgotten: JSON.stringify(next.forgotten),
+        pendingLearn: JSON.stringify(next.pendingLearn),
+        version: 0,
+      }));
+    }
+    stmts.push(db.delete(schema.ownedCards).where(and(
+      eq(schema.ownedCards.id, row.id),
+      eq(schema.ownedCards.version, row.version),
+    )));
+  }
+  if (teamChanged) {
+    stmts.push(db.delete(schema.teamSlots).where(eq(schema.teamSlots.profileId, profile.id)));
+    stmts.push(...team.filter((id) => merged.has(id)).map((cardId, slot) =>
+      db.insert(schema.teamSlots).values({ profileId: profile.id, slot, cardId })));
+  }
+  if (stmts.length) await runBatch(db, stmts);
 }
 
 // ---- Recompensas transaccionales e idempotentes ----
@@ -290,17 +357,26 @@ async function teamInputs(db: Db, profileId: string, gender: "chico" | "chica"):
   const slots = await db.select().from(schema.teamSlots)
     .where(eq(schema.teamSlots.profileId, profileId)).orderBy(asc(schema.teamSlots.slot));
   const owned = await db.select().from(schema.ownedCards).where(eq(schema.ownedCards.profileId, profileId));
-  const byId = new Map(owned.map((o) => [o.cardId, o]));
-  let ids = slots.map((s) => s.cardId).filter((id) => byId.has(id) && inCatalog(id));
+  const merged = mergeChosenCounterpartOwned(
+    owned.filter((o) => inCatalog(o.cardId)).map((o) => ({
+      cardId: o.cardId, level: o.level, xp: o.xp, dupes: o.dupes,
+      rarityXp: o.rarityXp, rarityTier: o.rarityTier,
+      equipped: JSON.parse(o.equipped) as string[],
+      forgotten: JSON.parse(o.forgotten) as string[],
+      pendingLearn: JSON.parse(o.pendingLearn) as string[],
+    })), gender);
+  const byId = new Map(merged.map((o) => [o.cardId, o]));
+  let ids = canonicalTeamForGender(slots.map((s) => s.cardId), gender)
+    .filter((id) => byId.has(id) && inCatalog(id));
   if (ids.length === 0) {
-    ids = [...owned].filter((o) => inCatalog(o.cardId)).sort((a, b) => b.level - a.level).slice(0, 6).map((o) => o.cardId);
+    ids = [...merged].sort((a, b) => b.level - a.level).slice(0, 6).map((o) => o.cardId);
   }
   return ids.slice(0, 6).map((cardId) => {
     const o = byId.get(cardId)!;
     const card = getCard(cardId);
     return {
       cardId, level: o.level, rarityTier: o.rarityTier,
-      equipped: JSON.parse(o.equipped) as string[],
+      equipped: [...o.equipped],
       displayName: card.name === "{hero}" ? heroNameFor(gender) : card.name,
     };
   });
@@ -563,7 +639,7 @@ async function ensureStarterTeam(db: Db, profileId: string) {
   ]);
 }
 
-/** Crea el héroe (nombre + moneda inicial + equipo) en una transacción
+/** Crea el héroe (nombre + equipo, desde 0 gemas y 0 zeni) en una transacción
  *  idempotente; si ya existía, solo garantiza el equipo inicial. */
 async function createHeroOnce(
   db: Db, profile: typeof schema.profiles.$inferSelect, name: string,
@@ -576,13 +652,11 @@ async function createHeroOnce(
   const claimId = `create-hero:${profile.id}`;
   const results = await runBatch(db, [
     claimInsert(db, claimId, "{}"),
-    // Solo quien crea el héroe por primera vez cobra la moneda inicial.
+    // Solo quien crea el héroe por primera vez fija nombre y equipo.
     claimSpend(db, claimId, "{}", sql`exists (
       select 1 from profiles where id = ${profile.id} and hero_name is null)`),
     db.update(schema.profiles).set({
       heroName: heroNameFor(gender), heroGender: gender,
-      zeni: sql`${schema.profiles.zeni} + 500000`,
-      stones: sql`${schema.profiles.stones} + 3000`,
       updatedAt: new Date(),
     }).where(and(
       eq(schema.profiles.id, profile.id),
@@ -681,7 +755,7 @@ function sanitizeImportedSave(raw: unknown): SanitizedSave {
     ? Object.entries(data.owned)
     : (data.owned as unknown[]).filter(isRecord)
       .map((o) => [String(o.cardId ?? ""), o] as [string, unknown]);
-  const owned: SanitizedSave["owned"] = [];
+  let owned: SanitizedSave["owned"] = [];
   const seen = new Set<string>();
   for (const [key, value] of ownedEntries) {
     if (!isRecord(value)) continue;
@@ -706,7 +780,11 @@ function sanitizeImportedSave(raw: unknown): SanitizedSave {
       pendingLearn: validMoves(value.pendingLearn, 64).filter((id) => !equipped.includes(id)),
     });
   }
-  let team = stringList(data.team, 6).filter((id) => seen.has(id)).slice(0, 6);
+  const gender = p.heroGender === "chica" ? "chica" as const : "chico" as const;
+  owned = mergeChosenCounterpartOwned(owned, gender);
+  const ownedIds = new Set(owned.map((o) => o.cardId));
+  let team = canonicalTeamForGender(stringList(data.team, 6), gender)
+    .filter((id) => ownedIds.has(id)).slice(0, 6);
   if (heroName && owned.length === 0) {
     const card = getCard("hero-base");
     const equipped = defaultEquipped(card, 5);
@@ -890,7 +968,8 @@ export const Actions = {
       const profile = await ensureProfile(ctx);
       const owned = await db.select().from(schema.ownedCards).where(eq(schema.ownedCards.profileId, profile.id));
       const ownedIds = new Set(owned.map((o) => o.cardId));
-      const ids = [...new Set(args.cardIds)].filter((id) => ownedIds.has(id) && inCatalog(id)).slice(0, 6);
+      const ids = canonicalTeamForGender(args.cardIds, profile.heroGender === "chica" ? "chica" : "chico")
+        .filter((id) => ownedIds.has(id) && inCatalog(id)).slice(0, 6);
       // Borrar e insertar en una transacción: nunca queda medio equipo.
       await runBatch(db, [
         db.delete(schema.teamSlots).where(eq(schema.teamSlots.profileId, profile.id)),
@@ -1155,6 +1234,7 @@ export const Actions = {
           throw new Error(`Necesitas las 7 Bolas de Dragón para invocar a Shenron. Tienes ${profile.dragonBalls}. Se consiguen rara vez en cualquier combate.`);
         }
         const pool = CARDS.filter((c) => c.obtain === "gacha"
+          && isCardVisibleForGender(c.id, profile.heroGender === "chica" ? "chica" : "chico")
           && (c.rarity === "LR" || c.rarity === "DIVINA"));
         const divina = pool.filter((c) => c.rarity === "DIVINA");
         const lr = pool.filter((c) => c.rarity === "LR");
@@ -1189,7 +1269,7 @@ export const Actions = {
         throw new Error(bannerLockMessage(banner, profile.storyChapter));
       }
       const cost = args.count === 10 ? banner.cost10 : banner.cost1;
-      const pool = CARDS.filter(banner.pool);
+      const pool = bannerPoolForGender(banner, profile.heroGender === "chica" ? "chica" : "chico");
       const rollRarity = (): Rarity => {
         const total = banner.rates.reduce((sum, [, w]) => sum + w, 0);
         let r = Math.random() * total;
@@ -1990,7 +2070,7 @@ export const Actions = {
   }),
 
   resetSave: defineAction({
-    description: "Reinicia la partida del propietario conservando a Shion o Shara según la elección, con 3000 gemas y 500000 zeni para probar (una sola vez).",
+    description: "Reinicia la partida del propietario conservando a Shion o Shara según la elección, desde 0 gemas y 0 zeni (una sola vez).",
     request: z.object({ heroName: z.string().trim().min(2).max(18) }),
     response: z.object({ ok: z.boolean(), alreadyDone: z.boolean() }),
     async handler(ctx, args) {
@@ -2022,7 +2102,7 @@ export const Actions = {
         db.delete(schema.pveBattles)
           .where(and(eq(schema.pveBattles.profileId, profile.id), guard)),
         db.update(schema.profiles).set({
-          heroName: heroNameFor(profile.heroGender === "chica" ? "chica" : "chico"), zeni: 500000, stones: 3000, dragonBalls: 0, moveReminders: 5,
+          heroName: heroNameFor(profile.heroGender === "chica" ? "chica" : "chico"), zeni: 0, stones: 0, dragonBalls: 0, moveReminders: 5,
           storyChapter: 0, towerFloor: 1, rankedPoints: 1000, wins: 0, losses: 0,
           summonPity: 0, lastDaily: "", achievements: JSON.stringify(["__reset_v13"]),
           updatedAt: new Date(),

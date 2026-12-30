@@ -33,6 +33,74 @@ export function heroNameFor(gender: "chico" | "chica"): string {
   return gender === "chica" ? "Shara" : "Shion";
 }
 
+export type HeroGender = "chico" | "chica";
+/** Contraparte que ya eres tú: Shara si elegiste chica, Shion si chico.
+ *  Sus cartas no conviven con hero-* (sería la misma persona dos veces);
+ *  la contraparte opuesta sí queda invocable en sus 13 formas. */
+export function chosenCounterpartPrefix(gender: HeroGender): "shion" | "shara" {
+  return gender === "chica" ? "shara" : "shion";
+}
+export function oppositeCounterpartPrefix(gender: HeroGender): "shion" | "shara" {
+  return gender === "chica" ? "shion" : "shara";
+}
+export function isChosenCounterpartCard(cardId: string, gender: HeroGender): boolean {
+  return cardId.startsWith(`${chosenCounterpartPrefix(gender)}-`);
+}
+export function isCardVisibleForGender(cardId: string, gender: HeroGender): boolean {
+  return !isChosenCounterpartCard(cardId, gender);
+}
+/** Id canónico en tu colección: la contraparte elegida se funde en hero-*. */
+export function canonicalCardIdForGender(cardId: string, gender: HeroGender): string {
+  const prefix = `${chosenCounterpartPrefix(gender)}-`;
+  return cardId.startsWith(prefix) ? `hero-${cardId.slice(prefix.length)}` : cardId;
+}
+export interface OwnedCardProgress {
+  cardId: string; level: number; xp: number; dupes: number;
+  rarityXp: number; rarityTier: number;
+  equipped: string[]; forgotten: string[]; pendingLearn: string[];
+}
+/** Fusiona hero-* con la contraparte elegida de la misma forma tomando el
+ *  máximo de nivel/XP/dupes/rareza y uniendo ataques sin perder ninguno. */
+export function mergeChosenCounterpartOwned<T extends OwnedCardProgress>(
+  rows: T[], gender: HeroGender,
+): T[] {
+  const byId = new Map<string, T>();
+  const chosenPrefix = `${chosenCounterpartPrefix(gender)}-`;
+  const mapMove = (id: string) => id.startsWith(chosenPrefix)
+    ? `hero-${id.slice(chosenPrefix.length)}` : id;
+  for (const row of rows) {
+    const cardId = canonicalCardIdForGender(row.cardId, gender);
+    const next = {
+      ...row, cardId,
+      equipped: row.equipped.map(mapMove),
+      forgotten: row.forgotten.map(mapMove),
+      pendingLearn: row.pendingLearn.map(mapMove),
+    } as T;
+    const prev = byId.get(cardId);
+    if (!prev) { byId.set(cardId, next); continue; }
+    const stronger = next.level > prev.level ? next : prev;
+    const weaker = stronger === next ? prev : next;
+    const equipped = [...new Set([...stronger.equipped, ...weaker.equipped])].slice(0, 4);
+    byId.set(cardId, {
+      ...stronger,
+      level: Math.max(prev.level, next.level),
+      xp: Math.max(prev.xp, next.xp),
+      dupes: Math.max(prev.dupes, next.dupes),
+      rarityXp: Math.max(prev.rarityXp, next.rarityXp),
+      rarityTier: Math.max(prev.rarityTier, next.rarityTier),
+      equipped,
+      forgotten: [...new Set([...prev.forgotten, ...next.forgotten, ...weaker.equipped])]
+        .filter((id) => !equipped.includes(id)),
+      pendingLearn: [...new Set([...prev.pendingLearn, ...next.pendingLearn])]
+        .filter((id) => !equipped.includes(id)),
+    } as T);
+  }
+  return [...byId.values()];
+}
+export function canonicalTeamForGender(team: string[], gender: HeroGender): string[] {
+  return [...new Set(team.map((id) => canonicalCardIdForGender(id, gender)))].slice(0, 6);
+}
+
 type Tuple = [string, string, string, Rarity, CardType, string, number, Archetype, string, string, (string | undefined)?, ("gacha" | "story" | "starter" | undefined)?];
 
 const ORIG: Tuple[] = [
@@ -51,9 +119,9 @@ const ORIG: Tuple[] = [
   ["hero-final", "{hero}", "Ultra Ego del Instinto", "DIVINA", "INT", "orig/protagonista-ultra-ego-instinto", 262, "equilibrado", "Dos Caminos, Uno", "La Última Leyenda", undefined, "story"],
 ];
 
-// Shion y Shara completos como cartas invocables (13 formas cada uno),
-// elijas al protagonista que elijas: mismas stats, formas y técnicas que
-// las cartas hero-* del protagonista, con el arte chico/chica que toca.
+// Shion y Shara completos en catálogo (13 formas cada uno), pero en cada
+// partida solo sale la contraparte opuesta a la elegida: la elegida ya es
+// hero-* y no se duplica en colección, equipo ni banners.
 const CONTRAPARTES: Tuple[] = (["shion", "shara"] as const).flatMap((who) =>
   ORIG.map((t): Tuple => [
     t[0].replace("hero-", `${who}-`),
@@ -800,13 +868,14 @@ const BASE_RATES: [Rarity, number][] = [["SR", 80], ["SSR", 12.5], ["UR", 5], ["
 // generales y, además, en su banner propio «Personajes Historia» (las 48
 // cartas creadas de la historia anterior + las 11 de Shallot, Giblet y
 // Shallet, Daikon purificado, los 5 Exploradores de Hielo, Kaito
-// (fusión de Kai y Kaio), Kaio del Norte y las 23 de la Saga 2 = 117 cartas,
-// protagonista fuera), bloqueado hasta completar la Saga 1 entera
+// (fusión de Kai y Kaio), Kaio del Norte, las 23 de la Saga 2 y solo la
+// contraparte opuesta del protagonista = 104 cartas por ruta, protagonista
+// y contraparte elegida fuera), bloqueado hasta completar la Saga 1 entera
 // (capítulo 60). Además, banner «Saga 2» solo con sus 23 cartas, bloqueado
-// hasta completar la Saga 2 (capítulo 120 cuando exista; hoy imposible).
+// hasta completar la Saga 2 entera (capítulo 120).
 export const BANNERS: Banner[] = [
   {
-    id: "leyendas", name: "Leyendas", desc: "Héroes y villanos de Dragon Ball, Shion, Shara, Shallot, Giblet y Shallet.",
+    id: "leyendas", name: "Leyendas", desc: "Héroes y villanos de Dragon Ball, la contraparte opuesta de tu protagonista, Shallot, Giblet y Shallet.",
     cost1: 10, cost10: 100, pool: (c) => c.obtain === "gacha", rates: BASE_RATES,
   },
   {
@@ -816,7 +885,7 @@ export const BANNERS: Banner[] = [
   },
   {
     id: "personajes-historia", name: "Personajes Historia",
-    desc: "Solo personajes creados de la historia: Aka, Kai, Kaito, Kaio del Norte, Nailo, Glacier, los Exploradores de Hielo, Morgana, Daikon, Shallot, Giblet, Shallet, Shion, Shara, los de la Saga 2 y todos los demás (117 cartas). Se desbloquea al completar la Saga 1 entera.",
+    desc: "Solo personajes creados de la historia: Aka, Kai, Kaito, Kaio del Norte, Nailo, Glacier, los Exploradores de Hielo, Morgana, Daikon, Shallot, Giblet, Shallet, la contraparte opuesta de tu protagonista, los de la Saga 2 y todos los demás (104 cartas en tu ruta). Se desbloquea al completar la Saga 1 entera.",
     cost1: 10, cost10: 100,
     pool: (c) => c.origin === "original" && c.obtain === "gacha",
     rates: BASE_RATES, lockedUntilStory: 60, lockedUntilSaga: 1,
@@ -829,6 +898,11 @@ export const BANNERS: Banner[] = [
     rates: BASE_RATES, lockedUntilStory: 120, lockedUntilSaga: 2,
   },
 ];
+
+/** Pool real de un banner en tu ruta: fuera la contraparte que ya eres. */
+export function bannerPoolForGender(banner: Banner, gender: HeroGender): CardDef[] {
+  return CARDS.filter((c) => banner.pool(c) && isCardVisibleForGender(c.id, gender));
+}
 
 export function leagueFor(points: number, gender?: "chico" | "chica"): string {
   if (points >= 2600) return "Leyenda";

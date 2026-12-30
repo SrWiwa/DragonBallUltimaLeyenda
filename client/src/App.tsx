@@ -9,7 +9,8 @@ import { api, type ApiResponse } from "./api";
 import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
 import type { Actions } from "../../server/src/actions";
 import {
-  BANNERS, CARDS, RARITY_ORDER, bannerLockProgress, isBannerLocked, RARITY_TIER_XP, RARITY_XP_PER_DUPE, effectiveRarity,
+  BANNERS, CARDS, RARITY_ORDER, bannerLockProgress, isBannerLocked, isCardVisibleForGender,
+  RARITY_TIER_XP, RARITY_XP_PER_DUPE, effectiveRarity,
   getCard, learnset, leagueFor, maxRarityTier, statsAt, ultimateMove, xpForLevel,
   type CardDef, type Rarity,
 } from "../../server/src/catalog";
@@ -304,45 +305,55 @@ function Onboarding({ onDone }: { onDone: () => void }) {
   });
   const hero = getCard("hero-base");
   return (
-    <div className="relative min-h-dvh overflow-hidden">
+    <div className="relative h-dvh max-h-dvh overflow-hidden">
       <SceneBg scene="vacio" />
       <SafeAreaTopScrim backgroundColor="transparent" />
-      <main className="relative mx-auto flex w-full max-w-md flex-col items-center px-4 pb-24 pt-6 text-center lg:max-w-3xl lg:pt-10">
-        <p className="font-display text-5xl leading-10 text-orange-300 drop-shadow-[0_3px_3px_rgba(0,0,0,.8)] lg:text-7xl lg:leading-[3.8rem]">
-          Dragon Ball<br />La Última Leyenda
+      <main
+        className="relative mx-auto grid h-full w-full max-w-md grid-rows-[auto_auto_minmax(0,1fr)_auto_auto] items-center gap-[clamp(.3rem,1.2dvh,.8rem)] text-center lg:max-w-4xl"
+        style={{
+          paddingTop: "max(.5rem, env(safe-area-inset-top))",
+          paddingBottom: "max(.5rem, env(safe-area-inset-bottom))",
+          paddingLeft: "max(1rem, env(safe-area-inset-left))",
+          paddingRight: "max(1rem, env(safe-area-inset-right))",
+        }}>
+        <p className="font-display text-[clamp(2rem,7dvh,4.5rem)] leading-[.9] text-orange-300 drop-shadow-[0_3px_3px_rgba(0,0,0,.8)]">
+          Dragon Ball<br className="sm:hidden" /> La Última Leyenda
         </p>
-        <p className="mt-3 font-display text-2xl text-white drop-shadow-[0_2px_2px_rgba(0,0,0,.8)]">
+        <p className="font-display text-[clamp(1.25rem,3.4dvh,2rem)] leading-none text-white drop-shadow-[0_2px_2px_rgba(0,0,0,.8)]">
           Elige a tu protagonista
         </p>
-        <div className="mt-2 grid w-full grid-cols-2 gap-3" role="radiogroup" aria-label="Protagonista chico o chica">
+        <div className="grid h-full min-h-0 w-full grid-cols-2 gap-3" role="radiogroup" aria-label="Protagonista chico o chica">
           {(["chico", "chica"] as HeroGender[]).map((g) => (
             <button key={g} type="button" role="radio" aria-checked={gender === g}
-              aria-label={`Protagonista ${g}`}
+              aria-label={`Protagonista ${g}: ${g === "chica" ? "Shara" : "Shion"}`}
               onClick={() => setGender(g)}
-              className={`rounded-3xl bg-black/45 p-2 backdrop-blur-sm transition ${
+              className={`min-h-0 overflow-hidden rounded-3xl bg-black/45 p-[clamp(.25rem,1dvh,.6rem)] backdrop-blur-sm transition ${
                 gender === g
                   ? "ring-4 ring-orange-400 shadow-[0_0_24px_rgba(251,146,60,.65)]"
                   : "opacity-75 ring-1 ring-white/25 hover:opacity-100"}`}>
               <CharacterArt card={hero} heroGender={g} displayName={g === "chica" ? "Shara" : "Shion"}
-                className="anim-floaty h-56 w-full min-[420px]:h-64 lg:h-96" />
+                className="h-full min-h-0 w-full" />
             </button>
           ))}
         </div>
-        <p className="mt-3 rounded-2xl bg-black/55 p-3 font-semibold leading-6 text-white/92 backdrop-blur-sm">
+        <p className="mx-auto w-full max-w-3xl rounded-2xl bg-black/55 p-[clamp(.45rem,1.4dvh,.8rem)] text-[clamp(.78rem,1.9dvh,1rem)] font-semibold leading-tight text-white/92 backdrop-blur-sm">
           {gender === "chica"
             ? "Eres la última saiyana de tu época tras el exterminio de Glacier. No conoces a tu familia ni tu origen: solo sabes que, si te detectan, vendrán a por ti."
             : "Eres el último saiyan de tu época tras el exterminio de Glacier. No conoces a tu familia ni tu origen: solo sabes que, si te detectan, vendrán a por ti."}
           {" "}Te llamas {gender === "chica" ? "Shara" : "Shion"}. La Saga 1, la Saga de Morgana, te espera en Historia.
         </p>
-        <form className="mt-4 w-full max-w-xl space-y-3" onSubmit={(e) => {
+        <form className="mx-auto w-full max-w-xl space-y-[clamp(.25rem,1dvh,.6rem)]" onSubmit={(e) => {
           e.preventDefault();
           create.mutate({ gender });
         }}>
-          {error && <p role="alert" className="font-bold text-red-300">{error}</p>}
-          <button type="submit" disabled={create.isPending} className="anim-aura w-full rounded-2xl bg-[var(--accent)] py-3.5 text-lg font-bold text-white disabled:opacity-50">
+          {error && <p role="alert" className="text-sm font-bold leading-tight text-red-300">{error}</p>}
+          <button type="submit" disabled={create.isPending}
+            className="anim-aura w-full rounded-2xl bg-[var(--accent)] py-[clamp(.55rem,1.7dvh,.9rem)] text-[clamp(1rem,2.4dvh,1.2rem)] font-bold leading-none text-white disabled:opacity-50">
             {create.isPending ? "Creando…" : "Empezar la leyenda"}
           </button>
-          <p className="text-sm font-semibold text-white/80">Empiezas con tu carta, 3.000 gemas y 500.000 zeni.</p>
+          <p className="text-[clamp(.72rem,1.7dvh,.9rem)] font-semibold leading-tight text-white/80">
+            Empiezas con tu carta, 0 gemas y 0 zeni.
+          </p>
         </form>
       </main>
     </div>
@@ -888,13 +899,15 @@ function Collection({ data, invalidate, setNotice, openZoom, openInfo }: {
     mutationFn: (cardIds: string[]) => api.setTeam({ cardIds }),
     onSuccess: invalidate, onError: (e) => setNotice(String(e)),
   });
-  const team = data.team.filter((id) => ownedMap.has(id));
+  const gender = data.profile.heroGender ?? "chico";
+  const visibleCards = CARDS.filter((c) => isCardVisibleForGender(c.id, gender));
+  const team = [...new Set(data.team)].filter((id) => ownedMap.has(id) && isCardVisibleForGender(id, gender));
   const toggleTeam = (cardId: string) => {
     if (team.includes(cardId)) setTeam.mutate(team.filter((id) => id !== cardId));
     else if (team.length >= 6) setNotice("El equipo ya tiene 6 cartas. Quita una antes de añadir otra.");
     else setTeam.mutate([...team, cardId]);
   };
-  const cards = useMemo(() => CARDS.filter((c) => {
+  const cards = useMemo(() => visibleCards.filter((c) => {
     const o = ownedMap.get(c.id);
     if (onlyOwned && !o) return false;
     if (rarity && effectiveRarity(c, o?.rarityTier ?? 0) !== rarity) return false;
@@ -906,7 +919,7 @@ function Collection({ data, invalidate, setNotice, openZoom, openInfo }: {
     RARITY_ORDER.indexOf(effectiveRarity(b, ownedMap.get(b.id)?.rarityTier ?? 0))
     - RARITY_ORDER.indexOf(effectiveRarity(a, ownedMap.get(a.id)?.rarityTier ?? 0)) || b.power - a.power),
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  [search, rarity, type, category, onlyOwned, data.owned, heroName]);
+  [search, rarity, type, category, onlyOwned, data.owned, heroName, gender]);
 
   return (
     <div className="space-y-4">
@@ -937,7 +950,7 @@ function Collection({ data, invalidate, setNotice, openZoom, openInfo }: {
       </section>
 
       <section className="space-y-2">
-        <h2 className="font-display text-2xl text-orange-300">Colección ({data.owned.length}/{CARDS.length})</h2>
+        <h2 className="font-display text-2xl text-orange-300">Colección ({data.owned.length}/{visibleCards.length})</h2>
         <div className="flex flex-wrap gap-2">
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar carta…" aria-label="Buscar carta"
             className="min-w-0 flex-1 basis-40 rounded-2xl bg-[var(--surface)] px-3 py-2 font-semibold ring-1 ring-white/15 outline-none" />

@@ -4715,7 +4715,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Yuna",
      "text": "Y sin contenerse como si yo fuera de cristal, pero con la contención pactada: tú bajas velocidad y fuerza a reglas de gimnasio y yo pongo técnica, piernas y el ki básico que estoy entrenando con Kai. Sentir presión y endurecer la guardia, nada de volar ni de ondas. {hero}, escúchame. No quiero un guardaespaldas. Quiero un {companero} de entrenamiento que me respete lo bastante para pelear en serio dentro de las reglas.",
-     "art": "yuna"
+     "arts": ["yuna", "hero-base"]
     },
     {
      "speaker": "{hero}",
@@ -4811,12 +4811,12 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "{hero}",
      "text": "Kameshi, ¿seguro que quieres que haga la exhibición con Yuna delante de los niños?",
-     "art": "hero-base"
+     "arts": ["hero-base", "yuna"]
     },
     {
      "speaker": "Kameshi",
      "text": "Segurísimo. Que vean que los fuertes también juegan limpio. Y que una humana profesional puede poner en aprietos a {hero}, leyenda saiyan del planeta, sin despeinarse.",
-     "art": "kameshi"
+     "arts": ["kameshi", "yuna", "hero-base"]
     },
     {
      "speaker": "Narración",
@@ -4833,7 +4833,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Nailo",
      "text": "Y los niños necesitan ver que no todo guerrero nace saiyan ni namekiano. Yuna y Kameshi les dan eso.",
-     "art": "nailo"
+     "arts": ["nailo", "yuna", "kameshi"]
     },
     {
      "speaker": "Kai",
@@ -4849,18 +4849,18 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Yuna",
      "text": "Se le da bien. Escucha, pregunta y no decide por mí. Con tu leyenda a cuestas, es un progreso enorme.",
-     "art": "yuna"
+     "arts": ["yuna", "aka"]
     },
     {
      "speaker": "Aka",
      "text": "Vale. Eso era lo que quería oír. Pero si le haces daño, Yuna, te busco.",
      "note": "la mira, y al final asiente",
-     "art": "aka"
+     "arts": ["aka", "yuna"]
     },
     {
      "speaker": "Yuna",
      "text": "Si le hago daño, me buscaré yo primero. Y lo mismo espero de {pron}.",
-     "art": "yuna"
+     "arts": ["yuna", "hero-base"]
     },
     {
      "speaker": "{hero}",
@@ -4933,7 +4933,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Yuna",
      "text": "Gracias por avisar sin dramatizar.",
-     "art": "yuna"
+     "arts": ["yuna", "general-luno"]
     },
     {
      "speaker": "Narración",
@@ -6035,7 +6035,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "speaker": "Daikon",
      "text": "Puedes. Si tu madre y tu {padre} están de acuerdo.",
      "note": "muy serio, y luego con una sonrisa pequeña",
-     "art": "daikon-purificado"
+     "arts": ["daikon-purificado", "yuna", "hero-base"]
     },
     {
      "speaker": "Yuna",

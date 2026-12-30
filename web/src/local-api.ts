@@ -8,7 +8,9 @@
 // Este fichero se copia a web/.build-src/api.ts al compilar (web/build.mjs),
 // por eso importa de "./server/..." (copia de server/src/catalog|story|engine).
 import {
-  BANNERS, CARDS, CARD_MAP, RARITY_ORDER, bannerLockMessage, isBannerLocked, RARITY_XP_PER_DUPE, defaultEquipped,
+  BANNERS, CARDS, CARD_MAP, RARITY_ORDER, bannerLockMessage, bannerPoolForGender, canonicalCardIdForGender,
+  canonicalTeamForGender, isBannerLocked, isCardVisibleForGender, mergeChosenCounterpartOwned,
+  RARITY_XP_PER_DUPE, defaultEquipped,
   getCard, heroNameFor, isArtPending, learnedMoves, learnset, maxRarityTier, rarityTierForXp,
   leagueFor, seasonKey, xpForLevel, type Rarity,
 } from "./server/catalog";
@@ -122,7 +124,28 @@ function load(): Save {
     save.profile.storyChapter = Math.min(
       CHAPTERS.length, Math.max(0, save.profile.storyChapter || 0));
     for (const id of Object.keys(save.owned)) if (!CARD_MAP.has(id)) delete save.owned[id];
-    save.team = save.team.filter((id) => save.owned[id]);
+    // Sin doble protagonista: la contraparte elegida se funde en hero-*
+    // (máximos de nivel/dupes/rareza); la opuesta se queda invocable.
+    save.owned = Object.fromEntries(
+      mergeChosenCounterpartOwned(Object.values(save.owned), save.profile.heroGender)
+        .map((o) => [o.cardId, o]));
+    save.team = canonicalTeamForGender(save.team, save.profile.heroGender)
+      .filter((id) => save.owned[id]);
+    const canonicalBattle = (state: BattleState | undefined) => {
+      if (!state) return;
+      for (const side of [state.a, state.b]) {
+        const seen = new Set<string>();
+        side.fighters = side.fighters.filter((f) => {
+          f.cardId = canonicalCardIdForGender(f.cardId, save.profile.heroGender);
+          if (seen.has(f.cardId)) return false;
+          seen.add(f.cardId); return true;
+        });
+        side.active = Math.min(side.active, Math.max(0, side.fighters.length - 1));
+      }
+    };
+    canonicalBattle(save.pve?.state);
+    if (save.pve) save.pve.team = canonicalTeamForGender(save.pve.team, save.profile.heroGender);
+    canonicalBattle(save.pvp?.state);
     const battlePlayable = (s: BattleState | undefined) =>
       !!s && [...s.a.fighters, ...s.b.fighters].every((f) => CARD_MAP.has(f.cardId));
     if (save.pve && (!battlePlayable(save.pve.state)
@@ -250,7 +273,11 @@ function sanitizeImportedSave(raw: unknown): Save {
       pendingLearn: validMoves(value.pendingLearn, 64).filter((id) => !equipped.includes(id)),
     };
   }
-  save.team = stringList(data.team, 6).filter((id) => save.owned[id]).slice(0, 6);
+  save.owned = Object.fromEntries(
+    mergeChosenCounterpartOwned(Object.values(save.owned), save.profile.heroGender)
+      .map((o) => [o.cardId, o]));
+  save.team = canonicalTeamForGender(stringList(data.team, 6), save.profile.heroGender)
+    .filter((id) => save.owned[id]).slice(0, 6);
   if (save.profile.heroName && Object.keys(save.owned).length === 0) {
     grantCard(save, "hero-base", 5);
     save.team = ["hero-base"];
@@ -271,6 +298,19 @@ function sanitizeImportedSave(raw: unknown): Save {
   if (isRecord(data.pvp) && battleOk(data.pvp.state)) {
     save.pvp = data.pvp as unknown as PvpSave;
   }
+  for (const battle of [save.pve, save.pvp]) {
+    if (!battle) continue;
+    for (const side of [battle.state.a, battle.state.b]) {
+      const seen = new Set<string>();
+      side.fighters = side.fighters.filter((f) => {
+        f.cardId = canonicalCardIdForGender(f.cardId, save.profile.heroGender);
+        if (seen.has(f.cardId)) return false;
+        seen.add(f.cardId); return true;
+      });
+      side.active = Math.min(side.active, Math.max(0, side.fighters.length - 1));
+    }
+  }
+  if (save.pve) save.pve.team = canonicalTeamForGender(save.pve.team, save.profile.heroGender);
   const maxBattleId = Math.max(save.pve?.id ?? 0, save.pvp?.id ?? 0);
   save.nextBattleId = Math.max(maxBattleId + 1, clampInt(data.nextBattleId, 1, 999_999_999, 1));
   return save;
@@ -294,7 +334,8 @@ function requireCatalog(cardId: string) {
   if (!inCatalog(cardId)) throw new Error("Esa carta ya no forma parte del juego.");
 }
 
-function grantCard(save: Save, cardId: string, startLevel = 1) {
+function grantCard(save: Save, rawCardId: string, startLevel = 1) {
+  const cardId = canonicalCardIdForGender(rawCardId, save.profile.heroGender);
   const prev = save.owned[cardId];
   if (!prev) {
     const card = getCard(cardId);
@@ -514,8 +555,7 @@ export const api = {
     const team = ["hero-base"];
     save.profile.heroName = name;
     save.profile.heroGender = gender;
-    save.profile.zeni += 500000;
-    save.profile.stones += 3000;
+    // Partida nueva desde cero: 0 gemas y 0 zeni.
     save.profile.achievements.push("__starter_v1");
     for (const cardId of team) grantCard(save, cardId, 5);
     save.team = [...team];
@@ -533,7 +573,7 @@ export const api = {
 
   async setTeam(args: { cardIds: string[] }) {
     const save = load();
-    save.team = [...new Set(args.cardIds)]
+    save.team = canonicalTeamForGender(args.cardIds, save.profile.heroGender)
       .filter((id) => save.owned[id] && playableCard(id)).slice(0, 6);
     store(save);
     return { ok: true };
@@ -541,8 +581,9 @@ export const api = {
 
   async resolveLearn(args: { cardId: string; moveId: string; replaceMoveId: string | null }) {
     const save = load();
-    requireCatalog(args.cardId);
-    const row = save.owned[args.cardId];
+    const cardId = canonicalCardIdForGender(args.cardId, save.profile.heroGender);
+    requireCatalog(cardId);
+    const row = save.owned[cardId];
     if (!row) throw new Error("No tienes esa carta.");
     if (!row.pendingLearn.includes(args.moveId)) throw new Error("Ese ataque no está pendiente de aprender.");
     row.pendingLearn = row.pendingLearn.filter((id) => id !== args.moveId);
@@ -561,10 +602,11 @@ export const api = {
 
   async remindMove(args: { cardId: string; moveId: string; replaceMoveId: string | null }) {
     const save = load();
-    requireCatalog(args.cardId);
-    requirePlayable(args.cardId);
+    const cardId = canonicalCardIdForGender(args.cardId, save.profile.heroGender);
+    requireCatalog(cardId);
+    requirePlayable(cardId);
     if (save.profile.moveReminders < 1) throw new Error("No tienes objetos recordadores. Se consiguen rara vez en combates.");
-    const row = save.owned[args.cardId];
+    const row = save.owned[cardId];
     if (!row) throw new Error("No tienes esa carta.");
     if (!row.forgotten.includes(args.moveId)) throw new Error("Ese ataque no está olvidado.");
     if (row.equipped.length >= 4 && (!args.replaceMoveId || !row.equipped.includes(args.replaceMoveId))) {
@@ -583,11 +625,12 @@ export const api = {
 
   async trainCard(args: { cardId: string; sessions: number }) {
     const save = load();
-    requireCatalog(args.cardId);
-    requirePlayable(args.cardId);
+    const cardId = canonicalCardIdForGender(args.cardId, save.profile.heroGender);
+    requireCatalog(cardId);
+    requirePlayable(cardId);
     const sessions = Math.max(1, Math.min(20, Math.floor(args.sessions)));
     const cost = sessions * 800;
-    const row = save.owned[args.cardId];
+    const row = save.owned[cardId];
     if (!row) throw new Error("No tienes esa carta: solo puedes entrenar cartas de tu colección.");
     if (row.level >= 200) throw new Error("Esa carta ya está al nivel máximo (200): no se gasta zeni en entrenarla.");
     if (save.profile.zeni < cost) throw new Error("No tienes zeni suficiente. El zeni solo se gasta entrenando y se gana en cualquier combate.");
@@ -596,8 +639,8 @@ export const api = {
     store(save);
     return {
       ok: true,
-      leveled: r.to > r.from ? [{ cardId: args.cardId, from: r.from, to: r.to }] : [],
-      autoLearned: r.learnedNow.map((moveId) => ({ cardId: args.cardId, moveId })),
+      leveled: r.to > r.from ? [{ cardId, from: r.from, to: r.to }] : [],
+      autoLearned: r.learnedNow.map((moveId) => ({ cardId, moveId })),
     };
   },
 
@@ -609,6 +652,7 @@ export const api = {
         throw new Error(`Necesitas las 7 Bolas de Dragón para invocar a Shenron. Tienes ${p.dragonBalls}. Se consiguen rara vez en cualquier combate.`);
       }
       const pool = CARDS.filter((c) => c.obtain === "gacha" && !isArtPending(c.id)
+        && isCardVisibleForGender(c.id, p.heroGender)
         && (c.rarity === "LR" || c.rarity === "DIVINA"));
       const divina = pool.filter((c) => c.rarity === "DIVINA");
       const lr = pool.filter((c) => c.rarity === "LR");
@@ -629,7 +673,7 @@ export const api = {
     }
     const cost = args.count === 10 ? banner.cost10 : banner.cost1;
     if (p.stones < cost) throw new Error("No tienes gemas suficientes. Las gemas se ganan en cualquier combate.");
-    const pool = CARDS.filter(banner.pool);
+    const pool = bannerPoolForGender(banner, p.heroGender);
     for (const [rarity] of banner.rates) {
       if (!pool.some((c) => c.rarity === rarity)) {
         throw new Error(`El banner ${banner.name} anuncia rareza ${rarity} pero no tiene cartas de esa rareza. No se te ha cobrado nada.`);
@@ -973,8 +1017,8 @@ export const api = {
   async resetSave(args: { heroName: string }) {
     const save = freshSave();
     save.profile.heroName = args.heroName.trim();
-    save.profile.zeni = 500000;
-    save.profile.stones = 3000;
+    save.profile.zeni = 0;
+    save.profile.stones = 0;
     save.profile.moveReminders = 5;
     save.profile.achievements = ["__reset_v13", "__starter_v1"];
     grantCard(save, "hero-base", 5);

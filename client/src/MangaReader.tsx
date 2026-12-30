@@ -409,7 +409,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
 
           {/* Grupo de personajes nombrados en la narración, todos visibles */}
           {panel.arts && panel.arts.length > 1 ? (
-            <div className="absolute inset-x-0 bottom-0 z-[3] flex h-[62%] items-end justify-center"
+            <div className="absolute inset-x-0 bottom-0 z-[3] flex h-[62%] items-end justify-center pb-8"
               style={panel.flashback ? { filter: "sepia(.55) grayscale(.35) contrast(1.04)" } : undefined}>
               {panel.arts.map((id) => {
                 let card = null;

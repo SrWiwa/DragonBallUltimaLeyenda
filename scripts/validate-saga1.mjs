@@ -3,7 +3,10 @@
 // Comprueba 120 capítulos, cartas existentes, desbloqueos, niveles parejos,
 // dificultad por cálculo contra statsAt, género sin barras, pool del banner
 // y fórmula/migración de misiones. Falla con código 1 si algo no cuadra.
-import { BANNERS, CARDS, CARD_MAP, getCard, learnset, statsAt, ultimateMove } from "../server/src/catalog.ts";
+import {
+  BANNERS, CARDS, CARD_MAP, bannerPoolForGender, canonicalTeamForGender, getCard,
+  isCardVisibleForGender, learnset, mergeChosenCounterpartOwned, statsAt, ultimateMove,
+} from "../server/src/catalog.ts";
 import { existsSync, readFileSync } from "node:fs";
 import { CHAPTERS, SPOUSE_BY_GENDER, STORY_ARCS, STORY_BATTLE_EVENTS, renderStoryText } from "../server/src/story.ts";
 import { SAGA1_DIALOGUE } from "../server/src/story-saga1-dialogue.ts";
@@ -194,15 +197,16 @@ for (const c of CHAPTERS) for (const scene of DIALOGUE[c.id] ?? []) for (const l
     `fuga género chica cap ${c.id}: ${rendered.slice(0, 100)}`);
 }
 
-// Banner Personajes Historia: 117 creadas (68 Saga 1 + 23 Saga 2 + Shion/Shara 26),
-// protagonista fuera, bloqueado al 60. Banner Saga 2: solo sus 23,
+// Banner Personajes Historia: 104 creadas en cada ruta (117 en catálogo
+// menos las 13 de la contraparte que ya eres), bloqueado al 60. Saga 2: 23,
 // bloqueado hasta completar la Saga 2 (capítulo 120).
 const historia = BANNERS.find((b) => b.id === "personajes-historia");
 check(!!historia, "falta banner personajes-historia");
 check(historia?.name === "Personajes Historia", "nombre del banner");
 check(historia?.lockedUntilStory === 60, "banner no bloqueado hasta el capítulo 60");
-const pool = CARDS.filter(historia.pool);
-check(pool.length === 117, `pool Personajes Historia: ${pool.length} != 117`);
+const pool = bannerPoolForGender(historia, "chica");
+check(pool.length === 104, `pool Personajes Historia chica: ${pool.length} != 104`);
+check(bannerPoolForGender(historia, "chico").length === 104, "pool Personajes Historia chico != 104");
 check(CARDS.length === 262, `catálogo: ${CARDS.length} != 262`);
 check(pool.every((c) => c.origin === "original" && !c.id.startsWith("hero-")),
   "pool Personajes Historia con cartas no creadas o protagonista");
@@ -225,20 +229,46 @@ check(poolSaga2.every((c) => c.origin === "original"), "pool Saga 2 con cartas n
 for (const rarity of saga2.rates.map(([r]) => r)) {
   check(poolSaga2.some((c) => c.rarity === rarity), `banner Saga 2 anuncia ${rarity} sin cartas`);
 }
-// Shion y Shara: 13 formas invocables cada uno, Yuna y Yuto siempre, y
-// nombre canónico en historia aunque la partida antigua trajera otro.
-for (const who of ["shion", "shara"]) {
-  const forms = CARDS.filter((c) => c.id.startsWith(`${who}-`));
-  check(forms.length === 13, `${who}: ${forms.length} formas != 13`);
-  check(forms.every((c) => c.obtain === "gacha" && c.name === (who === "shara" ? "Shara" : "Shion")),
-    `${who}: no invocable o nombre mal`);
-  check(forms.every((c) => pool.some((p) => p.id === c.id)), `${who} fuera de Personajes Historia`);
+// Shion/Shara: en catálogo 13+13, pero en cada ruta solo sale la opuesta;
+// la elegida se funde en hero-* sin duplicar colección/equipo/banners.
+for (const [gender, chosen, opposite] of [["chica", "shara", "shion"], ["chico", "shion", "shara"]]) {
+  const visible = CARDS.filter((c) => isCardVisibleForGender(c.id, gender));
+  check(visible.length === 249, `colección visible ${gender}: ${visible.length} != 249`);
+  check(!visible.some((c) => c.id.startsWith(`${chosen}-`)), `${chosen} visible en ruta ${gender}`);
+  check(visible.filter((c) => c.id.startsWith(`${opposite}-`)).length === 13,
+    `${opposite} no conserva 13 en ruta ${gender}`);
+  for (const banner of BANNERS) {
+    const bannerPool = bannerPoolForGender(banner, gender);
+    check(!bannerPool.some((c) => c.id.startsWith(`${chosen}-`)),
+      `${chosen} en banner ${banner.id} ruta ${gender}`);
+    if (banner.id !== "saga-2") {
+      check(bannerPool.filter((c) => c.id.startsWith(`${opposite}-`)).length === 13,
+        `${opposite} fuera de banner ${banner.id} ruta ${gender}`);
+      check(bannerPool.some((c) => c.id === "yuna") && bannerPool.some((c) => c.id === "yuto"),
+        `Yuna/Yuto fuera de banner ${banner.id} ruta ${gender}`);
+    }
+  }
+  const merged = mergeChosenCounterpartOwned([
+    { cardId: "hero-ssj", level: 40, xp: 10, dupes: 2, rarityXp: 250, rarityTier: 2,
+      equipped: ["hero-ssj-m5"], forgotten: [], pendingLearn: [] },
+    { cardId: `${chosen}-ssj`, level: 55, xp: 20, dupes: 5, rarityXp: 700, rarityTier: 4,
+      equipped: [`${chosen}-ssj-m15`], forgotten: [`${chosen}-ssj-m5`], pendingLearn: [] },
+    { cardId: `${opposite}-ssj`, level: 30, xp: 0, dupes: 0, rarityXp: 0, rarityTier: 0,
+      equipped: [`${opposite}-ssj-m5`], forgotten: [], pendingLearn: [] },
+  ], gender);
+  const hero = merged.find((o) => o.cardId === "hero-ssj");
+  check(merged.length === 2 && hero?.level === 55 && hero?.dupes === 5
+    && hero?.rarityXp === 700 && hero?.rarityTier === 4
+    && hero.equipped.includes("hero-ssj-m15"),
+  `fusión contraparte elegida mal en ruta ${gender}`);
+  check(canonicalTeamForGender(["hero-ssj", `${chosen}-ssj`, `${opposite}-ssj`], gender)
+    .join(",") === `hero-ssj,${opposite}-ssj`, `equipo duplicado en ruta ${gender}`);
 }
 check(CARDS.some((c) => c.id === "yuna") && CARDS.some((c) => c.id === "yuto"), "faltan Yuna/Yuto");
 check(renderStoryText("{hero} y Saito", "NombreViejo", "chico") === "Shion y Saito", "canónico chico");
 check(renderStoryText("{hero} y Saito", "NombreViejo", "chica") === "Shara y Saito", "canónico chica");
 console.log(`banner Saga 2: ${poolSaga2.length} cartas, bloqueado hasta completar la Saga 2`);
-console.log(`banner Personajes Historia: ${pool.length} cartas, bloqueado hasta capítulo 60`);
+console.log(`banner Personajes Historia: ${pool.length} cartas por ruta, bloqueado hasta capítulo 60`);
 
 // Misiones infinitas: fórmula creciente y migración de logros antiguos.
 for (const def of MISSIONS) {
@@ -427,6 +457,41 @@ for (const [chapterId, pattern] of [
     if (banner.id === "personajes-historia") check(banner.pool(yuto), "Yuto fuera de Personajes Historia");
   }
   console.log(`markdown visible: ${visible} líneas sin asteriscos; rótulo FLASHBACK sobre las placas; Saito a secas en historia`);
+}
+
+// Doble contraparte, elección sin scroll, moneda inicial y viñetas 73/104.
+{
+  const read = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
+  const app = read("../client/src/App.tsx");
+  const reader = read("../client/src/MangaReader.tsx");
+  const localApi = read("../web/src/local-api.ts");
+  const actions = read("../server/src/actions.ts");
+  check(/h-dvh max-h-dvh overflow-hidden/.test(app)
+    && /grid-rows-\[auto_auto_minmax\(0,1fr\)_auto_auto\]/.test(app)
+    && /safe-area-inset-bottom/.test(app),
+    "elección protagonista sin layout dvh/safe-area sin scroll");
+  check(app.includes("Empiezas con tu carta, 0 gemas y 0 zeni."),
+    "onboarding no anuncia 0 gemas y 0 zeni");
+  check(!/zeni \+= 500000|stones \+= 3000|zeni = 500000|stones = 3000/.test(localApi),
+    "web sigue regalando moneda inicial");
+  check(!/profiles\.zeni\} \+ 500000|profiles\.stones\} \+ 3000|zeni: 500000, stones: 3000/.test(actions),
+    "servidor sigue regalando moneda inicial");
+  check(/pb-8/.test(reader) && reader.includes("Toca para seguir"),
+    "viñetas de grupo sin reserva inferior: Toca para seguir puede tapar placas");
+  const cap73 = SAGA2_DIALOGUE[73].flatMap((sc) => sc.lines);
+  const cap73Chica = cap73.map((l) => renderStoryText(`${l.speaker}: ${l.text}`, null, "chica")).join("\n");
+  check(!/¿Enfadada de verdad|un compañera|una humana profesional|leyenda saiyan del planeta|ella toca el suelo/.test(cap73Chica),
+    "cap 73 ruta Yuto/Shara con fugas de género");
+  check(cap73.some((l) => l.arts?.includes("yuna") && l.arts?.includes("hero-base")),
+    "cap 73 sin Yuto/Yuna y protagonista visibles juntos");
+  const madrePadre = SAGA2_DIALOGUE[78].flatMap((sc) => sc.lines)
+    .find((l) => l.text.includes("Si tu madre y tu {padre}"));
+  check(madrePadre?.arts?.includes("yuna") && madrePadre.arts.includes("hero-base"),
+    "viñeta tu madre/padre sin cónyuge y protagonista visibles");
+  check(renderStoryText(madrePadre.text, null, "chica")
+    === "Puedes. Si tu padre y tu mamá están de acuerdo.",
+    "viñeta tu madre/padre mal renderizada en ruta chica");
+  console.log("doble contraparte, elección dvh, moneda 0 y viñetas 73/78/104 OK");
 }
 
 if (errors.length) {

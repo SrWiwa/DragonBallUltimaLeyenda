@@ -148,8 +148,8 @@ app = mustReplace(app, "  TYPE_LABEL, TypeEmblem, cardCategory, cardName",
   "  TYPE_LABEL, TypeEmblem, cardCategory, cardName, useArtSrc", "app art hook import");
 app = mustReplace(app, '{ id: "online", label: "Ranked", Icon: Trophy }', '{ id: "online", label: "Ranked", Icon: Trophy }', "tab online");
 app = mustReplace(app, ">Ranked Online</span>", ">Ranked Online</span>", "home online");
-app = mustReplace(app, "Empiezas con tu carta, 3.000 gemas y 500.000 zeni.",
-  "Empiezas con tu carta, 3.000 gemas y 500.000 zeni. Tu partida se guarda en este navegador.", "onboarding moneda");
+app = mustReplace(app, "Empiezas con tu carta, 0 gemas y 0 zeni.",
+  "Empiezas con tu carta, 0 gemas y 0 zeni. Tu partida se guarda en este navegador.", "onboarding moneda");
 app = mustReplace(app, '<h1 className="font-display text-3xl text-orange-300">Ranked Online</h1>',
   '<h1 className="font-display text-3xl text-orange-300">Ranked Online</h1>', "online titulo");
 app = mustReplace(app,
