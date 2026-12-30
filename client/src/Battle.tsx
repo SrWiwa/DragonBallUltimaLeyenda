@@ -279,7 +279,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
   return (
     <div className="relative h-[calc(100dvh-4.5rem)] overflow-hidden">
       {/* Escenario a pantalla: personajes grandes y enteros, HUD en esquinas */}
-      <div className={`relative overflow-hidden rounded-3xl ring-2 ring-white/25 ${fx?.kind === "ultimate" ? "anim-screen-shake" : ""}`}
+      <div className={`relative h-full overflow-hidden rounded-3xl ring-2 ring-white/25 ${fx?.kind === "ultimate" ? "anim-screen-shake" : ""}`}
         style={{ boxShadow: "0 18px 40px rgba(0,0,0,.6)" }}>
         <SceneBg scene={scene} blur={false} />
         {(fx?.kind === "ultimate" || fx?.kind === "phase" || fx?.kind === "storyEvent") && <div className="absolute inset-0 bg-black/45" aria-hidden />}
