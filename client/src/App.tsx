@@ -404,10 +404,10 @@ function HomeTab({ data }: {
           style={{ left: `${x}%`, width: 7, height: 7, animationDelay: `${i * 0.55}s`,
             background: "radial-gradient(circle,#fffbe6,#f59e0b 70%,transparent)", boxShadow: "0 0 12px 3px rgba(245,158,11,.85)" }} />
       ))}
-      <div className="relative flex h-full flex-col items-center justify-end gap-1 px-4 pb-2 sm:flex-row sm:gap-2">
-        <h1 className="font-display mb-0 text-5xl sm:mb-[8%] leading-none sm:text-7xl text-white drop-shadow-[0_5px_5px_rgba(0,0,0,.95)] lg:text-9xl">{shownName}</h1>
-        <CharacterArt card={heroCard} heroName={heroName} rarityTier={(homeOwned ?? heroOwned)?.rarityTier ?? 0} showLabel={false}
-          className="anim-floaty h-[88%] w-auto shrink-0" />
+      <div className="relative flex h-full w-full min-w-0 flex-col items-center justify-end gap-1 overflow-hidden px-4 pb-2 sm:flex-row sm:justify-center sm:gap-2">
+        <h1 className="font-display mb-0 max-w-full shrink-0 truncate text-5xl sm:mb-[8%] sm:min-w-0 sm:shrink leading-none sm:text-7xl text-white drop-shadow-[0_5px_5px_rgba(0,0,0,.95)] lg:text-8xl">{shownName}</h1>
+        <CharacterArt key={heroCard.id} card={heroCard} heroName={heroName} rarityTier={(homeOwned ?? heroOwned)?.rarityTier ?? 0} showLabel={false}
+          className="anim-floaty h-[72%] w-[min(78vw,420px)] min-w-0 shrink sm:h-[88%] sm:w-[min(42vw,520px)] lg:w-[min(34vw,560px)]" />
       </div>
       <select aria-label="Personaje de la pantalla principal" value={homeOwned ? homeId : ""}
         onChange={(e) => { setHomeId(e.target.value); localStorage.setItem("db-home-card", e.target.value); }}
@@ -782,6 +782,12 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
         {CHAPTERS.filter((c) => c.arc === arc.arc).map((chapter) => {
           const done = chapter.id <= progress;
           const unlocked = chapter.id <= progress + 1;
+          // La lista anuncia los rivales reales del combate, no el nivel
+          // de referencia interno del capítulo: así lista, detalle y
+          // combate dicen los mismos niveles.
+          const rivalLevels = chapter.enemies.map((f) => f.level);
+          const rivalLabel = rivalLevels.length === 0 ? "Solo historia"
+            : `Rivales Nv ${Math.min(...rivalLevels)}${Math.max(...rivalLevels) > Math.min(...rivalLevels) ? `-${Math.max(...rivalLevels)}` : ""} · Combate`;
           return (
             <button key={chapter.id} type="button" disabled={!unlocked}
               onClick={() => { setSelectedId(chapter.id); setReachedEnd(false); }}
@@ -792,7 +798,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
               </span>
               <span className="min-w-0">
                 <span className="block truncate font-display text-lg leading-5 text-white">{renderStoryText(chapter.title, heroName, gender)}</span>
-                <span className="block text-xs font-semibold text-[var(--dim)]">Nv {chapter.level}{chapter.noBattle ? " · Solo historia" : " · Combate"}{done ? " · ✓" : unlocked ? " · Disponible" : ` · Completa el ${chapter.id - 1}`}</span>
+                <span className="block text-xs font-semibold text-[var(--dim)]">{rivalLabel}{done ? " · ✓" : unlocked ? " · Disponible" : ` · Completa el ${chapter.id - 1}`}</span>
               </span>
             </button>
           );

@@ -367,6 +367,10 @@ const SAGA3_SCENE_BG: Record<number, SceneId[]> = {
 function panelScene(chapterId: number, sceneIdx: number, title: string, fallback: SceneId): SceneId {
   const t = title.toLowerCase();
   if (chapterId >= 151) {
+    // La noche manda sobre el título: en el 167 «La ciudad se apaga» y
+    // «Protocolos y familia» no pueden pisar el torneo-noche con fondos
+    // soleados de capital/casa.
+    if (fallback === "torneo-noche") return fallback;
     if (/casa|hogar|desayuno|familia/.test(t)) return "casa";
     if (/atalaya/.test(t)) return "atalaya";
     if (/templo|umbral|namek/.test(t)) return "templo";

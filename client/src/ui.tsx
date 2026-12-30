@@ -47,7 +47,7 @@ export const SCENES: Record<SceneId, { img: string; filter: string; label: strin
   dojo: { img: dojoImg, filter: "none", label: "Dojo" },
   templo: { img: temploImg, filter: "none", label: "Templo Glind" },
   capital: { img: capitalImg, filter: "none", label: "Capital reconstruida" },
-  "torneo-noche": { img: torneoImg, filter: "brightness(.45) hue-rotate(18deg) saturate(.75)", label: "Torneo de noche" },
+  "torneo-noche": { img: torneoImg, filter: "brightness(.34) hue-rotate(24deg) saturate(.65)", label: "Torneo de noche" },
 };
 
 export function SceneBg({ scene, blur = true }: { scene: SceneId; blur?: boolean }) {
