@@ -366,7 +366,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
         </div>
       </div>
 
-      <div className="absolute left-2 top-20 z-30 max-w-[38%] space-y-0.5 rounded-2xl bg-black/55 px-3 py-2 ring-1 ring-white/10"
+      <div className="absolute left-2 top-28 z-30 max-w-[38%] space-y-0.5 rounded-2xl bg-black/55 px-3 py-2 ring-1 ring-white/10"
         aria-live="polite" aria-label="Registro de combate">
         {[...shownLog].slice(-1).map((line, i, arr) => (
           <p key={`${shownLog.length}-${i}`} className={`${i < arr.length - 2 ? "hidden sm:block " : ""}${i === arr.length - 1 ? "text-[15px] font-bold leading-snug text-white" : "text-[13px] font-semibold leading-snug text-white/50"}`}>{line}</p>
