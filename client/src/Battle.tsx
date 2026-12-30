@@ -433,7 +433,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
           )}
           {!mustSwitch && menu === "attack" && (
             <>
-              <div className="grid grid-cols-1 gap-1.5">
+              <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                 {moves.map((m) => {
                   const disabled = myFighter.ki < m.kiCost;
                   const est = estimateDamage(myFighter, foeFighter, m);
