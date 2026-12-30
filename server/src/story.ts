@@ -1,5 +1,6 @@
 import type { StoryBattleEvent } from "./engine";
 import { CHAPTERS_SAGA2 } from "./story-saga2";
+import { CHAPTERS_SAGA3 } from "./story-saga3";
 // Saga 1: Saga de Morgana (60 capítulos, 5 arcos de 12).
 // Títulos, tipos, niveles recomendados, combates, recompensas y sinopsis
 // salen del documento de la saga aprobado por Pkm; los diálogos completos
@@ -42,6 +43,11 @@ export const STORY_ARCS: { arc: number; title: string; from: number; to: number 
   { arc: 8, title: "Las grietas se abren", from: 85, to: 96 },
   { arc: 9, title: "El Reino Demoníaco", from: 97, to: 108 },
   { arc: 10, title: "La guerra del mundo exterior", from: 109, to: 120 },
+  { arc: 11, title: "La Tierra en paz", from: 121, to: 126 },
+  { arc: 12, title: "Buscando al más fuerte", from: 127, to: 132 },
+  { arc: 13, title: "La sombra de Kael", from: 133, to: 138 },
+  { arc: 14, title: "El legado de Jiren", from: 139, to: 144 },
+  { arc: 15, title: "La grieta", from: 145, to: 150 },
 ];
 
 const CHAPTERS_SAGA1: Chapter[] = [
@@ -107,7 +113,7 @@ const CHAPTERS_SAGA1: Chapter[] = [
   {"id": 60, "title": "La última leyenda", "arc": 5, "arcTitle": "Morgana", "kind": "Combate final", "level": 60, "scene": "vacio", "sceneName": "Cráter de la puerta", "team": [{"cardId": "hero-ssj4", "level": 60}, {"cardId": "daikon", "level": 60, "displayLabel": "Daikon purificado"}, {"cardId": "aka-kaioken", "level": 60}, {"cardId": "nasu-ssj", "level": 60}, {"cardId": "biru", "level": 60}, {"cardId": "glacier-negro", "level": 60, "displayLabel": "Glacier"}], "enemies": [{"cardId": "zuke-maligno", "level": 59, "displayLabel": "Réplica maligna de Morgana"}, {"cardId": "bujin", "level": 59, "displayLabel": "Réplica de Morgana"}, {"cardId": "darkarak", "level": 59, "displayLabel": "Réplica de Morgana"}, {"cardId": "cellion-perfecto", "level": 60, "displayLabel": "Réplica de Morgana"}, {"cardId": "gomahra-monstruo", "level": 60, "displayLabel": "Réplica de Morgana"}, {"cardId": "morgana", "level": 62, "boss": true, "displayLabel": "Morgana con el poder de la puerta"}], "rewardStones": 390, "rewardZeni": 26000, "grantCards": ["morgana"]},
 ];
 
-export const CHAPTERS: Chapter[] = [...CHAPTERS_SAGA1, ...CHAPTERS_SAGA2];
+export const CHAPTERS: Chapter[] = [...CHAPTERS_SAGA1, ...CHAPTERS_SAGA2, ...CHAPTERS_SAGA3];
 
 /** Eventos guionizados de batalla de historia: transformación/fusión
  *  narrativa SOLO cuando el guion lo permite (turno o umbral de Vida).
@@ -170,6 +176,9 @@ export const STORY_BATTLE_EVENTS: Record<number, StoryBattleEvent[]> = {
   118: [{ id: "ch118-lb", side: "a", cardId: "hero-ssj4", toCardId: "hero-ssj4-lb",
     trigger: { type: "turn", turn: 3 }, label: "¡SSJ4 LIMIT BREAKER!",
     text: "★ Sin ki divino y sin atajos: el SSJ4 rompe su límite por su familia. ¡LIMIT BREAKER!" }],
+  147: [{ id: "ch147-saito-ssj2", side: "a", cardId: "joven-saito-ssj", toCardId: "joven-saito-ssj2",
+    trigger: { type: "turn", turn: 2 }, label: "¡SAITO SUPER SAIYAN 2!",
+    text: "★ Los rayos rodean a Saito y su ki se afila: ¡SUPER SAIYAN 2! Kael, por fin, levanta la mirada." }],
   119: [{ id: "ch119-ojo-arrancado", side: "b", cardId: "gomahra-tercer-ojo", toCardId: "gomahra-monstruo",
     trigger: { type: "hpBelow", ratio: 0.35 }, label: "¡OJO ARRANCADO!", boss: true,
     text: "★ ¡El Tercer Ojo sale de la frente de Gomahra! Contención conseguida: el Ojo se sella aparte y Gomahra vive, destronado." }],

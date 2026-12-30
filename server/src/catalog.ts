@@ -251,6 +251,14 @@ const SAGA2: Tuple[] = [
 ];
 export const SAGA2_CARD_IDS: ReadonlySet<string> = new Set(SAGA2.map((t) => t[0]));
 
+// Saga 3: Kael, terrícola misterioso y orgulloso, discípulo de Jiren.
+// DIVINA como Jiren base, tipo INT. Sale en banners generales e Historia
+// y en el banner «Saga 3», bloqueado hasta completar la Saga 3 (cap. 150).
+const SAGA3: Tuple[] = [
+  ["kael", "Kael", "Legado de Jiren", "DIVINA", "INT", "orig/kael", 240, "equilibrado", "Impacto de Poder", "Legado Terrícola", undefined, "gacha"],
+];
+export const SAGA3_CARD_IDS: ReadonlySet<string> = new Set(SAGA3.map((t) => t[0]));
+
 const REAL: Tuple[] = [
   ["goku", "Goku", "Base", "SSR", "AGL", "real/goku-base", 130, "equilibrado", "Kamehameha", "Genkidama"],
   ["goku-ssj", "Goku", "Super Saiyan", "UR", "STR", "real/goku-ssj", 158, "equilibrado", "Kamehameha Instantáneo", "Super Kamehameha"],
@@ -403,6 +411,7 @@ export const CARDS: CardDef[] = [
   ...LEGENDS.map((t) => toCard(t, "original")),
   ...HISTORIA.map((t) => toCard(t, "original")),
   ...SAGA2.map((t) => toCard(t, "original")),
+  ...SAGA3.map((t) => toCard(t, "original")),
   ...REAL.map((t) => toCard(t, "real")),
 ];
 export const CARD_MAP = new Map(CARDS.map((c) => [c.id, c]));
@@ -546,6 +555,7 @@ const FAMILIES: [string, string[]][] = [
   ["kid-buu", ["Bola de Destrucción Planetaria", "Rayo de Transfiguración", "Kamehameha Instantáneo", "Explosión de Ira", "Goma Viviente"]],
   ["hit", ["Salto Temporal", "Puño Destello", "Jaula del Tiempo", "Prisión del Tiempo"]],
   ["jiren", ["Impacto de Poder", "Puño Invisible", "Onda de Energía a Máxima Potencia"]],
+  ["kael", ["Impacto de Poder", "Puño Invisible", "Legado Terrícola"]],
   ["toppo-base", ["Destello de la Justicia", "Tornado de la Justicia"]],
   ["toppo", ["Hakai", "Energía de la Destrucción", "Destello de la Justicia", "Esfera de la Destrucción", "Barrera de la Destrucción"]],
   ["granolah", ["Rayo de Dedo", "Disparo Certero", "Teletransporte"]],
@@ -843,12 +853,13 @@ export interface Banner {
   lockedUntilStory?: number;
   /** Saga que hay que completar para desbloquearlo (1 = caps. 1-60,
    *  2 = caps. 61-120 cuando exista). */
-  lockedUntilSaga?: 1 | 2;
+  lockedUntilSaga?: 1 | 2 | 3;
 }
 export function isBannerLocked(banner: Banner, storyChapter: number): boolean {
   return !!banner.lockedUntilStory && storyChapter < banner.lockedUntilStory;
 }
 export function bannerLockProgress(banner: Banner, storyChapter: number): [number, number] {
+  if (banner.lockedUntilSaga === 3) return [Math.max(0, Math.min(30, storyChapter - 120)), 30];
   if (banner.lockedUntilSaga === 2) return [Math.max(0, Math.min(60, storyChapter - 60)), 60];
   return [Math.min(storyChapter, banner.lockedUntilStory ?? 60), banner.lockedUntilStory ?? 60];
 }
@@ -898,6 +909,13 @@ export const BANNERS: Banner[] = [
     cost1: 10, cost10: 100,
     pool: (c) => SAGA2_CARD_IDS.has(c.id),
     rates: BASE_RATES, lockedUntilStory: 120, lockedUntilSaga: 2,
+  },
+  {
+    id: "saga-3", name: "Saga 3",
+    desc: "Solo Kael, el terrícola más fuerte de la Tierra y discípulo de Jiren (1 carta DIVINA INT). Se desbloquea al completar la Saga 3 entera.",
+    cost1: 10, cost10: 100,
+    pool: (c) => SAGA3_CARD_IDS.has(c.id),
+    rates: BASE_RATES, lockedUntilStory: 150, lockedUntilSaga: 3,
   },
 ];
 

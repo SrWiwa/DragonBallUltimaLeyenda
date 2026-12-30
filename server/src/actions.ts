@@ -553,7 +553,7 @@ async function grantPveRewards(
     ...(mode === "story" ? {
       firstClear, chapterId,
       storyChapter: firstClear && chapterId !== undefined ? chapterId : profile.storyChapter,
-      bannerUnlocked: firstClear && chapterId !== undefined && (chapterId === 60 || chapterId >= CHAPTERS.length),
+      bannerUnlocked: firstClear && chapterId !== undefined && (chapterId === 60 || chapterId === 120 || chapterId >= CHAPTERS.length),
     } : {}),
   };
   const payload = JSON.stringify(rewards);
@@ -1366,7 +1366,7 @@ export const Actions = {
       const result = {
         ok: true, firstClear: true, zeni: chapter.rewardZeni, stones: chapter.rewardStones,
         grantedCards: chapter.grantCards.map((id) => swapSpouseCardId(id, profile.heroGender === "chica" ? "chica" as const : "chico" as const)), storyChapter: chapter.id,
-        bannerUnlocked: chapter.id === 60 || chapter.id >= CHAPTERS.length,
+        bannerUnlocked: chapter.id === 60 || chapter.id === 120 || chapter.id >= CHAPTERS.length,
       };
       const payload = JSON.stringify(result);
       const claimId = `story-first:${profile.id}:${chapter.id}`;
