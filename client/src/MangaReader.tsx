@@ -186,6 +186,8 @@ const SPEAKER_ART: Record<string, string> = {
   Freezer: "freezer", "Eis Shenron": "eis-shenron",
   "Nouva Shenron": "nouva-shenron", Saito: "nino-saito",
   "Niño Saito": "nino-saito",
+  "Madre de Kael": "madre-de-kael", "Padre de Kael": "padre-de-kael",
+  "Soldado de Glacier": "soldado-raso-glacier",
 };
 
 // Solo viñetas: notas de guion, tokens y resúmenes de arco que el documento
@@ -228,11 +230,10 @@ function narrationOverride(chapterId: number, text: string):
   if (chapterId === 4 && /El planeta de Kaio del Norte era diminuto/.test(text)) {
     return { arts: ["kaito", "kaio-del-norte"] };
   }
-  // Saga 3: Saito ya es joven en la narración presente; Kael niño, sus
-  // padres y el soldado de Glacier no tienen diseño aprobado, así que
-  // esas viñetas van sin arte (nunca el Kael adulto ni Glacier).
+  // Saga 3: Saito ya es joven en la narración presente; en el flashback
+  // del pueblo Kael sale niño con su diseño propio, nunca el adulto.
   if (chapterId >= 121 && /Kael niño|Kael despertó|ruinas de su pueblo|valle terrícola de casas bajas/.test(text)) {
-    return { none: true };
+    return { art: "kael-nino" };
   }
   if (chapterId >= 121 && /\bSaito\b/.test(text) && !/aún era un niño/.test(text)) {
     return { art: "joven-saito" };

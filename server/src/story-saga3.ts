@@ -2418,35 +2418,43 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kael",
-     "text": "Madre, he terminado antes. Si me dejas, subo a la colina a entrenar hasta que anochezca."
+     "text": "Madre, he terminado antes. Si me dejas, subo a la colina a entrenar hasta que anochezca.",
+     "art": "kael-nino"
     },
     {
      "speaker": "Madre de Kael",
-     "text": "Entrenarás después de cenar. Y nada de mirar las estrellas como enemigas, Kael."
+     "text": "Entrenarás después de cenar. Y nada de mirar las estrellas como enemigas, Kael.",
+     "art": "madre-de-kael"
     },
     {
      "speaker": "Kael",
-     "text": "No son enemigas. Es que siento que algo se acerca y nadie más lo nota."
+     "text": "No son enemigas. Es que siento que algo se acerca y nadie más lo nota.",
+     "art": "kael-nino"
     },
     {
      "speaker": "Padre de Kael",
-     "text": "Tienes buen oído para el peligro, hijo. Úsalo para estar pendiente de los tuyos, no para vivir con miedo."
+     "text": "Tienes buen oído para el peligro, hijo. Úsalo para estar pendiente de los tuyos, no para vivir con miedo.",
+     "art": "padre-de-kael"
     },
     {
      "speaker": "Kael",
-     "text": "Eso haré. Este pueblo es mi casa. Nadie lo tocará mientras yo respire."
+     "text": "Eso haré. Este pueblo es mi casa. Nadie lo tocará mientras yo respire.",
+     "art": "kael-nino"
     },
     {
      "speaker": "Madre de Kael",
-     "text": "Primero cena, defensor del valle. Con el estómago vacío no se salva a nadie."
+     "text": "Primero cena, defensor del valle. Con el estómago vacío no se salva a nadie.",
+     "art": "madre-de-kael"
     },
     {
      "speaker": "Kael",
-     "text": "Vale. Pero mañana entreno el doble."
+     "text": "Vale. Pero mañana entreno el doble.",
+     "art": "kael-nino"
     },
     {
      "speaker": "Madre de Kael",
-     "text": "Mañana, si ayudas con el huerto y no miras al cielo con cara de tormenta."
+     "text": "Mañana, si ayudas con el huerto y no miras al cielo con cara de tormenta.",
+     "art": "madre-de-kael"
     }
    ]
   },
@@ -2460,23 +2468,28 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Soldado de Glacier",
-     "text": "Sector marcado. Glacier quiere el valle vacío antes del amanecer."
+     "text": "Sector marcado. Glacier quiere el valle vacío antes del amanecer.",
+     "art": "soldado-raso-glacier"
     },
     {
      "speaker": "Kael",
-     "text": "¡Fuera de mi pueblo! ¡No os hemos hecho nada!"
+     "text": "¡Fuera de mi pueblo! ¡No os hemos hecho nada!",
+     "art": "kael-nino"
     },
     {
      "speaker": "Padre de Kael",
-     "text": "¡Kael, corre a la cueva! ¡Protege a tu madre y no mires atrás!"
+     "text": "¡Kael, corre a la cueva! ¡Protege a tu madre y no mires atrás!",
+     "art": "padre-de-kael"
     },
     {
      "speaker": "Kael",
-     "text": "¡No! ¡Puedo pelear! ¡He entrenado para esto!"
+     "text": "¡No! ¡Puedo pelear! ¡He entrenado para esto!",
+     "art": "kael-nino"
     },
     {
      "speaker": "Madre de Kael",
-     "text": "Vive, Kael. Si hoy caemos, que quede alguien que recuerde cómo éramos."
+     "text": "Vive, Kael. Si hoy caemos, que quede alguien que recuerde cómo éramos.",
+     "art": "madre-de-kael"
     },
     {
      "speaker": "Narración",
@@ -2484,7 +2497,8 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kael",
-     "text": "¡Madre! ¡Padre! ¡Contestádme!"
+     "text": "¡Madre! ¡Padre! ¡Contestádme!",
+     "art": "kael-nino"
     }
    ]
   },
@@ -2498,7 +2512,8 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kael",
-     "text": "¡Madre! ¡Padre! ¡Contestádme!"
+     "text": "¡Madre! ¡Padre! ¡Contestádme!",
+     "art": "kael-nino"
     },
     {
      "speaker": "Narración",
@@ -2506,7 +2521,8 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kael",
-     "text": "Glacier... Os encontraré. Aunque tarde toda la vida, os encontraré."
+     "text": "Glacier... Os encontraré. Aunque tarde toda la vida, os encontraré.",
+     "art": "kael-nino"
     },
     {
      "speaker": "Narración",

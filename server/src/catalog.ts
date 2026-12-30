@@ -251,11 +251,22 @@ const SAGA2: Tuple[] = [
 ];
 export const SAGA2_CARD_IDS: ReadonlySet<string> = new Set(SAGA2.map((t) => t[0]));
 
-// Saga 3: Kael, terrícola misterioso y orgulloso, discípulo de Jiren.
-// DIVINA como Jiren base, tipo INT. Sale en banners generales e Historia
-// y en el banner «Saga 3», bloqueado hasta completar la Saga 3 (cap. 150).
+// Saga 3: Kael, terrícola misterioso y orgulloso, discípulo de Jiren
+// (DIVINA como Jiren base, tipo INT), su familia del pueblo perdido, el
+// soldado raso de Glacier del flashback y sus oficiales Vexal y Bront
+// (rollo Zarbon/Dodoria, importantes pero bajo los Exploradores de Hielo,
+// sin hielo: morado/dorado y rosa/rojo). Salen en banners generales e Historia y
+// en el banner «Saga 3», bloqueado hasta completar la Saga 3 (cap. 150).
+// Padres terrícolas sin rareza divina; Kael niño con potencial, sin acercarse
+// al Kael adulto; el raso es débil.
 const SAGA3: Tuple[] = [
   ["kael", "Kael", "Legado de Jiren", "DIVINA", "INT", "orig/kael", 240, "equilibrado", "Impacto de Poder", "Legado Terrícola", undefined, "gacha"],
+  ["madre-de-kael", "Madre de Kael", "Defensora del Valle", "SR", "TEQ", "orig/madre-de-kael", 90, "apoyo", "Voz del Valle", "Que Quede Alguien que Recuerde", undefined, "gacha"],
+  ["padre-de-kael", "Padre de Kael", "Defensor del Valle", "SR", "PHY", "orig/padre-de-kael", 94, "tanque", "Puño del Valle", "Última Resistencia del Valle", undefined, "gacha"],
+  ["kael-nino", "Kael Niño", "Defensor del Valle", "SSR", "INT", "orig/kael-nino", 118, "equilibrado", "Puño Cerrado", "Defensor del Valle", "kael", "gacha"],
+  ["soldado-raso-glacier", "Soldado Raso de Glacier", "Ejército de Glacier", "SR", "AGL", "orig/soldado-raso-glacier", 72, "veloz", "Disparo de Bláster", "Sector Marcado", undefined, "gacha"],
+  ["vexal", "Vexal", "Oficial de Glacier", "SSR", "INT", "orig/vexal", 102, "ki", "Rayo Violeta", "Orden de Vexal", undefined, "gacha"],
+  ["bront", "Bront", "Oficial de Glacier", "SSR", "PHY", "orig/bront", 100, "tanque", "Puño de Bront", "Embate de Bront", undefined, "gacha"],
 ];
 export const SAGA3_CARD_IDS: ReadonlySet<string> = new Set(SAGA3.map((t) => t[0]));
 
@@ -556,6 +567,12 @@ const FAMILIES: [string, string[]][] = [
   ["hit", ["Salto Temporal", "Puño Destello", "Jaula del Tiempo", "Prisión del Tiempo"]],
   ["jiren", ["Impacto de Poder", "Puño Invisible", "Onda de Energía a Máxima Potencia"]],
   ["kael", ["Impacto de Poder", "Puño Invisible", "Legado Terrícola"]],
+  ["madre-de-kael", ["Voz del Valle", "Barrera de Ki", "Que Quede Alguien que Recuerde"]],
+  ["padre-de-kael", ["Puño del Valle", "Onda de Choque", "Última Resistencia del Valle"]],
+  ["kael-nino", ["Puño Cerrado", "Onda de Ki", "Defensor del Valle"]],
+  ["soldado-raso-glacier", ["Disparo de Bláster", "Ráfaga de Bláster", "Sector Marcado"]],
+  ["vexal", ["Rayo Violeta", "Telequinesis", "Orden de Vexal"]],
+  ["bront", ["Puño de Bront", "Onda de Choque", "Embate de Bront"]],
   ["toppo-base", ["Destello de la Justicia", "Tornado de la Justicia"]],
   ["toppo", ["Hakai", "Energía de la Destrucción", "Destello de la Justicia", "Esfera de la Destrucción", "Barrera de la Destrucción"]],
   ["granolah", ["Rayo de Dedo", "Disparo Certero", "Teletransporte"]],
@@ -882,7 +899,7 @@ const BASE_RATES: [Rarity, number][] = [["SR", 80], ["SSR", 12.5], ["UR", 5], ["
 // cartas creadas de la historia anterior + las 11 de Shallot, Giblet y
 // Shallet, Daikon purificado, los 5 Exploradores de Hielo, Kaito
 // (fusión de Kai y Kaio), Kaio del Norte, las 23 de la Saga 2 y solo la
-// contraparte opuesta del protagonista = 104 cartas por ruta, protagonista
+// contraparte opuesta del protagonista = 113 cartas por ruta, protagonista
 // y contraparte elegida fuera), bloqueado hasta completar la Saga 1 entera
 // (capítulo 60). Además, banner «Saga 2» solo con sus 23 cartas, bloqueado
 // hasta completar la Saga 2 entera (capítulo 120).
@@ -898,7 +915,7 @@ export const BANNERS: Banner[] = [
   },
   {
     id: "personajes-historia", name: "Personajes Historia",
-    desc: "Solo personajes creados de la historia: Aka, Kai, Kaito, Kaio del Norte, Nailo, Glacier, los Exploradores de Hielo, Morgana, Daikon, Shallot, Giblet, Shallet, la contraparte opuesta de tu protagonista, los de la Saga 2 y todos los demás (104 cartas en tu ruta). Se desbloquea al completar la Saga 1 entera.",
+    desc: "Solo personajes creados de la historia: Aka, Kai, Kaito, Kaio del Norte, Nailo, Glacier, los Exploradores de Hielo, Morgana, Daikon, Shallot, Giblet, Shallet, la contraparte opuesta de tu protagonista, los de la Saga 2 y todos los demás (113 cartas en tu ruta). Se desbloquea al completar la Saga 1 entera.",
     cost1: 10, cost10: 100,
     pool: (c) => c.origin === "original" && c.obtain === "gacha",
     rates: BASE_RATES, lockedUntilStory: 60, lockedUntilSaga: 1,
@@ -912,10 +929,12 @@ export const BANNERS: Banner[] = [
   },
   {
     id: "saga-3", name: "Saga 3",
-    desc: "Solo Kael, el terrícola más fuerte de la Tierra y discípulo de Jiren (1 carta DIVINA INT). Se desbloquea al completar la Saga 3 entera.",
+    desc: "Solo personajes de la Saga 3: Kael DIVINA INT, Kael Niño, su madre, su padre, el Soldado Raso de Glacier y los oficiales Vexal y Bront (7 cartas). Se desbloquea al completar la Saga 3 entera.",
     cost1: 10, cost10: 100,
     pool: (c) => SAGA3_CARD_IDS.has(c.id),
-    rates: BASE_RATES, lockedUntilStory: 150, lockedUntilSaga: 3,
+    // Tasas propias: el banner solo tiene SR, SSR y DIVINA, así que anuncia
+    // solo rarezas que existen en su pool.
+    rates: [["SR", 70], ["SSR", 25], ["DIVINA", 5]], lockedUntilStory: 150, lockedUntilSaga: 3,
   },
 ];
 

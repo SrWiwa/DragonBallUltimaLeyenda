@@ -253,6 +253,12 @@ import a296 from "./assets/orig/yuto.webp";
 import a297 from "./assets/orig/anciana-saiyan.webp";
 import a298 from "./assets/orig/joven-saiyan.webp";
 import a299 from "./assets/orig/kael.webp";
+import a300 from "./assets/orig/madre-de-kael.webp";
+import a301 from "./assets/orig/padre-de-kael.webp";
+import a302 from "./assets/orig/kael-nino.webp";
+import a303 from "./assets/orig/soldado-raso-glacier.webp";
+import a304 from "./assets/orig/vexal.webp";
+import a305 from "./assets/orig/bront.webp";
 
 
 export const ART: Record<string, string> = {
@@ -508,4 +514,10 @@ export const ART: Record<string, string> = {
   "orig/anciana-saiyan": a297,
   "orig/joven-saiyan": a298,
   "orig/kael": a299,
+  "orig/madre-de-kael": a300,
+  "orig/padre-de-kael": a301,
+  "orig/kael-nino": a302,
+  "orig/soldado-raso-glacier": a303,
+  "orig/vexal": a304,
+  "orig/bront": a305,
 };
