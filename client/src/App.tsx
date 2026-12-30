@@ -388,7 +388,7 @@ function HomeTab({ data }: {
   const heroCard = homeOwned ? getCard(homeOwned.cardId) : heroOwned ? getCard(heroOwned.cardId) : getCard("hero-base");
   const shownName = homeOwned ? cardName(heroCard, heroName) : heroName;
   return (
-    <section className="relative left-1/2 -mt-2 h-full w-screen -translate-x-1/2 overflow-hidden">
+    <section className="fixed inset-x-0 bottom-16 top-14 overflow-hidden">
       <div className="anim-home-zoom absolute inset-0"><SceneBg scene="vacio" blur={false} /></div>
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#070b1e]/85 via-transparent to-black/30" />
       {[12, 30, 52, 74, 90].map((x, i) => (
