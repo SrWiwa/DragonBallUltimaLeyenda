@@ -400,6 +400,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
                 ["attack", "⚔ ATACAR", "linear-gradient(100deg,#ea580c,#f97316)"],
                 ["defense", "🛡 DEFENSA / KI", "linear-gradient(100deg,#065f46,#059669)"],
                 ["ki", "⚡ KI · Cargar", "linear-gradient(100deg,#075985,#0284c7)"],
+                ["switch", "⇄ CAMBIAR", "linear-gradient(100deg,#334155,#64748b)"],
                 ["abandon", "✕ ABANDONAR", "linear-gradient(100deg,#450a0a,#991b1b)"],
               ] as const).map(([id, label, bg]) => (
                 <button key={id} type="button" role="menuitem"
