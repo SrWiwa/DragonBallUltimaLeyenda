@@ -287,7 +287,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
           <div className="absolute right-2 top-2 z-20 w-[46%] sm:w-72">
             <Plate fighter={shownFighter(foeFighter, foeSide)} team={foe} align="right" />
           </div>
-          <div className="absolute right-[8%] top-[16%] z-10 h-[36%] w-[40%] lg:w-[46%]">
+          <div className="absolute right-[2%] top-[18%] z-10 h-[36%] w-[40%] lg:w-[46%]">
             <div className="relative h-full">
               <CharacterArt key={shownFighter(foeFighter, foeSide).cardId + foe.active} card={fighterCard(shownFighter(foeFighter, foeSide))}
                 displayName={fighterName(foeFighter)} rarityTier={foeFighter.rarityTier} showLabel={false}
@@ -344,12 +344,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
             </div>
           )}
           {/* VS bien visible en el centro */}
-          {!fx?.moveName && !fx?.note && (
-            <span aria-hidden className="anim-vs-burst font-display absolute left-1/2 top-[47%] z-20 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[26px] text-white ring-[3px] ring-yellow-200"
-              style={{ background: "radial-gradient(circle at 35% 28%, #fdba74, #ea580c 55%, #7c2d12)", boxShadow: "0 0 26px rgba(234,88,12,.85), 0 8px 18px rgba(0,0,0,.6)", textShadow: "0 2px 2px rgba(0,0,0,.8)" }}>
-              VS
-            </span>
-          )}
+          
           <span className="absolute left-1/2 top-2 z-20 -translate-x-1/2 rounded-full bg-black/65 px-3 py-0.5 text-xs font-black text-white ring-1 ring-white/40">
             Turno {state.turn}
           </span>
