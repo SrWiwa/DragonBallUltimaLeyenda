@@ -1202,12 +1202,12 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "{conyuge}",
-     "text": "¿Una compañera de estudio? ¿Rubia? ¿Y te ha invitado a café o se lo has pedido tú con cara de cachorro?",
+     "text": "¿Una compañera de estudio? ¿Y te ha invitado a café o se lo has pedido tú con cara de cachorro?",
      "art": "yuna"
     },
     {
      "speaker": "Saito",
-     "text": "¡{padre}! Solo es estudiar. Se llama Noa. Es… normal. Me trata como a una persona normal.",
+     "text": "¡No es eso! Solo es estudiar. Se llama Noa. Es… normal. Me trata como a una persona normal.",
      "art": "adulto-saito"
     },
     {
@@ -1324,7 +1324,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Glacier",
-     "text": "Trato justo. Bienvenidos al exterminio.",
+     "text": "Trato justo. Pensadlo deprisa: el exterminio no espera a nadie.",
      "art": "glacier-final"
     }
    ]
@@ -1336,7 +1336,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Glacier no conquista el planeta en un día. Lo hace en una tarde, y deja que los tsufurus que lo habitan vean exactamente cuánto tarda.",
+     "text": "Glacier no conquista el planeta en un día. Lo hace en una tarde, y deja que los tsufurus que lo habitan vean exactamente cuánto tarda. Frente a él, Giran, Tsura y Tsuon, tres voces de su pueblo, lo escuchan sin arrodillarse.",
      "art": "glacier-final"
     },
     {
@@ -1463,7 +1463,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Vexal",
-     "text": "Un aviso con fuego real, niña. Glacier saluda a los saiyans de la Tierra.",
+     "text": "Un aviso con fuego real, niña. Soy Vexal, oficial de Glacier, y vengo a saludar a los saiyans de la Tierra.",
      "art": "vexal"
     },
     {
@@ -1555,7 +1555,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kael",
-     "text": "Y a veces ni eso. Bienvenida, Noa. Si Glacier vuelve, esta casa es el sitio más seguro y el más peligroso de la Tierra.",
+     "text": "Y a veces ni eso. Soy Kael, por cierto. Bienvenida, Noa. Si Glacier vuelve, esta casa es el sitio más seguro y el más peligroso de la Tierra.",
      "art": "kael"
     },
     {
@@ -1565,7 +1565,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Saito",
-     "text": "¿Ves, {padre}? Te dije que era especial.",
+     "text": "¿Veis? Os dije que era especial.",
      "art": "adulto-saito"
     },
     {
@@ -1602,7 +1602,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Naraka",
-     "text": "Hermano, quédate detrás de mí. Estos dos pelean sucio y se ríen mientras lo hacen.",
+     "text": "Nailo, quédate detrás de mí. Estos dos pelean sucio y se ríen mientras lo hacen.",
      "art": "naraka"
     }
    ]
@@ -1798,7 +1798,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Bront",
-     "text": "El hijo del saiyan. Glacier pagará bien por tu cabeza.",
+     "text": "Soy Bront, oficial de Glacier. Y tú eres el hijo del saiyan: Glacier pagará bien por tu cabeza.",
      "art": "bront"
     },
     {
@@ -1887,7 +1887,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Darko",
-     "text": "Hemos vuelto, héroes. Esta vez no a medir: a cobrar.",
+     "text": "Hemos vuelto, héroes. Esta vez no a medir: a cobraros lo de Morgana.",
      "art": "darko"
     },
     {
@@ -2021,7 +2021,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Saito",
-     "text": "{padre}, acabo de romper mi límite y tu primera pregunta es la comida.",
+     "text": "Acabo de romper mi límite y tu primera pregunta es la comida.",
      "art": "adulto-saito"
     },
     {
@@ -2056,7 +2056,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Hatchi",
-     "text": "SSJ3 confirmado. Las muestras encajan. Glacier, tu ejército tiene un problema nuevo.",
+     "text": "SSJ3 confirmado. Darko y Narak lo vieron de cerca y han vuelto contándolo. Las muestras encajan. Glacier, tu ejército tiene un problema nuevo.",
      "art": "hatchi"
     },
     {
@@ -2185,7 +2185,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Hatchi",
-     "text": "Blue… Glacier no me habló del Blue. Esto cambia los números.",
+     "text": "Blue… Mis máquinas no midieron esto. Esto cambia los números.",
      "art": "hatchi"
     }
    ]
@@ -2222,7 +2222,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Hatchi",
-     "text": "Retirada. Hoy no. Glacier querrá saber que el Blue sigue vivo.",
+     "text": "Retirada. Hoy no. Glacier querrá saber que el Blue es más de lo que medimos.",
      "art": "hatchi"
     },
     {
@@ -2294,7 +2294,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Glacier",
-     "text": "Tierra. Saiyans. Kael. Os dejé vivir en un mundo que no merecéis. Vengo a corregirlo.",
+     "text": "Tierra. Saiyans. Kael. Me dejaste vivir, y ese fue tu error. Vengo a corregirlo.",
      "art": "glacier-final"
     },
     {
@@ -2336,7 +2336,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Aka",
-     "text": "Primera oleada en el puerto. Soldados rasos y oficiales. Glacier nos está probando otra vez.",
+     "text": "Primera oleada en el puerto. Soldados rasos con Vexal, Bront, el Capitán Escarcha y Granizo al frente. Glacier nos está probando otra vez.",
      "art": "aka-kaioken"
     }
    ]
@@ -2398,7 +2398,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "El Blue y el oro chocan sobre el puerto. Cada golpe mueve las nubes. Pero Glacier ha entrenado años para este día, y el Blue empieza a ceder.",
+     "text": "Mientras Saito, en SSJ3, y Kael contienen a Vexal y Bront, el Blue y el oro chocan sobre el puerto. Cada golpe mueve las nubes. Pero Glacier ha entrenado años para este día, y el Blue empieza a ceder.",
      "art": "hero-blue"
     },
     {
@@ -2517,7 +2517,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Merus",
-     "text": "Nada de esto es fácil. Por eso funciona. Otra vez: respira, suelta, arde.",
+     "text": "Nada de esto es fácil. Por eso funciona. Pelea conmigo sin contenerte; yo contendré mi poder de ángel. Otra vez: respira, suelta, arde.",
      "art": "merus"
     },
     {
@@ -2569,7 +2569,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Darkarak",
-     "text": "Sin el Blue, sois solo recuerdos de una guerra ganada.",
+     "text": "Giran, Tsura, Tsuon: conmigo. Sin el Blue, sois solo recuerdos de una guerra ganada.",
      "art": "darkarak"
     },
     {
@@ -2579,7 +2579,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Kael pelea como un muro con nombre propio. Darkarak y los tsufurus no pasan, pero el asedio no afloja.",
+     "text": "Kael pelea como un muro con nombre propio, con Saito, Aka y Nailo cubriendo la línea. Darkarak y los tsufurus no pasan, pero el asedio no afloja.",
      "art": "kael"
     }
    ]
@@ -2589,12 +2589,12 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Merus",
-     "text": "Kael, dile a Glacier que mire al cielo. {hero} vuelve.",
+     "text": "Kael, escúchame desde la Sala: dile a Glacier que mire al cielo. {hero} vuelve.",
      "art": "merus"
     },
     {
      "speaker": "Narración",
-     "text": "Un ki azul profundo rompe las nubes sobre la Capital. El ejército de Glacier, por primera vez, duda.",
+     "text": "Un ki azul profundo rompe las nubes sobre la Capital. Darkarak, Giran, Tsura y Tsuon se retiran hacia la flota, y el ejército de Glacier, por primera vez, duda.",
      "art": "hero-blue-evo"
     },
     {
@@ -2626,7 +2626,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "El Evolution no choca con el oro: lo rodea, lo cansa, lo apaga. Golden Glacier cae de rodillas en el páramo donde una vez esperó su venganza.",
+     "text": "El Evolution no choca con el oro: lo rodea, lo cansa, lo apaga, mientras Kael cubre cada flanco para que Glacier no escape ni reciba ayuda. Golden Glacier cae de rodillas en el páramo donde una vez esperó su venganza.",
      "art": "hero-blue-evo"
     },
     {
@@ -2688,7 +2688,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Hatchi",
-     "text": "Tu forma dorada tiene un techo, Glacier. Pero hay algo más allá del oro. Algo negro.",
+     "text": "He estudiado a tu familia y su oro durante años, Glacier. Tu forma dorada tiene un techo. Pero hay algo más allá del oro. Algo negro.",
      "art": "hatchi"
     },
     {
@@ -2740,7 +2740,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Glacier vuelve sin flota que lo anuncie. Solo un ki negro que apaga las estrellas a su paso.",
+     "text": "Glacier vuelve sin flota que lo anuncie; la suya espera oculta tras la luna, a la orden de Hatchi. Solo un ki negro que apaga las estrellas a su paso.",
      "art": "glacier-black"
     },
     {
@@ -2755,7 +2755,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kael",
-     "text": "Glacier. Te dejé vivir dos veces. No me obligues a arrepentirme.",
+     "text": "Glacier. Te perdonamos dos veces, {hero} y yo. No me obligues a arrepentirme.",
      "art": "kael"
     },
     {
@@ -2770,7 +2770,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "{hero}",
-     "text": "Kael, conmigo. Los demás, proteged la Capital. Saito, cuida de Noa y de tu {padre}.",
+     "text": "Kael, conmigo. Los demás, proteged la Capital. Saito, cuida de Noa y de {conyuge}.",
      "art": "hero-blue-evo"
     },
     {
@@ -2894,7 +2894,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "{hero} pelea roto por dentro, y Black Glacier lo desarma golpe a golpe. El Evolution se apaga. El cuerpo ya no responde.",
+     "text": "{hero} pelea roto por dentro, y Black Glacier lo desarma golpe a golpe. El Evolution se apaga. El cuerpo ya no responde. Saito llega desde la Capital, dejando a Noa y a {conyuge} a salvo con Aka.",
      "art": "hero-blue-evo"
     },
     {
@@ -2951,7 +2951,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "La flota de Glacier y los guerreros tsufurus descienden sobre el páramo. Saito, Aka, Nasu, Zuke, Korn y Nailo forman una línea entre el ejército y la Capital.",
+     "text": "La flota de Glacier y los guerreros tsufurus descienden sobre el páramo. Aka, Nasu, Zuke, Korn y Nailo llegan desde la Capital y forman, con Saito, una línea entre el ejército y la Capital.",
      "art": "soldado-raso-glacier"
     },
     {
@@ -2988,7 +2988,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Tsuon",
-     "text": "Vivir sin venganza no es vivir, chico. ¡A por ellos!",
+     "text": "Vivir sin venganza no es vivir, chico. ¡Darkarak, con nosotros! ¡A por ellos!",
      "art": "tsuon"
     }
    ]
@@ -3065,12 +3065,12 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Hatchi desaparece entre los restos de su laboratorio móvil, llevándose probetas con ADN saiyan: de Saito, de {hero}, de todos.",
+     "text": "Hatchi desaparece entre los restos de su laboratorio móvil, llevándose las probetas que había llenado con la sangre derramada en el páramo: ADN saiyan de Saito, de {hero}, de Nasu, de Zuke y de Korn.",
      "art": "hatchi"
     },
     {
      "speaker": "{hero}",
-     "text": "Déjalo, Saito. Hoy hemos perdido bastante. Kael… Kael ya no está.",
+     "text": "Déjalo, Saito. El Señal me ha dejado sin fuerzas para perseguirlo. Hoy hemos perdido bastante. Kael… Kael ya no está.",
      "art": "hero-base"
     },
     {
@@ -3092,7 +3092,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Saito",
-     "text": "¿Cómo puedes decir eso, {padre}? Si Kael hubiera matado a Glacier, seguiría vivo.",
+     "text": "¿Cómo puedes decir eso? Si Kael hubiera matado a Glacier, seguiría vivo.",
      "art": "adulto-saito"
     },
     {
@@ -3117,7 +3117,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Nailo",
-     "text": "Darko y Narak están custodiados. Heridos, separados… y por primera vez, sin amo ni ejército.",
+     "text": "Trajimos a Darko y a Narak del páramo y están custodiados. Heridos, separados… y por primera vez, sin amo ni ejército.",
      "art": "nailo-orange"
     },
     {
@@ -3149,7 +3149,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Las siete bolas brillan sobre la Atalaya. El cielo se oscurece y la voz de Shenlong llena el mundo, aunque nadie necesita verlo para saber que está ahí.",
+     "text": "Reunidas tras días de búsqueda, las siete bolas brillan sobre la Atalaya. El cielo se oscurece y la voz de Shenlong llena el mundo, aunque nadie necesita verlo para saber que está ahí.",
      "art": "hero-base"
     },
     {
@@ -3283,7 +3283,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Korn, Nasu y Zuke levantan la primera piedra del nuevo reino saiyan en mitad del desierto, con Darko y Narak purificados ayudando a cargar vigas.",
+     "text": "Korn, Nasu y Zuke levantan la primera piedra del nuevo reino saiyan en mitad del desierto, con {hero} cumpliendo su palabra junto a ellos y Darko y Narak purificados ayudando a cargar vigas.",
      "art": "korn"
     },
     {
@@ -3325,7 +3325,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Saito",
-     "text": "Esto va a ser divertido. Tres saiyans contra dos namekianos purificados y un servidor.",
+     "text": "Esto va a ser divertido. Tres saiyans contra dos namekianos purificados, Naraka y un servidor.",
      "art": "adulto-saito-ssj2"
     },
     {
@@ -3340,7 +3340,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "La prueba terminó con los dos hermanos de pie, respirando al mismo ritmo por primera vez sin odio. Entonces, Darko y Narak se fusionan por elección propia, con la piel clara y la mirada tranquila: Darkarak purificado, guardián del nuevo reino.",
+     "text": "La prueba terminó con los dos hermanos de pie, respirando al mismo ritmo por primera vez sin odio, y Nasu, Zuke y Korn reconociéndola superada ante {hero}, que observaba desde la primera piedra. Entonces, Darko y Narak se fusionan por elección propia, con la piel clara y la mirada tranquila: Darkarak purificado, guardián del nuevo reino.",
      "art": "darkarak-purificado"
     },
     {

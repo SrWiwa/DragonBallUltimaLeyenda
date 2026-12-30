@@ -2487,7 +2487,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Daikon",
-     "text": "Dirás tu nombre. El que elegiste tú. Y pelearás como {art} {saiyan} que eres, sin esconder el aura ni pedir perdón por existir. {ultimo} de tu época no tiene por qué vivir como un secreto.",
+     "text": "Dirás tu nombre. El que elegiste tú. Y pelearás como {art} {saiyan} que eres, sin esconder el aura ni pedir perdón por existir. Alguien de tu época no tiene por qué vivir como un secreto, aunque queden otros saiyans como Daikon o los compañeros de Hatchi.",
      "art": "daikon-purificado"
     },
     {
@@ -2573,7 +2573,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Esa noche, {hero} vuela hasta el estadio aún en obras y se sienta en lo alto de la grada. El ring de piedra espera, blanco bajo la luna. En un torneo como este, hace generaciones, otros saiyans rieron, comieron hasta reventar y se midieron sin odio.",
+     "text": "Esa noche, {hero} vuela hasta el estadio aún en obras y se sienta en lo alto de la grada. El ring de piedra espera, blanco bajo la luna. En los relatos de otro universo que Kai les ha contado, en un torneo como este otros saiyans rieron, comieron hasta reventar y se midieron sin odio.",
      "arts": [
       "hero-base"
      ]
@@ -2678,7 +2678,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kameshi",
-     "text": "El mismo. No lo conocí en persona; murió hace mucho. Pero dejó cartas, ejercicios escritos en servilletas y una casa junto al mar que casi se cae a pedazos. La reconstruí tabla a tabla. Cada tabla me enseñó algo. La mayoría, a usar el martillo sin golpearme el dedo.",
+     "text": "El mismo. No lo conocí en persona; murió hace mucho. De él llegaron hasta este mundo, como relatos de otro universo, cartas copiadas y ejercicios escritos en servilletas. Levanté mi casa junto al mar siguiendo aquellas descripciones, tabla a tabla. Cada tabla me enseñó algo. La mayoría, a usar el martillo sin golpearme el dedo.",
      "art": "kameshi"
     },
     {
@@ -3138,7 +3138,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Luno",
-     "text": "El mismo que una vez se abrió en vuestra historia antigua. Los archivos de la Patrulla guardan nombres de aquella época: Shin, el Kaioshin que vigilaba el equilibrio; Glorio, un demonio que acabó peleando junto a los héroes; Panzy, una niña demonio con más valor que muchos generales que conozco.",
+     "text": "El mismo que, según los archivos de otro universo, una vez se abrió en la historia antigua de aquel mundo. Los archivos de la Patrulla guardan nombres de aquella época: Shin, el Kaioshin que vigilaba el equilibrio; Glorio, un demonio que acabó peleando junto a los héroes; Panzy, una niña demonio con más valor que muchos generales que conozco.",
      "art": "general-luno"
     },
     {
@@ -3148,7 +3148,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Luno",
-     "text": "El Reino Demoníaco no es un solo bando, Nailo. Tiene reyes, pueblos, niños y traidores, como cualquier mundo. Por eso un susurro desde allí no significa invasión. Significa que alguien, o algo, está tocando la puerta.",
+     "text": "El Reino Demoníaco no es un solo bando, y conviene recordarlo. Tiene reyes, pueblos, niños y traidores, como cualquier mundo. Por eso un susurro desde allí no significa invasión. Significa que alguien, o algo, está tocando la puerta.",
      "art": "general-luno"
     }
    ]
@@ -3291,7 +3291,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "El Atalaya flota sobre las nubes, blanco y silencioso. Escaro espera con una regadera, porque ser Dios de la Tierra también es acordarse de las macetas. Nailo se inclina con respeto namekiano; Escaro le devuelve el gesto sin solemnidad excesiva.",
+     "text": "El Atalaya flota sobre las nubes, blanco y silencioso. Escaro espera con una regadera, porque ser Dios de la Tierra también es acordarse de las macetas. Nailo se inclina con respeto namekiano; Escaro le devuelve el gesto sin solemnidad excesiva. Junto a {hero} han subido también Yuna, Kameshi y Daikon, invitados por Escaro.",
      "arts": [
       "escaro",
       "nailo"
@@ -3350,7 +3350,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Escaro",
-     "text": "En el Reino Demoníaco hay quien dice que un dios es solo un vigilante con buena vista. Shin, el Kaioshin, me escribió una vez algo parecido: que mirar el mundo no basta, hay que quererlo en sus días aburridos. Tenía razón. Los días aburridos son el premio.",
+     "text": "En el Reino Demoníaco hay quien dice que un dios es solo un vigilante con buena vista. En los archivos de otro universo, Shin, el Kaioshin de aquel mundo, dejó escrito algo parecido: que mirar el mundo no basta, hay que quererlo en sus días aburridos. Tenía razón. Los días aburridos son el premio.",
      "note": "sirviendo té",
      "art": "escaro"
     }
@@ -3446,7 +3446,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Merus llega sin estruendo, como llegan los ángeles bien educados: de pronto ya estaba ahí, con su bastón, su calma y esa sonrisa que parece saber el final de la conversación. Luno se cuadra por reflejo y luego, avergonzado, baja los hombros.",
+     "text": "Merus llega sin estruendo, como llegan los ángeles bien educados: de pronto ya estaba ahí, con su bastón, su calma y esa sonrisa que parece saber el final de la conversación. A su lado viene Biru, el dios destructor joven de este universo al que Merus guía, mirando los puestos de comida como si fueran un tesoro. Luno se cuadra por reflejo y luego, avergonzado, baja los hombros.",
      "arts": [
       "merus",
       "general-luno"
@@ -3698,7 +3698,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Un ring antiguo. Roshi, disfrazado y con peluca, infla su cuerpo al máximo ante un público que no entiende nada, y sus alumnos miran con la boca abierta."
+     "text": "Un ring antiguo de los relatos de otro universo. Roshi, disfrazado y con peluca, infla su cuerpo al máximo ante un público que no entiende nada, y sus alumnos miran con la boca abierta."
     },
     {
      "speaker": "Narración",
@@ -3789,7 +3789,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "El rival de {hero} es un veterano enorme, campeón de tres torneos regionales, que pelea con honor y sin trucos. Dura lo que tiene que durar: {hero} lo supera en velocidad, lo saca del ring con cuidado y le ayuda a levantarse. El público aplaude a los dos.",
+     "text": "El rival de {hero}, presentado por megafonía al salir al ring, es un veterano enorme, campeón de tres torneos regionales, que pelea con honor y sin trucos. Dura lo que tiene que durar: {hero} lo supera en velocidad, lo saca del ring con cuidado y le ayuda a levantarse. El público aplaude a los dos.",
      "arts": [
       "hero-base"
      ]
@@ -3979,7 +3979,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Cellion",
-     "text": "La contención. Puedo copiar tu puño y tu velocidad. Tu transformación, no gratis: la última vez que intenté copiar una forma saiyan alta, mi cuerpo la sostuvo unos segundos y luego se cobró el precio en células quemadas, regeneración lenta y recuerdos que se me borraron como tiza. Copiar una herencia es aún peor: no hay plantilla que copiar. Tu origen es desconocido, Daikon es tu abuelo de elección y no de sangre, y Shallot y Giblet son de otro universo, sin descendientes en este. No puedo robar una familia elegida ni un pasado que ni tú conoces. Y tampoco copio el momento en que decides no golpear más fuerte. Eso no es una técnica. Es... una elección. Yo nací de copias. Quiero saber si una elección puede hacerme alguien.",
+     "text": "La contención. Puedo copiar tu puño y tu velocidad. Tu transformación, no gratis: la última vez que intenté copiar una forma saiyan alta, mi cuerpo la sostuvo unos segundos y luego se cobró el precio en células quemadas, regeneración lenta y recuerdos que se me borraron como tiza. Copiar una herencia es aún peor: no hay plantilla que copiar. Tu origen es desconocido, Daikon es tu abuelo de elección y no de sangre, y y, según los archivos de otro universo que Morgana me obligó a estudiar, Shallot y Giblet son de ese otro universo, sin descendientes en este. No puedo robar una familia elegida ni un pasado que ni tú conoces. Y tampoco copio el momento en que decides no golpear más fuerte. Eso no es una técnica. Es... una elección. Yo nací de copias. Quiero saber si una elección puede hacerme alguien.",
      "art": "cellion"
     },
     {
@@ -4182,12 +4182,12 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Zuke",
-     "text": "¿Ahora defiendes a {hero}? ¿A {ultimo} de nuestra gente, que juega a torneos con humanos?",
+     "text": "¿Ahora defiendes a {hero}? ¿A alguien de nuestra gente que juega a torneos con humanos?",
      "art": "zuke"
     },
     {
      "speaker": "Nasu",
-     "text": "Defiendo que los saiyans seamos libres. Libres de Hatchi, libres de Morgana y libres de tu necesidad de demostrar que no eres Goku. {hero} ha elegido pelear en paz. Eso no es blandura, Zuke. Es la primera elección libre que veo en alguien de nuestra especie en años.",
+     "text": "Defiendo que los saiyans seamos libres. Libres de Hatchi, libres de Morgana y libres de tu necesidad de demostrar que no eres el Goku de los relatos de otro universo. {hero} ha elegido pelear en paz. Eso no es blandura, Zuke. Es la primera elección libre que veo en alguien de nuestra especie en años.",
      "art": "nasu"
     }
    ]
@@ -4244,7 +4244,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Presentadora",
-     "text": "¡La final del Torneo de Artes Marciales! ¡Yuna, la profesional que ha derribado cada pronóstico, contra {hero}, {ultimo} {saiyan} y {heroe} del sello de Morgana! ¡Que gane quien mejor pelee, y que nos haga llorar de emoción!"
+     "text": "¡La final del Torneo de Artes Marciales! ¡Yuna, la profesional que ha derribado cada pronóstico, contra {hero}, {saiyan} y {heroe} del sello de Morgana! ¡Que gane quien mejor pelee, y que nos haga llorar de emoción!"
     },
     {
      "speaker": "Satán Jr.",
@@ -4324,7 +4324,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Satán Jr.",
-     "text": "¡Increíble! ¡Me recuerda a lo mejor de mi abuelo...! ¡No, qué digo! ¡Esto es mejor, y es de ellas! ¡Que conste que lo he dicho yo, el heredero!"
+     "text": "¡Increíble! ¡Me recuerda a lo mejor de mi abuelo...! ¡No, qué digo! ¡Esto es mejor, y es de Yuna y de {hero}! ¡Que conste que lo he dicho yo, el heredero!"
     }
    ]
   },
@@ -4451,7 +4451,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "La risa sigue, la música sigue, el mar sigue. Pero en tres puntos de la playa, tres cabezas se giran a la vez hacia el mismo sitio vacío del aire. Luno, con las antenas enhiestas. Escaro, con la regadera olvidada en la mano. Merus, con la sonrisa apagada por primera vez en todo el arco.",
+     "text": "La risa sigue, la música sigue, el mar sigue. Pero en tres puntos de la playa, tres cabezas se giran a la vez hacia el mismo sitio vacío del aire. Luno, con las antenas enhiestas. Escaro, con la regadera olvidada en la mano. Merus, con la sonrisa apagada por primera vez en toda la celebración.",
      "arts": [
       "general-luno",
       "escaro",
@@ -4694,7 +4694,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Yuna",
-     "text": "Casi. Luego hiciste eso de girar sobre el talón y me ganaste el punto. Todavía estoy enfadada.",
+     "text": "Casi. Luego frenaste el puño a un dedo de mi cara y me ganaste el asalto por un palmo. Todavía estoy enfadada.",
      "art": "yuna"
     },
     {
@@ -5101,7 +5101,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "De vuelta en el gimnasio nuevo, Aka espera con guantes puestos. No es una amenaza: es su manera de decir «quiero conocerte de verdad».",
+     "text": "De vuelta en el gimnasio nuevo, Aka espera con guantes puestos, con Kai y Daikon mirando desde la puerta. No es una amenaza: es su manera de decir «quiero conocerte de verdad».",
      "arts": [
       "aka"
      ]
@@ -5396,7 +5396,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kai",
-     "text": "Pues con la autoridad que me dan ser maestro, amigo y haber muerto una vez… os declaro matrimonio. Podéis besaros, que los niños de la escuela están contando los segundos.",
+     "text": "Pues con la autoridad que me dan ser maestro y amigo… os declaro matrimonio. Podéis besaros, que los niños de la escuela están contando los segundos.",
      "art": "kaito"
     },
     {
@@ -5542,7 +5542,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Vegeta",
-     "text": "¡Cállate, Kakarotto! ¡Esto es una humillación! ¡Cuando recupere mi cuerpo, Gomah pagará por cada centímetro!",
+     "text": "¡Cállate, Kakarot! ¡Esto es una humillación! ¡Cuando recupere mi cuerpo, Gomah pagará por cada centímetro!",
      "note": "en el flashback, niño, furioso y orgulloso",
      "art": "vegeta"
     },
@@ -5831,7 +5831,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Yuna",
-     "text": "¿Y Zakuro? Luno lo nombró en un informe. Un Glind del Reino Demoníaco.",
+     "text": "¿Y Zakuro? Nasu oyó ese nombre junto a una grieta. ¿Un Glind del Reino Demoníaco?",
      "art": "yuna"
     },
     {
@@ -5922,7 +5922,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Escaro",
-     "text": "Que duerma. Los nombres antiguos pueden esperar a que crezca un poco más.",
+     "text": "Dejemos los nombres antiguos para cuando Saito crezca un poco más.",
      "art": "escaro"
     },
     {
@@ -6453,7 +6453,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Cellion",
-     "text": "¿Sabéis algo de las grietas? Yo sí. Zakuro colecciona puertas y Naraka empuja desde el otro lado. Vorgath prepara soldados y Sylthara dejó una pluma en vuestro tejado. No soy vuestro aliado. Pero tampoco soy suyo. Os doy eso porque hoy me habéis parado como se para a alguien que importa, no como a una herramienta.",
+     "text": "¿Sabéis algo de las grietas? Yo sí. Zakuro colecciona puertas y Naraka empuja desde el otro lado. He oído dos nombres más al otro lado: Vorgath, que prepara soldados, y Sylthara, a quien atribuyen la pluma que apareció en vuestro tejado. No soy vuestro aliado. Pero tampoco soy suyo. Os doy eso porque hoy me habéis parado como se para a alguien que importa, no como a una herramienta.",
      "art": "cellion"
     },
     {
@@ -6468,7 +6468,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Cellion se retira con la lectura parcial en la memoria y una marca de ki de Daikon en el antebrazo, para que cualquier guardián lo reconozca si vuelve a acercarse. Dentro, Escaro revisa a Saito: nariz, oídos y pulso bien, susto grande. Esa noche Saito duerme con Yuna y con {hero}, se despierta dos veces y pregunta si el señor de la cola volverá. La familia asume su parte: no debieron dejar ni una ventana entreabierta. Desde ese día, ningún antagonista habla en el patio con Saito en casa; primero se traslada al niño con Kai y luego, si acaso, se escucha. Nadie felicita a Saito por «aguantar» nada: le dicen que hizo bien en llorar, en pedir ayuda y en decir que no le gustó.",
+     "text": "Cellion se retira con la lectura parcial en la memoria y una marca de ki de Daikon en el antebrazo, para que cualquier guardián lo reconozca si vuelve a acercarse. Dentro, Escaro —recién llegado tras sentir el golpe de ki y avisado por Kai— revisa a Saito: nariz, oídos y pulso bien, susto grande. Esa noche Saito duerme con Yuna y con {hero}, se despierta dos veces y pregunta si el señor de la cola volverá. La familia asume su parte: no debieron dejar ni una ventana entreabierta. Desde ese día, ningún antagonista habla en el patio con Saito en casa; primero se traslada al niño con Kai y luego, si acaso, se escucha. Nadie felicita a Saito por «aguantar» nada: le dicen que hizo bien en llorar, en pedir ayuda y en decir que no le gustó.",
      "arts": [
       "cellion",
       "daikon-purificado",
@@ -6511,7 +6511,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Zuke",
-     "text": "¡Eh, {hero}! He oído que ahora eres {padre} de familia y vives en paz. ¿Te queda algo de saiyan o ya solo cambias pañales?",
+     "text": "¡Eh, {hero}! He oído que ahora eres {padre} de familia y vives en paz. ¿Te queda algo de saiyan o ya solo haces de {padre} a tiempo completo?",
      "art": "zuke"
     },
     {
@@ -6578,7 +6578,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Zuke",
-     "text": "Escucha a {art} modelo de familia. Antes eras {ultimo} {saiyan} y ahora das lecciones.",
+     "text": "Escucha a {art} modelo de familia. Antes peleabas {solo} y ahora das lecciones.",
      "art": "zuke"
     },
     {
@@ -6764,7 +6764,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Luno",
-     "text": "Costa norte. Nailo y Escaro ya van. {hero}, Daikon, os necesito allí. Yuna, Saito —5 años recién cumplidos— queda contigo y con Kai, lejos de la costa.",
+     "text": "Costa norte. Nailo y Escaro ya van. {hero}, Daikon, Aka, os necesito allí. Yuna, Saito —5 años recién cumplidos— queda contigo y con Kai, lejos de la costa.",
      "art": "general-luno"
     },
     {
@@ -7540,7 +7540,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Yuna",
-     "text": "Entendido, y lo decido yo también: yo marco la ruta de evacuación, cubro escombros con mi ki básico y Saito guía a la gente en base. Si Pyraxis viene a por nosotros, no le planto cara a nivel 77: nos retiramos y que lo intercepte quien pueda. Saito, conmigo. Guardia compartida.",
+     "text": "Entendido, y lo decido yo también: yo marco la ruta de evacuación, cubro escombros con mi ki básico y Saito guía a la gente en base. Si Pyraxis viene a por nosotros, no le planto cara sola: nos retiramos y que lo intercepte quien pueda. Saito, conmigo. Guardia compartida.",
      "art": "yuna"
     },
     {
@@ -7588,7 +7588,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "La pelea es pareja y sucia de ciudad: Brukk nivel parejo contra Daikon contenido, Pyraxis rápido contra Aka —con el hombro aún tocado— y Kameshi, Sylthara en el aire contra Nailo y Escaro, Vorgath como jefe dos niveles por encima que no busca matar hoy, sino medir y marcar. En la salida del metro, Saito no se transforma: niño de 6 años en base, guía a la gente con la voz, levanta una viga pequeña con ayuda de dos adultos y aguanta una guardia de ki básica junto a Yuna, que desvía escombros con su ki defensivo y marca la ruta como en un asalto profesional. Cuando el miedo le aprieta, respira y sigue en base; no fuerza aura dorada alguna fuera de la Sala.",
+     "text": "La pelea es pareja y sucia de ciudad: Brukk, pura fuerza, contra Daikon contenido; Pyraxis rápido contra Aka —con el hombro aún tocado— y Kameshi; Sylthara en el aire contra Nailo y Escaro; Vorgath, el más peligroso de los cuatro, que no busca matar hoy, sino medir y marcar. En la salida del metro, Saito no se transforma: niño de 6 años en base, guía a la gente con la voz, levanta una viga pequeña con ayuda de dos adultos y aguanta una guardia de ki básica junto a Yuna, que desvía escombros con su ki defensivo y marca la ruta como en un asalto profesional. Cuando el miedo le aprieta, respira y sigue en base; no fuerza aura dorada alguna fuera de la Sala.",
      "arts": [
       "brukk",
       "daikon-purificado",
@@ -8051,12 +8051,12 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{hero}",
-     "text": "¿Y tú quién eres, capitán que obedece?",
+     "text": "Ya nos mediste en la plaza, capitán que obedece. ¿También mides puertos por orden de tu rey?",
      "art": "hero-ssj4"
     },
     {
      "speaker": "Capitán Vorgath",
-     "text": "Vorgath. Capitán de la vanguardia. Subordinado leal de Gomahra, y no me avergüenza la palabra subordinado: un reino sin cadena de mando es solo gente gritando con cuernos.",
+     "text": "Vorgath, como ya sabéis desde la plaza. Capitán de la vanguardia. Subordinado leal de Gomahra, y no me avergüenza la palabra subordinado: un reino sin cadena de mando es solo gente gritando con cuernos.",
      "art": "capitan-vorgath"
     },
     {
@@ -8243,7 +8243,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Sylthara",
-     "text": "Buenas tardes ya, mundo exterior. Soy Sylthara, la única marcada que ha cruzado por esta grieta-aguja; mis copias no cruzan, solo engañan, y mi marca se apaga mientras hablamos. Vorgath os dio un plazo; yo os doy una duda. ¿Cuál de estos es {art} {saiyan} de verdad? ¿Y si ninguno? ¿Y si el verdadero ya cayó y no os habéis enterado?",
+     "text": "Buenas tardes ya, mundo exterior. Otra vez Sylthara, y esta vez la única marcada que ha cruzado por esta grieta-aguja; mis copias no cruzan, solo engañan, y mi marca se apaga mientras hablamos. Vorgath os dio un plazo; yo os doy una duda. ¿Cuál de estos es {art} {saiyan} de verdad? ¿Y si ninguno? ¿Y si el verdadero ya cayó y no os habéis enterado?",
      "art": "sylthara"
     },
     {
@@ -8533,7 +8533,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Capitán Vorgath",
-     "text": "Recibido, Brukk. Retirada antes de que tu marca se apague. Día 2, de madrugada, Umbrak.",
+     "text": "(desde la grieta, antes de que se cierre): Recibido, Brukk. Retirada antes de que tu marca se apague. Día 2, de madrugada, Umbrak.",
      "note": "voz desde la grieta que se cierra",
      "art": "capitan-vorgath"
     },
@@ -8614,7 +8614,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Vuelta a color. Escaro encendió todas las lámparas del templo a la vez.",
+     "text": "Vuelta a color. {hero}, avisado por Aka, entró en el templo y Escaro encendió todas las lámparas a la vez.",
      "arts": [
       "escaro"
      ]
@@ -8698,7 +8698,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Pyraxis",
-     "text": "{hero}. Soy Pyraxis. Antes de empezar, que quede claro: sin fuego y sin hechicería. Mis dos espadas pequeñas y yo. Si pierdo, pierdo yo. Si gano, gano yo. No necesito que un hechizo me haga interesante.",
+     "text": "{hero}. Ya me visteis cortar en la plaza. Antes de empezar, que quede claro: sin fuego y sin hechicería. Mis dos espadas pequeñas y yo. Si pierdo, pierdo yo. Si gano, gano yo. No necesito que un hechizo me haga interesante.",
      "art": "pyraxis"
     },
     {
@@ -8833,7 +8833,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Glorio",
-     "text": "No hay tiempo para presentaciones largas. Gomahra ha movido la vanguardia antes de lo previsto. Vorgath, Sylthara, Brukk, Umbrak y Pyraxis no medían por curiosidad: preparaban una puerta. Y Zakuro ha elegido el punto débil.",
+     "text": "Soy Glorio, guía del Reino Demoníaco, y no hay tiempo para presentaciones largas. Gomahra ha movido la vanguardia antes de lo previsto. Vorgath, Sylthara, Brukk, Umbrak y Pyraxis no medían por curiosidad: preparaban una puerta. Y Zakuro ha elegido el punto débil.",
      "art": "glorio"
     },
     {
@@ -9018,7 +9018,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Zakuro cruzó la grieta-aguja caminando, único marcado y con el tiempo de su marca corriendo, con el pelo largo cayéndole hacia atrás y las manos cruzadas como un sacerdote en una catedral que él mismo hubiera decidido quemar. No gritó. Eso lo hizo peor.",
+     "text": "Zakuro cruzó la grieta-aguja caminando, con el tiempo de su marca corriendo y Naraka obligado a seguirle marcado, con el pelo largo cayéndole hacia atrás y las manos cruzadas como un sacerdote en una catedral que él mismo hubiera decidido quemar. No gritó. Eso lo hizo peor.",
      "arts": [
       "zakuro"
      ]
@@ -9120,7 +9120,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Naraka había cruzado de nuevo marcado junto a Zakuro, obligado a presenciar el rito que no había querido alimentar secuestrando a Escaro, con la marca quemándole el antebrazo. Zakuro no atacó a {hero}: atacó los sellos. Cada gesto suyo descosía una ruta entre mundos y cosía otra hacia el Reino Demoníaco. Pelear contra él era pelear contra un notario del universo: cada golpe debía llegar antes de que terminara la frase.",
+     "text": "Naraka, que había cruzado marcado tras Zakuro, estaba obligado a presenciar el rito que no había querido alimentar secuestrando a Escaro, con la marca quemándole el antebrazo. Zakuro no atacó a {hero}: atacó los sellos. Cada gesto suyo descosía una ruta entre mundos y cosía otra hacia el Reino Demoníaco. Pelear contra él era pelear contra un notario del universo: cada golpe debía llegar antes de que terminara la frase.",
      "arts": [
       "naraka",
       "zakuro",
@@ -9226,12 +9226,12 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Aka",
-     "text": "Ni un paso más, Glacier. La tregua de Morgana no era una invitación permanente.",
+     "text": "Ni un paso más, Glacier. La tregua de la costa y de la plaza no era una invitación permanente.",
      "art": "aka"
     },
     {
      "speaker": "Glacier",
-     "text": "Buenas tardes también, Aka. No vengo a pedir perdón ni a que me lo des. Vengo porque el Reino Demoníaco ha tocado mi imperio, y eso, administrativamente, es guerra contra mí.",
+     "text": "Buenos días también, Aka. No vengo a pedir perdón ni a que me lo des. Vengo porque el Reino Demoníaco ha tocado mi imperio, y eso, administrativamente, es guerra contra mí.",
      "art": "glacier"
     },
     {
@@ -9388,7 +9388,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "El sello Glind incompleto guardado en el templo amaneció copiado: dos sellos idénticos, uno verdadero y otro perfecto. Cellion esperaba entre ambos, elegante y vacío.",
+     "text": "El sello Glind incompleto guardado en el templo amaneció copiado: dos sellos idénticos, uno verdadero y otro perfecto. Cellion esperaba entre ambos, elegante y vacío, tras colarse por la sombra que Umbrak le había abierto junto al sello.",
      "arts": [
       "cellion"
      ]
@@ -9652,7 +9652,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Korn",
-     "text": "Deuda aplazada, {hero}. No cancelada. Y que Gomahra sepa que los saiyans de Hatchi no son sus llaves. Baby quiso habitar cuerpos, los dragones quisieron quemar el mundo, Super C-17 quiso ser puerta: todos los horrores viejos acaban igual, usados por alguien con corona.",
+     "text": "Deuda aplazada, {hero}. No cancelada. Y que Gomahra sepa que los saiyans de Hatchi no son sus llaves. Eis quiso cobrar su hielo y Gomahra quiso usarlo como ariete: los horrores viejos acaban igual, usados por alguien con corona.",
      "art": "korn"
     },
     {
@@ -9681,7 +9681,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Día 3, anochecer. El cielo sobre el templo se marcó con el sello de Zakuro y los secuaces cruzaron de uno en uno por grietas-aguja, cada uno con su marca ardiendo y el coste de los días anteriores encima: Vorgath con el hombro vendado y sin estandarte, Sylthara con el ala herida, Brukk con la mano agrietada, Umbrak sin su llave de sombra y Pyraxis con una sola espada pequeña. No descendió un ejército: descendió todo lo que las marcas podían pagar.",
+     "text": "Día 3, anochecer. El cielo sobre el templo se marcó con el sello de Zakuro y los secuaces cruzaron de uno en uno por grietas-aguja, cada uno con su marca ardiendo y el coste de los días anteriores encima: Vorgath con el hombro vendado y sin estandarte, Sylthara con el ala herida, Brukk con la mano agrietada, Umbrak con la marca ya débil y Pyraxis con una sola espada pequeña. No descendió un ejército: descendió todo lo que las marcas podían pagar.",
      "arts": [
       "zakuro",
       "capitan-vorgath",
@@ -9898,7 +9898,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Narración final del arco: La puerta quedó abierta e inestable sobre el templo, pulsando por ventanas cortas, con Gomahra cortado al otro lado y todavía sin Tercer Ojo. Zakuro pagaba el rito forzado con el ki quemado, las manos agrietadas y el pelo blanqueado; Naraka, con el antebrazo marcado hasta el codo, quedaba entre dos mundos habiendo protegido activamente a su hermano; Glacier aguantaba un flanco sin perdón; Glorio y Panzy ya trazaban la ruta de vuelta por los pulsos; y {hero}, en SSJ4 y sin ki divino, miraba el umbral con su familia detrás. El Reino Demoníaco no había podido meter a su ejército ni a su rey. Y la respuesta, en el Arco 4, sería entrar nosotros.",
+     "text": "Narración final del arco: La puerta quedó abierta e inestable sobre el templo, pulsando por ventanas cortas, con Gomahra cortado al otro lado y todavía sin Tercer Ojo. Zakuro pagaba el rito forzado con el ki quemado, las manos agrietadas y el pelo blanqueado; Naraka, con el antebrazo marcado hasta el codo, quedaba entre dos mundos habiendo protegido activamente a su hermano; Glacier aguantaba un flanco sin perdón; Glorio y Panzy ya trazaban la ruta de vuelta por los pulsos; y {hero}, en SSJ4 y sin ki divino, miraba el umbral con su familia detrás. El Reino Demoníaco no había podido meter a su ejército ni a su rey. Y la respuesta sería entrar nosotros.",
      "arts": [
       "gomahra",
       "zakuro",
@@ -9932,7 +9932,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Centro Daima, espejo GT",
-     "text": "este arco se apoya sobre todo en Dragon Ball Daima y su Reino Demoníaco —los tres mundos demoníacos, Warp-sama como transporte entre ellos, los Tamagami y las bolas de dragón demoníacas de Neva —guardianes, no creadores de los dragones malignos de GT, que nacen de la energía negativa acumulada en las bolas del exterior—, el origen Glind de Shin/Nahare, Arinsu y Degesu, y el Tercer Ojo de Gomah como precedente del de Gomahra— y usa GT como espejo: el SSJ4 de Goku y su Limit Breaker, y villanos de GT (Baby, Super 17 y los dragones malignos) como fuerzas aliadas de Gomahra con motivos propios, no como cameos. Glorio y Panzy vuelven para ayudar como guías de los mundos demoníacos. Zakuro y Naraka tienen arcos propios de peso: el Glind que se quedó y el namekiano que se quedó, dos caras del mismo abandono."
+     "text": "este arco se apoya sobre todo en Dragon Ball Daima y su Reino Demoníaco —los tres mundos demoníacos, Warp-sama como transporte entre ellos, los Tamagami y las bolas de dragón demoníacas de Neva —guardianes, no creadores de los dragones malignos de GT, que nacen de la energía negativa acumulada en las bolas del exterior—, el origen Glind de Shin/Nahare, Arinsu y Degesu, y el Tercer Ojo de Gomah como precedente del de Gomahra— y usa GT como espejo: el SSJ4 de Goku y su Limit Breaker, y villanos de otro universo (Baby, Super 17 y los dragones malignos) como fuerzas aliadas de Gomahra con motivos propios, no como cameos. Glorio y Panzy vuelven para ayudar como guías de los mundos demoníacos. Zakuro y Naraka tienen arcos propios de peso: el Glind que se quedó y el namekiano que se quedó, dos caras del mismo abandono."
     }
    ]
   }
@@ -9981,7 +9981,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Yuna",
-     "text": "No me mires así. No soy la esposa que se queda mirando el cielo con una taza en la mano. Soy luchadora profesional, he peleado en torneos contra gente que respiraba fuego, y ese demonio de la semana pasada casi se lleva a mi hijo. Voy.",
+     "text": "No me mires así. No soy la pareja que se queda mirando el cielo con una taza en la mano. Soy luchadora profesional, he peleado en torneos contra gente que respiraba fuego, y ese demonio de la semana pasada casi se lleva a mi hijo. Voy.",
      "art": "yuna"
     },
     {
@@ -10225,7 +10225,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "El pez se posó con un chapoteo imposible y de él bajaron dos figuras conocidas por las leyendas del Reino Demoníaco: Glorio, piloto y pistolero de pocas palabras, y Panzy, la joven majin inventora, con su gorra y una caja de herramientas más grande que ella. Habían ayudado una vez a Goku y a los suyos cuando Gomah quiso hacerse con el Tercer Ojo. Ahora volvían a ayudar, porque Gomahra estaba repitiendo la historia de su bisabuelo con peores modales.",
+     "text": "El pez se posó con un chapoteo imposible y de él bajaron dos figuras ya conocidas del grupo: Glorio, piloto y pistolero de pocas palabras, y Panzy, la joven majin inventora, con su gorra y una caja de herramientas más grande que ella. Habían ayudado una vez a Goku y a los suyos cuando Gomah quiso hacerse con el Tercer Ojo. Ahora volvían a ayudar, porque Gomahra estaba repitiendo la historia de su bisabuelo con peores modales.",
      "arts": [
       "glorio",
       "panzy",
@@ -10235,7 +10235,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Panzy",
-     "text": "¡Hola! Soy Panzy. Él es Glorio, no habla mucho pero pilota de maravilla. ¿Vosotros sois los que habéis cerrado la grieta? ¡Qué bien! Gomahra lleva meses abriendo puertas como quien abre ventanas.",
+     "text": "¡Hola otra vez! Soy Panzy, vuestra guía, y él es Glorio. ¿Habéis cerrado la grieta tras vosotros? ¡Qué bien! Gomahra lleva meses abriendo puertas como quien abre ventanas.",
      "art": "panzy"
     },
     {
@@ -10256,12 +10256,12 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Aka",
-     "text": "¿Por qué nos ayudáis? Ni nos conocéis.",
+     "text": "¿Por qué seguís ayudándonos ahora que ya estamos dentro?",
      "art": "aka"
     },
     {
      "speaker": "Glorio",
-     "text": "Conocí a un saiyan que cruzó estos mundos buscando a sus amigos y acabó peleando contra Gomah con el Tercer Ojo. Se llamaba Goku. Cuando oí que otro saiyan había entrado con su familia, pensé que la historia se repetía. Y esta vez quiero estar en el lado correcto desde el principio.",
+     "text": "Ya os avisé en el templo de lo que preparaba Gomahra, y la historia se está repitiendo como cuando Goku cruzó estos mundos contra Gomah. Esta vez quiero estar en el lado correcto hasta el final.",
      "art": "glorio"
     },
     {
@@ -10291,7 +10291,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Panzy",
-     "text": "¡Mirad! Eso es un Tamagami. Neva, el namekiano más viejo del Reino Demoníaco, creó a los Tamagami para guardar las bolas de dragón demoníacas y dejó en ellos su marca. Solo quien vencía al Tamagami podía pedir un deseo. Gomahra los ha despertado otra vez, pero no para guardar las bolas: para guardar las puertas. Y ojo: la marca de Neva no reconoce sangre ni coronas; reconoce a quien sostiene la puerta y paga el coste.",
+     "text": "¡Mirad el relieve! Es un Tamagami. Neva, el namekiano más viejo del Reino Demoníaco, creó a los Tamagami para guardar las bolas de dragón demoníacas y dejó en ellos su marca. Solo quien vencía al Tamagami podía pedir un deseo. Gomahra los ha despertado otra vez, pero no para guardar las bolas: para guardar las puertas. Y ojo: la marca de Neva no reconoce sangre ni coronas; reconoce a quien sostiene la puerta y paga el coste.",
      "note": "señalando un relieve de un dragón dormido",
      "art": "panzy"
     },
@@ -10420,12 +10420,12 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "{hero}",
-     "text": "¿Quién eres? Muéstrate.",
+     "text": "Zakuro. Muéstrate.",
      "art": "hero-ssj4"
     },
     {
      "speaker": "Zakuro",
-     "text": "Soy Zakuro, Kaioshin Glind del Reino Demoníaco. Un título precioso para decir «el Glind que no fue elegido». Nahare y Kibito se marcharon a ser dioses; fuera él es Shin y ya no puede firmar aquí, porque dejó de ser Glind del Reino. Yo me quedé, conservé la firma… y a ser útil. Gomahra me prometió que cuando el Reino Demoníaco reclame el exterior, los Glind dejaremos de ser sirvientes de reyes y de universos ajenos. Seremos libres.",
+     "text": "Zakuro, Kaioshin Glind del Reino Demoníaco, como ya sabéis. Un título precioso para decir «el Glind que no fue elegido». Nahare y Kibito se marcharon a ser dioses; fuera él es Shin y ya no puede firmar aquí, porque dejó de ser Glind del Reino. Yo me quedé, conservé la firma… y a ser útil. Gomahra me prometió que cuando el Reino Demoníaco reclame el exterior, los Glind dejaremos de ser sirvientes de reyes y de universos ajenos. Seremos libres.",
      "note": "voz",
      "art": "zakuro"
     },
@@ -10525,12 +10525,12 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Nailo",
-     "text": "¿Cómo sabes mi nombre?",
+     "text": "Naraka. Después de la puerta, ¿vuelves a fingir que no me conoces?",
      "art": "nailo"
     },
     {
      "speaker": "Naraka",
-     "text": "Porque soy Naraka, tu hermano mayor de línea y de aldea. No viví el éxodo de los antepasados, Nailo: heredé esta guardia de los que se quedaron en el Segundo Mundo, como tú heredaste tu título fuera. Llevo toda mi vida guardando esta ciudad para que, cuando volvierais, hubiera algo a lo que volver. Y volvéis con saiyans y androides, a pelear contra el rey que nos dejó vivir.",
+     "text": "Porque soy tu hermano mayor, Nailo, y ni quemarme el brazo por ti en la puerta borra lo que heredé aquí. No viví el éxodo de los antepasados, Nailo: heredé esta guardia de los que se quedaron en el Segundo Mundo, como tú heredaste tu título fuera. Llevo toda mi vida guardando esta ciudad para que, cuando volvierais, hubiera algo a lo que volver. Y volvéis con saiyans y androides, a pelear contra el rey que nos dejó vivir.",
      "art": "naraka"
     },
     {
@@ -10661,7 +10661,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Gomahra recibió a Zakuro en una sala sin trono. Desde que volvió del exterior sin corona desde su derrota, el Rey Supremo gobernaba de pie, como quien no se permite descansar hasta recuperar lo perdido.",
+     "text": "Gomahra recibió a Zakuro en una sala sin trono. Desde que la puerta torcida lo cortó y lo arrojó de vuelta sin dejarle cruzar, el Rey Supremo gobernaba de pie, como quien no se permite descansar hasta recuperar lo perdido.",
      "arts": [
       "gomahra",
       "zakuro"
@@ -10773,7 +10773,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Nasu",
-     "text": "¡{hero}! ¡No sigáis por el puente principal! ¡Zuke y Korn han aceptado el trato de Gomahra y os esperan en la aduana del Primer Mundo, junto a los canales de palacio! ¡Subid con Warp-sama por la ruta vieja y entrad por los canales, no por la puerta principal!",
+     "text": "¡{hero}! Crucé por una ventana inestable de la puerta siguiendo vuestra señal. ¡No sigáis por el puente principal! ¡Zuke y Korn han aceptado el trato de Gomahra y os esperan en la aduana del Primer Mundo, junto a los canales de palacio! ¡Subid con Warp-sama por la ruta vieja y entrad por los canales, no por la puerta principal!",
      "note": "voz desde una isla flotante, sin mostrarse del todo",
      "art": "nasu"
     },
@@ -10938,7 +10938,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Capitán Vorgath",
-     "text": "¡El Rey Supremo ha evolucionado! ¡Brukk, Sylthara, que nadie interrumpa el ritual!",
+     "text": "¡El Rey Supremo ha evolucionado! —(al ver irrumpir en la plaza a {hero} y Daikon, guiados por Glorio y Panzy, con Yuna y Saito cubriendo el canal)— ¡Brukk, Sylthara, que nadie interrumpa el ritual!",
      "art": "capitan-vorgath"
     },
     {
@@ -11062,7 +11062,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Los héroes habían perdido aquella pelea: la compuerta se cerró tras su retirada, con la gota de sangre quedando del otro lado. Ya en el Segundo Mundo, Escaro curó en el acto el corte que la compuerta había abierto en la palma de Yuna al sostenerla: una sola herida, cerrada en esta escena, que no se convertirá en el motor repetido de los capítulos siguientes. Yuna se levantó por su propio pie y ayudó a contar a los evacuados. Lo que nadie vio fue a Baby, en la plaza del Primer Mundo, recoger en un frasco una gota de sangre de Yuna caída sobre el sello de la compuerta. La compuerta había brillado bajo su mano: no por su sangre, que es humana y corriente, sino porque Yuna la había sostenido por otros. Marca elegida, no llave biológica. Gomahra guardó el frasco sin entender del todo qué guardaba.",
+     "text": "Los héroes habían perdido aquella pelea: Yuna sostuvo la compuerta de palacio para que los demás cruzaran en retirada y la compuerta se cerró tras ellos, con la gota de sangre quedando del otro lado. Ya en el Segundo Mundo, Escaro curó en el acto el corte que la compuerta había abierto en la palma de Yuna al sostenerla: una sola herida, cerrada en esta escena, que no se convertirá en el motor repetido de los capítulos siguientes. Yuna se levantó por su propio pie y ayudó a contar a los evacuados. Lo que nadie vio fue a Baby, en la plaza del Primer Mundo, recoger en un frasco una gota de sangre de Yuna caída sobre el sello de la compuerta. La compuerta había brillado bajo su mano: no por su sangre, que es humana y corriente, sino porque Yuna la había sostenido por otros. Marca elegida, no llave biológica. Gomahra guardó el frasco sin entender del todo qué guardaba.",
      "arts": [
       "escaro",
       "yuna",
@@ -11156,7 +11156,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Baby",
-     "text": "Pequeño híbrido. Tu potencial es un escándalo. Gohan, Goten, Trunks… los hijos de saiyan y humana siempre esconden un monstruo amable. Déjame entrar y serás perfecto.",
+     "text": "—(la alarma de Panzy estalla cuando Baby se cuela por una grieta menor tras los evacuados)— Pequeño híbrido. Tu potencial es un escándalo. Gohan, Goten, Trunks… los hijos de saiyan y humana siempre esconden un monstruo amable. Déjame entrar y serás perfecto.",
      "art": "baby"
     },
     {
@@ -11307,7 +11307,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "{hero} subió de todos modos del Segundo Mundo al Primer Mundo por la aduana de Warp-sama, dejando a los demás atrás con una nota que Yuna rompió en cuanto la leyó. Coste del viaje a solas: la aduana lo registró y Gomahra lo esperaba en los canales de palacio. En la plaza, en SSJ4, cargó su ki hasta que el aura cambió: rojo más profundo, filos dorados, la cola erizada. El Limit Breaker asomó sin una gota de ki divino y sin que ninguna sangre lo explicara: era el SSJ4 llevado más allá del límite por pura voluntad.",
+     "text": "{hero} subió de todos modos del Segundo Mundo al Primer Mundo por la aduana de Warp-sama, dejando a los demás atrás con una nota que Yuna rompió en cuanto la leyó. Coste del viaje a solas: la aduana lo registró y Gomahra lo esperaba en los canales de palacio, flanqueado por Zuke y Super 17, y lo siguió hasta la plaza. En la plaza, en SSJ4, cargó su ki hasta que el aura cambió: rojo más profundo, filos dorados, la cola erizada. El Limit Breaker asomó sin una gota de ki divino y sin que ninguna sangre lo explicara: era el SSJ4 llevado más allá del límite por pura voluntad.",
      "arts": [
       "hero-ssj4",
       "yuna",
@@ -11475,7 +11475,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Cellion",
-     "text": "{hero}. SSJ4, Limit Breaker incompleto, ki sin divinidad. Saito: híbrido niño, potencial inestable, sin forma fuera de la Sala. Yuna: humana, sin ki saiyan, y sin embargo sois más fuertes con ella cerca. Eso no encaja en ningún modelo.",
+     "text": "—(tras seguir el ki de {hero} hasta el refugio y plantarse ante él, Daikon, Lapis y Rudo sin que nadie lo hubiera invitado)— {hero}. SSJ4, Limit Breaker incompleto, ki sin divinidad. Saito: híbrido niño, potencial inestable, sin forma fuera de la Sala. Yuna: humana, sin ki saiyan, y sin embargo sois más fuertes con ella cerca. Eso no encaja en ningún modelo.",
      "art": "cellion-perfecto"
     },
     {
@@ -11577,7 +11577,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Nasu",
-     "text": "¡Basta! Zuke, Korn, escuchadme. Yo también quiero saiyans libres. Por eso no puedo dejar que se los vendáis a Gomahra. Hoy peleo contra vosotros. Mañana, si queréis, hablamos de libertad de verdad.",
+     "text": "—(que ha venido a avisar a los héroes y se ha quedado a pelear a su lado)— ¡Basta! Zuke, Korn, escuchadme. Yo también quiero saiyans libres. Por eso no puedo dejar que se los vendáis a Gomahra. Hoy peleo contra vosotros. Mañana, si queréis, hablamos de libertad de verdad.",
      "note": "apareciendo entre los dos bandos, con la cola erizada",
      "art": "nasu"
     }
@@ -11749,7 +11749,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "En el exterior, sobre el valle, el cielo se abrió como una herida violeta. Merus contuvo a Biru con una mano en el hombro mientras las primeras naves demoníacas cruzaban.",
+     "text": "En el exterior, sobre el valle, el cielo se abrió como una herida violeta. Merus, el ángel supervisor de este universo, contuvo a Biru, su Dios de la Destrucción, con una mano en el hombro mientras las primeras naves demoníacas cruzaban; ambos habían acudido al detectar la ruptura entre mundos.",
      "arts": [
       "merus",
       "biru"
@@ -12134,7 +12134,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "{hero} llegó al puerto desde la capital en cuanto Nasu confirmó que el portal mayor quedaba vigilado por Aka; no había estado ausente, había estado conteniendo el otro frente.",
+     "text": "{hero} llegó al puerto desde la capital en cuanto Nasu confirmó que el portal mayor quedaba vigilado por la propia Nasu; no había estado ausente, había estado conteniendo el otro frente.",
      "arts": [
       "hero-ssj4",
       "nasu",
@@ -12266,7 +12266,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Nasu",
-     "text": "Entonces aprende a ser alguien sin ellas. Yo aprendí a ser alguien sin órdenes. Se puede.",
+     "text": "Entonces aprende a ser alguien sin ellas. Yo aprendí a ser alguien sin órdenes. Se puede. —(Luno se lleva a Pyraxis custodiado, sin espadas)—",
      "art": "nasu"
     }
    ]
@@ -12277,7 +12277,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Al anochecer, Escaro curaba a Brukk bajo custodia y Nailo vigilaba el paso ya libre. Daikon, que había observado la pelea de Saito sin intervenir, se acercó al muchacho.",
+     "text": "Al anochecer, Escaro curaba a Brukk bajo custodia y Nailo vigilaba el paso ya libre. Daikon, que había llegado desde la retaguardia de evacuados y había observado la pelea de Saito sin intervenir, se acercó al muchacho.",
      "arts": [
       "escaro",
       "brukk",
@@ -12430,7 +12430,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Saito",
-     "text": "Mamá… ¿y si el Ojo es más fuerte que {hero}?",
+     "text": "—(llegando con Yuna desde el frente civil)— Mamá… ¿y si el Ojo es más fuerte que {hero}?",
      "note": "junto a Yuna, mirando el portal",
      "art": "nino-saito"
     },
@@ -12486,12 +12486,12 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "flashback": true,
    "lines": [
     {
-     "speaker": "Flashback marcado — eco de otro universo, niveles parejos",
-     "text": "Nailo recuerda una visión de Piccolo, nivel 107 en el recuerdo, entrenando a un joven guerrero sin obligarlo a ser su copia. No es un combate jugable: es memoria y espejo."
+     "speaker": "Narración",
+     "text": "Nailo recuerda un eco de otro universo: Piccolo entrenando a un joven guerrero sin obligarlo a ser su copia. Es memoria y espejo, no una visita."
     },
     {
      "speaker": "Piccolo",
-     "text": "Escucha, muchacho. Yo nací de una mitad y pasé años creyendo que eso me hacía incompleto. Error. Un namekiano no se completa absorbiendo a otro: se completa eligiendo qué protege. Si algún día tu hermano vuelve, no le des tu cuerpo. Dale la verdad. Es más difícil y funciona mejor.",
+     "text": "Escucha, muchacho. Yo nací de una mitad y pasé años creyendo que eso me hacía incompleto. Error. Un namekiano no se completa absorbiendo a otro: se completa eligiendo qué protege. Si alguien te exige ser su copia para sentirte completo, no le des tu cuerpo. Dale la verdad. Es más difícil y funciona mejor.",
      "note": "en el eco, estoico y mentor",
      "art": "piccolo"
     },
@@ -12736,8 +12736,8 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "flashback": true,
    "lines": [
     {
-     "speaker": "Flashback marcado — eco Daima, niveles parejos, sin combate jugable",
-     "text": "Shin, el Kaioshin Glind, y su hermana Arinsu recuerdan ante un registro antiguo que el Tercer Ojo no da la corona: la corona la da la ley Glind, y solo un Kaioshin Glind puede declarar a un rey demonio destronado y exiliado sin que el Reino se rompa en guerra civil."
+     "speaker": "Narración",
+     "text": "En un eco del Reino Demoníaco, Shin, el Kaioshin Glind, y su hermana Arinsu recuerdan ante un registro antiguo que el Tercer Ojo no da la corona: la corona la da la ley Glind, y solo un Kaioshin Glind puede declarar a un rey demonio destronado y exiliado sin que el Reino se rompa en guerra civil."
     },
     {
      "speaker": "Shin",
@@ -12761,7 +12761,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Ninguno llegó por casualidad. Cellion había seguido el rastro de técnicas demoníacas hasta la grieta tsufuru que Gomahra mantenía abierta para traer villanos de GT; Zuke y Korn, que ya estaban en el mundo exterior, acudieron al frente porque Luno difundió la evacuación y cada uno oyó lo que quiso oír: gloria para Zuke, deuda para Korn. Daikon, aún en la retaguardia con los evacuados, avisó por comunicador antes de que aterrizaran.",
+     "text": "Ninguno llegó por casualidad. Cellion había seguido el rastro de técnicas demoníacas hasta la grieta tsufuru que Gomahra mantenía abierta para traer villanos de otro universo; Zuke y Korn, que ya estaban en el mundo exterior, acudieron al frente porque Luno difundió la evacuación y cada uno oyó lo que quiso oír: gloria para Zuke, deuda para Korn. Daikon, aún en la retaguardia con los evacuados, avisó por comunicador antes de que aterrizaran.",
      "arts": [
       "cellion",
       "gomahra-tercer-ojo",
@@ -12833,7 +12833,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "La grieta tsufuru se abrió con un zumbido líquido y Baby, el parásito tsufuru de GT que Gomahra había dejado entrar prometiéndole saiyans, se deslizó hacia Zuke buscando un cuerpo saiyano fuerte, resentido y ya cansado de pelear. No fue fácil de parar: Baby entró por la herida de la ceja, Zuke se quedó rígido un segundo eterno y su voz salió mezclada con la del parásito.",
+     "text": "La grieta tsufuru se abrió con un zumbido líquido y Baby, el parásito tsufuru de otro universo que Gomahra había dejado entrar prometiéndole saiyans, se deslizó hacia Zuke buscando un cuerpo saiyano fuerte, resentido y ya cansado de pelear. No fue fácil de parar: Baby entró por la herida de la ceja, Zuke se quedó rígido un segundo eterno y su voz salió mezclada con la del parásito.",
      "arts": [
       "baby",
       "gomahra-tercer-ojo",
@@ -12936,7 +12936,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "La flota de hielo no cayó del cielo sin motivo: Glacier había interceptado la transmisión de Vorgath y el registro de portales de la Patrulla Galáctica, calculó que Gomahra iría después a por su imperio y entró por el flanco norte avisando solo por el canal de tratado, tarde para las disculpas que nunca pensaba dar. Su fuego helado cerró ese flanco en minutos.",
+     "text": "La flota de hielo no cayó del cielo sin motivo: Glacier había interceptado la transmisión de Vorgath y el registro de portales de la Patrulla Galáctica, calculó que Gomahra iría después a por su imperio y entró por el flanco norte avisando solo por el canal de tratado, tarde para las disculpas que nunca pensaba dar. Su fuego helado cerró ese flanco en minutos, mientras {hero} y Aka contenían el frente contiguo.",
      "arts": [
       "glacier",
       "capitan-vorgath",
@@ -12968,7 +12968,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Entonces la grieta GT escupió a Super 17, fusión de androides de otro infierno, que empezó a absorber cada ataque de energía de la meseta para hacerse más fuerte. Lapis y Rudo, androides gemelos, se miraron: aquel monstruo era su espejo deformado.",
+     "text": "Entonces la grieta del otro universo escupió a Super 17, fusión de androides de otro infierno, que empezó a absorber cada ataque de energía de la meseta para hacerse más fuerte. Lapis y Rudo, androides gemelos, se miraron: aquel monstruo era su espejo deformado.",
      "arts": [
       "super-c17-gt",
       "lapis",
@@ -13036,7 +13036,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Luno",
-     "text": "Eso cambia la guerra. Con las puertas cerradas, Gomahra no podrá traer más villanos GT ni escapar cuando pierda.",
+     "text": "Eso cambia la guerra. Con las puertas cerradas, Gomahra no podrá traer más villanos del otro universo ni escapar cuando pierda.",
      "art": "general-luno"
     },
     {
@@ -13051,7 +13051,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Glorio",
-     "text": "No des las gracias aún. Gomahra sigue teniendo el Tercer Ojo y la grieta GT sigue abierta. Lo que viene mañana es peor que Baby y Super 17 juntos.",
+     "text": "No des las gracias aún. Gomahra sigue teniendo el Tercer Ojo y la grieta del otro universo sigue abierta. Lo que viene mañana es peor que Baby y Super 17 juntos.",
      "art": "glorio"
     }
    ]
@@ -13063,8 +13063,8 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "flashback": true,
    "lines": [
     {
-     "speaker": "Flashback marcado — eco Daima, niveles parejos",
-     "text": "Goku Daima en SSJ4 nivel 111 y Vegeta Daima en SSJ3 nivel 111 frente a Gomah con el Tercer Ojo nivel 113 en el Reino Demoníaco. No es combate jugable: es memoria del Reino que Glorio y Panzy traen consigo."
+     "speaker": "Narración",
+     "text": "Un eco del Reino Demoníaco muestra a Goku en Super Saiyan 4 y a Vegeta en Super Saiyan 3 frente a Gomah con el Tercer Ojo. Es memoria del Reino que Glorio y Panzy traen consigo."
     },
     {
      "speaker": "Goku Daima",
@@ -13106,7 +13106,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Gomahra cruzó el portal mayor enorme, sin corona y con el Tercer Ojo blanco y rojo abierto en la frente, menos robusto que su bisabuelo y mucho más furioso. Tras él, la grieta GT escupió dragones malignos: sombras con alas, fuego, hielo y veneno, nacidos de deseos mal pedidos.",
+     "text": "Gomahra cruzó el portal mayor enorme, sin corona y con el Tercer Ojo blanco y rojo abierto en la frente, menos robusto que su bisabuelo y mucho más furioso. Tras él, la grieta del otro universo escupió dragones malignos: sombras con alas, fuego, hielo y veneno, nacidos de deseos mal pedidos.",
      "arts": [
       "gomahra-tercer-ojo"
      ]
@@ -13155,12 +13155,12 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "flashback": false,
    "lines": [
     {
-     "speaker": "Flashback marcado — eco GT y espejo familiar, niveles parejos, sin combate jugable",
-     "text": "Pan, nieta de Goku, terca y valiente, viajando con Giru, el robotito compañero que detecta peligro y familia con la misma ilusión."
+     "speaker": "Narración",
+     "text": "Un eco de otro universo muestra a Pan, nieta de Goku, terca y valiente, viajando con Giru, el robotito compañero que detecta peligro y familia con la misma ilusión."
     },
     {
      "speaker": "Pan",
-     "text": "¡Abuelo, Giru y yo no nos quedamos atrás! ¡La familia viaja junta y pelea junta, aunque seamos los pequeños!",
+     "text": "¡Giru y yo no nos quedamos atrás! ¡La familia viaja junta y pelea junta, aunque seamos los pequeños!",
      "note": "en el eco, terca",
      "art": "pan"
     },
@@ -13264,8 +13264,8 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "flashback": true,
    "lines": [
     {
-     "speaker": "Flashback marcado — ecos GT y Daima, niveles parejos, sin combate jugable",
-     "text": "Goku GT en SSJ4 nivel 112 peleando junto a Pan y Giru; Vegeta, orgulloso y seco, reconociendo a regañadientes que la familia también es fuerza; Goku Daima riendo antes de la pelea seria."
+     "speaker": "Narración",
+     "text": "Ecos de otros universos muestran a Goku en Super Saiyan 4 peleando junto a Pan y Giru; a Vegeta, orgulloso y seco, reconociendo a regañadientes que la familia también es fuerza; y a otro Goku riendo antes de la pelea seria."
     },
     {
      "speaker": "Goku",
@@ -13550,7 +13550,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Glorio",
-     "text": "Puerta mayor cerrada. Panzy y yo volveremos al Reino Demoníaco a vigilar que Zakuro no se corone dios y que Gomahra cumpla su exilio.",
+     "text": "Puerta mayor cerrada. Zakuro cruzó de vuelta escoltado por los Tamagami antes del cierre, para cumplir su regencia vigilada. Panzy y yo volveremos al Reino Demoníaco a vigilar que Zakuro no se corone dios y que Gomahra cumpla su exilio.",
      "note": "serio, mirando la puerta cerrada",
      "art": "glorio"
     },
@@ -13678,8 +13678,8 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "flashback": true,
    "lines": [
     {
-     "speaker": "Flashback marcado — eco breve de otro universo, niveles parejos, sin combate jugable ni jurisdicción aquí",
-     "text": "Whis, educado y burlón, sirve té a Bills, caprichoso y temible, en su propio universo. Bills no es el destructor de este universo ni manda sobre Biru: es un espejo de otro cielo, y su eco no interviene en esta guerra."
+     "speaker": "Narración",
+     "text": "En un eco breve de otro universo, Whis, educado y burlón, sirve té a Bills, caprichoso y temible, en su propio universo, sin jurisdicción aquí."
     },
     {
      "speaker": "Whis",

@@ -747,7 +747,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Saito",
-     "text": "Son las ocho, Aka. Hasta un invasor estaría desayunando.",
+     "text": "Son casi las once, Aka. Hasta un invasor habría desayunado ya.",
      "art": "joven-saito"
     },
     {
@@ -824,7 +824,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Biru",
-     "text": "Que conste: vine porque ese ki breve de vuestros sensores también me despertó a mí. Quiero saber si es una amenaza o solo un terrícola con mal genio.",
+     "text": "Que conste: vine porque Merus me enseñó la lectura de ese ki breve de los sensores de la Patrulla, y también me despertó a mí. Quiero saber si es una amenaza o solo un terrícola con mal genio.",
      "art": "biru"
     },
     {
@@ -854,7 +854,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "General Luno",
-     "text": "Perdonad el retraso. Mi nave tiene más años que yo y peor humor, pero Merus y yo venimos en son de paz.",
+     "text": "Perdonad el retraso. Soy el General Luno, de la Patrulla Galáctica; mi nave tiene más años que yo y peor humor, pero Merus y yo venimos en son de paz.",
      "art": "general-luno"
     },
     {
@@ -1362,7 +1362,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Umbral guardado, lejos de la Tierra. Nailo ha traído a Saito y Lapis a ver a su hermano; Naraka los recibe sin apartarse de la puerta."
+     "text": "Umbral guardado, lejos de la Tierra. Nailo ha traído a Saito, Aka y Lapis a ver a su hermano; Naraka los recibe sin apartarse de la puerta."
     },
     {
      "speaker": "Nailo",
@@ -1386,7 +1386,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Nailo",
-     "text": "Naraka. Has venido desde el umbral sin avisar.",
+     "text": "Naraka. Perdona por venir sin avisar hasta tu puerta.",
      "art": "nailo"
     },
     {
@@ -1422,7 +1422,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "FLASHBACK. Tras la derrota de Gomahra, el Tercer Ojo quedó sellado aparte. Hacía falta alguien capaz de vigilar el umbral y el contenedor separado sin usarlo jamás."
+     "text": "FLASHBACK, contado en presente junto al umbral, con Saito escuchando. Tras la derrota de Gomahra, el Tercer Ojo quedó sellado aparte. Hacía falta alguien capaz de vigilar el umbral y el contenedor separado sin usarlo jamás."
     },
     {
      "speaker": "Naraka",
@@ -1461,7 +1461,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Nailo",
-     "text": "Aun así vienes a vernos. Eso también cuenta.",
+     "text": "Aun así nos recibes cuando venimos a verte. Eso también cuenta.",
      "art": "nailo"
     }
    ]
@@ -1766,17 +1766,17 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "C-17",
-     "text": "Vigilo una isla de fauna protegida a dos horas de vuelo. Bajé porque el gimnasio pidió ayuda con una grúa y porque oí que buscabais a alguien que no quiere ser encontrado. Eso me suena.",
+     "text": "Vigilo una isla de fauna protegida a dos horas de vuelo. Bajé porque en el gimnasio me pidieron revisar la grúa nueva —no la de aquel accidente de hace años— y porque oí que buscabais a alguien que no quiere ser encontrado. Eso me suena.",
      "art": "c17"
     },
     {
      "speaker": "Kai",
-     "text": "Un asalto amistoso, Saito. Sin transformarte y sin romper el suelo.",
+     "text": "Un asalto amistoso, Saito. Sin transformarte y sin romper el suelo. —C-17 asiente y se remanga—.",
      "art": "kaito"
     },
     {
      "speaker": "Kameshi",
-     "text": "El suelo lo pagáis vosotros, que conste.",
+     "text": "He venido de visita al gimnasio y ya aviso: el suelo lo pagáis vosotros, que conste.",
      "art": "kameshi"
     },
     {
@@ -2109,7 +2109,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "FLASHBACK. Un General Luno joven, con Merus a su lado, perseguía cualquier ki grande como si fuera una amenaza."
+     "text": "FLASHBACK, contado en presente a Saito. Un General Luno joven, con Merus a su lado, perseguía cualquier ki grande como si fuera una amenaza."
     },
     {
      "speaker": "General Luno",
@@ -2283,7 +2283,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Glacier",
-     "text": "Esos saqueadores usan un escudo viejo de Freezer, de cuando él mandaba. Y que conste: tampoco son míos los restos de mi antigua garra que aún vagan sin órdenes. Ya no manda nadie por mí.",
+     "text": "Esos saqueadores que han entrado en mi ruta usan un escudo viejo de Freezer, de cuando él mandaba. Y que conste: tampoco son míos los restos de mi antigua garra que aún vagan sin órdenes. Ya no manda nadie por mí.",
      "art": "glacier"
     },
     {
@@ -2493,7 +2493,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "El niño se quedó de pie entre las ruinas hasta que se le durmieron las piernas. No lloró más. Algo en él se cerró como una puerta, y tardaría años en volver a abrirse."
+     "text": "El joven se quedó de pie entre las ruinas hasta que se le durmieron las piernas. No lloró más. Algo en él se cerró como una puerta, y tardaría años en volver a abrirse."
     }
    ]
   }
@@ -2861,7 +2861,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kael",
-     "text": "Ya sé quiénes sois.",
+     "text": "Ya sé quiénes sois. En el pueblo de abajo se habla de vosotros desde que empezasteis a preguntar por la costa.",
      "art": "kael"
     },
     {
@@ -2882,7 +2882,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Capitán Escarcha",
-     "text": "¡Exploradores de Hielo! Este valle queda requisado. ¡Con pose, equipo, con pose!",
+     "text": "¡Exploradores de Hielo! Ventisca, Bruma, Granizo, Helada: este valle queda requisado. ¡Con pose, equipo, con pose!",
      "art": "capitan-escarcha"
     },
     {
@@ -2993,7 +2993,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kai",
-     "text": "Confirmado: terrícola, de aquí. El misterio es otro, y no es el planeta.",
+     "text": "Y con un bloqueo que ni he visto venir. El misterio es otro, y no es el planeta.",
      "art": "kaito"
     },
     {
@@ -3188,11 +3188,11 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Kael acepta una cena breve en casa de Saito. Llega puntual, deja pan de su huerto sobre la mesa y se sienta cerca de la puerta."
+     "text": "Kael acepta una cena breve en casa de Saito, con {hero}, {conyuge}, Aka, Nailo, Lapis y Rudo. Llega puntual; Saito deja sobre la mesa el pan que Kael había pedido y Kael se sienta cerca de la puerta."
     },
     {
      "speaker": "Kai",
-     "text": "Vale, Kael, pregunta rápida: ¿de qué planeta eres?",
+     "text": "Vale, Kael, terrícola confirmado, pero pregunta rápida: ¿seguro que no hay truco? ¿Naciste aquí y ya está?",
      "art": "kaito"
     },
     {
@@ -3347,7 +3347,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Taller de Lapis y Rudo. Kael ha aceptado pasar un rato, de pie junto a la puerta, como en todas partes."
+     "text": "Taller de Lapis y Rudo. Kael ha aceptado pasar un rato con Saito, Aka y Kai, de pie junto a la puerta, como en todas partes."
     },
     {
      "speaker": "Lapis",
@@ -3458,7 +3458,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Rudo",
-     "text": "No nos odia. Lo apunto como victoria diplomática.",
+     "text": "Kael no contesta, pero tampoco nos odia. Lo apunto como victoria diplomática.",
      "art": "rudo"
     },
     {
@@ -3566,7 +3566,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Kameshi",
-     "text": "Ya que Kael no viene, entrenáis entre vosotros. Saito, Aka y Kai contra Nailo, Lapis y Rudo.",
+     "text": "Ya en el dojo, y con Lapis y Rudo recién llegados: ya que Kael no viene, entrenáis entre vosotros. Saito, Aka y Kai contra Nailo, Lapis y Rudo.",
      "art": "kameshi"
     },
     {
@@ -3617,7 +3617,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Al día siguiente, de nuevo en las montañas de Kael. La respuesta de ayer sigue en pie y Saito ha venido a aceptarla en persona."
+     "text": "Al día siguiente, de nuevo en las montañas de Kael, tras el entrenamiento que Kameshi paró sin vencedor. La respuesta de ayer sigue en pie y Saito ha venido a aceptarla en persona, con Lapis acompañándole."
     },
     {
      "speaker": "Kael",
@@ -3776,7 +3776,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Esa noche, en casa, llegan dos mensajes casi a la vez: uno de Merus y otro, breve y seco, de Naraka."
+     "text": "Esa noche, en casa, entran tres comunicaciones en directo casi a la vez: una de Merus, otra breve y seca de Naraka y otra del General Luno."
     },
     {
      "speaker": "Merus",
@@ -3919,7 +3919,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Corte a las montañas de Kael, al día siguiente. Saito y los suyos han subido a contarle lo de la flota; Kael escucha desde la escalinata, como siempre."
+     "text": "Corte a las montañas de Kael, al día siguiente. Saito y los suyos han subido con Merus y el General Luno a contarle lo de la flota; Kael escucha desde la escalinata, como siempre."
     },
     {
      "speaker": "Saito",
@@ -4429,7 +4429,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Merus",
-     "text": "Saito, no os llamo por Kael. Os llamo por Zakuro.",
+     "text": "Saito, no vengo a hablaros de Kael. Vengo a hablaros de Zakuro.",
      "art": "merus"
     },
     {
@@ -4804,7 +4804,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Merus",
-     "text": "Saito, Kael, cuando queráis. Sin público y sin prisa: así lo acordasteis.",
+     "text": "Saito, Kael, cuando queráis. Con los vuestros lejos, en el camino, y sin prisa: así lo acordasteis.",
      "art": "merus"
     },
     {
@@ -4968,7 +4968,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Saito se interpone entre las rocas y los suyos con el cuerpo, sin pensar en ganar ni en Kael. Su ki dorado se afila, los rayos lo rodean y el suelo cruje bajo sus pies."
+     "text": "Saito se interpone entre las rocas y los suyos con el cuerpo, sin pensar en ganar ni en Kael. Su ki dorado se afila, los rayos lo rodean, el suelo cruje bajo sus pies y las rocas se parten contra su ki antes de llegar al camino."
     },
     {
      "speaker": "Kai",
@@ -5302,7 +5302,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Corte breve al umbral: Naraka manda su parte por mensaje, sin abandonar su puesto. De vuelta en las montañas, C-17 llega a pie por el camino, con las manos en los bolsillos.",
+     "text": "Corte breve al umbral: Naraka manda su parte por mensaje, sin abandonar su puesto. De vuelta en las montañas, C-17 —avisado por Saito— llega a pie por el camino, con las manos en los bolsillos, a tiempo de oír lo de no llevar bandera.",
      "art": "c17"
     },
     {
@@ -5322,7 +5322,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "General Luno",
-     "text": "Y Biru ya volvió a su planeta, harto de comida terrícola y convencido de que Kael no es una amenaza. Palabra de dios destructor, que no es poca cosa.",
+     "text": "Y Biru ya volvió a su planeta tras aquella comida; Merus le ha informado de Kael y Biru está convencido de que no es una amenaza. Palabra de dios destructor, que no es poca cosa.",
      "art": "general-luno"
     },
     {
@@ -5445,7 +5445,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Escaro",
-     "text": "¿Recordáis mi sensación de hace semanas, la de alguien conteniendo la respiración? Ya no contiene. Está soltando el aire, muy despacio.",
+     "text": "—desde la puerta, recién llegado— ¿Recordáis mi sensación de hace semanas, la de alguien conteniendo la respiración? Ya no contiene. Está soltando el aire, muy despacio.",
      "art": "escaro"
     },
     {
@@ -5590,7 +5590,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kameshi",
-     "text": "Muchacho, mañana entrenamos la calma. Hoy, quédate con los tuyos y escucha.",
+     "text": "—que ha venido al oír el crujido— Muchacho, mañana entrenamos la calma. Hoy, quédate con los tuyos y escucha.",
      "art": "kameshi"
     },
     {
@@ -5600,7 +5600,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Saga 4 — Continuará."
+     "text": "Continuará."
     }
    ]
   }
