@@ -396,8 +396,8 @@ function HomeTab({ data }: {
           style={{ left: `${x}%`, width: 7, height: 7, animationDelay: `${i * 0.55}s`,
             background: "radial-gradient(circle,#fffbe6,#f59e0b 70%,transparent)", boxShadow: "0 0 12px 3px rgba(245,158,11,.85)" }} />
       ))}
-      <div className="relative flex h-full items-end justify-center gap-2 px-4 pb-2">
-        <h1 className="font-display mb-[8%] text-5xl leading-none sm:text-7xl text-white drop-shadow-[0_5px_5px_rgba(0,0,0,.95)] lg:text-9xl">{shownName}</h1>
+      <div className="relative flex h-full flex-col items-center justify-end gap-1 px-4 pb-2 sm:flex-row sm:gap-2">
+        <h1 className="font-display mb-0 text-5xl sm:mb-[8%] leading-none sm:text-7xl text-white drop-shadow-[0_5px_5px_rgba(0,0,0,.95)] lg:text-9xl">{shownName}</h1>
         <CharacterArt card={heroCard} heroName={heroName} rarityTier={(homeOwned ?? heroOwned)?.rarityTier ?? 0} showLabel={false}
           className="anim-floaty h-[88%] w-auto shrink-0" />
       </div>
