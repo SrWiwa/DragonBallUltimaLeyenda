@@ -385,14 +385,14 @@ for (const [chapterId, pattern] of [
   check(!/css:/.test(ui) && !/linear-gradient\(180deg,#7dd3fc/.test(ui),
     "quedan fondos de bandas CSS en ui.tsx");
   // Bulma y Madre de Aka: arte solo de diálogo, nunca cartas jugables.
-  for (const id of ["bulma", "madre-de-aka"]) {
+  for (const id of ["bulma", "madre-de-aka", "presentadora", "satan-jr", "neva", "giru", "chichi", "gohan-nino", "kibito-joven", "goku-nino-gt", "dende", "dabura", "nailo-joven", "anciano-gimnasio", "anciano-glind", "enfermera", "soldados-parasitados", "anciana-matriarca", "anciana-del-gato", "alma-anciana", "madre-yuna-yuto"]) {
     check(!CARD_MAP.has(id), `${id} no debe ser carta jugable`);
     check(existsSync(new URL(`../docs/art/orig/${id}.webp.txt`, import.meta.url)), `arte diálogo ausente: ${id}`);
     check(existsSync(new URL(`../docs/art/thumb/orig/${id}.webp.txt`, import.meta.url)), `thumb diálogo ausente: ${id}`);
   }
   const reader = readFileSync(new URL("../client/src/MangaReader.tsx", import.meta.url), "utf8");
-  check(reader.includes('Bulma: "dialogo-bulma"') && reader.includes('"Madre de Aka": "dialogo-madre-de-aka"'),
-    "Bulma/Madre de Aka sin arte de diálogo en el lector");
+  check(reader.includes('Bulma: "dialogo-bulma"') && reader.includes('"Madre de {conyuge}": "dialogo-madre-yuna-yuto"') && reader.includes('"Voz joven": "panzy"'),
+    "arte de diálogo sin asignar en el lector");
   for (let id = 61; id <= 120; id++) {
     check(new RegExp(`\\n  ${id}: \\[`).test(reader), `sin fondo auditado cap ${id}`);
   }
