@@ -622,7 +622,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Saito, el niño que se escondía tras las piernas de su familia durante la Saga 2, ya es un joven alto, inquieto y con hambre de mundo."
+     "text": "Saito, el niño que se escondía tras las piernas de su familia durante la guerra contra el Reino Demoníaco, ya es un joven alto, inquieto y con hambre de mundo."
     },
     {
      "speaker": "{conyuge}",
@@ -677,7 +677,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "FLASHBACK. Años atrás, durante el salto entre sagas: Saito aún era un niño y su ki dorado aparecía solo cuando se enfadaba o se asustaba."
+     "text": "FLASHBACK. Años atrás, en los años de calma que siguieron: Saito aún era un niño y su ki dorado aparecía solo cuando se enfadaba o se asustaba."
     },
     {
      "speaker": "Saito",

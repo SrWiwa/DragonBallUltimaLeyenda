@@ -2402,7 +2402,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kai",
-     "text": "A veces. Kaito era el nombre que usábamos cuando Kaio y yo compartíamos cuerpo, ki y manías. Al separarnos en la Saga 1, cada uno recuperó lo suyo... y pagó lo suyo. Yo me quedé humano, con mi mechón, mi hambre normal y una parte de mi ki perdida por el camino. Sin antenas y sin percepción divina. Kaio volvió a su planeta, entero y aparte, con sus chistes malos y su orgullo intacto. No es Shin el Kaioshin, no es una voz en mi cabeza y no es una forma a la que pueda volver cuando me convenga.",
+     "text": "A veces. Kaito era el nombre que usábamos cuando Kaio y yo compartíamos cuerpo, ki y manías. Al separarnos tras la guerra contra Morgana, cada uno recuperó lo suyo... y pagó lo suyo. Yo me quedé humano, con mi mechón, mi hambre normal y una parte de mi ki perdida por el camino. Sin antenas y sin percepción divina. Kaio volvió a su planeta, entero y aparte, con sus chistes malos y su orgullo intacto. No es Shin el Kaioshin, no es una voz en mi cabeza y no es una forma a la que pueda volver cuando me convenga.",
      "art": "kaito"
     },
     {
@@ -9453,7 +9453,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{hero}",
-     "text": "Cellion. En la Saga de Morgana elegiste no matar y quedaste libre. Si ahora dejas que Baby te habite o que Super C-17 te use de puerta, no serás alguien. Serás la casa de otros.",
+     "text": "Cellion. En la guerra contra Morgana elegiste no matar y quedaste libre. Si ahora dejas que Baby te habite o que Super C-17 te use de puerta, no serás alguien. Serás la casa de otros.",
      "art": "hero-ssj4"
     },
     {
@@ -10093,7 +10093,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Merus",
-     "text": "Whis le vigilaba en la saga anterior y me encargó hacerme cargo de usted. Mi encargo incluye que no destruya un reino entero porque le aburre la tarde. El Reino Demoníaco está fuera de su jurisdicción y, si un dios destructor interviene, el equilibrio que mantiene cerradas las demás puertas se rompe. Habría más grietas, no menos.",
+     "text": "Whis le vigilaba entonces y me encargó hacerme cargo de usted. Mi encargo incluye que no destruya un reino entero porque le aburre la tarde. El Reino Demoníaco está fuera de su jurisdicción y, si un dios destructor interviene, el equilibrio que mantiene cerradas las demás puertas se rompe. Habría más grietas, no menos.",
      "art": "merus"
     },
     {
@@ -10657,7 +10657,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Gomahra recibió a Zakuro en una sala sin trono. Desde que volvió del exterior sin corona, en la saga anterior, el Rey Supremo gobernaba de pie, como quien no se permite descansar hasta recuperar lo perdido.",
+     "text": "Gomahra recibió a Zakuro en una sala sin trono. Desde que volvió del exterior sin corona desde su derrota, el Rey Supremo gobernaba de pie, como quien no se permite descansar hasta recuperar lo perdido.",
      "arts": [
       "gomahra",
       "zakuro"
@@ -11778,7 +11778,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "El Reino Demoníaco deja de infiltrarse y declara la guerra al mundo exterior. Gomahra, sin corona desde la Saga 1, vuelve con el Tercer Ojo Demoníaco y con sus secuaces Vorgath, Sylthara, Brukk, Umbrak y Pyraxis, además de Zakuro y Naraka. Los héroes ya no son un refugio escondido: son una familia con generaciones que proteger. {hero} y Yuna han formado una familia, Saito crece como hijo de ambos entre lo saiyano y lo humano, y el origen de {hero} sigue siendo desconocido: nadie ha probado un linaje de sangre para {hero}, y su familia es la elegida y construida, con Daikon como mentor elegido, no como pariente demostrado, Nasu es aliada y Glacier sigue siendo un aliado incómodo, sin perdón. Cellion, Zuke y Korn siguen siendo antagonistas: nadie les regala una redención.",
+     "text": "El Reino Demoníaco deja de infiltrarse y declara la guerra al mundo exterior. Gomahra, sin corona desde su derrota, vuelve con el Tercer Ojo Demoníaco y con sus secuaces Vorgath, Sylthara, Brukk, Umbrak y Pyraxis, además de Zakuro y Naraka. Los héroes ya no son un refugio escondido: son una familia con generaciones que proteger. {hero} y Yuna han formado una familia, Saito crece como hijo de ambos entre lo saiyano y lo humano, y el origen de {hero} sigue siendo desconocido: nadie ha probado un linaje de sangre para {hero}, y su familia es la elegida y construida, con Daikon como mentor elegido, no como pariente demostrado, Nasu es aliada y Glacier sigue siendo un aliado incómodo, sin perdón. Cellion, Zuke y Korn siguen siendo antagonistas: nadie les regala una redención.",
      "arts": [
       "gomahra-tercer-ojo",
       "capitan-vorgath",
@@ -13734,7 +13734,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Narración final: Nadie vio al Saito adulto aquella tarde, porque aún no existía: solo se insinuó en la postura del muchacho, en su risa sin rabia y en la promesa de una casa que ya no se escondía. La Saga 2 terminó con Gomahra exiliado y vivo, el Ojo dormido, Zakuro vigilado, Naraka guardián, Glorio y Panzy cerrando puertas desde el otro lado, Glacier sin perdón y en calma, Cellion, Zuke y Korn lejos y sin redimir, Nasu libre y aliada, y una familia saiyana y humana mirando el atardecer. La última leyenda ya no era el último saiyan. Eran las generaciones que venían.",
+     "text": "Narración final: Nadie vio al Saito adulto aquella tarde, porque aún no existía: solo se insinuó en la postura del muchacho, en su risa sin rabia y en la promesa de una casa que ya no se escondía. La guerra terminó con Gomahra exiliado y vivo, el Ojo dormido, Zakuro vigilado, Naraka guardián, Glorio y Panzy cerrando puertas desde el otro lado, Glacier sin perdón y en calma, Cellion, Zuke y Korn lejos y sin redimir, Nasu libre y aliada, y una familia saiyana y humana mirando el atardecer. La última leyenda ya no era el último saiyan. Eran las generaciones que venían.",
      "arts": [
       "nino-saito",
       "gomahra-tercer-ojo",

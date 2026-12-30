@@ -11151,7 +11151,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{hero}",
-     "text": "Que venga, Serath. Llevamos toda la saga esperándola detrás de mensajeros y élites.",
+     "text": "Que venga, Serath. Llevamos todo este tiempo esperándola detrás de mensajeros y élites.",
      "art": "hero-god"
     },
     {
@@ -11674,7 +11674,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Saito",
-     "text": "¡No apagas nada, Morgana! Mi familia lleva toda la saga apagando tus planes.",
+     "text": "¡No apagas nada, Morgana! Mi familia lleva años apagando tus planes.",
      "art": "joven-saito-ssj2"
     },
     {
@@ -12050,7 +12050,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Saito",
-     "text": "¿De verdad de verdad? ¿Sin sello, sin truco, sin volver en la siguiente saga?",
+     "text": "¿De verdad de verdad? ¿Sin sello, sin truco, sin volver nunca más?",
      "art": "joven-saito-ssj2"
     },
     {
