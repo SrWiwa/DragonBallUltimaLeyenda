@@ -21,7 +21,7 @@ function Plate({ fighter, team, align }: { fighter: Fighter; team: TeamState; al
   const hpPct = Math.max(0, Math.min(100, (fighter.hp / Math.max(1, fighter.maxHp)) * 100));
   const kiPct = Math.max(0, Math.min(100, (fighter.ki / Math.max(1, fighter.maxKi)) * 100));
   return (
-    <div className={`w-[48%] max-w-[212px] lg:max-w-[260px] rounded-2xl bg-black/55 p-2 ring-1 ring-white/30 backdrop-blur-md ${align === "right" ? "ml-auto" : ""}`}
+    <div className={`w-full max-w-[170px] sm:max-w-[212px] lg:max-w-[260px] rounded-2xl bg-black/55 p-2 ring-1 ring-white/30 backdrop-blur-md ${align === "right" ? "ml-auto" : ""}`}
       style={{ boxShadow: "0 8px 22px rgba(0,0,0,.55)" }}>
       <div className={`flex items-start gap-1.5 ${align === "right" ? "flex-row-reverse text-right" : ""}`}>
         <TypeEmblem type={card.type} size={26} />
@@ -72,11 +72,7 @@ function Plate({ fighter, team, align }: { fighter: Fighter; team: TeamState; al
       {((fighter.boss ?? false) || fighter.status || (fighter.combo ?? 0) >= 2
         || (fighter.exposedTurns ?? 0) > 0 || fighter.guard) && (
         <div className={`mt-1 flex flex-wrap gap-1 ${align === "right" ? "justify-end" : ""}`}>
-          {(fighter.boss ?? false) && (
-            <span className="rounded-full bg-red-700 px-1.5 py-px text-[10px] font-black text-white ring-1 ring-red-300/60">
-              JEFE · FASE {fighter.phase ?? 1}
-            </span>
-          )}
+          
           {fighter.status === "quemadura" && (
             <span className="rounded-full bg-orange-600 px-1.5 py-px text-[10px] font-black text-white">🔥 Quemadura {fighter.statusTurns}t</span>
           )}
@@ -291,7 +287,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
           <div className="absolute right-2 top-2 z-20 w-[46%] sm:w-72">
             <Plate fighter={shownFighter(foeFighter, foeSide)} team={foe} align="right" />
           </div>
-          <div className="absolute right-[18%] top-[12%] z-10 h-[42%] w-[44%] lg:w-[46%]">
+          <div className="absolute right-[22%] top-[16%] z-10 h-[36%] w-[40%] lg:w-[46%]">
             <div className="relative h-full">
               <CharacterArt key={shownFighter(foeFighter, foeSide).cardId + foe.active} card={fighterCard(shownFighter(foeFighter, foeSide))}
                 displayName={fighterName(foeFighter)} rarityTier={foeFighter.rarityTier} showLabel={false}
