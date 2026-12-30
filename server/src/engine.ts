@@ -440,8 +440,8 @@ function checkFaint(s: BattleState, team: TeamState, side: "a" | "b") {
     if (!s.scriptedMeasurement.floored.includes(side)) {
       s.scriptedMeasurement.floored.push(side);
       s.log.push(side === "b"
-        ? `★ ${fighterName(f)} sigue en pie, sin inmutarse: la medición no se gana por KO.`
-        : `★ ${fighterName(f)} aguanta de pie por los suyos; el rival no busca hacer daño.`);
+        ? `★ ${fighterName(f)} sigue en pie, sin inmutarse: esta pelea no se gana por KO.`
+        : `★ ${fighterName(f)} aguanta de pie por los suyos, sin caer.`);
     }
     return;
   }

@@ -86,7 +86,7 @@ export const CHAPTERS_SAGA3: Chapter[] = [
   ],
   "enemies": [
    {
-    "cardId": "kaito-potencial",
+    "cardId": "kaito",
     "level": 118,
     "boss": true,
     "displayLabel": "Kai, entrenamiento"
@@ -343,17 +343,17 @@ export const CHAPTERS_SAGA3: Chapter[] = [
    {
     "cardId": "nailo-orange",
     "level": 120,
-    "displayLabel": "Nailo, entrenamiento"
+    "displayLabel": "Nailo Orange, entrenamiento"
    },
    {
     "cardId": "lapis-super",
     "level": 120,
-    "displayLabel": "Lapis, entrenamiento"
+    "displayLabel": "Lapis Súper, entrenamiento"
    },
    {
     "cardId": "rudo-super",
     "level": 121,
-    "displayLabel": "Rudo, entrenamiento"
+    "displayLabel": "Rudo Súper, entrenamiento"
    }
   ],
   "rewardStones": 244,
@@ -451,7 +451,8 @@ export const CHAPTERS_SAGA3: Chapter[] = [
    {
     "cardId": "zakuro",
     "level": 123,
-    "boss": true
+    "boss": true,
+    "displayLabel": "Zakuro, prueba vigilada (ki quemado)"
    }
   ],
   "rewardStones": 254,
@@ -3566,7 +3567,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Kameshi",
-     "text": "Ya en el dojo, y con Lapis y Rudo recién llegados: ya que Kael no viene, entrenáis entre vosotros. Saito, Aka y Kai contra Nailo, Lapis y Rudo.",
+     "text": "Ya en el dojo, y con Lapis y Rudo recién llegados: ya que Kael no viene, entrenáis entre vosotros, y en serio. Saito en Super Saiyan, con Aka y Kai en Kaio-ken, contra Nailo en Orange y Lapis y Rudo en Súper.",
      "art": "kameshi"
     },
     {
@@ -4374,7 +4375,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Glorio",
-     "text": "Prueba de control: Naraka, Nailo y Saito contra Zakuro. Sin corona, sin trucos.",
+     "text": "Prueba de control: Naraka, Nailo en Orange y Saito contra Zakuro. Sin corona, sin trucos.",
      "art": "glorio"
     },
     {

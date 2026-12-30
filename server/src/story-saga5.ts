@@ -257,9 +257,17 @@ export const CHAPTERS_SAGA5: Chapter[] = [
    {
     "cardId": "zuke-ssj",
     "level": 167
+   },
+   {
+    "cardId": "hero-god",
+    "level": 167
    }
   ],
   "enemies": [
+   {
+    "cardId": "soldado-raso-glacier",
+    "level": 163
+   },
    {
     "cardId": "soldado-raso-glacier",
     "level": 163
@@ -349,7 +357,7 @@ export const CHAPTERS_SAGA5: Chapter[] = [
     "level": 169
    },
    {
-    "cardId": "nailaro",
+    "cardId": "escaro",
     "level": 169
    }
   ],
@@ -526,7 +534,8 @@ export const CHAPTERS_SAGA5: Chapter[] = [
   "enemies": [
    {
     "cardId": "hatchi",
-    "level": 168
+    "level": 171,
+    "boss": true
    },
    {
     "cardId": "giran",
@@ -534,8 +543,7 @@ export const CHAPTERS_SAGA5: Chapter[] = [
    },
    {
     "cardId": "tsura",
-    "level": 171,
-    "boss": true
+    "level": 168
    }
   ],
   "rewardStones": 300,
@@ -732,14 +740,15 @@ export const CHAPTERS_SAGA5: Chapter[] = [
     "level": 177
    },
    {
-    "cardId": "nailaro",
+    "cardId": "nailo-orange",
     "level": 177
    }
   ],
   "enemies": [
    {
     "cardId": "darkarak",
-    "level": 173
+    "level": 176,
+    "boss": true
    },
    {
     "cardId": "giran",
@@ -751,8 +760,7 @@ export const CHAPTERS_SAGA5: Chapter[] = [
    },
    {
     "cardId": "tsuon",
-    "level": 176,
-    "boss": true
+    "level": 176
    }
   ],
   "rewardStones": 324,
@@ -877,7 +885,7 @@ export const CHAPTERS_SAGA5: Chapter[] = [
   "sceneName": "Páramo del exterminio",
   "team": [
    {
-    "cardId": "hero-blue-evo",
+    "cardId": "hero-ui-sign",
     "level": 181
    },
    {
@@ -926,7 +934,7 @@ export const CHAPTERS_SAGA5: Chapter[] = [
     "level": 182
    },
    {
-    "cardId": "nailaro",
+    "cardId": "nailo-orange",
     "level": 182
    }
   ],
@@ -947,6 +955,14 @@ export const CHAPTERS_SAGA5: Chapter[] = [
     "cardId": "darkarak",
     "level": 181,
     "boss": true
+   },
+   {
+    "cardId": "soldado-raso-glacier",
+    "level": 178
+   },
+   {
+    "cardId": "soldado-raso-glacier",
+    "level": 178
    }
   ],
   "rewardStones": 352,
@@ -975,11 +991,7 @@ export const CHAPTERS_SAGA5: Chapter[] = [
   "enemies": [
    {
     "cardId": "glacier-black",
-    "level": 179
-   },
-   {
-    "cardId": "hatchi",
-    "level": 182,
+    "level": 183,
     "boss": true
    }
   ],
@@ -1074,7 +1086,7 @@ export const CHAPTERS_SAGA5: Chapter[] = [
     "level": 187
    },
    {
-    "cardId": "adulto-saito-ssj3",
+    "cardId": "adulto-saito-ssj2",
     "level": 187
    },
    {
@@ -1458,7 +1470,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Aka",
-     "text": "¡Saito! Soldados de Glacier, pero sin insignias. Esto es un aviso, no una invasión.",
+     "text": "¡Saito! Soldados de Glacier, pero sin insignias. Nailo, en su forma naranja, y Lapis, en su forma súper, cubren las salidas. Esto es un aviso, no una invasión.",
      "art": "aka-kaioken"
     },
     {
@@ -1473,7 +1485,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "El combate es breve y feo, entre aulas vacías y cristales rotos. Los soldados se retiran en cuanto han medido la respuesta.",
+     "text": "El combate es breve y feo: Aka, con el Kaio-ken encendido, y Saito contienen a Vexal y sus soldados entre aulas vacías y cristales rotos. Los soldados se retiran en cuanto han medido la respuesta.",
      "art": "adulto-saito"
     },
     {
@@ -1587,7 +1599,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Darko",
-     "text": "Nailo. El namekiano bueno. Venimos a medir cuánto habéis crecido desde que Morgana cayó.",
+     "text": "Nailo. El namekiano bueno. Venimos con soldados de Glacier a medir cuánto habéis crecido desde que Morgana cayó.",
      "art": "darko"
     },
     {
@@ -1602,7 +1614,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Naraka",
-     "text": "Nailo, quédate detrás de mí. Estos dos pelean sucio y se ríen mientras lo hacen.",
+     "text": "Nailo, en tu forma naranja, quédate detrás de mí. Aka, con el Kaio-ken encendido, cubre a Saito en Super Saiyan. Estos dos pelean sucio y se ríen mientras lo hacen.",
      "art": "naraka"
     }
    ]
@@ -1717,7 +1729,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "Llevo años en SSJ2, Kael. ¿Cuándo voy a romper el techo?",
-     "art": "adulto-saito-ssj2"
+     "art": "adulto-saito"
     },
     {
      "speaker": "Kael",
@@ -1778,7 +1790,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{hero}",
-     "text": "Pues no nos dividimos: nos multiplicamos. Aka, Nasu, Zuke, con Saito. Yo cubro el puerto.",
+     "text": "Pues no nos dividimos: nos multiplicamos. Aka, y Nasu y Zuke en Super Saiyan, con Saito en SSJ2 y conmigo, en Super Saiyan Dios, en el puerto. Las otras dos ciudades aguantan con sus defensores.",
      "art": "hero-god"
     },
     {
@@ -1798,7 +1810,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Bront",
-     "text": "Soy Bront, oficial de Glacier. Y tú eres el hijo del saiyan: Glacier pagará bien por tu cabeza.",
+     "text": "Soy Bront, oficial de Glacier. Vexal y nuestros soldados ya han cerrado las salidas, y tú eres el hijo del saiyan: Glacier pagará bien por tu cabeza.",
      "art": "bront"
     },
     {
@@ -1830,7 +1842,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Lapis",
-     "text": "Aquí procesan las muestras que nos robaron. Ki saiyan en probetas… Hatchi está construyendo algo.",
+     "text": "Aquí procesan las muestras que nos robaron. Ki saiyan en probetas… Hatchi está construyendo algo. Nailo, en tu forma naranja, cubre la puerta. Rudo, a mi lado: si hay pelea, nos fusionamos en el Androide Perfecto.",
      "art": "lapis-super"
     },
     {
@@ -1887,12 +1899,12 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Darko",
-     "text": "Hemos vuelto, héroes. Esta vez no a medir: a cobraros lo de Morgana.",
+     "text": "Hemos vuelto, héroes, con soldados de Glacier a la espalda. Esta vez no a medir: a cobraros lo de Morgana.",
      "art": "darko"
     },
     {
      "speaker": "Naraka",
-     "text": "Cobrar ¿qué? Morgana os hizo y Morgana cayó. Sois libres y elegís esto.",
+     "text": "Cobrar ¿qué? Saito, quédate con Nailo en su forma naranja y con Escaro. Morgana os hizo y Morgana cayó. Sois libres y elegís esto.",
      "art": "naraka-potencial"
     },
     {
@@ -1964,7 +1976,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Aka",
-     "text": "¡Saito, retrocede! ¡Te está leyendo todos los movimientos!",
+     "text": "¡Saito, retrocede! ¡Te está leyendo todos los movimientos! Naraka y Nailo mantienen a la gente lejos: esto es entre vosotros.",
      "art": "aka-kaioken"
     },
     {
@@ -2083,7 +2095,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Aka",
-     "text": "Tres tsufurus en abierto y ni un soldado de Glacier. Esto huele a trampa.",
+     "text": "Tres tsufurus en abierto y ni un soldado de Glacier. Nasu, en Super Saiyan, Nailaro y el Androide Perfecto de Lapis y Rudo, con Saito y conmigo: esto huele a trampa.",
      "art": "aka-kaioken"
     },
     {
@@ -2197,12 +2209,12 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "{hero}",
-     "text": "Saito, detrás de mí. Hatchi, tu guerra es conmigo.",
+     "text": "Saito, en SSJ2 y detrás de mí. Aka, cubre el flanco con el Kaio-ken encendido. Hatchi, tu guerra es conmigo.",
      "art": "hero-blue"
     },
     {
      "speaker": "Hatchi",
-     "text": "Siempre es con todos vosotros. Esa es la gracia del exterminio.",
+     "text": "Siempre es con todos vosotros. Giran y Tsura piensan igual: esa es la gracia del exterminio.",
      "art": "hatchi"
     },
     {
@@ -2336,7 +2348,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Aka",
-     "text": "Primera oleada en el puerto. Soldados rasos con Vexal, Bront, el Capitán Escarcha y Granizo al frente. Glacier nos está probando otra vez.",
+     "text": "Primera oleada en el puerto. Soldados rasos con Vexal, Bront, el Capitán Escarcha y Granizo al frente. Nasu, Zuke y Korn, en Super Saiyan, cubren el mercado; {hero}, en Blue, y Saito en SSJ2, conmigo. Glacier nos está probando otra vez.",
      "art": "aka-kaioken"
     }
    ]
@@ -2579,7 +2591,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Kael pelea como un muro con nombre propio, con Saito, Aka y Nailo cubriendo la línea. Darkarak y los tsufurus no pasan, pero el asedio no afloja.",
+     "text": "Kael pelea como un muro con nombre propio, con Saito en SSJ3, Aka con el Kaio-ken encendido y Nailo en su forma naranja cubriendo la línea. Darkarak y los tsufurus no pasan, pero el asedio no afloja.",
      "art": "kael"
     }
    ]
@@ -2729,7 +2741,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Narración",
      "text": "Lejos, en un planeta sin nombre, el oro de Glacier se apaga y algo negro empieza a respirar.",
-     "art": "glacier-black"
+     "art": "glacier-dorado"
     }
    ]
   }
@@ -2936,7 +2948,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Cada golpe de Black Glacier encuentra aire. Cada respuesta de {hero} encuentra el punto exacto. La batalla deja de ser fuerza y se vuelve verdad.",
+     "text": "Cada golpe de Black Glacier encuentra aire. Cada respuesta de {hero} encuentra el punto exacto, con Saito en SSJ3 cubriendo cada flanco para que Glacier no escape. La batalla deja de ser fuerza y se vuelve verdad.",
      "art": "hero-ui-sign"
     }
    ]
@@ -2988,7 +3000,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Tsuon",
-     "text": "Vivir sin venganza no es vivir, chico. ¡Darkarak, con nosotros! ¡A por ellos!",
+     "text": "Vivir sin venganza no es vivir, chico. ¡Darkarak, con nosotros! ¡Soldados de Glacier, a por ellos!",
      "art": "tsuon"
     }
    ]
@@ -2998,7 +3010,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "La batalla es épica y terrible. Darkarak cae separado en dos cuerpos. Los guerreros tsufurus pelean hasta el final y caen con el ejército de Glacier, sin rendirse.",
+     "text": "La batalla es épica y terrible: Saito en SSJ3, Aka con el Kaio-ken encendido, Nasu, Zuke y Korn en Super Saiyan y Nailo en su forma naranja aguantan la línea. Darkarak cae separado en dos cuerpos. Los guerreros tsufurus pelean hasta el final y caen con el ejército de Glacier, sin rendirse.",
      "art": "darkarak"
     },
     {
@@ -3035,7 +3047,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "El Ultra Instinto Señal no perdona ni se venga: simplemente acierta. El golpe final atraviesa el aura negra y apaga a Black Glacier para siempre.",
+     "text": "El Ultra Instinto Señal no perdona ni se venga: simplemente acierta, con Saito en SSJ3 guardando cada flanco para que nadie interrumpa. El golpe final atraviesa el aura negra y apaga a Black Glacier para siempre.",
      "art": "hero-ui-sign"
     },
     {
@@ -3315,7 +3327,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Nasu",
-     "text": "Darko, Narak: si vais a proteger este reino, entrenad con nosotros. Sin odio, sin amo.",
+     "text": "Darko, Narak: si vais a proteger este reino, entrenad con Zuke, Korn y conmigo, los tres en Super Saiyan. Sin odio, sin amo.",
      "art": "nasu-ssj"
     },
     {
@@ -3325,7 +3337,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Saito",
-     "text": "Esto va a ser divertido. Tres saiyans contra dos namekianos purificados, Naraka y un servidor.",
+     "text": "Esto va a ser divertido. Tres saiyans contra dos namekianos purificados, Naraka con su potencial desatado y un servidor en SSJ2.",
      "art": "adulto-saito-ssj2"
     },
     {

@@ -42,7 +42,7 @@ export const CHAPTERS_SAGA2: Chapter[] = [
  },
  {
   "id": 63,
-  "title": "Yuna no pide permiso",
+  "title": "{conyuge} no pide permiso",
   "arc": 6,
   "arcTitle": "La paz tiene ring",
   "kind": "Historia con combate",
@@ -56,17 +56,17 @@ export const CHAPTERS_SAGA2: Chapter[] = [
    },
    {
     "cardId": "aka",
-    "level": 61
+    "level": 62
    }
   ],
   "enemies": [
    {
     "cardId": "yuna",
-    "level": 60
+    "level": 57
    },
    {
     "cardId": "lapis",
-    "level": 59
+    "level": 57
    }
   ],
   "rewardStones": 196,
@@ -139,25 +139,17 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "team": [
    {
     "cardId": "hero-ssj",
-    "level": 63
+    "level": 64
    },
    {
-    "cardId": "yuna",
-    "level": 63
-   },
-   {
-    "cardId": "lapis",
-    "level": 63
+    "cardId": "aka",
+    "level": 64
    }
   ],
   "enemies": [
    {
     "cardId": "kameshi-100",
-    "level": 63
-   },
-   {
-    "cardId": "aka",
-    "level": 63
+    "level": 59
    }
   ],
   "rewardStones": 208,
@@ -168,7 +160,7 @@ export const CHAPTERS_SAGA2: Chapter[] = [
  },
  {
   "id": 68,
-  "title": "Semifinal: Yuna no se aparta",
+  "title": "Semifinal: {conyuge} no se aparta",
   "arc": 6,
   "arcTitle": "La paz tiene ring",
   "kind": "Combate de torneo",
@@ -179,19 +171,11 @@ export const CHAPTERS_SAGA2: Chapter[] = [
    {
     "cardId": "yuna",
     "level": 64
-   },
-   {
-    "cardId": "hero-base",
-    "level": 64
    }
   ],
   "enemies": [
    {
     "cardId": "lapis",
-    "level": 64
-   },
-   {
-    "cardId": "rudo",
     "level": 64
    }
   ],
@@ -211,20 +195,16 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "team": [
    {
     "cardId": "hero-base",
-    "level": 64
+    "level": 65
    },
    {
     "cardId": "daikon-purificado",
-    "level": 62
+    "level": 63
    }
   ],
   "enemies": [
    {
     "cardId": "cellion",
-    "level": 64
-   },
-   {
-    "cardId": "bujin",
     "level": 64
    }
   ],
@@ -243,30 +223,30 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "sceneName": "La paz tiene ring",
   "team": [
    {
-    "cardId": "hero-ssj",
-    "level": 65
+    "cardId": "hero-base",
+    "level": 66
    },
    {
     "cardId": "aka",
-    "level": 65
+    "level": 66
    },
    {
     "cardId": "nailo",
-    "level": 65
+    "level": 66
    },
    {
-    "cardId": "nasu-ssj",
-    "level": 65
+    "cardId": "nasu",
+    "level": 66
    }
   ],
   "enemies": [
    {
     "cardId": "zuke",
-    "level": 65
+    "level": 61
    },
    {
     "cardId": "korn",
-    "level": 65
+    "level": 61
    }
   ],
   "rewardStones": 217,
@@ -284,21 +264,13 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "sceneName": "La paz tiene ring",
   "team": [
    {
-    "cardId": "hero-base",
-    "level": 66
-   },
-   {
-    "cardId": "aka",
+    "cardId": "hero-ssj4",
     "level": 66
    }
   ],
   "enemies": [
    {
     "cardId": "yuna",
-    "level": 66
-   },
-   {
-    "cardId": "kameshi",
     "level": 66
    }
   ],
@@ -340,7 +312,7 @@ export const CHAPTERS_SAGA2: Chapter[] = [
  },
  {
   "id": 74,
-  "title": "Lo que Yuna no cuenta en las entrevistas",
+  "title": "Lo que {conyuge} no cuenta en las entrevistas",
   "arc": 7,
   "arcTitle": "La familia que vuelve",
   "kind": "Historia",
@@ -441,6 +413,10 @@ export const CHAPTERS_SAGA2: Chapter[] = [
    {
     "cardId": "daikon-purificado",
     "level": 70
+   },
+   {
+    "cardId": "aka",
+    "level": 72
    }
   ],
   "enemies": [
@@ -450,7 +426,8 @@ export const CHAPTERS_SAGA2: Chapter[] = [
    },
    {
     "cardId": "darko",
-    "level": 72
+    "level": 72,
+    "displayLabel": "Sombra de Darko"
    }
   ],
   "rewardStones": 244,
@@ -468,26 +445,30 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "sceneName": "La familia que vuelve",
   "team": [
    {
-    "cardId": "hero-ssj2",
-    "level": 73
+    "cardId": "hero-base",
+    "level": 74
    },
    {
-    "cardId": "aka-kaioken",
-    "level": 73
+    "cardId": "aka",
+    "level": 74
    },
    {
-    "cardId": "nasu-ssj",
-    "level": 73
+    "cardId": "nasu",
+    "level": 74
+   },
+   {
+    "cardId": "daikon-purificado",
+    "level": 72
    }
   ],
   "enemies": [
    {
     "cardId": "zuke",
-    "level": 73
+    "level": 69
    },
    {
     "cardId": "korn",
-    "level": 73
+    "level": 69
    }
   ],
   "rewardStones": 247,
@@ -509,15 +490,23 @@ export const CHAPTERS_SAGA2: Chapter[] = [
     "level": 74
    },
    {
-    "cardId": "aka",
-    "level": 74
-   },
-   {
     "cardId": "glacier",
     "level": 74
    },
    {
-    "cardId": "general-luno",
+    "cardId": "nailo",
+    "level": 74
+   },
+   {
+    "cardId": "daikon-purificado",
+    "level": 72
+   },
+   {
+    "cardId": "aka",
+    "level": 74
+   },
+   {
+    "cardId": "escaro",
     "level": 74
    }
   ],
@@ -525,8 +514,8 @@ export const CHAPTERS_SAGA2: Chapter[] = [
    {
     "cardId": "umbrak",
     "level": 77,
-    "displayLabel": "Umbrak (sombra)",
-    "boss": true
+    "boss": true,
+    "displayLabel": "Umbrak (sombra)"
    },
    {
     "cardId": "darko",
@@ -606,46 +595,46 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "team": [
    {
     "cardId": "hero-ssj4",
-    "level": 78
+    "level": 79
    },
    {
     "cardId": "aka",
-    "level": 78
+    "level": 79
    },
    {
     "cardId": "kameshi-100",
-    "level": 78
+    "level": 79
    },
    {
-    "cardId": "nasu",
-    "level": 78
+    "cardId": "nailo",
+    "level": 79
    },
    {
     "cardId": "glacier",
-    "level": 78
+    "level": 79
    },
    {
     "cardId": "daikon-purificado",
-    "level": 76
+    "level": 77
    }
   ],
   "enemies": [
    {
     "cardId": "capitan-vorgath",
-    "level": 79,
+    "level": 76,
     "boss": true
    },
    {
     "cardId": "sylthara",
-    "level": 78
+    "level": 74
    },
    {
     "cardId": "brukk",
-    "level": 78
+    "level": 74
    },
    {
     "cardId": "pyraxis",
-    "level": 78
+    "level": 74
    }
   ],
   "rewardStones": 259,
@@ -673,8 +662,8 @@ export const CHAPTERS_SAGA2: Chapter[] = [
     "level": 79
    },
    {
-    "cardId": "kameshi-100",
-    "level": 79
+    "cardId": "daikon-purificado",
+    "level": 77
    },
    {
     "cardId": "escaro",
@@ -714,30 +703,27 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "team": [
    {
     "cardId": "hero-ssj4",
-    "level": 80
+    "level": 81
    },
    {
-    "cardId": "aka-kaioken",
-    "level": 80
+    "cardId": "aka",
+    "level": 81
    },
    {
     "cardId": "kameshi-100",
-    "level": 80
-   },
-   {
-    "cardId": "nasu-ssj",
-    "level": 80
+    "level": 81
    }
   ],
   "enemies": [
    {
     "cardId": "capitan-vorgath",
-    "level": 81,
+    "level": 78,
     "boss": true
    },
    {
-    "cardId": "brukk",
-    "level": 80
+    "cardId": "darko",
+    "level": 76,
+    "displayLabel": "Guardia marcado"
    }
   ],
   "rewardStones": 265,
@@ -770,12 +756,8 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "enemies": [
    {
     "cardId": "sylthara",
-    "level": 83,
+    "level": 84,
     "boss": true
-   },
-   {
-    "cardId": "umbrak",
-    "level": 82
    }
   ],
   "rewardStones": 268,
@@ -803,23 +785,15 @@ export const CHAPTERS_SAGA2: Chapter[] = [
     "level": 82
    },
    {
-    "cardId": "yuna",
-    "level": 82
-   },
-   {
-    "cardId": "aka",
+    "cardId": "nino-saito",
     "level": 82
    }
   ],
   "enemies": [
    {
     "cardId": "brukk",
-    "level": 83,
+    "level": 85,
     "boss": true
-   },
-   {
-    "cardId": "pyraxis",
-    "level": 82
    }
   ],
   "rewardStones": 271,
@@ -849,21 +823,13 @@ export const CHAPTERS_SAGA2: Chapter[] = [
    {
     "cardId": "escaro",
     "level": 83
-   },
-   {
-    "cardId": "general-luno",
-    "level": 83
    }
   ],
   "enemies": [
    {
     "cardId": "umbrak",
-    "level": 85,
+    "level": 86,
     "boss": true
-   },
-   {
-    "cardId": "sylthara",
-    "level": 84
    }
   ],
   "rewardStones": 274,
@@ -898,12 +864,8 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "enemies": [
    {
     "cardId": "pyraxis",
-    "level": 86,
+    "level": 87,
     "boss": true
-   },
-   {
-    "cardId": "brukk",
-    "level": 85
    }
   ],
   "rewardStones": 277,
@@ -942,18 +904,8 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "enemies": [
    {
     "cardId": "naraka",
-    "level": 87,
+    "level": 88,
     "boss": true
-   },
-   {
-    "cardId": "darko",
-    "level": 86,
-    "displayLabel": "Guardia demoníaco"
-   },
-   {
-    "cardId": "narak",
-    "level": 86,
-    "displayLabel": "Guardia demoníaco"
    }
   ],
   "rewardStones": 280,
@@ -976,30 +928,26 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "team": [
    {
     "cardId": "hero-ssj4",
-    "level": 86
-   },
-   {
-    "cardId": "daikon-purificado",
-    "level": 84
+    "level": 87
    },
    {
     "cardId": "nailo",
-    "level": 86
+    "level": 87
    },
    {
     "cardId": "glorio",
-    "level": 86
+    "level": 87
+   },
+   {
+    "cardId": "escaro",
+    "level": 87
    }
   ],
   "enemies": [
    {
     "cardId": "zakuro",
-    "level": 88,
+    "level": 84,
     "boss": true
-   },
-   {
-    "cardId": "naraka",
-    "level": 87
    }
   ],
   "rewardStones": 283,
@@ -1027,20 +975,20 @@ export const CHAPTERS_SAGA2: Chapter[] = [
     "level": 87
    },
    {
-    "cardId": "glacier-negro",
+    "cardId": "glacier",
     "level": 87
    },
    {
-    "cardId": "yuna",
+    "cardId": "panzy",
     "level": 87
    }
   ],
   "enemies": [
    {
-    "cardId": "baby-vegeta",
+    "cardId": "baby",
     "level": 88,
-    "displayLabel": "Eco de Baby Vegeta",
-    "boss": true
+    "boss": true,
+    "displayLabel": "Soldados parasitados"
    },
    {
     "cardId": "baby",
@@ -1073,22 +1021,13 @@ export const CHAPTERS_SAGA2: Chapter[] = [
    {
     "cardId": "rudo-super",
     "level": 88
-   },
-   {
-    "cardId": "glorio",
-    "level": 88
    }
   ],
   "enemies": [
    {
     "cardId": "cellion-perfecto",
-    "level": 90,
+    "level": 91,
     "boss": true
-   },
-   {
-    "cardId": "super-c17-gt",
-    "level": 89,
-    "displayLabel": "Eco de Super 17"
    }
   ],
   "rewardStones": 289,
@@ -1107,33 +1046,22 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "team": [
    {
     "cardId": "hero-ssj4",
-    "level": 89
+    "level": 87
    },
    {
     "cardId": "nasu-ssj",
-    "level": 89
+    "level": 87
    },
    {
-    "cardId": "kameshi-100",
-    "level": 89
-   },
-   {
-    "cardId": "yuna",
-    "level": 89
+    "cardId": "korn-ssj",
+    "level": 87
    }
   ],
   "enemies": [
    {
-    "cardId": "zuke",
-    "level": 89
-   },
-   {
-    "cardId": "korn",
-    "level": 89
-   },
-   {
     "cardId": "eis-shenron",
-    "level": 89,
+    "level": 92,
+    "boss": true,
     "displayLabel": "Eco de Eis Shenron"
    }
   ],
@@ -1156,24 +1084,24 @@ export const CHAPTERS_SAGA2: Chapter[] = [
     "level": 90
    },
    {
-    "cardId": "aka-kaioken",
+    "cardId": "nailo-orange",
     "level": 90
    },
    {
-    "cardId": "nailo-orange",
+    "cardId": "escaro",
+    "level": 90
+   },
+   {
+    "cardId": "naraka",
+    "level": 90
+   },
+   {
+    "cardId": "glacier",
     "level": 90
    },
    {
     "cardId": "daikon-purificado",
     "level": 88
-   },
-   {
-    "cardId": "glacier-negro",
-    "level": 90
-   },
-   {
-    "cardId": "nasu-ssj",
-    "level": 90
    }
   ],
   "enemies": [
@@ -1305,16 +1233,6 @@ export const CHAPTERS_SAGA2: Chapter[] = [
     "cardId": "naraka",
     "level": 95,
     "boss": true
-   },
-   {
-    "cardId": "darko",
-    "level": 94,
-    "displayLabel": "Guardia demoníaco"
-   },
-   {
-    "cardId": "narak",
-    "level": 94,
-    "displayLabel": "Guardia demoníaco"
    }
   ],
   "rewardStones": 304,
@@ -1332,7 +1250,11 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "sceneName": "El Reino Demoníaco",
   "team": [
    {
-    "cardId": "hero-ssj4",
+    "cardId": "aka",
+    "level": 94
+   },
+   {
+    "cardId": "kaito",
     "level": 94
    },
    {
@@ -1387,7 +1309,15 @@ export const CHAPTERS_SAGA2: Chapter[] = [
    },
    {
     "cardId": "panzy",
-    "level": 95
+    "level": 93
+   },
+   {
+    "cardId": "yuna",
+    "level": 93
+   },
+   {
+    "cardId": "nino-saito",
+    "level": 93
    }
   ],
   "enemies": [
@@ -1419,47 +1349,43 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "team": [
    {
     "cardId": "hero-ssj4",
-    "level": 96
+    "level": 97
    },
    {
-    "cardId": "daikon-ssj-maligno-purificado",
-    "level": 94
+    "cardId": "daikon-purificado",
+    "level": 97
    },
    {
     "cardId": "aka-kaioken",
-    "level": 96
+    "level": 97
    },
    {
-    "cardId": "glacier-dorado",
-    "level": 96
+    "cardId": "glacier-negro",
+    "level": 97
    },
    {
-    "cardId": "lapis-super",
-    "level": 96
+    "cardId": "yuna",
+    "level": 97
    },
    {
-    "cardId": "rudo-super",
-    "level": 96
+    "cardId": "escaro",
+    "level": 97
    }
   ],
   "enemies": [
    {
     "cardId": "gomahra-tercer-ojo",
-    "level": 94,
-    "boss": true
+    "level": 92
    },
    {
-    "cardId": "baby-vegeta",
-    "level": 93
-   },
-   {
-    "cardId": "super-c17-gt",
-    "level": 93
+    "cardId": "baby",
+    "level": 92
    }
   ],
   "rewardStones": 313,
   "rewardZeni": 55700,
-  "grantCards": []
+  "grantCards": [],
+  "measurementTurns": 6
  },
  {
   "id": 103,
@@ -1490,13 +1416,14 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   ],
   "enemies": [
    {
-    "cardId": "baby-vegeta",
+    "cardId": "baby",
     "level": 99,
     "boss": true
    },
    {
-    "cardId": "baby",
-    "level": 98
+    "cardId": "darko",
+    "level": 99,
+    "displayLabel": "Guardia de Baby"
    }
   ],
   "rewardStones": 316,
@@ -1515,27 +1442,27 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "team": [
    {
     "cardId": "hero-ssj4",
-    "level": 98
+    "level": 99
    },
    {
     "cardId": "aka-kaioken",
-    "level": 98
+    "level": 99
    },
    {
-    "cardId": "lapis-super",
-    "level": 98
+    "cardId": "daikon-purificado",
+    "level": 97
    },
    {
-    "cardId": "rudo-super",
-    "level": 98
+    "cardId": "yuna",
+    "level": 99
    },
    {
-    "cardId": "daikon-ssj-maligno-purificado",
-    "level": 96
+    "cardId": "glacier-negro",
+    "level": 99
    },
    {
-    "cardId": "nasu-ssj",
-    "level": 98
+    "cardId": "panzy",
+    "level": 99
    }
   ],
   "enemies": [
@@ -1546,7 +1473,7 @@ export const CHAPTERS_SAGA2: Chapter[] = [
    },
    {
     "cardId": "super-c17-gt",
-    "level": 95
+    "level": 94
    }
   ],
   "rewardStones": 319,
@@ -1584,16 +1511,12 @@ export const CHAPTERS_SAGA2: Chapter[] = [
     "level": 100
    },
    {
-    "cardId": "daikon-purificado",
-    "level": 98
-   },
-   {
     "cardId": "lapis-super",
     "level": 100
    },
    {
     "cardId": "rudo-super",
-    "level": 100
+    "level": 98
    }
   ],
   "enemies": [
@@ -1601,10 +1524,6 @@ export const CHAPTERS_SAGA2: Chapter[] = [
     "cardId": "cellion-perfecto",
     "level": 103,
     "boss": true
-   },
-   {
-    "cardId": "cellion",
-    "level": 102
    }
   ],
   "rewardStones": 325,
@@ -1636,23 +1555,17 @@ export const CHAPTERS_SAGA2: Chapter[] = [
    {
     "cardId": "glacier",
     "level": 101
-   },
-   {
-    "cardId": "aka",
-    "level": 101
    }
   ],
   "enemies": [
    {
     "cardId": "zuke-ssj",
     "level": 103,
-    "displayLabel": "Zuke SSJ2",
     "boss": true
    },
    {
     "cardId": "korn-ssj",
     "level": 103,
-    "displayLabel": "Korn SSJ2",
     "boss": true
    }
   ],
@@ -1672,49 +1585,45 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "team": [
    {
     "cardId": "hero-ssj4",
-    "level": 102
-   },
-   {
-    "cardId": "aka-kaioken",
-    "level": 102
+    "level": 103
    },
    {
     "cardId": "nailo-orange",
-    "level": 102
+    "level": 103
    },
    {
-    "cardId": "escaro",
-    "level": 102
+    "cardId": "glorio",
+    "level": 103
    },
    {
-    "cardId": "glacier-negro",
-    "level": 102
+    "cardId": "lapis-super",
+    "level": 103
    },
    {
-    "cardId": "kameshi-100",
-    "level": 102
+    "cardId": "nasu-ssj",
+    "level": 103
+   },
+   {
+    "cardId": "daikon-purificado",
+    "level": 101
    }
   ],
   "enemies": [
    {
-    "cardId": "capitan-vorgath",
+    "cardId": "gomahra-tercer-ojo",
     "level": 100,
     "boss": true
    },
    {
-    "cardId": "sylthara",
+    "cardId": "super-c17-gt",
     "level": 98
    },
    {
-    "cardId": "brukk",
+    "cardId": "eis-shenron",
     "level": 98
    },
    {
-    "cardId": "umbrak",
-    "level": 98
-   },
-   {
-    "cardId": "pyraxis",
+    "cardId": "cellion-perfecto",
     "level": 98
    }
   ],
@@ -1746,6 +1655,14 @@ export const CHAPTERS_SAGA2: Chapter[] = [
    },
    {
     "cardId": "kameshi-100",
+    "level": 103
+   },
+   {
+    "cardId": "yuna",
+    "level": 103
+   },
+   {
+    "cardId": "lapis-super",
     "level": 103
    }
   ],
@@ -1793,7 +1710,7 @@ export const CHAPTERS_SAGA2: Chapter[] = [
     "level": 104
    },
    {
-    "cardId": "kaito",
+    "cardId": "kaito-kaioken",
     "level": 104
    },
    {
@@ -1829,30 +1746,30 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "team": [
    {
     "cardId": "rudo-super",
-    "level": 105
+    "level": 106
    },
    {
     "cardId": "yuna",
-    "level": 105
+    "level": 106
    },
    {
     "cardId": "nasu",
-    "level": 105
+    "level": 106
    },
    {
-    "cardId": "hero-ssj4",
-    "level": 105
+    "cardId": "nino-saito",
+    "level": 106
    }
   ],
   "enemies": [
    {
     "cardId": "brukk",
-    "level": 107,
+    "level": 103,
     "boss": true
    },
    {
     "cardId": "pyraxis",
-    "level": 107,
+    "level": 103,
     "boss": true
    }
   ],
@@ -1872,34 +1789,18 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "team": [
    {
     "cardId": "hero-ssj4",
-    "level": 106
+    "level": 107
    },
    {
     "cardId": "daikon-purificado",
-    "level": 104
-   },
-   {
-    "cardId": "aka",
-    "level": 106
-   },
-   {
-    "cardId": "general-luno",
-    "level": 106
+    "level": 105
    }
   ],
   "enemies": [
    {
     "cardId": "capitan-vorgath",
-    "level": 109,
+    "level": 104,
     "boss": true
-   },
-   {
-    "cardId": "brukk",
-    "level": 107
-   },
-   {
-    "cardId": "sylthara",
-    "level": 107
    }
   ],
   "rewardStones": 343,
@@ -1917,19 +1818,11 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "sceneName": "La guerra del mundo exterior",
   "team": [
    {
-    "cardId": "nailo",
+    "cardId": "nailo-potencial",
     "level": 107
    },
    {
     "cardId": "escaro",
-    "level": 107
-   },
-   {
-    "cardId": "hero-ssj4",
-    "level": 107
-   },
-   {
-    "cardId": "kaito",
     "level": 107
    }
   ],
@@ -1938,11 +1831,6 @@ export const CHAPTERS_SAGA2: Chapter[] = [
     "cardId": "naraka",
     "level": 109,
     "boss": true
-   },
-   {
-    "cardId": "darko",
-    "level": 108,
-    "displayLabel": "Guardia demoníaco"
    }
   ],
   "rewardStones": 346,
@@ -1961,34 +1849,26 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "team": [
    {
     "cardId": "hero-ssj4",
-    "level": 108
+    "level": 109
    },
    {
     "cardId": "kaito",
-    "level": 108
+    "level": 109
    },
    {
     "cardId": "aka",
-    "level": 108
+    "level": 109
    },
    {
     "cardId": "general-luno",
-    "level": 108
-   },
-   {
-    "cardId": "daikon-purificado",
-    "level": 106
+    "level": 109
    }
   ],
   "enemies": [
    {
     "cardId": "zakuro",
-    "level": 108,
+    "level": 106,
     "boss": true
-   },
-   {
-    "cardId": "umbrak",
-    "level": 107
    }
   ],
   "rewardStones": 349,
@@ -2020,10 +1900,6 @@ export const CHAPTERS_SAGA2: Chapter[] = [
    {
     "cardId": "yuna",
     "level": 109
-   },
-   {
-    "cardId": "aka",
-    "level": 109
    }
   ],
   "enemies": [
@@ -2033,16 +1909,14 @@ export const CHAPTERS_SAGA2: Chapter[] = [
    },
    {
     "cardId": "zuke-ssj",
-    "level": 108,
-    "displayLabel": "Zuke SSJ2"
+    "level": 108
    },
    {
     "cardId": "korn-ssj",
-    "level": 108,
-    "displayLabel": "Korn SSJ2"
+    "level": 108
    },
    {
-    "cardId": "baby-vegeta",
+    "cardId": "baby",
     "level": 107
    }
   ],
@@ -2061,28 +1935,28 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "sceneName": "La guerra del mundo exterior",
   "team": [
    {
-    "cardId": "glacier-black",
-    "level": 108
-   },
-   {
-    "cardId": "aka-kaioken",
-    "level": 110
-   },
-   {
-    "cardId": "rudo-super",
-    "level": 110
-   },
-   {
-    "cardId": "glorio",
-    "level": 110
+    "cardId": "glacier",
+    "level": 111
    },
    {
     "cardId": "lapis-super",
-    "level": 110
+    "level": 111
+   },
+   {
+    "cardId": "rudo-super",
+    "level": 111
+   },
+   {
+    "cardId": "hero-ssj4",
+    "level": 111
+   },
+   {
+    "cardId": "aka-kaioken",
+    "level": 111
    },
    {
     "cardId": "panzy",
-    "level": 110
+    "level": 111
    }
   ],
   "enemies": [
@@ -2092,8 +1966,9 @@ export const CHAPTERS_SAGA2: Chapter[] = [
     "boss": true
    },
    {
-    "cardId": "cellion",
-    "level": 106
+    "cardId": "darko",
+    "level": 106,
+    "displayLabel": "Guardia de la grieta"
    }
   ],
   "rewardStones": 355,
@@ -2115,7 +1990,7 @@ export const CHAPTERS_SAGA2: Chapter[] = [
     "level": 112
    },
    {
-    "cardId": "daikon-ssj-maligno-purificado",
+    "cardId": "daikon-purificado",
     "level": 110
    },
    {
@@ -2146,8 +2021,9 @@ export const CHAPTERS_SAGA2: Chapter[] = [
     "level": 107
    },
    {
-    "cardId": "nuova-shenron",
-    "level": 107
+    "cardId": "oceanus-shenron",
+    "level": 107,
+    "displayLabel": "Dragón maligno"
    }
   ],
   "rewardStones": 358,
@@ -2166,27 +2042,27 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "team": [
    {
     "cardId": "hero-ssj4",
-    "level": 112
+    "level": 113
    },
    {
     "cardId": "yuna",
-    "level": 112
+    "level": 113
    },
    {
-    "cardId": "daikon-ssj-maligno-purificado",
-    "level": 110
+    "cardId": "daikon-purificado",
+    "level": 111
    },
    {
     "cardId": "nasu-ssj",
-    "level": 112
+    "level": 113
    },
    {
     "cardId": "aka-kaioken",
-    "level": 112
+    "level": 113
    },
    {
-    "cardId": "glacier-dorado",
-    "level": 112
+    "cardId": "lapis-super",
+    "level": 113
    }
   ],
   "enemies": [
@@ -2200,8 +2076,9 @@ export const CHAPTERS_SAGA2: Chapter[] = [
     "level": 108
    },
    {
-    "cardId": "nuova-shenron",
-    "level": 108
+    "cardId": "oceanus-shenron",
+    "level": 108,
+    "displayLabel": "Dragón maligno"
    }
   ],
   "rewardStones": 361,
@@ -2225,7 +2102,7 @@ export const CHAPTERS_SAGA2: Chapter[] = [
     "level": 114
    },
    {
-    "cardId": "daikon-purificado",
+    "cardId": "yuna",
     "level": 114
    },
    {
@@ -2254,8 +2131,8 @@ export const CHAPTERS_SAGA2: Chapter[] = [
    {
     "cardId": "tamagami-1",
     "level": 115,
-    "displayLabel": "Tamagami forzado",
-    "boss": true
+    "boss": true,
+    "displayLabel": "Tamagami forzado"
    }
   ],
   "rewardStones": 364,
@@ -2892,7 +2769,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Lapis",
-     "text": "Yuna. Luchadora profesional. Veintiséis victorias, una derrota, cero combates aburridos. Pelo suelto, guardia alta, especialidad: contraataque y patadas giratorias.",
+     "text": "{conyuge}. Luchadora profesional. Veintiséis victorias, una derrota, cero combates aburridos. Pelo suelto, guardia alta, especialidad: contraataque y patadas giratorias.",
      "art": "lapis"
     },
     {
@@ -2913,14 +2790,14 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Aka sube al ring con su chaqueta de siempre y la calma de quien ha sobrevivido a cosas peores que un torneo. Yuna entra con el pelo suelto cayéndole por la espalda, vendas en las manos y una sonrisa que no promete nada bueno. El público la conoce. El público la adora.",
+     "text": "Aka sube al ring con su chaqueta de siempre y la calma de quien ha sobrevivido a cosas peores que un torneo. {conyuge} entra con el pelo suelto cayéndole por la espalda, vendas en las manos y una sonrisa que no promete nada bueno. El público la conoce. El público la adora.",
      "arts": [
       "aka",
       "yuna"
      ]
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Aka, ¿verdad? He visto lo tuyo contra el ejército de Glacier en los resúmenes. Peleas como quien protege una puerta.",
      "art": "yuna"
     },
@@ -2930,7 +2807,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "aka"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Solo si me dejan. ¿Me vas a dejar?",
      "art": "yuna"
     },
@@ -2946,7 +2823,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "aka"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Eso quería oír. Nada de contenerse a medias para luego decir que no era en serio.",
      "art": "yuna"
     },
@@ -2956,7 +2833,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Aka ataca primero, precisa, sin desperdiciar un paso. Yuna cede terreno bailando, pelo y fintas, hasta que el ring se le acaba... y entonces gira. La patada giratoria pasa a un dedo de la cara de Aka. La segunda, Aka la bloquea. La tercera no es una patada: es un amago, y Yuna ya está dentro, golpeando el costado, saliendo antes de que Aka pueda agarrarla.",
+     "text": "Aka ataca primero, precisa, sin desperdiciar un paso. {conyuge} cede terreno bailando, pelo y fintas, hasta que el ring se le acaba... y entonces gira. La patada giratoria pasa a un dedo de la cara de Aka. La segunda, Aka la bloquea. La tercera no es una patada: es un amago, y {conyuge} ya está dentro, golpeando el costado, saliendo antes de que Aka pueda agarrar a {conyuge}.",
      "arts": [
       "aka",
       "yuna"
@@ -2969,13 +2846,13 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "aka"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Tú también. Por eso no voy a aflojar.",
      "art": "yuna"
     },
     {
      "speaker": "Narración",
-     "text": "El intercambio final es de los que se repiten en televisión durante años. Aka acorrala a Yuna contra el borde, Yuna salta, se apoya en el hombro de Aka como en un escalón y aterriza detrás. Un barrido, un empujón medido, y Aka sale del ring de pie, en la hierba, sin caer. Derrota limpia. Yuna le tiende la mano desde el ring.",
+     "text": "El intercambio final es de los que se repiten en televisión durante años. Aka acorrala a {conyuge} contra el borde, {conyuge} salta, se apoya en el hombro de Aka como en un escalón y aterriza detrás. Un barrido, un empujón medido, y Aka sale del ring de pie, en la hierba, sin caer. Derrota limpia. {conyuge} le tiende la mano desde el ring.",
      "arts": [
       "aka",
       "yuna"
@@ -2983,7 +2860,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Presentadora",
-     "text": "¡Yuna gana por salida del ring! ¡Qué combate, señoras y señores, qué combate!"
+     "text": "¡{conyuge} gana por salida del ring! ¡Qué combate, señoras y señores, qué combate!"
     },
     {
      "speaker": "Aka",
@@ -2992,7 +2869,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "aka"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "La próxima vez te espero. Y trae a {hero}, que quiero medirme con {pron} en serio.",
      "art": "yuna"
     },
@@ -3002,7 +2879,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "aka"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Perfecto. Las puertas blindadas son mi especialidad.",
      "art": "yuna"
     }
@@ -3014,7 +2891,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "{hero} baja a felicitar a Aka y Yuna ya está ahí, con una botella de agua y la mirada de quien ha encontrado exactamente lo que buscaba.",
+     "text": "{hero} baja a felicitar a Aka y {conyuge} ya está ahí, con una botella de agua y la mirada de quien ha encontrado exactamente lo que buscaba.",
      "arts": [
       "hero-base",
       "aka",
@@ -3022,7 +2899,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      ]
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "{hero}. He oído que salvaste el mundo. Enhorabuena. Ahora dime una cosa: ¿sabes pelear cuando nadie se está muriendo?",
      "art": "yuna"
     },
@@ -3032,7 +2909,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Pues aprende conmigo. Un asalto, aquí, en la zona de calentamiento. Con las reglas del torneo: sin volar, sin ki desbordado y con contención a nivel humano. Quiero ver tus pies, no tu aura.",
      "art": "yuna"
     },
@@ -3047,20 +2924,20 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Y si te gano yo, me debes una cena. Y no vale huir volando.",
      "art": "yuna"
     },
     {
      "speaker": "Narración",
-     "text": "El asalto es breve e intenso. Yuna es rápida de una forma distinta a todo lo que {hero} conoce: sin ki desbordado, solo años de ring. {hero} mantiene la contención a nivel humano que exigen las reglas; por eso el asalto se decide por un palmo y no por una diferencia de poder que fuera del tatami sería absurda. {hero} gana por un palmo, frenando el puño a un dedo de su cara. Yuna no retrocede. Sonríe.",
+     "text": "El asalto es breve e intenso. {conyuge} es rápida de una forma distinta a todo lo que {hero} conoce: sin ki desbordado, solo años de ring. {hero} mantiene la contención a nivel humano que exigen las reglas; por eso el asalto se decide por un palmo y no por una diferencia de poder que fuera del tatami sería absurda. {hero} gana por un palmo, frenando el puño a un dedo de su cara. {conyuge} no retrocede. Sonríe.",
      "arts": [
       "yuna",
       "hero-base"
      ]
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Bien. No has aflojado por ser yo, ni has apretado por ser tú. Eso es respeto. Me gusta.",
      "art": "yuna"
     },
@@ -3071,7 +2948,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Casi. En el torneo no habrá «casi». Nos vemos en el cuadro, {hero}. Y no pierdas antes de llegar a mí, que me enfado.",
      "art": "yuna"
     },
@@ -3088,7 +2965,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Aka",
-     "text": "Claro. El calor. Yuna se llama el calor ahora.",
+     "text": "Claro. El calor. {conyuge} se llama el calor ahora.",
      "art": "aka"
     }
    ]
@@ -3291,7 +3168,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "El Atalaya flota sobre las nubes, blanco y silencioso. Escaro espera con una regadera, porque ser Dios de la Tierra también es acordarse de las macetas. Nailo se inclina con respeto namekiano; Escaro le devuelve el gesto sin solemnidad excesiva. Junto a {hero} han subido también Yuna, Kameshi y Daikon, invitados por Escaro.",
+     "text": "El Atalaya flota sobre las nubes, blanco y silencioso. Escaro espera con una regadera, porque ser Dios de la Tierra también es acordarse de las macetas. Nailo se inclina con respeto namekiano; Escaro le devuelve el gesto sin solemnidad excesiva. Junto a {hero} han subido también {conyuge}, Kameshi y Daikon, invitados por Escaro.",
      "arts": [
       "escaro",
       "nailo"
@@ -3323,9 +3200,9 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "escaro"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Yo solo venía porque Kameshi dijo que aquí arriba el té es legendario.",
-     "note": "mirando las nubes, pelo suelto al viento",
+     "note": "mirando las nubes, pelo al viento",
      "art": "yuna"
     },
     {
@@ -3334,7 +3211,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "kameshi"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Eso también. Le tiembla. Apuntado.",
      "art": "yuna"
     },
@@ -3344,7 +3221,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Estás agarrando la taza como si fuera un escudo.",
      "art": "yuna"
     },
@@ -3386,7 +3263,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "kameshi"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Y yo firmo lo del torneo. Mañana te toca ganar tu combate, {hero}. No me dejes sin final.",
      "art": "yuna"
     },
@@ -3396,7 +3273,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Quiero pelear contigo en el ring, con público y reglas. Lo demás ya lo iremos viendo.",
      "art": "yuna"
     }
@@ -3641,7 +3518,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "note": "desde el palco, con prismáticos al revés"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Si {hero} se transforma a lo bestia, le dejo de hablar.",
      "note": "en la grada, junto a Aka",
      "art": "yuna"
@@ -3652,7 +3529,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "aka"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Por eso me gusta. Digo... por eso lo respeto. Profesionalmente.",
      "art": "yuna"
     },
@@ -3774,7 +3651,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "kameshi"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Bien peleado, {hero}. Sigue así y a lo mejor llegas a mí.",
      "note": "desde la grada, aplaudiendo",
      "art": "yuna"
@@ -3796,7 +3673,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Presentadora",
-     "text": "¡{hero} a la final! ¡Y ahora, la otra semifinal! ¡Yuna, la profesional de pelo suelto, contra Lapis, el androide de la mirada imposible!"
+     "text": "¡{hero} a la final! ¡Y ahora, la otra semifinal! ¡{conyuge}, profesional de pelo revuelto, contra Lapis, el androide de la mirada imposible!"
     },
     {
      "speaker": "Rudo",
@@ -3814,7 +3691,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "rudo"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "¿Y en los otros cinco?",
      "note": "subiendo al ring",
      "art": "yuna"
@@ -3825,7 +3702,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "lapis"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Pues prepárate, porque vivo de eso.",
      "art": "yuna"
     }
@@ -3837,7 +3714,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Lapis es perfecto: cada bloqueo llega a tiempo, cada contraataque mide el centímetro. Yuna pierde el primer minuto entero. Luego empieza a pelear mal a propósito: pasos torpes, fintas exageradas, un ritmo roto que ningún cálculo anticipa. El pelo suelto le tapa la cara un instante... y ese instante es suyo.",
+     "text": "Lapis es perfecto: cada bloqueo llega a tiempo, cada contraataque mide el centímetro. {conyuge} pierde el primer minuto entero. Luego empieza a pelear mal a propósito: pasos torpes, fintas exageradas, un ritmo roto que ningún cálculo anticipa. El pelo suelto le tapa la cara un instante... y ese instante es suyo.",
      "arts": [
       "lapis",
       "yuna"
@@ -3877,15 +3754,15 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Presentadora",
-     "text": "¡Yuna gana! ¡Yuna a la final! ¡La profesional contra {ultimo} {saiyan}! ¡Mañana, señoras y señores, mañana se escribe historia!"
+     "text": "¡{conyuge} gana! ¡{conyuge} a la final! ¡{conyuge} contra {ultimo} {saiyan}! ¡Mañana, señoras y señores, mañana se escribe historia!"
     },
     {
      "speaker": "Lapis",
-     "text": "Escenario número quince. No estaba en mis datos. Gracias, Yuna.",
+     "text": "Escenario número quince. No estaba en mis datos. Gracias, {conyuge}.",
      "art": "lapis"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "De nada. Y gracias a ti por no aflojar. Odio que me regalen combates.",
      "art": "yuna"
     },
@@ -3902,15 +3779,15 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Esa noche, Yuna encuentra a {hero} en las gradas vacías, mirando el ring iluminado por una sola luz de trabajo.",
+     "text": "Esa noche, {conyuge} encuentra a {hero} en las gradas vacías, mirando el ring iluminado por una sola luz de trabajo.",
      "arts": [
       "yuna",
       "hero-base"
      ]
     },
     {
-     "speaker": "Yuna",
-     "text": "Mañana no me contengas por ser humana, ¿vale? Si te gano, quiero ganarte de verdad. Y si me ganas, quiero saber que he perdido contra todo lo que eres.",
+     "speaker": "{conyuge}",
+     "text": "Mañana no me contengas por no ser saiyan, ¿vale? Si te gano, quiero ganarte de verdad. Y si me ganas, quiero saber que he perdido contra todo lo que eres.",
      "art": "yuna"
     },
     {
@@ -3919,7 +3796,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Incluye lo que tú decidas usar con cabeza, dentro de las reglas: sin volar para salvarte, sin ki desbordado y con contención a nivel humano aunque te transformes. No quiero un monstruo ni una figura de cartón. Quiero a {hero} de verdad.",
      "art": "yuna"
     },
@@ -3930,7 +3807,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Eso es todo lo que pido. Bueno, eso y la cena si gano yo.",
      "art": "yuna"
     },
@@ -3940,7 +3817,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Entonces invito yo. Pero no te acostumbres a ganarme, que pienso quedarme por aquí.",
      "note": "sonríe, marchándose",
      "art": "yuna"
@@ -3969,7 +3846,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Cellion",
-     "text": "No vengo a por nadie. Vengo a mirar. Llevo días observando el torneo desde lejos. He copiado en mi mente cada combate. El de Kameshi. El de Yuna. Los tuyos, {hero}. Y hay algo que no consigo replicar.",
+     "text": "No vengo a por nadie. Vengo a mirar. Llevo días observando el torneo desde lejos. He copiado en mi mente cada combate. El de Kameshi. El de {conyuge}. Los tuyos, {hero}. Y hay algo que no consigo replicar.",
      "art": "cellion"
     },
     {
@@ -4244,7 +4121,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Presentadora",
-     "text": "¡La final del Torneo de Artes Marciales! ¡Yuna, la profesional que ha derribado cada pronóstico, contra {hero}, {saiyan} y {heroe} del sello de Morgana! ¡Que gane quien mejor pelee, y que nos haga llorar de emoción!"
+     "text": "¡La final del Torneo de Artes Marciales! ¡{conyuge}, profesional que ha derribado cada pronóstico, contra {hero}, {saiyan} y {heroe} del sello de Morgana! ¡Que gane quien mejor pelee, y que nos haga llorar de emoción!"
     },
     {
      "speaker": "Satán Jr.",
@@ -4252,7 +4129,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Rudo",
-     "text": "¡{hero}, la guardia! ¡Yuna, el pelo, que no te tape los ojos! ¡Apoyo a los dos y me va a dar algo!",
+     "text": "¡{hero}, la guardia! ¡{conyuge}, el pelo, que no te tape los ojos! ¡Apoyo a los dos y me va a dar algo!",
      "art": "rudo"
     },
     {
@@ -4266,14 +4143,14 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "kaito"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "{hero}. De verdad, ¿eh?",
-     "note": "en el ring, pelo suelto, vendas apretadas",
+     "note": "en el ring, pelo revuelto, vendas apretadas",
      "art": "yuna"
     },
     {
      "speaker": "{hero}",
-     "text": "De verdad, Yuna. A tu altura... y con todo lo que soy.",
+     "text": "De verdad, {conyuge}. A tu altura... y con todo lo que soy.",
      "art": "hero-base"
     }
    ]
@@ -4284,7 +4161,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "El combate es una obra de arte. Yuna baila, finta, rompe el ritmo; {hero} responde con el paso de la marea de Kameshi y la paciencia de Escaro. Cuando Yuna acorrala a {hero} contra el borde con una combinación perfecta, {hero} respira... y se transforma. SSJ4 dominado: pelaje rojo, cola, ojos serenos. Pero los medidores del ring no se disparan: {hero} contiene el ki a nivel humano, sin volar y sin un solo ataque a distancia. La forma es respeto y verdad, no ventaja de poder; Yuna sigue peleando contra la misma fuerza contenida de antes, solo que ahora ve entera a la persona que tiene enfrente. El estadio contiene el aliento. No hay monstruo. Hay una persona eligiendo su forma más alta sin perder la cabeza ni romper las reglas.",
+     "text": "El combate es una obra de arte. {conyuge} baila, finta, rompe el ritmo; {hero} responde con el paso de la marea de Kameshi y la paciencia de Escaro. Cuando {conyuge} acorrala a {hero} contra el borde con una combinación perfecta, {hero} respira... y se transforma. SSJ4 dominado: pelaje rojo, cola, ojos serenos. Pero los medidores del ring no se disparan: {hero} contiene el ki a nivel humano, sin volar y sin un solo ataque a distancia. La forma es respeto y verdad, no ventaja de poder; {conyuge} sigue peleando contra la misma fuerza contenida de antes, solo que ahora ve de verdad a la persona que tiene enfrente. El estadio contiene el aliento. No hay monstruo. Hay una persona eligiendo su forma más alta sin perder la cabeza ni romper las reglas.",
      "arts": [
       "yuna",
       "hero-base",
@@ -4304,14 +4181,14 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "daikon-purificado"
     },
     {
-     "speaker": "Yuna",
-     "text": "Ahí estás. De verdad, y dentro de las reglas. Pues ven, {hero}, que yo también soy la de verdad.",
+     "speaker": "{conyuge}",
+     "text": "Ahí estás. De verdad, y dentro de las reglas. Pues ven, {hero}, que yo también peleo de verdad.",
      "note": "sin retroceder ni un paso, sonriendo",
      "art": "yuna"
     },
     {
      "speaker": "Narración",
-     "text": "Yuna no intenta ganar en fuerza, porque no puede. Gana en ring. Atrae a {hero} al borde con una finta suicida, se deja caer de espaldas fuera de la trayectoria del golpe contenido de {hero}, se agarra al borde con una mano y usa el propio impulso de {pron} —ese palmo de más que {hero} no quiso convertir en daño— para salir ella del camino. {hero} podría volar y salvarse, pero las reglas lo prohíben y elige no volar ni romperlas ni contenerse a medias: frena en seco para no golpearla en el aire... y ese freno deja a {hero} un paso fuera del ring. De pie. En la hierba. Como Aka en el primer día.",
+     "text": "{conyuge} no intenta ganar en fuerza, porque no puede. Gana en ring. Atrae a {hero} al borde con una finta suicida, se deja caer de espaldas fuera de la trayectoria del golpe contenido de {hero}, se agarra al borde con una mano y usa el propio impulso de {pron} —ese palmo de más que {hero} no quiso convertir en daño— para salir {conyugePron} del camino. {hero} podría volar y salvarse, pero las reglas lo prohíben y elige no volar ni romperlas ni contenerse a medias: frena en seco para no golpear a {conyuge} en el aire... y ese freno deja a {hero} un paso fuera del ring. De pie. En la hierba. Como Aka en el primer día.",
      "arts": [
       "yuna",
       "hero-base",
@@ -4320,11 +4197,11 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Presentadora",
-     "text": "¡¡Yuna gana por salida del ring!! ¡¡Yuna es la campeona del Torneo de Artes Marciales!!"
+     "text": "¡¡{conyuge} gana por salida del ring!! ¡¡{conyuge} es la campeona del Torneo de Artes Marciales!!"
     },
     {
      "speaker": "Satán Jr.",
-     "text": "¡Increíble! ¡Me recuerda a lo mejor de mi abuelo...! ¡No, qué digo! ¡Esto es mejor, y es de Yuna y de {hero}! ¡Que conste que lo he dicho yo, el heredero!"
+     "text": "¡Increíble! ¡Me recuerda a lo mejor de mi abuelo...! ¡No, qué digo! ¡Esto es mejor, y es de {conyuge} y de {hero}! ¡Que conste que lo he dicho yo, el heredero!"
     }
    ]
   },
@@ -4334,7 +4211,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Silencio de un segundo. Luego, el estadio explota. {hero} se destransforma, mira la hierba bajo sus pies y se echa a reír con una alegría que no le cabía en el pecho desde hacía años. Yuna baja del ring y le tiende la mano, como se la tendió a Aka.",
+     "text": "Silencio de un segundo. Luego, el estadio explota. {hero} se destransforma, mira la hierba bajo sus pies y se echa a reír con una alegría que no le cabía en el pecho desde hacía años. {conyuge} baja del ring y le tiende la mano, como se la tendió a Aka.",
      "arts": [
       "hero-base",
       "yuna",
@@ -4342,7 +4219,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      ]
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Te he ganado porque te has contenido en el último palmo. ¿Te arrepientes?",
      "art": "yuna"
     },
@@ -4352,7 +4229,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Eso es lo que quería oír. Y lo que quería ver. Campeona yo, cena tú. Y no vale huir volando, que te conozco.",
      "art": "yuna"
     },
@@ -4374,11 +4251,11 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Rudo",
-     "text": "¡Y yo digo que celebramos todos! ¡Cocino yo! ¡Yuna, campeona, tú eliges el menú!",
+     "text": "¡Y yo digo que celebramos todos! ¡Cocino yo! ¡{conyuge}, campeona, tú eliges el menú!",
      "art": "rudo"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Todo. Quiero probarlo todo. Y que {hero} se siente a mi lado, que tengo que vigilar que no se escape.",
      "art": "yuna"
     },
@@ -4397,7 +4274,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "La playa de Kameshi al atardecer. Mesas largas, comida de Rudo, brochetas de dragón que Biru reparte como un rey generoso y Satán Jr. firmando autógrafos en caparazones de entrenamiento. Yuna lleva el trofeo de campeona bajo el brazo como quien lleva una barra de pan: sin solemnidad, con orgullo tranquilo.",
+     "text": "La playa de Kameshi al atardecer. Mesas largas, comida de Rudo, brochetas de dragón que Biru reparte como un rey generoso y Satán Jr. firmando autógrafos en caparazones de entrenamiento. {conyuge} lleva el trofeo de campeona bajo el brazo como quien lleva una barra de pan: sin solemnidad, con orgullo tranquilo.",
      "arts": [
       "kameshi",
       "rudo",
@@ -4412,16 +4289,16 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Satán Jr.",
-     "text": "¡Y yo brindo por mí, que he sabido reconocer a una campeona! ¡Ja, ja! ¡Yuna, si algún día quieres un combate de exhibición contra el campeón honorario, mi agenda está llena, pero haré un hueco!"
+     "text": "¡Y yo brindo por mí, que he sabido reconocer a una campeona! ¡Ja, ja! ¡{conyuge}, si algún día quieres un combate de exhibición contra el campeón honorario, mi agenda está llena, pero haré un hueco!"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Gracias, Satán Jr. Cuando quieras perder con dignidad, me llamas.",
      "art": "yuna"
     },
     {
      "speaker": "Satán Jr.",
-     "text": "¡Ja! ¡Me encanta esta chica! ¡Tiene mi estilo!"
+     "text": "¡Ja! ¡Me encanta {conyuge}! ¡Tiene mi estilo!"
     },
     {
      "speaker": "Biru",
@@ -4495,7 +4372,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "escaro"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Pues que sepan al otro lado que aquí hay una campeona. Y {hero}, {subcampeon} que se contiene en el último palmo. Si llaman otra vez, abriremos nosotros. A nuestra manera.",
      "note": "poniéndose junto a {hero}, trofeo en una mano y la otra libre",
      "art": "yuna"
@@ -4523,7 +4400,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "La fiesta continúa hasta que las estrellas salen. {hero} mira el mar, a Yuna riendo con Kameshi, a Daikon enseñando a Biru a pelar fruta sin destruirla. En el aire, donde nadie mira, una grieta finísima brilla un instante como una línea de plata... y se apaga. No es una invasión. Es una promesa de historia.",
+     "text": "La fiesta continúa hasta que las estrellas salen. {hero} mira el mar, a {conyuge} riendo con Kameshi, a Daikon enseñando a Biru a pelar fruta sin destruirla. En el aire, donde nadie mira, una grieta finísima brilla un instante como una línea de plata... y se apaga. No es una invasión. Es una promesa de historia.",
      "arts": [
       "hero-base",
       "yuna",
@@ -4562,7 +4439,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "- Género con tokens, sin barras, solo para {hero}. `{hero}` es el nombre elegido; `{art}`, `{pron}`, `{ultimo}`, `{padre}` —papá si {hero} es chico, mami si es chica, distinto de mamá Yuna— y adjetivos como `{solo}`, `{cansado}`, `{furioso}` y `{orgulloso}` se refieren únicamente a {hero}. Todos los demás personajes tienen género fijo y se escriben en literal: Yuna, Aka y Nasu en femenino; Daikon, Saito, Cellion, Zuke, Korn, Glacier, Kai, Nailo, Escaro, Kameshi, Vegeta y Gomah en masculino. Nunca se aplica un token de {hero} a un tercero. En pantalla aparece siempre la palabra pertinente, nunca una barra.",
+     "text": "- Género con tokens, sin barras, solo para {hero}. `{hero}` es el nombre elegido; `{art}`, `{pron}`, `{ultimo}`, `{padre}` —papá si {hero} es chico, mami si es chica, distinto de {conyuge} como figura parental— y adjetivos como `{solo}`, `{cansado}`, `{furioso}` y `{orgulloso}` se refieren únicamente a {hero}. Todos los demás personajes tienen género fijo y se escriben en literal: {conyuge}, Aka y Nasu en femenino; Daikon, Saito, Cellion, Zuke, Korn, Glacier, Kai, Nailo, Escaro, Kameshi, Vegeta y Gomah en masculino. Nunca se aplica un token de {hero} a un tercero. En pantalla aparece siempre la palabra pertinente, nunca una barra.",
      "arts": [
       "hero-base",
       "yuna",
@@ -4581,7 +4458,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "- Paz después del torneo. Este arco respira. La relación entre {hero} y Yuna es adulta, respetuosa y elegida por los dos: se conocen, se escuchan, ponen límites y construyen una vida antes de que la guerra vuelva a llamar a la puerta.",
+     "text": "- Paz después del torneo. Este arco respira. La relación entre {hero} y {conyuge} es adulta, respetuosa y elegida por los dos: se conocen, se escuchan, ponen límites y construyen una vida antes de que la guerra vuelva a llamar a la puerta.",
      "arts": [
       "hero-base",
       "yuna"
@@ -4589,7 +4466,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "- Yuna, escala declarada. Yuna es una profesional humana de nivel 68 en la escala del juego por técnica, lectura del rival, piernas, guardia y un ki básico defensivo que entrena con Kai: sentir presión, endurecer la guardia un instante y desviar escombros, sin volar ni lanzar ondas. Ese nivel no significa potencia bruta saiyan. Cuando sparrea con {hero} o Aka, ellos contienen velocidad y fuerza a reglas de gimnasio; en combate real su peso propio es decidir, evacuar, cubrir salidas, marcar rutas y proteger a Saito, no intercambiar golpes con jefes de nivel 77-80.",
+     "text": "- {conyuge}, escala declarada. {conyuge} es una profesional humana de nivel 68 en la escala del juego por técnica, lectura del rival, piernas, guardia y un ki básico defensivo que entrena con Kai: sentir presión, endurecer la guardia un instante y desviar escombros, sin volar ni lanzar ondas. Ese nivel no significa potencia bruta saiyan. Cuando sparrea con {hero} o Aka, ellos contienen velocidad y fuerza a reglas de gimnasio; en combate real su peso propio es decidir, evacuar, cubrir salidas, marcar rutas y proteger a Saito, no intercambiar golpes con jefes de nivel 77-80.",
      "arts": [
       "yuna",
       "kaito",
@@ -4599,7 +4476,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "- Saito, solo Niño y cronología clara. Saito, hijo híbrido humano y saiyan de {hero} y Yuna, nace en el capítulo 76; tiene 3 años en el 77, 4 en el 78 y el 79, está camino de los 5 en el 80, cumple 5 antes del 81, entra con 5 en la Sala del Espacio-Tiempo en el 82, sale con 6 en el 83 y sigue siendo un niño de 6 años en el 84. En todo el arco es Saito, con pecas: no hay etapa de joven luchador ni salto a adolescente. Su Super Saiyan 1 solo aparece dentro de la Sala en el capítulo 83, con control imperfecto la primera vez; fuera de la Sala no se transforma a voluntad ni sostiene el SSJ; como mucho, más adelante, un destello breve e involuntario al proteger a alguien, que se apaga en segundos. No existe Super Saiyan 2 para él en esta saga.",
+     "text": "- Saito, solo Niño y cronología clara. Saito, hijo híbrido humano y saiyan de {hero} y {conyuge}, nace en el capítulo 76; tiene 3 años en el 77, 4 en el 78 y el 79, está camino de los 5 en el 80, cumple 5 antes del 81, entra con 5 en la Sala del Espacio-Tiempo en el 82, sale con 6 en el 83 y sigue siendo un niño de 6 años en el 84. En todo el arco es Saito, con pecas: no hay etapa de joven luchador ni salto a adolescente. Su Super Saiyan 1 solo aparece dentro de la Sala en el capítulo 83, con control imperfecto la primera vez; fuera de la Sala no se transforma a voluntad ni sostiene el SSJ; como mucho, más adelante, un destello breve e involuntario al proteger a alguien, que se apaga en segundos. No existe Super Saiyan 2 para él en esta saga.",
      "arts": [
       "hero-base",
       "yuna",
@@ -4608,7 +4485,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "- Daikon, abuelo de elección. Daikon es mentor de todos y abuelo de Saito solo porque Saito lo elige y él acepta, con permiso de Yuna y de {hero}. No hay sangre entre Daikon y Saito ni entre Daikon y {hero}. «Bisabuelo» solo podría salir si Saito lo eligiera aclarando en la misma frase que no es de sangre; en este arco Saito elige «abuelo Daikon» y así se queda.",
+     "text": "- Daikon, abuelo de elección. Daikon es mentor de todos y abuelo de Saito solo porque Saito lo elige y él acepta, con permiso de {conyuge} y de {hero}. No hay sangre entre Daikon y Saito ni entre Daikon y {hero}. «Bisabuelo» solo podría salir si Saito lo eligiera aclarando en la misma frase que no es de sangre; en este arco Saito elige «abuelo Daikon» y así se queda.",
      "arts": [
       "daikon-purificado",
       "nino-saito",
@@ -4665,14 +4542,14 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "El gimnasio de Yuna huele a madera, a magnesio y a café de verdad. Fuera, la ciudad despierta sin sirenas. Dentro, Yuna se venda las manos con la calma de quien ha hecho eso diez mil veces y {hero}, que ha peleado contra dioses corruptos y ejércitos enteros, mira los guantes como si fueran un examen.",
+     "text": "El gimnasio de {conyuge} huele a madera, a magnesio y a café de verdad. Fuera, la ciudad despierta sin sirenas. Dentro, {conyuge} se venda las manos con la calma de quien ha hecho eso diez mil veces y {hero}, que ha peleado contra dioses corruptos y ejércitos enteros, mira los guantes como si fueran un examen.",
      "arts": [
       "yuna",
       "hero-base"
      ]
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Te quedan grandes.",
      "art": "yuna"
     },
@@ -4682,7 +4559,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Por eso te quedan grandes. En mi gimnasio mando yo.",
      "art": "yuna"
     },
@@ -4693,7 +4570,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Casi. Luego frenaste el puño a un dedo de mi cara y me ganaste el asalto por un palmo. Todavía estoy enfadada.",
      "art": "yuna"
     },
@@ -4703,7 +4580,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Enfadada de deportista. Que es peor, porque entreno hasta que se me pasa. ¿Reglas?",
      "art": "yuna"
     },
@@ -4713,7 +4590,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Y sin contenerse como si yo fuera de cristal, pero con la contención pactada: tú bajas velocidad y fuerza a reglas de gimnasio y yo pongo técnica, piernas y el ki básico que estoy entrenando con Kai. Sentir presión y endurecer la guardia, nada de volar ni de ondas. {hero}, escúchame. No quiero un guardaespaldas. Quiero un {companero} de entrenamiento que me respete lo bastante para pelear en serio dentro de las reglas.",
      "arts": ["yuna", "hero-base"]
     },
@@ -4723,7 +4600,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "En serio. Y si te gano, pagas el desayuno.",
      "art": "yuna"
     },
@@ -4733,20 +4610,20 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Pagas el desayuno igualmente. Eres saiyan. Comes por tres. Es justicia poética.",
      "art": "yuna"
     },
     {
      "speaker": "Narración",
-     "text": "Pelean tres asaltos limpios, rápidos, sin ki desatado. {hero} pelea {contenido} de verdad —sin aura, sin vuelo y sin su velocidad real— y aun así Yuna le lee el hombro antes de cada entrada, le gana el primer asalto por puntos con el jab y las piernas, pierde el segundo por una llave suave que {hero} suelta en cuanto ella toca el suelo y empata el tercero porque los dos se echan a reír al chocar los guantes. Su nivel 68 es eso: oficio profesional y una guardia de ki fina como un guante, no fuerza para partir montañas. No hay aura dorada. Hay sudor, respiración y una normalidad que a {hero} le parece casi un milagro.",
+     "text": "Pelean tres asaltos limpios, rápidos, sin ki desatado. {hero} pelea {contenido} de verdad —sin aura, sin vuelo y sin su velocidad real— y aun así {conyuge} le lee el hombro antes de cada entrada, le gana el primer asalto por puntos con el jab y las piernas, pierde el segundo por una llave suave que {hero} suelta en cuanto ella toca el suelo y empata el tercero porque los dos se echan a reír al chocar los guantes. Su nivel 68 es eso: oficio profesional y una guardia de ki fina como un guante, no fuerza para partir montañas. No hay aura dorada. Hay sudor, respiración y una normalidad que a {hero} le parece casi un milagro.",
      "arts": [
       "hero-base",
       "yuna"
      ]
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Así sí.",
      "note": "quitándose los guantes",
      "art": "yuna"
@@ -4757,7 +4634,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Sin miedo a romperme. Sin miedo a romperte tú. Solo dos personas adultas que saben lo que hacen.",
      "art": "yuna"
     },
@@ -4767,7 +4644,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "A mí también. Por eso te he invitado a desayunar tres veces esta semana, por si no te habías dado cuenta.",
      "art": "yuna"
     },
@@ -4777,12 +4654,12 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "¿Un gráfico?",
      "art": "yuna"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Me cae bien Aka.",
      "note": "ríe",
      "art": "yuna"
@@ -4810,7 +4687,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{hero}",
-     "text": "Kameshi, ¿seguro que quieres que haga la exhibición con Yuna delante de los niños?",
+     "text": "Kameshi, ¿seguro que quieres que haga la exhibición con {conyuge} delante de los niños?",
      "arts": ["hero-base", "yuna"]
     },
     {
@@ -4832,7 +4709,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Nailo",
-     "text": "Y los niños necesitan ver que no todo guerrero nace saiyan ni namekiano. Yuna y Kameshi les dan eso.",
+     "text": "Y los niños necesitan ver que no todo guerrero nace saiyan ni namekiano. {conyuge} y Kameshi les dan eso.",
      "arts": ["nailo", "yuna", "kameshi"]
     },
     {
@@ -4847,18 +4724,18 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "aka"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Se le da bien. Escucha, pregunta y no decide por mí. Con tu leyenda a cuestas, es un progreso enorme.",
      "arts": ["yuna", "aka"]
     },
     {
      "speaker": "Aka",
-     "text": "Vale. Eso era lo que quería oír. Pero si le haces daño, Yuna, te busco.",
-     "note": "la mira, y al final asiente",
+     "text": "Vale. Eso era lo que quería oír. Pero si le haces daño, {conyuge}, te busco.",
+     "note": "mirando a {conyuge}, y al final asiente",
      "arts": ["aka", "yuna"]
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Si le hago daño, me buscaré yo primero. Y lo mismo espero de {pron}.",
      "arts": ["yuna", "hero-base"]
     },
@@ -4931,13 +4808,13 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "general-luno"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Gracias por avisar sin dramatizar.",
      "arts": ["yuna", "general-luno"]
     },
     {
      "speaker": "Narración",
-     "text": "La llamada se corta. Nadie dice nada durante un rato. Luego Yuna sirve más té, Kameshi pide repetir postre y la vida sigue, que es exactamente lo que la paz significa: seguir, sabiendo.",
+     "text": "La llamada se corta. Nadie dice nada durante un rato. Luego {conyuge} sirve más té, Kameshi pide repetir postre y la vida sigue, que es exactamente lo que la paz significa: seguir, sabiendo.",
      "arts": [
       "yuna",
       "kameshi"
@@ -4953,14 +4830,14 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Yuna lleva a {hero} a su barrio de infancia. No hay monstruos ni naves: hay una panadería, un portal con la pintura gastada y un gimnasio con el rótulo torcido desde hace veinte años. Para {hero}, que creció escondiéndose, una calle normal sigue siendo un país extranjero.",
+     "text": "{conyuge} lleva a {hero} a su barrio de infancia. No hay monstruos ni naves: hay una panadería, un portal con la pintura gastada y un gimnasio con el rótulo torcido desde hace veinte años. Para {hero}, que creció escondiéndose, una calle normal sigue siendo un país extranjero.",
      "arts": [
       "yuna",
       "hero-base"
      ]
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Ahí vivíamos. Tercer piso, sin ascensor. Mi madre llegaba del hospital a las siete de la mañana y dormía con tapones. Yo aprendí a hacer el desayuno sin hacer ruido.",
      "art": "yuna"
     },
@@ -4970,7 +4847,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Se fue cuando yo tenía nueve años. No murió, no desapareció en una guerra. Se fue. Tardé años en entender que eso también es una respuesta, aunque duela.",
      "art": "yuna"
     },
@@ -4980,17 +4857,17 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
-     "text": "No lo sientas por mí como si fuera una herida abierta. Es parte de mi historia, no mi jaula. Te lo cuento porque quiero que me conozcas entera, no porque necesite que me rescates.",
+     "speaker": "{conyuge}",
+     "text": "No lo sientas por mí como si fuera una herida abierta. Es parte de mi historia, no mi jaula. Te lo cuento porque quiero que me conozcas de verdad, no porque necesite que me rescates.",
      "art": "yuna"
     },
     {
      "speaker": "{hero}",
-     "text": "Vale. Te escucho entera.",
+     "text": "Vale. Te escucho de verdad.",
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Eso. Eso es lo que me gusta de ti. La mayoría de la gente, al oír «padre que se fue», empieza a dar consejos. Tú te callas y te quedas.",
      "note": "mira a {hero} un momento",
      "art": "yuna"
@@ -5001,23 +4878,23 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Pues ahora sabes tres cosas. Progreso.",
      "art": "yuna"
     },
     {
      "speaker": "Narración",
-     "text": "Entran en el gimnasio viejo. El dueño, un anciano con las manos como raíces, reconoce a Yuna y finge no emocionarse.",
+     "text": "Entran en el gimnasio viejo. El dueño, un anciano con las manos como raíces, reconoce a {conyuge} y finge no emocionarse.",
      "arts": [
       "yuna"
      ]
     },
     {
      "speaker": "Anciano del gimnasio",
-     "text": "La niña de la cinta roja. Campeona profesional y todavía viene a barrer mi suelo."
+     "text": "La cinta roja de siempre. Campeona profesional y todavía viene a barrer mi suelo."
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Vengo a que me corrijas la guardia, maestro. {hero}, este hombre me recogió cuando yo era una cría enfadada que pegaba a las paredes.",
      "art": "yuna"
     },
@@ -5032,7 +4909,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Anciano",
-     "text": "No me des las gracias a mí. Ella se cuidó sola. Yo solo le di un sitio donde hacerlo sin romperse las manos."
+     "text": "No me des las gracias a mí. Se cuidó en solitario. Yo solo le di un sitio donde hacerlo sin romperse las manos."
     }
    ]
   },
@@ -5042,13 +4919,13 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "En el vestuario vacío, Yuna se sienta en un banco y se toca la rodilla derecha con dos dedos, un gesto automático.",
+     "text": "En el vestuario vacío, {conyuge} se sienta en un banco y se toca la rodilla derecha con dos dedos, un gesto automático.",
      "arts": [
       "yuna"
      ]
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "A los diecinueve me rompí esto en una semifinal. Ligamento, menisco, todo el paquete. El médico dijo «quizá vuelvas a andar sin cojear». No dijo «volverás a competir». Eso lo tuve que decir yo.",
      "art": "yuna"
     },
@@ -5058,8 +4935,8 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
-     "text": "Dos años. Rehabilitación, llanto, rabia, más rehabilitación. Vi a mis rivales ganar títulos en la tele del hospital. Cuando volví, ya no era la promesa joven. Era la veterana que había vuelto. Y gané igual.",
+     "speaker": "{conyuge}",
+     "text": "Dos años. Rehabilitación, llanto, rabia, más rehabilitación. Vi a mis rivales ganar títulos en la tele del hospital. Cuando volví, ya no era la promesa joven. Era veterana y había vuelto. Y gané igual.",
      "art": "yuna"
     },
     {
@@ -5068,7 +4945,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Me asustan las cosas que no puedo entrenar. Lo demás, se entrena. Tú incluido.",
      "art": "yuna"
     },
@@ -5079,7 +4956,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Te estoy conociendo. Que es más lento y más importante. {hero}, yo no quiero una vida de espera mientras tú salvas el mundo. Si esto sigue, quiero mi gimnasio, mis alumnas, mis decisiones. Y quiero que tú tengas tu vida también, no solo misiones.",
      "art": "yuna"
     },
@@ -5089,7 +4966,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Quiero. Pero a mi ritmo y al tuyo. Sin que nadie nos empuje, ni Aka con sus gráficos.",
      "art": "yuna"
     }
@@ -5112,7 +4989,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "aka"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "¿Y si te gano?",
      "art": "yuna"
     },
@@ -5127,13 +5004,13 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Sí hace falta. Para ella y para mí. No intervengas, {hero}. Confía.",
      "art": "yuna"
     },
     {
      "speaker": "Narración",
-     "text": "Aka, aun contenida a reglas de gimnasio, es más fuerte y más rápida; Yuna conoce el suelo, la distancia y su propio cuerpo como un mapa, y su ki básico le avisa un instante antes de cada entrada para cerrar la guardia sin romperse las manos. Aguanta el primer asalto perdiendo por poco, el segundo empatando a base de piernas y paciencia, y en el tercero marca dos puntos limpios que hacen silbar a Kai desde la puerta. Aka se quita los guantes y le tiende la mano.",
+     "text": "Aka, aun contenida a reglas de gimnasio, es más fuerte y más rápida; {conyuge} conoce el suelo, la distancia y su propio cuerpo como un mapa, y su ki básico le avisa un instante antes de cada entrada para cerrar la guardia sin romperse las manos. Aguanta el primer asalto perdiendo por poco, el segundo empatando a base de piernas y paciencia, y en el tercero marca dos puntos limpios que hacen silbar a Kai desde la puerta. Aka se quita los guantes y le tiende la mano.",
      "arts": [
       "aka",
       "yuna",
@@ -5146,7 +5023,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "aka"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Quiero. Pero a mi manera.",
      "art": "yuna"
     },
@@ -5172,7 +5049,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "daikon-purificado"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Daikon. ¿Vienes a entrenar o a vigilar?",
      "art": "yuna"
     },
@@ -5210,7 +5087,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "¿Lo guardamos?",
      "art": "yuna"
     },
@@ -5220,7 +5097,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "¿Y nosotros?",
      "art": "yuna"
     },
@@ -5230,7 +5107,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Bien dicho. Pero con los ojos abiertos.",
      "art": "yuna"
     },
@@ -5277,7 +5154,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Aka",
-     "text": "Lo sé. Por eso estoy así. — (respira) — {hero}, cuando te conocí eras {ultimo} {saiyan} que se escondía en una montaña. Yo no sabía de dónde venías, y sigo sin saberlo. Hoy te casas con una mujer que te ha elegido sabiendo quién eres. No sé si estoy orgullosa o aterrada.",
+     "text": "Lo sé. Por eso estoy así. — (respira) — {hero}, cuando te conocí eras {ultimo} {saiyan} que se escondía en una montaña. Yo no sabía de dónde venías, y sigo sin saberlo. Hoy te casas con tu {conyugeTitulo}, que te ha elegido sabiendo quién eres. No sé si estoy orgullosa o aterrada.",
      "art": "aka"
     },
     {
@@ -5319,35 +5196,35 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "En el gimnasio, Yuna se prepara con sus alumnas. Lleva el pelo suelto, como siempre, y un traje sencillo que le deja moverse.",
+     "text": "En el gimnasio, {conyuge} se prepara con sus alumnas. Lleva el pelo suelto, como siempre, y un traje sencillo que le deja moverse.",
      "arts": [
       "yuna"
      ]
     },
     {
-     "speaker": "Madre de Yuna",
-     "text": "¿Nerviosa?"
+     "speaker": "Madre de {conyuge}",
+     "text": "¿Nervios?"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Un poco. Pero de la buena. Como antes de una final que he entrenado bien.",
      "art": "yuna"
     },
     {
-     "speaker": "Madre de Yuna",
+     "speaker": "Madre de {conyuge}",
      "text": "Tu padre no viene. Me lo ha confirmado por mensaje."
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Ya lo sabía. Y estoy bien, mamá. No le guardo la silla a quien se fue. Hoy se sienta quien se quedó.",
      "art": "yuna"
     },
     {
-     "speaker": "Madre de Yuna",
+     "speaker": "Madre de {conyuge}",
      "text": "Ese saiyan se queda."
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Se queda. Y yo me quedo. Los dos elegimos. Eso es lo que celebramos.",
      "art": "yuna"
     }
@@ -5374,22 +5251,22 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{hero}",
-     "text": "Yuna. Yo no tuve familia durante mucho tiempo. Tuve una manta quemada y una montaña. Luego tuve amigos que se convirtieron en familia. Y luego llegaste tú, que no me pediste que fuera una leyenda. Me pediste que escuchara, que entrenara limpio y que pagara el desayuno. Te prometo una vida, no solo protección. Te prometo quedarme, escuchar y volver a casa.",
+     "text": "{conyuge}. Yo no tuve familia durante mucho tiempo. Tuve una manta quemada y una montaña. Luego tuve amigos que se convirtieron en familia. Y luego llegaste tú, que no me pediste que fuera una leyenda. Me pediste que escuchara, que entrenara limpio y que pagara el desayuno. Te prometo una vida, no solo protección. Te prometo quedarme, escuchar y volver a casa.",
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "{hero}. Yo no necesito que me rescates. Necesito lo que ya haces: respetarme, confiar en mi fuerza y reírte cuando te gano un asalto. Te prometo lo mismo. Quedarme, escuchar y volver a casa. Y si un día la guerra llama, la miramos de frente, juntos, sin que ninguno decida por el otro.",
      "art": "yuna"
     },
     {
      "speaker": "Daikon",
-     "text": "Esto era de mi época. No es una cadena ni una orden. Los saiyans antiguos lo daban a quien elegían como familia. Yo tardé siglos en entender que la familia se elige y se cuida. Hoy lo entrego sin exigir nada. Yuna, bienvenida. {hero}, hazlo bien. Te llamo por tu nombre porque es el tuyo; ningún parentesco de sangre nos ata y no pienso inventarlo.",
+     "text": "Esto era de mi época. No es una cadena ni una orden. Los saiyans antiguos lo daban a quien elegían como familia. Yo tardé siglos en entender que la familia se elige y se cuida. Hoy lo entrego sin exigir nada. {conyuge}, ya eres familia. {hero}, hazlo bien. Te llamo por tu nombre porque es el tuyo; ningún parentesco de sangre nos ata y no pienso inventarlo.",
      "note": "se acerca con un brazalete saiyan antiguo, sencillo",
      "art": "daikon-purificado"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Lo llevaré como lo que es: una elección. Gracias, Daikon.",
      "note": "se pone el brazalete",
      "art": "yuna"
@@ -5401,7 +5278,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Se besan entre aplausos. Aka llora abiertamente y dice que es alergia al polen. Rudo sirve el banquete como un general en campaña. Kameshi hace una exhibición breve con Yuna, ya cambiada de ropa, y los niños gritan como si fuera la final del torneo.",
+     "text": "Se besan entre aplausos. Aka llora abiertamente y dice que es alergia al polen. Rudo sirve el banquete como un general en campaña. Kameshi hace una exhibición breve con {conyuge}, ya con otra ropa, y los niños gritan como si fuera la final del torneo.",
      "arts": [
       "aka",
       "rudo",
@@ -5439,7 +5316,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Dos años pasan como pasan los años buenos: deprisa al recordarlos y despacio al vivirlos. Yuna gana un título y luego decide competir menos para enseñar más. {hero} aprende a cocinar tres platos sin quemar ninguno, a reparar el tejado y a dormir sin escuchar enemigos en cada ruido. La Escuela Tortuga de Kameshi llena el patio. Escaro guarda las bolas terrestres en un templo tranquilo. Nailo entrena con Daikon al amanecer. Luno manda informes de grietas pequeñas que se cierran. La paz no es perfecta. Es suficiente, y eso ya es enorme.",
+     "text": "Dos años pasan como pasan los años buenos: deprisa al recordarlos y despacio al vivirlos. {conyuge} gana un título y luego decide competir menos para enseñar más. {hero} aprende a cocinar tres platos sin quemar ninguno, a reparar el tejado y a dormir sin escuchar enemigos en cada ruido. La Escuela Tortuga de Kameshi llena el patio. Escaro guarda las bolas terrestres en un templo tranquilo. Nailo entrena con Daikon al amanecer. Luno manda informes de grietas pequeñas que se cierran. La paz no es perfecta. Es suficiente, y eso ya es enorme.",
      "arts": [
       "yuna",
       "hero-base",
@@ -5448,7 +5325,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      ]
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "He pensado en lo del bebé.",
      "art": "yuna"
     },
@@ -5458,7 +5335,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "En serio. No por la leyenda, ni por repoblar nada, ni porque Aka haga gráficos de cunas. Porque quiero una familia contigo. Si tú quieres.",
      "art": "yuna"
     },
@@ -5468,17 +5345,17 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "A mí también me da miedo. Bien. Los dos con miedo y los dos decidiendo. Así se hacen las cosas importantes.",
      "art": "yuna"
     },
     {
      "speaker": "{hero}",
-     "text": "¿Y si hereda mi sangre y todo lo que trae? Ni siquiera sé de quién la heredé yo, Yuna. No sé de dónde vengo. No quiero pasarle un misterio como si fuera una sentencia.",
+     "text": "¿Y si hereda mi sangre y todo lo que trae? Ni siquiera sé de quién la heredé yo, {conyuge}. No sé de dónde vengo. No quiero pasarle un misterio como si fuera una sentencia.",
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Heredará tu sangre y la mía, y tu origen seguirá siendo desconocido hasta que haya pruebas, no cuentos. No le inventaremos abuelos de sangre para tapar el hueco. Y nos tendrá a nosotros para enseñarle qué hacer con ella. No será un arma, {hero}. Será una persona.",
      "art": "yuna"
     },
@@ -5494,7 +5371,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "aka"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Tía Aka. La que enseña a no bajar la guardia y a llorar diciendo que es polen.",
      "art": "yuna"
     },
@@ -5521,7 +5398,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "OTRO UNIVERSO, HISTORIA CONTADA POR KAI. No es el pasado de este mundo: es un relato que Kaio del Norte guardaba de otro universo, donde un rey demoníaco llamado Gomah, ayudado por Arinsu y Degesu, usó las bolas de dragón del Reino Demoníaco para convertir en niños a Goku, Vegeta y los demás guerreros. Kai lo cuenta una noche, con Yuna embarazada y los pies en alto, porque la historia habla de volver a casa siendo pequeño.",
+     "text": "OTRO UNIVERSO, HISTORIA CONTADA POR KAI. No es el pasado de este mundo: es un relato que Kaio del Norte guardaba de otro universo, donde un rey demoníaco llamado Gomah, ayudado por Arinsu y Degesu, usó las bolas de dragón del Reino Demoníaco para convertir en niños a Goku, Vegeta y los demás guerreros. Kai lo cuenta una noche, con {conyuge} embarazada y los pies en alto, porque la historia habla de volver a casa siendo pequeño.",
      "arts": [
       "kaito",
       "gomah",
@@ -5612,7 +5489,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "flashback": false,
    "lines": [
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Me gusta ese Gohan. Y esa Chichi. Gente que espera sin quedarse quieta.",
      "art": "yuna"
     },
@@ -5627,7 +5504,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Nosotros seremos eso. Y Aka pondrá los gráficos.",
      "art": "yuna"
     }
@@ -5650,9 +5527,9 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "text": "Es un niño sano. Fuerte. Muy fuerte, si me permiten decirlo."
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Saito. Se llama Saito.",
-     "note": "cansada y radiante",
+     "note": "con Saito en brazos, radiante",
      "art": "yuna"
     },
     {
@@ -5662,7 +5539,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Y yo soy tu mamá. La que te va a enseñar a caer y a levantarte. Y a comer verduras, aunque heredes el hambre saiyan. Y para que nunca nos confundas: yo soy mamá y {hero} es tu {padre}. Dos nombres, dos abrazos distintos.",
      "art": "yuna"
     },
@@ -5694,12 +5571,12 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Daikon",
-     "text": "Tiene tu ki, {hero}, sea cual sea el origen que ninguno conocemos. Y algo de Yuna, firme como una guardia bien puesta. No es una llave ni una profecía. Es un niño.",
-     "note": "mirando al bebé desde lejos, sin acercarse hasta que Yuna asiente",
+     "text": "Tiene tu ki, {hero}, sea cual sea el origen que ninguno conocemos. Y algo de {conyuge}, firme como una guardia bien puesta. No es una llave ni una profecía. Es un niño.",
+     "note": "mirando al bebé desde lejos, sin acercarse hasta que {conyuge} asiente",
      "art": "daikon-purificado"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Acércate, Daikon. Conócelo.",
      "art": "yuna"
     },
@@ -5729,7 +5606,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Saito tiene tres años, pecas en la nariz, el pelo revuelto y una capacidad asombrosa para dormirse en brazos de cualquiera menos en su cama. Come como un saiyan, ríe como Yuna y, cuando se enfada, las cucharas de la cocina tiemblan un poco. Nadie le grita ni lo somete a presión para «enseñarle»: retiran lo que puede romperse, lo abrazan y le enseñan a respirar a su ritmo de niño de 3 años.",
+     "text": "Saito tiene tres años, pecas en la nariz, el pelo revuelto y una capacidad asombrosa para dormirse en brazos de cualquiera menos en su cama. Come como un saiyan, ríe como {conyuge} y, cuando se enfada, las cucharas de la cocina tiemblan un poco. Nadie le grita ni lo somete a presión para «enseñarle»: retiran lo que puede romperse, lo abrazan y le enseñan a respirar a su ritmo de niño de 3 años.",
      "arts": [
       "nino-saito",
       "yuna"
@@ -5746,7 +5623,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Y después, papilla de verduras.",
      "art": "yuna"
     },
@@ -5756,7 +5633,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "nino-saito"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Carne y verduras. Como los campeones.",
      "art": "yuna"
     },
@@ -5830,7 +5707,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "escaro"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "¿Y Zakuro? Nasu oyó ese nombre junto a una grieta. ¿Un Glind del Reino Demoníaco?",
      "art": "yuna"
     },
@@ -5926,7 +5803,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "escaro"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Pero no para siempre.",
      "art": "yuna"
     },
@@ -6038,7 +5915,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "arts": ["daikon-purificado", "yuna", "hero-base"]
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Estamos de acuerdo si tú lo estás, Daikon. Sin obligación. Familia elegida, como todo en esta casa.",
      "art": "yuna"
     },
@@ -6123,7 +6000,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "daikon-purificado"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Los saiyans de tu época están muertos, Daikon. Tú estás aquí, pasando el pan. Elige estar aquí.",
      "art": "yuna"
     }
@@ -6135,7 +6012,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Daikon propone una prueba amistosa para {hero}, no para Saito: aguantar su presión contenida protegiendo un círculo de tiza donde Saito deja su muñeco favorito. Kai arbitra. Yuna mira con los brazos cruzados. Aka graba para el archivo familiar.",
+     "text": "Daikon propone una prueba amistosa para {hero}, no para Saito: aguantar su presión contenida protegiendo un círculo de tiza donde Saito deja su muñeco favorito. Kai arbitra. {conyuge} mira con los brazos cruzados. Aka graba para el archivo familiar.",
      "arts": [
       "daikon-purificado",
       "hero-base",
@@ -6295,7 +6172,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Y comerás verduras en la nave. Como una familia saiyan civilizada.",
      "art": "yuna"
     }
@@ -6307,7 +6184,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "La risa se corta cuando el aire del patio se queda quieto. Cellion desciende sin hacer ruido, perfecto y extraño, con la cola recogida y las manos visibles. No viene en postura de ataque. Eso, en Cellion, es casi educación. Yuna, sin esperar a oírle, mete a Saito dentro de casa con Kai y cierra la puerta: primero el niño fuera de alcance, luego la conversación. Aun así, Saito se asoma a la ventana entreabierta, porque tiene 4 años y curiosidad.",
+     "text": "La risa se corta cuando el aire del patio se queda quieto. Cellion desciende sin hacer ruido, perfecto y extraño, con la cola recogida y las manos visibles. No viene en postura de ataque. Eso, en Cellion, es casi educación. {conyuge}, sin esperar a oírle, mete a Saito dentro de casa con Kai y cierra la puerta: primero el niño fuera de alcance, luego la conversación. Aun así, Saito se asoma a la ventana entreabierta, porque tiene 4 años y curiosidad.",
      "arts": [
       "cellion",
       "yuna",
@@ -6327,7 +6204,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Cellion",
-     "text": "Quiero mirar al niño. He oído que el híbrido de {hero} y Yuna tiene un ki que no se parece a ningún patrón que yo haya copiado.",
+     "text": "Quiero mirar al niño. He oído que el híbrido de {hero} y {conyuge} tiene un ki que no se parece a ningún patrón que yo haya copiado.",
      "art": "cellion"
     },
     {
@@ -6342,9 +6219,9 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "cellion"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Saito no es un experimento para tu crisis de identidad. Tiene 4 años. No se le mira como se mira una muestra.",
-     "note": "saliendo y cerrando la puerta tras ella",
+     "note": "saliendo y cerrando la puerta tras de sí",
      "art": "yuna"
     },
     {
@@ -6353,7 +6230,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "cellion"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "No.",
      "art": "yuna"
     },
@@ -6402,7 +6279,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Cellion decide mal. Sin avisar, deja caer un instante de presión de ki hacia la ventana, fina como una aguja, buscando la respuesta del niño. No llega a ser una «prueba»: Yuna se mueve antes de que Saito entienda qué pasa, Kai lo aparta de la ventana y lo abraza dentro, {hero} corta la presión con su propio aura en manto y Daikon golpea el suelo entre Cellion y la casa, levantando una cortina de tierra y ki antiguo. Aka le pone a Cellion una hoja de ki al cuello. Todo dura dos segundos. Para Saito, de 4 años, es una eternidad: se le tapan los oídos, le sangra un poco la nariz, vomita del susto en la camisa de Kai y llora agarrado a su muñeco.",
+     "text": "Cellion decide mal. Sin avisar, deja caer un instante de presión de ki hacia la ventana, fina como una aguja, buscando la respuesta del niño. No llega a ser una «prueba»: {conyuge} se mueve antes de que Saito entienda qué pasa, Kai lo aparta de la ventana y lo abraza dentro, {hero} corta la presión con su propio aura en manto y Daikon golpea el suelo entre Cellion y la casa, levantando una cortina de tierra y ki antiguo. Aka le pone a Cellion una hoja de ki al cuello. Una sombra de Darko, pegada a Cellion, se deshace contra la cortina de Daikon. Todo dura dos segundos. Para Saito, de 4 años, es una eternidad: se le tapan los oídos, le sangra un poco la nariz, vomita del susto en la camisa de Kai y llora agarrado a su muñeco.",
      "arts": [
       "cellion",
       "yuna",
@@ -6411,7 +6288,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      ]
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "¡Dentro, Kai! ¡Que no lo oiga ni lo vea!",
      "art": "yuna"
     },
@@ -6447,7 +6324,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "aka"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Se va. Y escúchame bien, Cellion: no vuelves a acercarte a Saito. Ni a mirarlo, ni a medirlo, ni a «entenderlo». Si quieres saber quién eres, hazlo lejos de mi hijo.",
      "art": "yuna"
     },
@@ -6468,7 +6345,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Cellion se retira con la lectura parcial en la memoria y una marca de ki de Daikon en el antebrazo, para que cualquier guardián lo reconozca si vuelve a acercarse. Dentro, Escaro —recién llegado tras sentir el golpe de ki y avisado por Kai— revisa a Saito: nariz, oídos y pulso bien, susto grande. Esa noche Saito duerme con Yuna y con {hero}, se despierta dos veces y pregunta si el señor de la cola volverá. La familia asume su parte: no debieron dejar ni una ventana entreabierta. Desde ese día, ningún antagonista habla en el patio con Saito en casa; primero se traslada al niño con Kai y luego, si acaso, se escucha. Nadie felicita a Saito por «aguantar» nada: le dicen que hizo bien en llorar, en pedir ayuda y en decir que no le gustó.",
+     "text": "Cellion se retira con la lectura parcial en la memoria y una marca de ki de Daikon en el antebrazo, para que cualquier guardián lo reconozca si vuelve a acercarse. Dentro, Escaro —recién llegado tras sentir el golpe de ki y avisado por Kai— revisa a Saito: nariz, oídos y pulso bien, susto grande. Esa noche Saito duerme con {conyuge} y con {hero}, se despierta dos veces y pregunta si el señor de la cola volverá. La familia asume su parte: no debieron dejar ni una ventana entreabierta. Desde ese día, ningún antagonista habla en el patio con Saito en casa; primero se traslada al niño con Kai y luego, si acaso, se escucha. Nadie felicita a Saito por «aguantar» nada: le dicen que hizo bien en llorar, en pedir ayuda y en decir que no le gustó.",
      "arts": [
       "cellion",
       "daikon-purificado",
@@ -6483,7 +6360,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "nino-saito"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "No habrá pruebas, Saito. Tu «no» basta.",
      "art": "yuna"
     },
@@ -6552,11 +6429,11 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "¡Tienen cola! ¡{padre}, tienen cola de verdad!",
-     "note": "desde dentro, con Yuna, sin acercarse a la ventana",
+     "note": "desde dentro, con {conyuge}, sin acercarse a la ventana",
      "art": "nino-saito"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Saito, conmigo y lejos de la puerta, como quedamos desde lo de Cellion. Y no señales, que es de mala educación.",
      "art": "yuna"
     },
@@ -6571,7 +6448,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Yo me quedo con Saito y cierro la casa. Si peleáis, lejos, y si alguien se acerca a esta puerta, lo paro con lo que tengo y llamo a Kai. Esa es mi parte y la elijo yo.",
      "note": "desde la puerta, sin salir al campo",
      "art": "yuna"
@@ -6663,7 +6540,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Zuke ataca igual, porque hay lecciones que solo entran peleando. La lucha se mueve al campo vacío, lejos de la casa. Zuke nivel parejo, rápido y chulesco; Korn entra para cubrirlo, honorable y pesado; Nasu se pone del lado de {hero} y Aka en este momento, sin prometer más. Nadie ataca a Yuna ni a Saito. Korn se detiene una vez, con el puño a un palmo de Aka, porque ella queda sin guardia por proteger el camino a la casa.",
+     "text": "Zuke ataca igual, porque hay lecciones que solo entran peleando. La lucha se mueve al campo vacío, lejos de la casa. Zuke nivel parejo, rápido y chulesco; Korn entra para cubrirlo, honorable y pesado; Nasu se pone del lado de {hero} y Aka en este momento, sin prometer más. Nadie ataca a {conyuge} ni a Saito. Korn se detiene una vez, con el puño a un palmo de Aka, porque ella queda sin guardia por proteger el camino a la casa.",
      "arts": [
       "zuke",
       "korn",
@@ -6764,11 +6641,11 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Luno",
-     "text": "Costa norte. Nailo y Escaro ya van. {hero}, Daikon, Aka, os necesito allí. Yuna, Saito —5 años recién cumplidos— queda contigo y con Kai, lejos de la costa.",
+     "text": "Costa norte. Nailo y Escaro ya van. {hero}, Daikon, Aka, os necesito allí. {conyuge}, Saito —5 años recién cumplidos— queda contigo y con Kai, lejos de la costa.",
      "art": "general-luno"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Entendido. {hero}, vuelve a casa.",
      "art": "yuna"
     },
@@ -6985,7 +6862,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      ]
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Reglas. Una: Saito duerme, come y estudia dentro, no solo pelea. Dos: si llora de verdad o quiere salir, salís, aunque se pierda el año. Tres: nada de forzar transformaciones por orgullo y nada de Super Saiyan fuera de la Sala cuando volváis: dentro, si llega, se aprende; fuera, no se usa. Cuatro: {hero}, tú también duermes.",
      "art": "yuna"
     },
@@ -7064,7 +6941,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "{hero}. No por miedo.",
      "art": "yuna"
     },
@@ -7096,7 +6973,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Eres su {padre}. Eso ya es más que una forma nueva. Dentro de la Sala, enséñale a ser él. Lo demás llegará cuando toque, si toca.",
      "art": "yuna"
     },
@@ -7148,7 +7025,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Saito, escúchame. No entras para convertirte en un arma. Entras para aprender a cuidarte y a cuidar. Si un día no quieres pelear, también valdrás igual. ¿Entendido?",
      "note": "agachándose a su altura",
      "art": "yuna"
@@ -7159,7 +7036,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "nino-saito"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Primero abrazo al salir.",
      "art": "yuna"
     },
@@ -7182,7 +7059,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Dentro de la Sala, el tiempo se estira como un patio infinito. Los primeros meses viven junto a la entrada, donde la gravedad aprieta menos; Saito avanza por marcas pintadas en el suelo solo cuando su cuerpo de 5 años lo tolera, y nunca hasta la zona lejana de gravedad diez veces mayor. La comida del almacén se raciona con la lista de Yuna: arroz, verduras secas, carne contada y agua medida, porque el hambre saiyan de los dos podría acortar el año. Saito aprende a leer en voz alta, a contar sin usar los dedos, a dibujar a su familia con cabezas enormes y a caer sin hacerse daño. {hero} aprende a enseñar sin gritar, a cocinar arroz decente y a dormir cuando el niño duerme, porque Yuna lo sabrá de alguna manera. A mitad del año interior, Saito cumple 6 años con una vela sobre el arroz y un dibujo para su madre.",
+     "text": "Dentro de la Sala, el tiempo se estira como un patio infinito. Los primeros meses viven junto a la entrada, donde la gravedad aprieta menos; Saito avanza por marcas pintadas en el suelo solo cuando su cuerpo de 5 años lo tolera, y nunca hasta la zona lejana de gravedad diez veces mayor. La comida del almacén se raciona con la lista de {conyuge}: arroz, verduras secas, carne contada y agua medida, porque el hambre saiyan de los dos podría acortar el año. Saito aprende a leer en voz alta, a contar sin usar los dedos, a dibujar a su familia con cabezas enormes y a caer sin hacerse daño. {hero} aprende a enseñar sin gritar, a cocinar arroz decente y a dormir cuando el niño duerme, porque {conyuge} lo sabrá de alguna manera. A mitad del año interior, Saito cumple 6 años con una vela sobre el arroz y un dibujo para {conyuge}.",
      "arts": [
       "nino-saito",
       "yuna",
@@ -7321,7 +7198,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "La puerta se abre fuera, donde solo ha pasado un día. Yuna espera con Aka, Kai, Daikon y Escaro. Saito sale con 6 años, un año mayor por dentro, con las pecas intactas y la mochila vacía. Recuerda la norma y corre directo a su madre, en base, sin aura dorada.",
+     "text": "La puerta se abre fuera, donde solo ha pasado un día. {conyuge} espera con Aka, Kai, Daikon y Escaro. Saito sale con 6 años, un año mayor por dentro, con las pecas intactas y la mochila vacía. Recuerda la norma y corre directo a su madre, en base, sin aura dorada.",
      "arts": [
       "nino-saito",
       "yuna",
@@ -7337,7 +7214,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "nino-saito"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Primero abrazo. Luego me cuentas todo. ¿Has comido verduras?",
      "note": "abrazándolo fuerte",
      "art": "yuna"
@@ -7363,7 +7240,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Bien. Niño de 6 años, no arma dorada. Que lo oiga todo el mundo.",
      "art": "yuna"
     },
@@ -7379,11 +7256,11 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{hero}",
-     "text": "Yuna, ha sido por quedarse, no por rabia.",
+     "text": "{conyuge}, ha sido por quedarse, no por rabia.",
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Entonces lo hemos hecho bien. Los tres.",
      "art": "yuna"
     },
@@ -7393,7 +7270,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "nino-saito"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Ahora sí. Un poco.",
      "art": "yuna"
     },
@@ -7412,7 +7289,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "El tiempo, fuera de la Sala, vuelve a su ritmo: unas semanas, no años. Saito sigue siendo el niño de la mochila, ahora con 6 años, las pecas intactas y una guardia en base que mezcla el gimnasio de Yuna y la sangre saiyan de {hero}. Kai le da clase por las mañanas. Kameshi lo hace barrer el patio antes de presumir. Daikon, su abuelo de elección, lo llama por su nombre y, solo a veces, campeón. Nadie lo trata como a un luchador hecho: duerme sus horas, va a clase y tiene prohibido transformarse fuera de la Sala.",
+     "text": "El tiempo, fuera de la Sala, vuelve a su ritmo: unas semanas, no años. Saito sigue siendo el niño de la mochila, ahora con 6 años, las pecas intactas y una guardia en base que mezcla el gimnasio de {conyuge} y la sangre saiyan de {hero}. Kai le da clase por las mañanas. Kameshi lo hace barrer el patio antes de presumir. Daikon, su abuelo de elección, lo llama por su nombre y, solo a veces, campeón. Nadie lo trata como a un luchador hecho: duerme sus horas, va a clase y tiene prohibido transformarse fuera de la Sala.",
      "arts": [
       "nino-saito",
       "yuna",
@@ -7441,7 +7318,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "nino-saito"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Saito, la camiseta te queda bien. Las botas también.",
      "art": "yuna"
     },
@@ -7493,7 +7370,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "nino-saito"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Y vuelves a casa. Todos volvemos a casa.",
      "art": "yuna"
     }
@@ -7520,7 +7397,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Sylthara",
-     "text": "El niño de las pecas está abajo. Lo veo, junto a su madre.",
+     "text": "El niño de las pecas está abajo. Lo veo, junto a {conyuge}.",
      "art": "sylthara"
     },
     {
@@ -7535,12 +7412,12 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{hero}",
-     "text": "Aka, con Kameshi, evacuad la plaza. Nailo y Escaro, manto sobre la gente. Daikon, conmigo al centro. Yuna, Saito, flanco izquierdo, proteged la salida del metro sin buscar pelea con los jefes.",
+     "text": "Aka, con Kameshi, evacuad la plaza. Nailo y Escaro, manto sobre la gente. Daikon, conmigo al centro. {conyuge}, Saito, flanco izquierdo, proteged la salida del metro sin buscar pelea con los jefes.",
      "art": "hero-base"
     },
     {
-     "speaker": "Yuna",
-     "text": "Entendido, y lo decido yo también: yo marco la ruta de evacuación, cubro escombros con mi ki básico y Saito guía a la gente en base. Si Pyraxis viene a por nosotros, no le planto cara sola: nos retiramos y que lo intercepte quien pueda. Saito, conmigo. Guardia compartida.",
+     "speaker": "{conyuge}",
+     "text": "Entendido, y lo decido yo también: yo marco la ruta de evacuación, cubro escombros con mi ki básico y Saito guía a la gente en base. Si Pyraxis viene a por nosotros, no le planto cara en solitario: nos retiramos y que lo intercepte quien pueda. Saito, conmigo. Guardia compartida.",
      "art": "yuna"
     },
     {
@@ -7571,7 +7448,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Nasu",
-     "text": "Yo cubro a Yuna y Saito un rato. No prometo más.",
+     "text": "Yo cubro a {conyuge} y Saito un rato. No prometo más.",
      "note": "apareciendo entre el humo, solo en este momento",
      "art": "nasu"
     },
@@ -7588,7 +7465,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "La pelea es pareja y sucia de ciudad: Brukk, pura fuerza, contra Daikon contenido; Pyraxis rápido contra Aka —con el hombro aún tocado— y Kameshi; Sylthara en el aire contra Nailo y Escaro; Vorgath, el más peligroso de los cuatro, que no busca matar hoy, sino medir y marcar. En la salida del metro, Saito no se transforma: niño de 6 años en base, guía a la gente con la voz, levanta una viga pequeña con ayuda de dos adultos y aguanta una guardia de ki básica junto a Yuna, que desvía escombros con su ki defensivo y marca la ruta como en un asalto profesional. Cuando el miedo le aprieta, respira y sigue en base; no fuerza aura dorada alguna fuera de la Sala.",
+     "text": "La pelea es pareja y sucia de ciudad: Brukk, pura fuerza, contra Daikon contenido; Pyraxis rápido contra Aka —con el hombro aún tocado— y Kameshi; Sylthara en el aire contra Nailo y Escaro; Vorgath, el más peligroso de los cuatro, que no busca matar hoy, sino medir y marcar. En la salida del metro, Saito no se transforma: niño de 6 años en base, guía a la gente con la voz, levanta una viga pequeña con ayuda de dos adultos y aguanta una guardia de ki básica junto a {conyuge}, que desvía escombros con su ki defensivo y marca la ruta como en un asalto profesional. Cuando el miedo le aprieta, respira y sigue en base; no fuerza aura dorada alguna fuera de la Sala.",
      "arts": [
       "brukk",
       "daikon-purificado",
@@ -7602,13 +7479,13 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "nino-saito"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Bien, Saito. Piernas, guardia, respiración. Como en el gimnasio.",
      "art": "yuna"
     },
     {
      "speaker": "Pyraxis",
-     "text": "El híbrido protege sin transformarse. Zakuro tenía razón: no es un arma. Es un escudo con pecas, y su madre marca el camino.",
+     "text": "El híbrido protege sin transformarse. Zakuro tenía razón: no es un arma. Es un escudo con pecas, y {conyuge} marca el camino.",
      "note": "desviado por Nasu antes de llegar a la salida",
      "art": "pyraxis"
     },
@@ -7695,7 +7572,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "La grieta se cierra, pero el precio queda a la vista: la plaza marcada por Vorgath, la entrada del metro destrozada por Brukk, coches y escaparates rotos por el hielo de Glacier —que se va sin despedirse, con los datos de la grieta y sin que nadie le ofrezca cena ni casa— y Nasu desapareciendo tras ayudar solo en su momento, con un corte de Pyraxis en el brazo. Saito, en base y con las pecas llenas de polvo, ayuda a levantar a una anciana junto a Yuna.",
+     "text": "La grieta se cierra, pero el precio queda a la vista: la plaza marcada por Vorgath, la entrada del metro destrozada por Brukk, coches y escaparates rotos por el hielo de Glacier —que se va sin despedirse, con los datos de la grieta y sin que nadie le ofrezca cena ni casa— y Nasu desapareciendo tras ayudar solo en su momento, con un corte de Pyraxis en el brazo. Saito, en base y con las pecas llenas de polvo, ayuda a levantar a una anciana junto a {conyuge}.",
      "arts": [
       "capitan-vorgath",
       "brukk",
@@ -7705,11 +7582,11 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Saito",
-     "text": "¿Está bien, señora?",
+     "text": "¿Está bien?",
      "art": "nino-saito"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Saito. A casa. Primero abrazo, luego informe.",
      "art": "yuna"
     },
@@ -7751,7 +7628,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Tokens de género: `{hero}` nombre elegido, `{art}` el o la, `{pron}` él o ella, `{hijo}` hijo o hija, `{ultimo}` el último o la última, `{cansado}` cansado o cansada, `{solo}` solo o sola, `{saiyan}` saiyan según la elección y `{padre}` papá/mami (Yuna es mamá). En pantalla aparece siempre la palabra que toca, nunca una barra de género, y los tokens de género se aplican solo a {hero}. Los flashbacks van marcados en sepia con rótulo dentro de la viñeta; al terminar, el presente vuelve a color.",
+     "text": "Tokens de género: `{hero}` nombre elegido, `{art}` el o la, `{pron}` él o ella, `{hijo}` hijo o hija, `{ultimo}` el último o la última, `{cansado}` cansado o cansada, `{solo}` solo o sola, `{saiyan}` saiyan según la elección y `{padre}` papá/mami ({conyuge} es mamá). En pantalla aparece siempre la palabra que toca, nunca una barra de género, y los tokens de género se aplican solo a {hero}. Los flashbacks van marcados en sepia con rótulo dentro de la viñeta; al terminar, el presente vuelve a color.",
      "arts": [
       "hero-base",
       "yuna"
@@ -7766,8 +7643,8 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "text": "una grieta-aguja solo deja cruzar a individuos marcados uno a uno, con una marca que arde, consume ki y tiene un tiempo límite; al apagarse, arrastra de vuelta a quien cruzó o lo deja herido y varado. Por eso no cruza un ejército ni una formación completa: para eso hace falta la Puerta Mayor, que exige tres llaves vivas y con consentimiento libre —Escaro, guardián del exterior; Naraka, namekiano del Reino Demoníaco; y Zakuro, Kaioshin Glind— o un rito forzado que quema el ki de quien lo sostiene y deja la puerta inestable. Forzar no sustituye a las llaves: sin su consentimiento, la puerta corta el paso a Gomahra y a su ejército."
     },
     {
-     "speaker": "Escala de Yuna frente a los niveles del arco",
-     "text": "Yuna sigue siendo nivel 68 de potencia humana, como quedó declarado en el arco anterior; puede apoyar en frentes de nivel 77-80 solo en rol de lectura, evacuación y contención de sombras menores ya heridas o distraídas por el equipo, con Escaro curando y un luchador cubriéndola. No es un salto de poder. No iguala a los jefes de nivel 82-92 ni intercambia golpes con ellos: frente a un jefe su trabajo es sacar gente, dar la orden correcta y no regalar un blanco, con el equipo cubriéndola. Esa diferencia se dice en escena y se respeta en los combates."
+     "speaker": "Escala de {conyuge} frente a los niveles del arco",
+     "text": "{conyuge} sigue siendo nivel 68 de potencia humana, como quedó declarado en el arco anterior; puede apoyar en frentes de nivel 77-80 solo en rol de lectura, evacuación y contención de sombras menores ya heridas o distraídas por el equipo, con Escaro curando y un luchador cubriéndola. No es un salto de poder. No iguala a los jefes de nivel 82-92 ni intercambia golpes con ellos: frente a un jefe su trabajo es sacar gente, dar la orden correcta y no regalar un blanco, con el equipo cubriéndola. Esa diferencia se dice en escena y se respeta en los combates."
     }
    ]
   }
@@ -7779,7 +7656,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "La casa de {hero} e Yuna olía a desayuno y a entrenamiento recién terminado. Saito, con 6 años cumplidos en la Sala y pecas intactas, intentaba atarse las botas de su madre sin soltar el cuenco. Fuera, Daikon meditaba con la cola enroscada en la hierba, como un anciano cualquiera que hubiera vivido mil años y hubiera decidido, por fin, vivir despacio.",
+     "text": "La casa de {hero} e {conyuge} olía a desayuno y a entrenamiento recién terminado. Saito, con 6 años cumplidos en la Sala y pecas intactas, intentaba atarse las botas de {conyuge} sin soltar el cuenco. Fuera, Daikon meditaba con la cola enroscada en la hierba, como un anciano cualquiera que hubiera vivido mil años y hubiera decidido, por fin, vivir despacio.",
      "arts": [
       "hero-ssj4",
       "yuna",
@@ -7788,7 +7665,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      ]
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Saito, si entrenas antes de desayunar, desayunas dos veces. Regla de la casa. La escribió tu {padre} en la nevera y yo la hice ley.",
      "art": "yuna"
     },
@@ -7805,11 +7682,11 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{hero}",
-     "text": "¿Lo ves? Ni en mi casa mando yo. Manda Yuna, manda Daikon y el desayuno manda sobre todos.",
+     "text": "¿Lo ves? Ni en mi casa mando yo. Manda {conyuge}, manda Daikon y el desayuno manda sobre todos.",
      "art": "hero-ssj4"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Y bien que te viene, {ultimo} {saiyan}. Sin mí seguirías entrenando hasta caerte y llamándolo disciplina.",
      "art": "yuna"
     },
@@ -7872,7 +7749,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "daikon-purificado"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Entonces mi frente está claro y no me vendo humo: años entrenando con {hero} y con Daikon me dan para contener sombras menores, leer una calle y sacar a todo un barrio. No me dan para intercambiar golpes con el jefe que venga detrás. Yo evacúo y contengo; los duelos grandes, en equipo y con quien pueda sostenerlos.",
      "art": "yuna"
     },
@@ -7882,7 +7759,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "kameshi"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Yo voy a la ciudad. Conozco los gimnasios, los refugios y a la gente que no hace caso a nadie con uniforme. Saito, conmigo en evacuación. Nada de buscar pelea.",
      "art": "yuna"
     },
@@ -7892,7 +7769,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "nino-saito"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Entonces la aguantas, proteges a quien tengas detrás y me llamas. Proteger primero, lucirte nunca. ¿Entendido?",
      "art": "yuna"
     },
@@ -7992,7 +7869,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Cerraron las tres grietas hacia el mediodía del Día 0, no ganando: aguantando. Las marcas de las sombras se apagaron una a una y las que quedaban fueron arrastradas de vuelta, dejando un coste visible en el borde: escamas de sombra quemadas y grietas que solo se cosían si nadie golpeaba de más. En la ciudad, Yuna había sacado a todo su barrio sin perder a nadie. Saito había protegido una guardería con un destello dorado breve e inestable —fuera de la Sala no sostiene el SSJ—: la barrera aguantó unos segundos, el destello se apagó y Yuna cubrió el hueco antes de que él pudiera perseguir a la sombra que huía. Cuando la última grieta se cosió, quedó en el aire un olor a piedra caliente y a reino lejano.",
+     "text": "Cerraron las tres grietas hacia el mediodía del Día 0, no ganando: aguantando. Las marcas de las sombras se apagaron una a una y las que quedaban fueron arrastradas de vuelta, dejando un coste visible en el borde: escamas de sombra quemadas y grietas que solo se cosían si nadie golpeaba de más. En la ciudad, {conyuge} había sacado a todo su barrio sin perder a nadie. Saito había protegido una guardería con un destello dorado breve e inestable —fuera de la Sala no sostiene el SSJ—: la barrera aguantó unos segundos, el destello se apagó y {conyuge} cubrió el hueco antes de que él pudiera perseguir a la sombra que huía. Cuando la última grieta se cosió, quedó en el aire un olor a piedra caliente y a reino lejano.",
      "arts": [
       "yuna",
       "nino-saito"
@@ -8113,7 +7990,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "capitan-vorgath"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "¿Habéis oído? Ni se presenta. Manda a su capitán, enseña la sombra y ni siquiera tiene el ojo que promete. Eso no es seguridad. Eso es un rey que todavía está preparando su entrada y necesita llaves ajenas.",
      "art": "yuna"
     },
@@ -8123,7 +8000,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "nino-saito"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Las dos cosas, hijo. Por eso no le regalamos el miedo gratis.",
      "art": "yuna"
     }
@@ -8215,7 +8092,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "nino-saito"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Lo que hace una familia que no se rinde: preparar la casa, evacuar a quien no pelea y entrenar sin rompernos. Y tú, Saito, duermes. Un niño con el destello cansado es un regalo para el enemigo.",
      "art": "yuna"
     },
@@ -8280,14 +8157,14 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Una Yuna falsa apareció junto a Saito, con la misma ropa y una sonrisa que no le llegaba a los ojos. Le tendió la mano hacia una grieta disfrazada de puerta de casa.",
+     "text": "Una copia de {conyuge} apareció junto a Saito, con la misma ropa y una sonrisa que no le llegaba a los ojos. Le tendió la mano hacia una grieta disfrazada de puerta de casa.",
      "arts": [
       "yuna",
       "nino-saito"
      ]
     },
     {
-     "speaker": "Yuna falsa",
+     "speaker": "Copia de {conyuge}",
      "text": "Ven, Saito. Tu {padre} ha caído. Nos vamos. No mires atrás.",
      "art": "sylthara"
     },
@@ -8299,14 +8176,14 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "La ilusión se rajó como cristal. La Yuna verdadera llegó por el otro lado, agarró a Saito por el hombro y lo puso detrás de ella sin convertirlo en niño pequeño: lo protegió como se protege a un compañero.",
+     "text": "La ilusión se rajó como cristal. {conyuge} de verdad llegó por el otro lado, agarró a Saito por el hombro y lo puso detrás de {conyugePron} sin convertirlo en niño pequeño: lo protegió como se protege a un compañero.",
      "arts": [
       "yuna",
       "nino-saito"
      ]
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Bien visto, hijo. Y tú, alada: con mi cara no se juega. Con la de mi hijo, menos.",
      "art": "yuna"
     },
@@ -8363,7 +8240,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Nailo",
-     "text": "Escaro huele a hierbas y a paciencia. Yuna, a gimnasio y a casa. Saito, a miedo valiente. {hero}… {hero} huele a familia que eligió quedarse. Las copias no huelen a nada. ¡Ahí, sobre la campana!",
+     "text": "Escaro huele a hierbas y a paciencia. {conyuge}, a gimnasio y a casa. Saito, a miedo valiente. {hero}… {hero} huele a familia que eligió quedarse. Las copias no huelen a nada. ¡Ahí, sobre la campana!",
      "art": "nailo"
     }
    ]
@@ -8445,7 +8322,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "nino-saito"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Saito, alumnos a las barcas. Kameshi, puerta. {hero}, no le des un blanco quieto.",
      "art": "yuna"
     },
@@ -8508,7 +8385,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "nino-saito"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Barcas fuera, alumnos fuera, nadie en la costa. ¡Buen trabajo, hijo! ¡Ahora sal de su línea!",
      "art": "yuna"
     }
@@ -8702,7 +8579,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "pyraxis"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Un demonio con código. Casi me cae bien. Casi.",
      "art": "yuna"
     },
@@ -8729,7 +8606,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Pyraxis se movió como agua entre cuchillos. En SSJ4, {hero} aguantó cortes que no buscaban matar: buscaban medir distancia, reacción y paciencia. Saito cubrió el flanco un instante con un destello dorado inestable que se apagó enseguida —fuera de la Sala no sostiene el SSJ— y Yuna lo sacó de la línea antes de que el duelo lo tragara.",
+     "text": "Pyraxis se movió como agua entre cuchillos. En SSJ4, {hero} aguantó cortes que no buscaban matar: buscaban medir distancia, reacción y paciencia. Saito cubrió el flanco un instante con un destello dorado inestable que se apagó enseguida —fuera de la Sala no sostiene el SSJ— y {conyuge} lo sacó de la línea antes de que el duelo lo tragara.",
      "arts": [
       "pyraxis",
       "hero-ssj4",
@@ -8791,13 +8668,13 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "pyraxis"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "¿Y dónde es eso, espadachín?",
      "art": "yuna"
     },
     {
      "speaker": "Pyraxis",
-     "text": "En la familia, señora. Siempre en la familia. Hoy, Día 2 al mediodía, no vendrá un secuaz. Vendrá Naraka, y Naraka no mide: reclama.",
+     "text": "En la familia, {conyuge}. Siempre en la familia. Hoy, Día 2 al mediodía, no vendrá un secuaz. Vendrá Naraka, y Naraka no mide: reclama.",
      "art": "pyraxis"
     },
     {
@@ -9295,13 +9172,13 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "glacier"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Saito, evacuación y nada de héroe. Glacier, si tu imperio trae problemas a mi barrio, te los devuelvo con intereses.",
      "art": "yuna"
     },
     {
      "speaker": "Glacier",
-     "text": "Señora Yuna. Su reputación la precede. Y su hijo también: destello inestable contenido por su madre, mirada de protector. Interesante.",
+     "text": "{conyuge}. Su reputación llega antes. Y su hijo también: destello inestable contenido por {conyuge}, mirada de protector. Interesante.",
      "art": "glacier"
     },
     {
@@ -9554,7 +9431,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "zuke"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Comparado o no, Zuke, yo no voy a intercambiar golpes con saiyans de vuestro nivel: mi frente es esta ruta y la gente que sale por ella. Si tu espectáculo toca a un niño, te lo desmonto con la evacuación, no a puñetazos. Saito, con Kameshi, puerta de evacuación; destello solo si proteges a alguien, y sin forzarlo.",
      "note": "organizando la ruta sin bajar la voz",
      "art": "yuna"
@@ -9667,7 +9544,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "nasu"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Es una buena manera, Nasu. Gracias.",
      "art": "yuna"
     }
@@ -9859,7 +9736,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{hero}",
-     "text": "¡En equipo, por frentes! ¡Yuna, ruta! ¡Saito, con tu madre y Kameshi! ¡Nailo, Escaro, sello parcial! ¡Glacier, hielo en el borde! ¡Glorio, Panzy, guiadnos por los pulsos de la puerta!",
+     "text": "¡En equipo, por frentes! ¡{conyuge}, ruta! ¡Saito, con tu madre y Kameshi! ¡Nailo, Escaro, sello parcial! ¡Glacier, hielo en el borde! ¡Glorio, Panzy, guiadnos por los pulsos de la puerta!",
      "note": "en SSJ4 dominado, sin divinidad, con Daikon a un lado",
      "art": "hero-ssj4"
     },
@@ -9869,7 +9746,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "daikon-purificado"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "¡Ruta libre! ¡Saito, cabeza fría: destello solo para proteger y sin forzarlo, que fuera de la Sala no se sostiene! ¡Proteger primero! ¡Y yo a la ruta, que mi frente es la gente, no el jefe de la puerta!",
      "art": "yuna"
     },
@@ -9920,7 +9797,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Tokens de género (solo para {hero})",
-     "text": "`{hero}` nombre elegido; `{art}` el o la; `{pron}` él o ella; `{hijo}` hijo o hija; `{ultimo}` el último o la última; `{cansado}`, `{solo}`, `{preparado}`, `{mismo}`, `{padre}` papá/mami según la elección de {hero} (Yuna es mamá). Nunca se aplican a terceros (Gomah, Gomahra, Daikon, Umbrak, Vegeta, Saito u otros llevan su género fijo o una fórmula neutra) ni implican parentesco biológico. En pantalla nunca aparece una barra de género: aparece la palabra que toca."
+     "text": "`{hero}` nombre elegido; `{art}` el o la; `{pron}` él o ella; `{hijo}` hijo o hija; `{ultimo}` el último o la última; `{cansado}`, `{solo}`, `{preparado}`, `{mismo}`, `{padre}` papá/mami según la elección de {hero} ({conyuge} es mamá). Nunca se aplican a terceros (Gomah, Gomahra, Daikon, Umbrak, Vegeta, Saito u otros llevan su género fijo o una fórmula neutra) ni implican parentesco biológico. En pantalla nunca aparece una barra de género: aparece la palabra que toca."
     },
     {
      "speaker": "Geografía fija de los tres mundos",
@@ -9970,17 +9847,17 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "aka"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Voy.",
      "art": "yuna"
     },
     {
      "speaker": "{hero}",
-     "text": "Yuna…",
+     "text": "{conyuge}…",
      "art": "hero-ssj4"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "No me mires así. No soy la pareja que se queda mirando el cielo con una taza en la mano. Soy luchadora profesional, he peleado en torneos contra gente que respiraba fuego, y ese demonio de la semana pasada casi se lleva a mi hijo. Voy.",
      "art": "yuna"
     },
@@ -10026,7 +9903,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "daikon-purificado"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Con cabeza, ¿oído? Nada de lanzarte el primero. Nada de héroe de torneo.",
      "note": "a Saito",
      "art": "yuna"
@@ -10208,7 +10085,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "general-luno"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Ese ojo de piedra… nos está mirando, ¿verdad?",
      "note": "mirando hacia arriba, a la capital del Primer Mundo",
      "art": "yuna"
@@ -10836,7 +10713,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "panzy"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Entonces no vamos por la puerta. Vamos por donde no miran los reyes: por las cocinas, los canales y los tejados. Como en los torneos, cuando el favorito tiene todo el estadio a su favor.",
      "art": "yuna"
     }
@@ -10938,7 +10815,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Capitán Vorgath",
-     "text": "¡El Rey Supremo ha evolucionado! —(al ver irrumpir en la plaza a {hero} y Daikon, guiados por Glorio y Panzy, con Yuna y Saito cubriendo el canal)— ¡Brukk, Sylthara, que nadie interrumpa el ritual!",
+     "text": "¡El Rey Supremo ha evolucionado! —(al ver irrumpir en la plaza a {hero} y Daikon, guiados por Glorio y Panzy, con {conyuge} y Saito cubriendo el canal)— ¡Brukk, Sylthara, que nadie interrumpa el ritual!",
      "art": "capitan-vorgath"
     },
     {
@@ -10955,11 +10832,11 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{hero}",
-     "text": "¡Glorio, Panzy, sacad a Yuna y a Saito de la plaza! ¡Daikon, conmigo! ¡El ojo ya está puesto: hay que retrasar las puertas y sobrevivir!",
+     "text": "¡Glorio, Panzy, sacad a {conyuge} y a Saito de la plaza! ¡Daikon, conmigo! ¡El ojo ya está puesto: hay que retrasar las puertas y sobrevivir!",
      "art": "hero-ssj4"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "¡Ni hablar! ¡Saito y yo cubrimos el canal!",
      "art": "yuna"
     },
@@ -11062,7 +10939,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Los héroes habían perdido aquella pelea: Yuna sostuvo la compuerta de palacio para que los demás cruzaran en retirada y la compuerta se cerró tras ellos, con la gota de sangre quedando del otro lado. Ya en el Segundo Mundo, Escaro curó en el acto el corte que la compuerta había abierto en la palma de Yuna al sostenerla: una sola herida, cerrada en esta escena, que no se convertirá en el motor repetido de los capítulos siguientes. Yuna se levantó por su propio pie y ayudó a contar a los evacuados. Lo que nadie vio fue a Baby, en la plaza del Primer Mundo, recoger en un frasco una gota de sangre de Yuna caída sobre el sello de la compuerta. La compuerta había brillado bajo su mano: no por su sangre, que es humana y corriente, sino porque Yuna la había sostenido por otros. Marca elegida, no llave biológica. Gomahra guardó el frasco sin entender del todo qué guardaba.",
+     "text": "Los héroes habían perdido aquella pelea: {conyuge} sostuvo la compuerta de palacio para que los demás cruzaran en retirada y la compuerta se cerró tras ellos, con la gota de sangre quedando del otro lado. Ya en el Segundo Mundo, Escaro curó en el acto el corte que la compuerta había abierto en la palma de {conyuge} al sostenerla: una sola herida, cerrada en esta escena, que no se convertirá en el motor repetido de los capítulos siguientes. {conyuge} se levantó por su propio pie y ayudó a contar a los evacuados. Lo que nadie vio fue a Baby, en la plaza del Primer Mundo, recoger en un frasco una gota de sangre de {conyuge} caída sobre el sello de la compuerta. La compuerta había brillado bajo su mano: no por su sangre, sangre humana y corriente, sino porque {conyuge} la había sostenido por otros. Marca elegida, no llave biológica. Gomahra guardó el frasco sin entender del todo qué guardaba.",
      "arts": [
       "escaro",
       "yuna",
@@ -11077,11 +10954,11 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Escaro",
-     "text": "Corte cerrado, Saito. Ya está. Tu madre no necesita que la carguen; necesita que la escuchen.",
+     "text": "Corte cerrado, Saito. Ya está. {conyuge} no necesita que le carguen; necesita que le escuchen.",
      "art": "escaro"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Estoy bien, campeón, y sigo en la pelea. Baby no me ha tocado: he sostenido una puerta y la puerta me ha devuelto el favor brillando. Panzy, apúntalo, que eso no es normal.",
      "art": "yuna"
     },
@@ -11115,7 +10992,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "glorio"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Ven aquí. — (le ajusta la camiseta, la suya, que él lleva con las mangas y el pantalón saiyan de su {padre}) — Cuando tengas miedo, acuérdate de esto: no eres el hijo de una leyenda. Eres mi hijo. Y eso ya es mucho. Tú te quedas con los evacuados; pelear, peleamos los adultos.",
      "note": "de pie, organizando la evacuación del refugio, a Saito",
      "art": "yuna"
@@ -11126,7 +11003,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "nino-saito"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Si vuelve, peleamos. Tú, yo y tu {padre}. En ese orden de gritos, probablemente.",
      "art": "yuna"
     }
@@ -11156,7 +11033,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Baby",
-     "text": "—(la alarma de Panzy estalla cuando Baby se cuela por una grieta menor tras los evacuados)— Pequeño híbrido. Tu potencial es un escándalo. Gohan, Goten, Trunks… los hijos de saiyan y humana siempre esconden un monstruo amable. Déjame entrar y serás perfecto.",
+     "text": "—(la alarma de Panzy estalla cuando Baby se cuela por una grieta menor tras los evacuados)— Pequeño híbrido. Tu potencial es un escándalo. Gohan, Goten, Trunks… los hijos de saiyan y humano siempre esconden un monstruo amable. Déjame entrar y serás perfecto.",
      "art": "baby"
     },
     {
@@ -11177,7 +11054,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "El destello no es una transformación dominada ni un despertar: es un niño asustado poniéndose delante de los suyos y quedándose sin fuelle al instante. Yuna lo aparta tras la barricada, {hero} y Daikon se ponen delante de él y Aka y Escaro cierran el cerco: los adultos protegen al niño, no al revés.",
+     "text": "El destello no es una transformación dominada ni un despertar: es un niño asustado poniéndose delante de los suyos y quedándose sin fuelle al instante. {conyuge} lo aparta tras la barricada, {hero} y Daikon se ponen delante de él y Aka y Escaro cierran el cerco: los adultos protegen al niño, no al revés.",
      "arts": [
       "yuna",
       "hero-ssj4",
@@ -11202,7 +11079,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Combate de supervivencia: los adultos aguantan protegiendo a Saito y a los evacuados —Yuna dirige la evacuación y pelea en la barricada— hasta que Daikon y Escaro rompen el cerco. Saito no gana ni despierta forma alguna. Baby no muere: se retira prometiendo volver cuando Saito duerma. El precio es que Gomahra sabe cuánto quiere Baby al niño, y por eso hay que protegerlo, no usarlo.",
+     "text": "Combate de supervivencia: los adultos aguantan protegiendo a Saito y a los evacuados —{conyuge} dirige la evacuación y pelea en la barricada— hasta que Daikon y Escaro rompen el cerco de guardias de Baby. Saito no gana ni despierta forma alguna. Baby no muere: se retira prometiendo volver cuando Saito duerma. El precio es que Gomahra sabe cuánto quiere Baby al niño, y por eso hay que protegerlo, no usarlo.",
      "arts": [
       "nino-saito",
       "yuna",
@@ -11222,7 +11099,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "nino-saito"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Eso sí que es de familia saiyan.",
      "note": "riendo y llorando a la vez",
      "art": "yuna"
@@ -11257,7 +11134,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "glacier"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Si te vas {solo}, no me estás protegiendo. Me estás dejando fuera de una decisión que también es mía y a Saito sin {padre}. No te lo permito. Y no necesito que me cuiden: necesito que me escuchen.",
      "art": "yuna"
     },
@@ -11307,7 +11184,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "{hero} subió de todos modos del Segundo Mundo al Primer Mundo por la aduana de Warp-sama, dejando a los demás atrás con una nota que Yuna rompió en cuanto la leyó. Coste del viaje a solas: la aduana lo registró y Gomahra lo esperaba en los canales de palacio, flanqueado por Zuke y Super 17, y lo siguió hasta la plaza. En la plaza, en SSJ4, cargó su ki hasta que el aura cambió: rojo más profundo, filos dorados, la cola erizada. El Limit Breaker asomó sin una gota de ki divino y sin que ninguna sangre lo explicara: era el SSJ4 llevado más allá del límite por pura voluntad.",
+     "text": "{hero} subió de todos modos del Segundo Mundo al Primer Mundo por la aduana de Warp-sama, dejando a los demás atrás con una nota que {conyuge} rompió en cuanto la leyó. Coste del viaje a solas: la aduana lo registró y Gomahra lo esperaba en los canales de palacio, flanqueado por Zuke y Super 17, y lo siguió hasta la plaza. En la plaza, en SSJ4, cargó su ki hasta que el aura cambió: rojo más profundo, filos dorados, la cola erizada. El Limit Breaker asomó sin una gota de ki divino y sin que ninguna sangre lo explicara: era el SSJ4 llevado más allá del límite por pura voluntad.",
      "arts": [
       "hero-ssj4",
       "yuna",
@@ -11331,7 +11208,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Super 17 absorbió, Zuke golpeó el flanco y Gomahra empujó con el ojo. El Limit Breaker de {hero} se quebró como cristal: no por falta de poder, sino porque {hero} intentaba sostener a la vez la forma, el miedo por Yuna, la culpa por Saito y un origen que ni siquiera conoce. Nadie puede cargar una familia entera como si fuera un peso muerto. Hay que cargarla como se carga a un compañero herido: entre varios.",
+     "text": "Super 17 absorbió, Zuke golpeó el flanco y Gomahra empujó con el ojo. El Limit Breaker de {hero} se quebró como cristal: no por falta de poder, sino porque {hero} intentaba sostener a la vez la forma, el miedo por {conyuge}, la culpa por Saito y un origen que ni siquiera conoce. Nadie puede cargar una familia entera como si fuera un peso muerto. Hay que cargarla como se carga a un compañero herido: entre varios.",
      "arts": [
       "super-c17-gt",
       "zuke",
@@ -11348,7 +11225,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Daikon",
      "text": "No aguanta porque lo has intentado a solas y con miedo. Levántate. Tu familia ha venido a buscarte y a sacarte de aquí: hoy el objetivo era sobrevivir, no vencer. Aprende la diferencia.",
-     "note": "llegando con Yuna y Saito a buscar a {hero}, tras subir por la ruta de canales que Panzy fuerza a costa de su mejor invento",
+     "note": "llegando con {conyuge} y Saito a buscar a {hero}, tras subir por la ruta de canales que Panzy fuerza a costa de su mejor invento",
      "art": "daikon-purificado",
      "arts": [
       "hero-ssj4",
@@ -11395,7 +11272,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Daikon",
-     "text": "Escúchame bien, {hero}, porque no voy a mentirte para consolarte: no sé de dónde vienes. Y no voy a inventármelo. Tu ki me resulta familiar, sí, como les resulta familiar a Morgana y a Gomahra, pero un ki familiar no es un apellido y no voy a afirmar que seas hijo de Shallot ni nieto mío. Si un día se sabe, se sabrá; hoy no es eso lo que te sostiene. Esto es lo que te sostiene. — (señala a Yuna de guardia con Aka, a Saito dormido a salvo, a Escaro sanando a un evacuado, a Panzy reparando su invento) — Una familia que elegiste y que te eligió. Yo soy tu familia porque te elijo y me eliges, no porque una sangre lo ordene. El Limit Breaker no se carga con culpa ni con linaje. Se carga con manos.",
+     "text": "Escúchame bien, {hero}, porque no voy a mentirte para consolarte: no sé de dónde vienes. Y no voy a inventármelo. Tu ki me resulta familiar, sí, como les resulta familiar a Morgana y a Gomahra, pero un ki familiar no es un apellido y no voy a afirmar que seas hijo de Shallot ni nieto mío. Si un día se sabe, se sabrá; hoy no es eso lo que te sostiene. Esto es lo que te sostiene. — (señala a {conyuge} de guardia con Aka, a Saito dormido a salvo, a Escaro sanando a un evacuado, a Panzy reparando su invento) — Una familia que elegiste y que te eligió. Yo soy tu familia porque te elijo y me eliges, no porque una sangre lo ordene. El Limit Breaker no se carga con culpa ni con linaje. Se carga con manos.",
      "art": "daikon-purificado"
     },
     {
@@ -11404,7 +11281,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-ssj4"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Ya estamos en peligro, cariño. La diferencia es si lo afrontamos juntos o si nos dejas mirando.",
      "art": "yuna"
     },
@@ -11475,7 +11352,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Cellion",
-     "text": "—(tras seguir el ki de {hero} hasta el refugio y plantarse ante él, Daikon, Lapis y Rudo sin que nadie lo hubiera invitado)— {hero}. SSJ4, Limit Breaker incompleto, ki sin divinidad. Saito: híbrido niño, potencial inestable, sin forma fuera de la Sala. Yuna: humana, sin ki saiyan, y sin embargo sois más fuertes con ella cerca. Eso no encaja en ningún modelo.",
+     "text": "—(tras seguir el ki de {hero} hasta el refugio y plantarse ante {hero}, Daikon, Lapis y Rudo sin que nadie lo hubiera invitado)— {hero}. SSJ4, Limit Breaker incompleto, ki sin divinidad. Saito: híbrido niño, potencial inestable, sin forma fuera de la Sala. {conyuge}: humana, sin ki saiyan, y sin embargo sois más fuertes con ella cerca. Eso no encaja en ningún modelo.",
      "art": "cellion-perfecto"
     },
     {
@@ -11511,7 +11388,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Cellion",
-     "text": "No puedo copiaros. Puedo copiar vuestros puños, vuestras auras, vuestros rayos. No puedo copiar que Saito pelee mejor porque su madre le mira. Eso no es un dato. Es… una casa.",
+     "text": "No puedo copiaros. Puedo copiar vuestros puños, vuestras auras, vuestros rayos. No puedo copiar que Saito pelee mejor porque {conyuge} le mira. Eso no es un dato. Es… una casa.",
      "note": "deteniéndose, con la mano temblando",
      "art": "cellion-perfecto"
     },
@@ -11641,7 +11518,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Los héroes bajaron del Primer Mundo al Segundo Mundo por la última compuerta de canales, que Panzy quemó tras ellos para que la patrulla de palacio no los siguiera: sin bajada ni subida limpia ya. Sobre la ciudad namekiana demoníaca del Segundo Mundo, el Tamagami abrió los ojos forzado por el Tercer Ojo de Gomahra. Zakuro, encadenado por un círculo de ki, firmó y sostuvo la puerta con las manos mientras su piel empezaba a volverse piedra por los dedos. Baby, sonriendo en su cuerpo prestado, dejó caer sobre el sello la gota de sangre de Yuna recogida en el cap. 102, cuando ella sostuvo la compuerta de palacio por los demás.",
+     "text": "Los héroes bajaron del Primer Mundo al Segundo Mundo por la última compuerta de canales, que Panzy quemó tras ellos para que la patrulla de palacio no los siguiera: sin bajada ni subida limpia ya. Sobre la ciudad namekiana demoníaca del Segundo Mundo, el Tamagami abrió los ojos forzado por el Tercer Ojo de Gomahra. Zakuro, encadenado por un círculo de ki, firmó y sostuvo la puerta con las manos mientras su piel empezaba a volverse piedra por los dedos. Baby, sonriendo en su cuerpo prestado, dejó caer sobre el sello la gota de sangre de {conyuge} recogida en el cap. 102, cuando ella sostuvo la compuerta de palacio por los demás.",
      "arts": [
       "panzy",
       "tamagami-1",
@@ -11656,12 +11533,12 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Gomahra",
-     "text": "Es tu función, Kaioshin. Los Glind del Reino firman puertas —Shin ya no puede, así que firmas tú—. Los namekianos guardan ciudades. Y esta gota… esta marca de la humana que sostuvo mi compuerta abrirá el camino. Cada uno en su sitio, como en los tiempos de Gomah, pero mejor: conmigo.",
+     "text": "Es tu función, Kaioshin. Los Glind del Reino firman puertas —Shin ya no puede, así que firmas tú—. Los namekianos guardan ciudades. Y esta gota… esta marca de {conyuge}, que sostuvo mi compuerta abrirá el camino. Cada uno en su sitio, como en los tiempos de Gomah, pero mejor: conmigo.",
      "art": "gomahra-tercer-ojo"
     },
     {
      "speaker": "Zakuro",
-     "text": "No entiendes ni tu propia puerta, majestad. La gota no abre nada: es humana y corriente. Lo que responde es que ella sostuvo, y que ahora sostengo yo a la fuerza. La marca de Neva reconoce a quien sostiene, no a quien manda ni a quien sangra. Por eso la puerta se está torciendo hacia su familia y no hacia tu capital.",
+     "text": "No entiendes ni tu propia puerta, majestad. La gota no abre nada: es sangre humana y corriente. Lo que responde es que {conyugePron} sostuvo, y que ahora sostengo yo a la fuerza. La marca de Neva reconoce a quien sostiene, no a quien manda ni a quien sangra. Por eso la puerta se está torciendo hacia su familia y no hacia tu capital.",
      "note": "con los dedos ya de piedra",
      "art": "zakuro"
     },
@@ -11768,7 +11645,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "{hero}",
      "text": "Gomahra quiere el exterior. Pues que se prepare, porque el exterior también tiene familia. ¡Todos, conmigo! ¡Esta vez, juntos!",
-     "note": "cruzando la puerta con Yuna, Saito, Daikon y todos los demás, Zakuro semipetrificado a hombros de Nailo y Naraka cerrando la marcha",
+     "note": "cruzando la puerta con {conyuge}, Saito, Daikon y todos los demás, Zakuro semipetrificado a hombros de Nailo y Naraka cerrando la marcha",
      "art": "hero-ssj4"
     },
     {
@@ -11786,7 +11663,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "El Reino Demoníaco deja de infiltrarse y declara la guerra al mundo exterior. Gomahra, sin corona desde su derrota, vuelve con el Tercer Ojo Demoníaco y con sus secuaces Vorgath, Sylthara, Brukk, Umbrak y Pyraxis, además de Zakuro y Naraka. Los héroes ya no son un refugio escondido: son una familia con generaciones que proteger. {hero} y Yuna han formado una familia, Saito crece como hijo de ambos entre lo saiyano y lo humano, y el origen de {hero} sigue siendo desconocido: nadie ha probado un linaje de sangre para {hero}, y su familia es la elegida y construida, con Daikon como mentor elegido, no como pariente demostrado, Nasu es aliada y Glacier sigue siendo un aliado incómodo, sin perdón. Cellion, Zuke y Korn siguen siendo antagonistas: nadie les regala una redención.",
+     "text": "El Reino Demoníaco deja de infiltrarse y declara la guerra al mundo exterior. Gomahra, sin corona desde su derrota, vuelve con el Tercer Ojo Demoníaco y con sus secuaces Vorgath, Sylthara, Brukk, Umbrak y Pyraxis, además de Zakuro y Naraka. Los héroes ya no son un refugio escondido: son una familia con generaciones que proteger. {hero} y {conyuge} han formado una familia, Saito crece como hijo de ambos entre lo saiyano y lo humano, y el origen de {hero} sigue siendo desconocido: nadie ha probado un linaje de sangre para {hero}, y su familia es la elegida y construida, con Daikon como mentor elegido, no como pariente demostrado, Nasu es aliada y Glacier sigue siendo un aliado incómodo, sin perdón. Cellion, Zuke y Korn siguen siendo antagonistas: nadie les regala una redención.",
      "arts": [
       "gomahra-tercer-ojo",
       "capitan-vorgath",
@@ -11822,7 +11699,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Aka",
-     "text": "Por fin alguien que da órdenes como es debido. Escuchadme: tres frentes. Ciudad puerto, Yuna y Kameshi con los civiles. Meseta, Lapis y Rudo con la artillería. Capital, {hero}, Nasu y yo. Nailo y Escaro en el hospital de campaña. Kai, enlace y evacuación. Daikon…",
+     "text": "Por fin alguien que da órdenes como es debido. Escuchadme: tres frentes. Ciudad puerto, {conyuge} y Kameshi con los civiles. Meseta, Lapis y Rudo con la artillería. Capital, {hero}, Nasu y yo. Nailo y Escaro en el hospital de campaña. Kai, enlace y evacuación. Daikon…",
      "art": "aka"
     },
     {
@@ -11836,18 +11713,18 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "nino-saito"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Nadie dice que seas un crío. Decimos que tu puesto hoy es que ningún niño se quede atrás en la evacuación. Eso también es pelear, Saito. Pregúntale a tu {padre} qué aprendió primero.",
-     "note": "poniéndole una mano en el hombro, firme y cariñosa",
+     "note": "poniéndole una mano en el hombro, con firmeza y cariño",
      "art": "yuna"
     },
     {
      "speaker": "{hero}",
-     "text": "A pelear por alguien. Tu madre tiene razón, como casi siempre. — (mirando a Yuna) — Cuídate en el puerto.",
+     "text": "A pelear por alguien. {conyuge} tiene razón, como casi siempre. — (mirando a {conyuge}) — Cuídate en el puerto.",
      "art": "hero-ssj4"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Cuídate tú en la capital. Y vuelve a cenar. Es una orden de familia, no de guerra.",
      "art": "yuna"
     }
@@ -11919,7 +11796,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "La guerra empezó sin discursos. En el puerto, Yuna peleaba entre cajas y grúas, protegiendo una fila de evacuados con la técnica limpia de una campeona de artes marciales. A su lado, Kameshi se quitó la parte superior del gi y su cuerpo se hinchó al cien por cien, estilo Escuela Tortuga, para sostener una pasarela que se desplomaba.",
+     "text": "La guerra empezó sin discursos. En el puerto, {conyuge} peleaba entre cajas y grúas, protegiendo una fila de evacuados con la técnica limpia de una campeona de artes marciales. A su lado, Kameshi se quitó la parte superior del gi y su cuerpo se hinchó al cien por cien, estilo Escuela Tortuga, para sostener una pasarela que se desplomaba.",
      "arts": [
       "yuna",
       "kameshi"
@@ -11932,7 +11809,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "kameshi"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "¡Kameshi, la pasarela de la derecha! ¡Saito, guía a los niños al barco, sin transformarte, que asustas a las abuelas!",
      "art": "yuna"
     },
@@ -12014,7 +11891,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Aka",
-     "text": "Humana con trenzas, sí. Y estratega. Kameshi, ¿ves el patrón? Gira siempre contra el viento para no perder altura. Yuna, cuando gire, el tejado del almacén es tuyo.",
+     "text": "Humana con trenzas, sí. Y estratega. Kameshi, ¿ves el patrón? Gira siempre contra el viento para no perder altura. {conyuge}, cuando gire, el tejado del almacén es tuyo.",
      "art": "aka"
     },
     {
@@ -12029,7 +11906,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Sylthara picó. El viento cruzado de la bahía la empujó medio metro, solo medio metro, pero Aka llevaba toda la guerra esperando ese medio metro. Yuna saltó desde el tejado, giró en el aire y le golpeó el ala con una patada de campeonato, limpia, sin ki desbocado: técnica humana contra arrogancia demoníaca.",
+     "text": "Sylthara picó. El viento cruzado de la bahía la empujó medio metro, solo medio metro, pero Aka llevaba toda la guerra esperando ese medio metro. {conyuge} saltó desde el tejado, giró en el aire y le golpeó el ala con una patada de campeonato, limpia, sin ki desbocado: técnica humana contra arrogancia demoníaca.",
      "arts": [
       "sylthara",
       "aka",
@@ -12037,7 +11914,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      ]
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "¡Ahora, Aka!",
      "art": "yuna"
     },
@@ -12143,14 +12020,14 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{hero}",
-     "text": "Yuna. Kameshi. Aka. Lo habéis hecho sin mí.",
+     "text": "{conyuge}. Kameshi. Aka. Lo habéis hecho sin mí.",
      "note": "mirando el puerto evacuado y a salvo",
      "art": "hero-ssj4"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Claro que sí. No eres {art} {saiyan} que carga con todo, {hero}. Eres {art} {saiyan} que por fin tiene familia, equipo y un mundo que se defiende también cuando duermes. Acostúmbrate.",
-     "note": "con una sonrisa cansada",
+     "note": "con una sonrisa de cansancio",
      "art": "yuna"
     },
     {
@@ -12180,12 +12057,12 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Rudo",
-     "text": "Unidad, detrás de mí. Yuna, no intentes pararlo de frente: yo soy el muro, tú eres el martillo. Cuando levante el brazo, la rodilla es tuya.",
+     "text": "Unidad, detrás de mí. {conyuge}, no intentes pararlo de frente: yo soy el muro, tú eres el martillo. Cuando levante el brazo, la rodilla es tuya.",
      "note": "plantándose delante, con los brazos cruzados en guardia",
      "art": "rudo"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Entendido. ¿Y si el muro se rompe?",
      "art": "yuna"
     },
@@ -12196,7 +12073,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Brukk golpeó. Rudo aguantó el primer impacto, el segundo, el tercero, con las botas hundidas en la roca. Al cuarto, Yuna ya estaba en el aire: patada a la rodilla, giro, codo al costado, técnica de torneo contra fuerza de ogro. Brukk rugió y cayó de una rodilla.",
+     "text": "Brukk golpeó. Rudo aguantó el primer impacto, el segundo, el tercero, con las botas hundidas en la roca. Al cuarto, {conyuge} ya estaba en el aire: patada a la rodilla, giro, codo al costado, técnica de torneo contra fuerza de ogro. Brukk rugió y cayó de una rodilla.",
      "arts": [
       "brukk",
       "rudo",
@@ -12205,11 +12082,11 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Brukk",
-     "text": "¡Humana pega como demonio! ¡Brukk no entiende!",
+     "text": "¡Pega como demonio! ¡Brukk no entiende!",
      "art": "brukk"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Es que entreno con {art} {saiyan}, Brukk. Y con un hijo que come por tres. Una se pone fuerte por necesidad.",
      "art": "yuna"
     },
@@ -12349,7 +12226,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Aka",
-     "text": "Frentes civiles cubiertos por Yuna y Saito. Luno tiene la celda preparada. {hero}, cuando quieras. Y sin morir como un idiota, que te conozco.",
+     "text": "Frentes civiles cubiertos por {conyuge} y Saito. Luno tiene la celda preparada. {hero}, cuando quieras. Y sin morir como un idiota, que te conozco.",
      "note": "por comunicador",
      "art": "aka"
     }
@@ -12376,7 +12253,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{hero}",
-     "text": "Un saiyan de verdad, según mi familia, pelea por alguien. Hoy peleo por la ciudad que tienes detrás, por mi hijo que está evacuando niños y por Yuna, que me ha ordenado volver a cenar. Tú peleas contra tu vergüenza. Por eso vas perdiendo.",
+     "text": "Un saiyan de verdad, según mi familia, pelea por alguien. Hoy peleo por la ciudad que tienes detrás, por mi hijo que está evacuando niños y por {conyuge}, que me ha ordenado volver a cenar. Tú peleas contra tu vergüenza. Por eso vas perdiendo.",
      "art": "hero-ssj4"
     },
     {
@@ -12430,12 +12307,12 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Saito",
-     "text": "—(llegando con Yuna desde el frente civil)— Mamá… ¿y si el Ojo es más fuerte que {hero}?",
-     "note": "junto a Yuna, mirando el portal",
+     "text": "—(llegando con {conyuge} desde el frente civil)— ¿Y si el Ojo es más fuerte que {hero}?",
+     "note": "junto a {conyuge}, mirando el portal",
      "art": "nino-saito"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Entonces pelearemos todos, como hoy. Nadie carga con todo en esta familia. Ni siquiera {art} {saiyan} de la leyenda.",
      "art": "yuna"
     }
@@ -12801,7 +12678,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Y pelearon. Zuke se lanzó contra {hero} para medirse, Korn cortó el paso a Nasu con una técnica de contención saiyana y Cellion replicó el primer golpe de {hero} y lo devolvió mejorado. No fue una pose: Nasu salió con un corte en el costado, {hero} en SSJ4 tuvo que gastar ki conteniendo a tres frentes sin matar a nadie y el sector evacuado quedó sin cobertura durante minutos que Yuna tuvo que cubrir sola con Saito guiando niños. Ganar espacio contra Cellion costó el tejado del almacén; frenar a Zuke costó a {hero} una quemadura en el antebrazo; Korn, herido en una pierna por su propio rebote, siguió peleando cojeando antes que aceptar ayuda.",
+     "text": "Y pelearon. Zuke se lanzó contra {hero} para medirse, Korn cortó el paso a Nasu con una técnica de contención saiyana y Cellion replicó el primer golpe de {hero} y lo devolvió mejorado. No fue una pose: Nasu salió con un corte en el costado, {hero} en SSJ4 tuvo que gastar ki conteniendo a tres frentes sin matar a nadie y el sector evacuado quedó sin cobertura durante minutos que {conyuge} tuvo que cubrir sola con Saito guiando niños. Ganar espacio contra Cellion costó el tejado del almacén; frenar a Zuke costó a {hero} una quemadura en el antebrazo; Korn, herido en una pierna por su propio rebote, siguió peleando cojeando antes que aceptar ayuda.",
      "arts": [
       "zuke",
       "hero-ssj4",
@@ -12876,12 +12753,12 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Daikon",
      "text": "Gomahra promete reinos a quien le sirve de llave. Pregúntale a Vorgath. Pregúntame a mí, que fui usado por Morgana. La venganza tsufuru no se cura poseyendo saiyans, Baby. Se cura dejando de vivir en el pasado, y eso no lo puede hacer un parásito.",
-     "note": "llegando con Yuna y Saito tras evacuar el sector, mirando el coste",
+     "note": "llegando con {conyuge} y Saito tras evacuar el sector, mirando el coste",
      "art": "daikon-purificado"
     },
     {
-     "speaker": "Yuna",
-     "text": "Coste de hoy: Nasu herida, {hero} quemado, Zuke con la cabeza revuelta, Korn bajo escombros hace un minuto y Cellion mutilando su propia copia. Que nadie lo cuente luego como una victoria fácil.",
+     "speaker": "{conyuge}",
+     "text": "Coste de hoy: Nasu herida, {hero} con quemaduras, Zuke con la cabeza revuelta, Korn bajo escombros hace un minuto y Cellion mutilando su propia copia. Que nadie lo cuente luego como una victoria fácil.",
      "note": "vendando a Nasu en el sitio, sin dulzura para nadie",
      "art": "yuna"
     }
@@ -12968,7 +12845,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Entonces la grieta del otro universo escupió a Super 17, fusión de androides de otro infierno, que empezó a absorber cada ataque de energía de la meseta para hacerse más fuerte. Lapis y Rudo, androides gemelos, se miraron: aquel monstruo era su espejo deformado.",
+     "text": "Entonces la grieta del otro universo escupió a Super 17, fusión de androides de otro infierno, con guardias de la grieta cubriéndole el flanco, que empezó a absorber cada ataque de energía de la meseta para hacerse más fuerte. Lapis y Rudo, androides gemelos, se miraron: aquel monstruo era su espejo deformado.",
      "arts": [
       "super-c17-gt",
       "lapis",
@@ -13031,7 +12908,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Glorio",
      "text": "Cariño aplicado. {hero}, Aka: Panzy y yo conocemos estas puertas por dentro. Gomahra las abrió con el Ojo, pero las bisagras son tecnología demoníaca antigua. Si las cerramos en orden, Gomahra quedará atrapado en este lado… o fuera, según convenga al final.",
-     "note": "serio, cubriéndola con la pistola demoníaca",
+     "note": "serio, cubriendo a {conyuge} con la pistola demoníaca",
      "art": "glorio"
     },
     {
@@ -13171,7 +13048,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "En el presente, un golpe de Gomahra fue directo a Yuna y a los evacuados. Daikon se interpuso y cayó herido, mentor hasta el final. Saito lo vio caer, vio a su madre cubrir a los niños y algo en su ki híbrido destelló dorado un segundo y se apagó entre lágrimas; Yuna lo abrazó y lo apartó, como debe hacer una madre, no como quien carga un arma.",
+     "text": "En el presente, un golpe de Gomahra fue directo a {conyuge} y a los evacuados. Daikon se interpuso y cayó herido, mentor hasta el final. Saito lo vio caer, vio a {conyuge} cubrir a los niños y algo en su ki híbrido destelló dorado un segundo y se apagó entre lágrimas; {conyuge} lo abrazó y lo apartó, como debe hacer quien cuida, no como quien carga un arma.",
      "arts": [
       "gomahra-tercer-ojo",
       "yuna",
@@ -13182,11 +13059,11 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "¡No toques a mi familia! ¡Ni a mi madre, ni a Daikon, ni a nadie de esta ciudad!",
-     "note": "llorando, agarrado a Yuna, con el ki a punto de estallar",
+     "note": "llorando, agarrado a {conyuge}, con el ki a punto de estallar",
      "art": "nino-saito"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "¡Saito, mírame! No te transformas y no corres hacia Gomahra. Tu decisión hoy es esta: coges la cuerda de evacuación y sacas a esos niños por el túnel de drenaje, aunque te duela dejar a Daikon en el suelo. Yo me quedo cubriendo la boca del túnel. Si los dos corremos a pegar, los niños quedan solos. Elige como familia, no como arma.",
      "note": "tomando una decisión en plena línea de fuego, no una frase",
      "art": "yuna"
@@ -13199,7 +13076,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Saito eligió evacuar en vez de estallar, y Yuna eligió quedarse en la boca del túnel en vez de seguir a su hijo: dos decisiones que salvaron a los evacuados y dejaron a Gomahra sin rehenes en ese frente. El destello dorado se apagó sin forma nueva, porque Saito es un niño y su fuerza ese día fue obedecer a su madre y guiar a otros niños.",
+     "text": "Saito eligió evacuar en vez de estallar, y {conyuge} eligió quedarse en la boca del túnel en vez de seguir a su hijo: dos decisiones que salvaron a los evacuados y dejaron a Gomahra sin rehenes en ese frente. El destello dorado se apagó sin forma nueva, porque Saito es un niño y su fuerza ese día fue obedecer a {conyuge} y guiar a otros niños.",
      "arts": [
       "nino-saito",
       "yuna",
@@ -13221,7 +13098,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "{hero}",
      "text": "Mañana veremos, Gomahra. Hoy la ciudad sigue en pie. Y mi familia también.",
-     "note": "mirando a Saito, a Yuna, a Daikon y a todo su equipo",
+     "note": "mirando a Saito, a {conyuge}, a Daikon y a todo su equipo",
      "art": "hero-ssj4"
     }
    ]
@@ -13247,7 +13124,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{hero}",
-     "text": "No. Escúchame bien, Gomahra, porque tu Ojo miente o tú mientes con él: ni yo sé de dónde vengo. Mi origen es desconocido. No soy {hijo} demostrado de Shallot ni {nieto} de sangre de Daikon, y aunque lo fuera, la sangre no me manda. Mi familia es la que elegí y la que me eligió: Yuna, Saito, Daikon como mentor, Aka, Kai, Nasu. Ya peleé con ira; la ira me dio el SSJ, me rompió con el SSJ3 y casi me pierde con el SSJ4. Si hoy solo traigo ira o un linaje inventado, pierdo. Por eso hoy traigo otra cosa.",
+     "text": "No. Escúchame bien, Gomahra, porque tu Ojo miente o tú mientes con él: ni yo sé de dónde vengo. Mi origen es desconocido. No soy descendencia demostrada de Shallot ni {nieto} de sangre de Daikon, y aunque lo fuera, la sangre no me manda. Mi familia es la que elegí y la que me eligió: {conyuge}, Saito, Daikon como mentor, Aka, Kai, Nasu. Ya peleé con ira; la ira me dio el SSJ, me rompió con el SSJ3 y casi me pierde con el SSJ4. Si hoy solo traigo ira o un linaje inventado, pierdo. Por eso hoy traigo otra cosa.",
      "note": "en SSJ4, {cansado} pero en pie",
      "art": "hero-ssj4"
     },
@@ -13292,7 +13169,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "En el presente nadie donó ki a {hero} ni se colocó como batería a su espalda. Lo sostuvieron de la única manera que cuenta en esta familia: aguantando cada uno su frente y decidiendo. Yuna, al mando del frente civil, tomó la decisión que Aka no quería tomar: abandonar el centro de la capital y evacuar por los túneles de drenaje, dejando a Gomahra sin rehenes aunque eso regalara las calles al enemigo. Saito, que quería quedarse junto a {hero}, decidió obedecer a su madre y guiar la última fila de niños por el túnel en vez de transformarse y estorbar en la línea de fuego; solo al dejar la cuerda en manos de Kameshi volvió a la boca del túnel a sostener, con las manos y con la voz, no con ki. Nasu, herida del día anterior, y Aka sostuvieron el flanco; Kai ancló el suelo como humano; Lapis y Rudo contuvieron a los dragones; Nailo y Escaro cuidaron a Daikon y prepararon a Naraka; Panzy y Glorio mantuvieron la puerta mayor lista; y Biru, neutral, no destruyó nada ni atacó a Gomahra: solo contuvo la grieta que amenazaba el cielo del universo.",
+     "text": "En el presente nadie donó ki a {hero} ni se colocó como batería a su espalda. Lo sostuvieron de la única manera que cuenta en esta familia: aguantando cada uno su frente y decidiendo. {conyuge}, al mando del frente civil, tomó la decisión que Aka no quería tomar: abandonar el centro de la capital y evacuar por los túneles de drenaje, dejando a Gomahra sin rehenes aunque eso regalara las calles al enemigo. Saito, que quería quedarse junto a {hero}, decidió obedecer a {conyuge} y guiar la última fila de niños por el túnel en vez de transformarse y estorbar en la línea de fuego; solo al dejar la cuerda en manos de Kameshi volvió a la boca del túnel a sostener, con las manos y con la voz, no con ki. Nasu, herida del día anterior, y Aka sostuvieron el flanco; Kai ancló el suelo como humano; Lapis y Rudo contuvieron a los dragones; Nailo y Escaro cuidaron a Daikon y prepararon a Naraka; Panzy y Glorio mantuvieron la puerta mayor lista; y Biru, neutral, no destruyó nada ni atacó a Gomahra: solo contuvo la grieta que amenazaba el cielo del universo.",
      "arts": [
       "hero-ssj4",
       "yuna",
@@ -13301,7 +13178,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      ]
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "{hero}. Centro evacuado. Gomahra ya no tiene rehenes aquí porque yo he elegido perder las calles antes que perder a la gente. No estás {solo}: te sostengo quitándote el peso de proteger cada esquina. Ahora pelea solo contra él. Vuelve a cenar, ¿vale? Pero primero, gana.",
      "note": "por comunicador, desde el túnel, decidiendo y no solo animando",
      "art": "yuna"
@@ -13332,7 +13209,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Los dragones, contenidos por Lapis y Rudo, acabaron retrocediendo por las grietas. El SSJ4 de {hero} cambió sin dejar de ser SSJ4: el pelaje brilló con un rojo más profundo, la cola se tensó como una cuerda de instrumento y el aura dejó de rugir para empezar a cantar. No era ira sola ni sangre heredada. Era la cápsula y la manta quemada de un origen que nadie conoce, era Daikon eligiendo ser mentor, Yuna evacuando el centro, Saito guiando niños sin transformarse, Nasu libre y herida aguantando el flanco, Aka sin perdonar y protegiendo, Kai humano anclando el suelo, y una ciudad entera que ya no se escondía. SSJ4 Limit Breaker, ganado por familia elegida.",
+     "text": "Los dragones, contenidos por Lapis y Rudo, acabaron retrocediendo por las grietas. El SSJ4 de {hero} cambió sin dejar de ser SSJ4: el pelaje brilló con un rojo más profundo, la cola se tensó como una cuerda de instrumento y el aura dejó de rugir para empezar a cantar. No era ira sola ni sangre heredada. Era la cápsula y la manta quemada de un origen que nadie conoce, era Daikon eligiendo ser mentor, {conyuge} evacuando el centro, Saito guiando niños sin transformarse, Nasu libre y herida aguantando el flanco, Aka sin perdonar y protegiendo, Kai humano anclando el suelo, y una ciudad entera que ya no se escondía. SSJ4 Limit Breaker, ganado por familia elegida.",
      "arts": [
       "hero-ssj4",
       "daikon-purificado",
@@ -13387,7 +13264,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Todos estaban allí por una ruta explicada, no por arte de magia: Naraka había sido traído en camilla por Nailo y Escaro; Neva y los Tamagami guardaban el umbral desde la nave de Panzy; Shin y Arinsu habían cruzado la puerta de mantenimiento vigilada; Yuna mandaba el frente civil desde la boca del túnel ya evacuado y Saito permanecía con ella, sin transformarse. Cuando {hero} en Limit Breaker agarró el Tercer Ojo, Gomahra, nivel 113 y con la guardia rota, ya no ganaba por fuerza: el peligro era la maldición, que saltó como un animal buscando garganta.",
+     "text": "Todos estaban allí por una ruta explicada, no por arte de magia: Naraka había sido traído en camilla por Nailo y Escaro; Neva y los Tamagami guardaban el umbral desde la nave de Panzy; Shin y Arinsu habían cruzado la puerta de mantenimiento vigilada; {conyuge} mandaba el frente civil desde la boca del túnel ya evacuado y Saito permanecía con {conyugePron}, sin transformarse. Cuando {hero} en Limit Breaker agarró el Tercer Ojo, Gomahra, nivel 113 y con la guardia rota, ya no ganaba por fuerza: el peligro era la maldición, que saltó como un animal buscando garganta.",
      "arts": [
       "naraka",
       "nailo",
@@ -13396,15 +13273,15 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      ]
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "¡Ahora, {hero}! ¡Centro vacío, túnel cerrado, ningún civil en la línea! ¡Arráncalo ahora, aunque te exponga, porque si esperamos la maldición elegirá huésped entre los heridos!",
      "note": "decidiendo el momento, no esperando a que otro lo decida",
      "art": "yuna"
     },
     {
      "speaker": "Saito",
-     "text": "¡Mamá, el hilo va a la camilla de Daikon! ¡No me transformo, te lo marco! ¡Escaro, a tu izquierda!",
-     "note": "junto a Yuna, viendo un hilo de la maldición ir hacia el túnel y eligiendo avisar en vez de transformarse",
+     "text": "¡El hilo va a la camilla de Daikon! ¡No me transformo, te lo marco! ¡Escaro, a tu izquierda!",
+     "note": "junto a {conyuge}, viendo un hilo de la maldición ir hacia el túnel y eligiendo avisar en vez de transformarse",
      "art": "nino-saito"
     },
     {
@@ -13557,7 +13434,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Panzy",
      "text": "¡Y volveremos de visita, pero que conste: visita vigilada y con ley, por puerta registrada que se abre desde este lado, con Glorio y conmigo escoltados y cerrándose detrás! ¡Gomahra no sale por ahí ni se acerca: el sello de exilio lo reconoce y lo rechaza! ¡Saito, entrena con cabeza sin romper la casa!",
-     "note": "alegre, abrazando a Yuna y a Saito",
+     "note": "alegre, abrazando a {conyuge} y a Saito",
      "art": "panzy"
     },
     {
@@ -13622,7 +13499,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Rudo",
-     "text": "Y cena para la unidad en casa de Yuna. Es una orden cariñosa. Traed hambre.",
+     "text": "Y cena para la unidad en casa de {conyuge}. Es una orden cariñosa. Traed hambre.",
      "art": "rudo"
     }
    ]
@@ -13710,7 +13587,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Al atardecer, en la ladera donde Daikon enseñaba a meditar, Yuna y {hero} miraban a Saito entrenar en base con Nasu, mientras Daikon, ya curado, corregía posturas como mentor de todos. No había refugio escondido ni lista de exterminio: había una casa, un dojo, un puerto y un cielo sin ojos.",
+     "text": "Al atardecer, en la ladera donde Daikon enseñaba a meditar, {conyuge} y {hero} miraban a Saito entrenar en base con Nasu, mientras Daikon, ya curado, corregía posturas como mentor de todos. No había refugio escondido ni lista de exterminio: había una casa, un dojo, un puerto y un cielo sin ojos.",
      "arts": [
       "daikon-purificado",
       "yuna",
@@ -13720,11 +13597,11 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Daikon",
-     "text": "¿Lo ves, {hero}? Ya no eres {ultimo} {saiyan} de una época extinguida ni un linaje que nadie haya probado: tu origen sigue desconocido y no te hace falta. Eres {padre} de Saito, pareja de Yuna, {nieto} {elegido} —{elegido}, no de sangre— de un anciano terco y {amigo} de medio mundo. La raza saiyana no vuelve como ejército ni por sangre mandona: vuelve como generaciones que eligen.",
+     "text": "¿Lo ves, {hero}? Ya no eres {ultimo} {saiyan} de una época extinguida ni un linaje que nadie haya probado: tu origen sigue desconocido y no te hace falta. Eres {padre} de Saito, pareja de {conyuge}, {nieto} {elegido} —{elegido}, no de sangre— de un anciano terco y {amigo} de medio mundo. La raza saiyana no vuelve como ejército ni por sangre mandona: vuelve como generaciones que eligen.",
      "art": "daikon-purificado"
     },
     {
-     "speaker": "Yuna",
+     "speaker": "{conyuge}",
      "text": "Generaciones que comen mucho, entrenan fuerte y vuelven a cenar. Que conste en la leyenda.",
      "art": "yuna"
     },
