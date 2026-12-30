@@ -211,6 +211,8 @@ const HISTORIA: Tuple[] = [
   ["ventisca", "Ventisca", "Exploradores de Hielo", "SSR", "AGL", "orig/ventisca", 112, "veloz", "Cuchillas de Ventisca", "Tormenta Blanca", undefined, "gacha"],
   ["bruma", "Bruma", "Exploradores de Hielo", "SSR", "INT", "orig/bruma", 104, "apoyo", "Niebla que Escucha", "Silencio Helado", undefined, "gacha"],
   ["helada", "Helada", "Exploradores de Hielo", "SSR", "TEQ", "orig/helada", 106, "ki", "Rayo de Escarcha", "Prisión de Cristal", undefined, "gacha"],
+  ["anciana-saiyan", "Anciana Saiyan", "Profetisa", "SR", "INT", "orig/anciana-saiyan", 82, "apoyo", "Profecía Antigua", "Voz del Pueblo Saiyan", undefined, "story"],
+  ["joven-saiyan", "Joven Saiyan", "Defensor", "SR", "STR", "orig/joven-saiyan", 88, "fisico", "Puño Desafiante", "Última Resistencia", undefined, "story"],
   // Kai y Kaio del Norte: el humano es Kai; fusionado con Kaio del Norte
   // es Kaito (diseño azul con antenas) hasta separarse en el capítulo 50.
   // Los ids kaito* de Kai se conservan para no romper partidas guardadas.

@@ -250,6 +250,8 @@ import a293 from "./assets/orig/gomahra-tercer-ojo.webp";
 import a294 from "./assets/orig/zakuro.webp";
 import a295 from "./assets/orig/naraka.webp";
 import a296 from "./assets/orig/yuto.webp";
+import a297 from "./assets/orig/anciana-saiyan.webp";
+import a298 from "./assets/orig/joven-saiyan.webp";
 
 
 export const ART: Record<string, string> = {
@@ -502,4 +504,6 @@ export const ART: Record<string, string> = {
   "orig/zakuro": a294,
   "orig/naraka": a295,
   "orig/yuto": a296,
+  "orig/anciana-saiyan": a297,
+  "orig/joven-saiyan": a298,
 };
