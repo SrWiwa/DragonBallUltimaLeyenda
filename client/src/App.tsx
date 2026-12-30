@@ -194,7 +194,7 @@ export function App() {
         </div>
       </header>
 
-      <main className="mx-auto min-h-0 w-full max-w-4xl flex-1 overflow-hidden px-3 pb-20 pt-2 lg:max-w-6xl lg:px-6 lg:pb-24 xl:max-w-7xl">
+      <main className="mx-auto min-h-0 w-full max-w-4xl flex-1 overflow-hidden px-3 pb-[4.5rem] pt-2 lg:max-w-6xl lg:px-6 lg:pb-20 xl:max-w-7xl">
         {notice && (
           <p role="status" className="mb-3 rounded-2xl bg-red-900/70 p-3 font-bold">
             {notice} <button type="button" className="ml-2 underline" onClick={() => setNotice("")}>Cerrar</button>
@@ -388,8 +388,8 @@ function HomeTab({ data }: {
   const heroCard = homeOwned ? getCard(homeOwned.cardId) : heroOwned ? getCard(heroOwned.cardId) : getCard("hero-base");
   const shownName = homeOwned ? cardName(heroCard, heroName) : heroName;
   return (
-    <section className="relative -mx-3 -mt-2 h-full overflow-hidden lg:-mx-6">
-      <div aria-hidden className="absolute inset-0" style={{background:"radial-gradient(90% 70% at 50% 20%, #1e3a8a 0%, #0b1533 55%, #070b1e 100%)"}} />
+    <section className="relative left-1/2 -mt-2 h-full w-screen -translate-x-1/2 overflow-hidden">
+      <div className="anim-home-zoom absolute inset-0"><SceneBg scene="vacio" blur={false} /></div>
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#070b1e]/85 via-transparent to-black/30" />
       {[12, 30, 52, 74, 90].map((x, i) => (
         <span key={x} aria-hidden className="anim-ki-rise absolute bottom-[10%] rounded-full"
@@ -878,7 +878,7 @@ function Collection({ mode, data, invalidate, setNotice, openZoom, openInfo }: {
           </button>
         </div>
         {cards.length === 0 && <p className="rounded-2xl bg-[var(--surface)] p-3 font-semibold">Ninguna carta con esos filtros.</p>}
-        <div className="grid min-h-0 flex-1 grid-cols-3 content-start gap-2 overflow-y-auto pr-1 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
+        <div className="grid min-h-0 flex-1 auto-rows-min grid-cols-3 content-start gap-2 overflow-y-scroll pr-1 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
           {cards.slice(0, visible).map((c) => {
             const o = ownedMap.get(c.id);
             return (
