@@ -455,7 +455,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
                   return (
                     <button key={m.id} type="button" disabled={disabled} onClick={() => choose({ kind: "attack", moveId: m.id })}
                       aria-label={`${m.name}, ${m.kind}, potencia ${m.power || "—"}, cuesta ${m.kiCost} de Ki${m.kind !== "apoyo" ? `, daño aproximado ${est.min} a ${est.max}` : ""}${mult > 1 && m.kind !== "apoyo" ? ", muy eficaz" : mult < 1 && m.kind !== "apoyo" ? ", poco eficaz" : ""}${sc ? `, puede causar ${sc.status}` : ""}${big ? ", te deja expuesto" : ""}${est.canKo ? ", puede rematar" : ""}`}
-                      className="min-h-[72px] sm:min-h-[86px] lg:min-h-[64px] rounded-2xl p-2.5 lg:p-2 text-left ring-1 ring-white/25 transition active:scale-[.97] disabled:opacity-40"
+                      className="min-h-[44px] rounded-2xl p-2.5 lg:p-2 text-left ring-1 ring-white/25 transition active:scale-[.97] disabled:opacity-40"
                       style={{ background: grad, boxShadow: "inset 0 2px 4px rgba(255,255,255,.18), 0 6px 14px rgba(0,0,0,.45)" }}>
                       <span className="flex items-start gap-1.5">
                         <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-black/45 ring-1 ring-white/35">
@@ -467,31 +467,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
                           {m.name}
                         </span>
                       </span>
-                      <span className="mt-1 flex flex-wrap items-center gap-1 text-[11px] font-bold text-white/85">
-                        <span className="rounded-full bg-black/45 px-1.5 py-px ring-1 ring-white/25">
-                          {m.kind === "apoyo" ? "Apoyo" : m.kind === "ki" ? "Ki" : "Físico"}{m.power ? ` · Pot ${m.power}` : ""}
-                        </span>
-                        <span className={`rounded-full px-1.5 py-px ring-1 ${disabled ? "bg-red-900/70 text-red-200 ring-red-300/50" : "bg-sky-900/70 text-sky-100 ring-sky-300/50"}`}>
-                          {m.kiCost} Ki
-                        </span>
-                        {m.kind !== "apoyo" && (
-                          <span className="rounded-full bg-black/55 px-1.5 py-px text-yellow-200 ring-1 ring-yellow-300/40">
-                            ≈{est.min}–{est.max} daño
-                          </span>
-                        )}
-                        {est.canKo && <span className="anim-aura rounded-full bg-red-600 px-1.5 py-px text-white">¡Remata!</span>}
-                        {m.kind !== "apoyo" && mult > 1 && <span className="rounded-full bg-emerald-600 px-1.5 py-px text-white">▲ ×1,65</span>}
-                        {m.kind !== "apoyo" && mult < 1 && <span className="rounded-full bg-red-700 px-1.5 py-px text-white">▼ ×0,6</span>}
-                        {effectLabel && <span className="rounded-full bg-emerald-800 px-1.5 py-px text-emerald-100">{effectLabel}</span>}
-                        {sc && !foeFighter.status && (
-                          <span className="rounded-full bg-orange-700 px-1.5 py-px text-white">
-                            {sc.status === "quemadura" ? "🔥 puede quemar" : "⚡ puede paralizar"}
-                          </span>
-                        )}
-                        {big && <span className="rounded-full bg-red-900 px-1.5 py-px text-red-200 ring-1 ring-red-400/60">⚠ te expone</span>}
-                        {m.accuracy < 100 && <span className="rounded-full bg-black/45 px-1.5 py-px ring-1 ring-white/25">Precisión {m.accuracy}%</span>}
-                      </span>
-                    </button>
+                      </button>
                   );
                 })}
               </div>
