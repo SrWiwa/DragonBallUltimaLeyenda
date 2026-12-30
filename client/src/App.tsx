@@ -403,7 +403,7 @@ function HomeTab({ data }: {
       </div>
       <select aria-label="Personaje de la pantalla principal" value={homeOwned ? homeId : ""}
         onChange={(e) => { setHomeId(e.target.value); localStorage.setItem("db-home-card", e.target.value); }}
-        className="absolute right-3 top-3 z-20 max-w-[220px] rounded-full bg-black/55 px-3 py-1.5 text-sm font-bold text-white ring-1 ring-white/30">
+        className="absolute bottom-3 right-3 z-20 w-11 rounded-full bg-black/55 px-2 py-1.5 text-sm font-bold text-white ring-1 ring-white/30 sm:w-auto sm:max-w-[220px] sm:px-3">
         <option value="">{heroName} (protagonista)</option>
         {[...data.owned].sort((a, b) => getCard(b.cardId).power - getCard(a.cardId).power).map((o) => (
           <option key={o.cardId} value={o.cardId}>{cardName(getCard(o.cardId), heroName)} · {getCard(o.cardId).form}</option>
@@ -1171,7 +1171,7 @@ function RewardsPanel({ data, invalidate, setNotice }: {
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
           <p className="font-display text-xl text-orange-300">Misiones infinitas</p>
           <span className="text-sm font-bold text-[var(--dim)]">
-            Niveles sin fin: al reclamar uno aparece el siguiente
+            
           </span>
         </div>
         <button type="button" disabled={pendingCount === 0 || claimAll.isPending}
@@ -1423,7 +1423,7 @@ function Training({ data, startBattle }: { data: State; startBattle: (b: BattleS
           <h2 className="font-display text-2xl text-white drop-shadow-[0_2px_3px_rgba(0,0,0,.85)]">
             Torre de entrenamiento · Piso {data.profile.towerFloor}
           </h2>
-          <p className="font-semibold text-white/92">Cada piso, rivales aleatorios más fuertes. Cada 5 pisos, premio gordo de gemas.</p>
+          <p className="hidden font-semibold text-white/92 sm:block">Cada piso, rivales aleatorios más fuertes. Cada 5 pisos, premio gordo de gemas.</p>
           <button type="button" onClick={() => startBattle(towerBattle(data))}
             className="mt-2 rounded-2xl bg-white px-5 py-2.5 font-bold text-sky-800">
             Subir al piso {data.profile.towerFloor}
@@ -1436,7 +1436,7 @@ function Training({ data, startBattle }: { data: State; startBattle: (b: BattleS
             <SceneBg scene={d.scene} />
             <div className="relative p-2.5 sm:p-4">
               <h2 className="font-display text-xl sm:text-2xl text-white drop-shadow-[0_2px_3px_rgba(0,0,0,.85)]">{d.label}</h2>
-              <p className="font-semibold text-white/92">{d.desc}</p>
+              <p className="hidden font-semibold text-white/92 sm:block">{d.desc}</p>
               <p className="mt-1 text-sm font-bold text-yellow-200">
                 Victoria: +{d.xp} XP · +{d.zeni.toLocaleString("es")} zeni · +{d.gems} gemas · Bola {d.ball}
               </p>
