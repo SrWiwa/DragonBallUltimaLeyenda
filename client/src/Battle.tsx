@@ -287,7 +287,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
           <div className="absolute right-2 top-2 z-20 w-full">
             <Plate fighter={shownFighter(foeFighter, foeSide)} team={foe} align="right" />
           </div>
-          <div className="absolute right-0 top-[20%] z-10 h-[52%] w-[52%] lg:w-[46%]">
+          <div className="absolute right-0 top-[31%] z-10 h-[43%] w-[52%] lg:w-[46%]">
             <div className="relative h-full">
               <CharacterArt key={shownFighter(foeFighter, foeSide).cardId + foe.active} card={fighterCard(shownFighter(foeFighter, foeSide))}
                 displayName={fighterName(foeFighter)} rarityTier={foeFighter.rarityTier} showLabel={false}

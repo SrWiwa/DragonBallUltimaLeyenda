@@ -648,8 +648,11 @@ function qualifierIndex(core: string, qualifier?: string): number {
 function progressedMoveName(base: string, steps: number, used: Set<string>): string {
   const middle = base.match(new RegExp(`^(.*) (${QUALIFIER_PATTERN}) ((?:de|del) .+)$`, "i"));
   const trailing = middle ? null : base.match(new RegExp(`^(.*) (${QUALIFIER_PATTERN})$`, "i"));
-  const core = middle?.[1] ?? trailing?.[1] ?? base;
-  const suffix = middle ? ` ${middle[3]}` : "";
+  // Sin calificativo previo, el complemento va tras el calificativo nuevo:
+  // «Patada Giratoria definitiva de Yuna», nunca «...de Yuna definitiva».
+  const possessive = !middle && !trailing ? base.match(/^(.+?) ((?:de|del) .+)$/i) : null;
+  const core = middle?.[1] ?? trailing?.[1] ?? possessive?.[1] ?? base;
+  const suffix = middle ? ` ${middle[3]}` : possessive ? ` ${possessive[2]}` : "";
   const existing = middle?.[2] ?? trailing?.[2];
   const startStage = (existing ? qualifierStage(existing) + 1 : 0) + steps;
   const gender = qualifierIndex(core, existing);
@@ -726,7 +729,8 @@ export function ultimateMove(card: CardDef): MoveDef {
   let name = card.ultimate;
   if (usedNames.has(name)) {
     const maximo = ["máximo", "máxima", "máximos", "máximas"][qualifierIndex(name)]!;
-    name = `${name} ${maximo}`;
+    const possessive = name.match(/^(.+?) ((?:de|del) .+)$/i);
+    name = possessive ? `${possessive[1]} ${maximo} ${possessive[2]}` : `${name} ${maximo}`;
     if (usedNames.has(name)) name = progressedMoveName(name, 0, usedNames);
   }
   return {

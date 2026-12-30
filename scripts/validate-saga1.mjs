@@ -3,7 +3,8 @@
 // Comprueba 120 capítulos, cartas existentes, desbloqueos, niveles parejos,
 // dificultad por cálculo contra statsAt, género sin barras, pool del banner
 // y fórmula/migración de misiones. Falla con código 1 si algo no cuadra.
-import { BANNERS, CARDS, CARD_MAP, getCard, statsAt, ultimateMove } from "../server/src/catalog.ts";
+import { BANNERS, CARDS, CARD_MAP, getCard, learnset, statsAt, ultimateMove } from "../server/src/catalog.ts";
+import { existsSync, readFileSync } from "node:fs";
 import { CHAPTERS, STORY_ARCS, STORY_BATTLE_EVENTS, renderStoryText } from "../server/src/story.ts";
 import { SAGA1_DIALOGUE } from "../server/src/story-saga1-dialogue.ts";
 import { SAGA2_DIALOGUE } from "../server/src/story-saga2.ts";
@@ -307,6 +308,26 @@ for (const [chapterId, pattern] of [
   check(lines(62)[15].arts?.includes("kameshi"), "cap 62 viñeta 16 sin Kameshi");
   check(lines(83).some((l) => l.art === "nino-saito-ssj" || l.arts?.includes("nino-saito-ssj")),
     "cap 83 sin arte Niño Saito SSJ");
+  check(byId[83].team[0].cardId === "nino-saito-ssj",
+    "cap 83 combate sin carta Niño Saito SSJ (sprite base)");
+  // Fondos ilustrados, no bandas CSS: imagen por lugar narrado y tabla de
+  // escena a escena para toda la Saga 2.
+  for (const scene of ["casa", "playa", "atalaya", "sala", "dojo", "templo", "capital"]) {
+    check(existsSync(new URL(`../docs/art/scenes/${scene}.webp.txt`, import.meta.url)),
+      `fondo ilustrado ausente: ${scene}`);
+  }
+  const ui = readFileSync(new URL("../client/src/ui.tsx", import.meta.url), "utf8");
+  check(!/css:/.test(ui) && !/linear-gradient\(180deg,#7dd3fc/.test(ui),
+    "quedan fondos de bandas CSS en ui.tsx");
+  const reader = readFileSync(new URL("../client/src/MangaReader.tsx", import.meta.url), "utf8");
+  for (let id = 61; id <= 120; id++) {
+    check(new RegExp(`\\n  ${id}: \\[`).test(reader), `sin fondo auditado cap ${id}`);
+  }
+  check(/83: \["sala", "sala", "atalaya"\]/.test(reader), "cap 83 fondos Sala/Sala/Atalaya");
+  // Nombre de técnica con complemento: calificativo antes de «de Yuna».
+  const yunaMoves = learnset(getCard("yuna")).map((m) => m.name);
+  check(!yunaMoves.some((n) => /de Yuna (definitiva|perfeccionada|suprema)/.test(n)),
+    `nombre raro de Yuna: ${yunaMoves.join(" | ")}`);
   check(!lines(98).some((l) => l.text.startsWith(". ")), "cap 98 punto suelto");
   check(!lines(98).some((l) => l.arts?.includes("kaito")), "cap 98 Kai haciendo de Kibito");
   check(lines(98)[0].arts?.includes("escaro"), "cap 98 viñeta 1 sin Escaro");

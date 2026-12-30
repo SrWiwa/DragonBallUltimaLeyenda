@@ -217,40 +217,86 @@ function narrationOverride(chapterId: number, text: string):
   return undefined;
 }
 
-// Fondo por escena: el capítulo trae un fondo base, pero una escena en casa,
-// playa, Atalaya, Sala, dojo, templo o capital no debe caer sobre la plaza
-// del torneo ni sobre ruinas cósmicas.
+// Fondo por escena: auditoría Saga 2 escena a escena contra lo narrado.
+// Cada entrada es el lugar de esa escena (casa/río, playa, Atalaya, Sala,
+// dojo, templo, Reino Demoníaco, capital...), no el fondo genérico del
+// capítulo: así el desayuno no cae en el torneo ni la Sala en ruinas.
+const SAGA2_SCENE_BG: Record<number, SceneId[]> = {
+  61: ["casa", "casa", "torneo", "torneo"],
+  62: ["playa", "playa", "playa", "playa"],
+  63: ["torneo", "torneo", "torneo"],
+  64: ["torneo", "demonio", "torneo", "torneo"],
+  65: ["atalaya", "atalaya", "atalaya"],
+  66: ["torneo", "paramo", "torneo"],
+  67: ["torneo", "torneo", "torneo", "torneo"],
+  68: ["torneo", "torneo", "torneo"],
+  69: ["torneo", "paramo", "torneo"],
+  70: ["ciudad", "ciudad", "ciudad"],
+  71: ["torneo", "torneo", "torneo"],
+  72: ["playa", "playa", "playa"],
+  73: ["dojo", "dojo", "casa"],
+  74: ["ciudad", "dojo", "dojo", "ciudad"],
+  75: ["casa", "dojo", "casa"],
+  76: ["casa", "casa", "casa", "ciudad"],
+  77: ["casa", "templo", "demonio", "templo", "dojo"],
+  78: ["casa", "paramo", "casa", "paramo", "templo"],
+  79: ["vacio", "casa", "casa", "casa"],
+  80: ["casa", "casa", "paramo"],
+  81: ["playa", "paramo", "paramo"],
+  82: ["atalaya", "atalaya", "sala"],
+  83: ["sala", "sala", "atalaya"],
+  84: ["casa", "ciudad", "ciudad"],
+  85: ["casa", "casa", "templo", "ciudad"],
+  86: ["playa", "demonio", "playa", "playa"],
+  87: ["templo", "templo", "paramo", "templo"],
+  88: ["playa", "dojo", "dojo"],
+  89: ["templo", "templo", "templo"],
+  90: ["paramo", "paramo", "paramo"],
+  91: ["templo", "demonio", "templo", "templo"],
+  92: ["ciudad", "demonio", "templo", "templo"],
+  93: ["paramo", "vacio", "paramo"],
+  94: ["templo", "templo", "templo"],
+  95: ["ciudad", "ciudad", "ciudad"],
+  96: ["templo", "demonio", "templo", "templo"],
+  97: ["paramo", "paramo", "demonio", "demonio"],
+  98: ["templo", "templo", "templo", "templo", "templo"],
+  99: ["demonio", "demonio", "demonio"],
+  100: ["demonio", "demonio", "templo"],
+  101: ["demonio", "demonio", "demonio", "demonio", "demonio"],
+  102: ["demonio", "demonio", "demonio"],
+  103: ["demonio", "paramo", "demonio"],
+  104: ["demonio", "paramo", "demonio"],
+  105: ["paramo", "demonio", "demonio"],
+  106: ["demonio", "demonio"],
+  107: ["demonio", "paramo", "demonio"],
+  108: ["demonio", "demonio", "paramo"],
+  109: ["capital", "capital", "playa"],
+  110: ["playa", "capital", "playa"],
+  111: ["ciudad", "paramo", "paramo"],
+  112: ["capital", "capital", "capital"],
+  113: ["playa", "paramo", "playa", "playa"],
+  114: ["capital", "capital", "capital", "templo"],
+  115: ["ciudad", "ciudad", "ciudad"],
+  116: ["capital", "capital", "capital"],
+  117: ["demonio", "capital", "vacio"],
+  118: ["capital", "vacio", "capital"],
+  119: ["capital", "capital", "demonio"],
+  120: ["capital", "capital", "bills", "paramo"],
+};
 function panelScene(chapterId: number, sceneIdx: number, title: string, fallback: SceneId): SceneId {
   const t = title.toLowerCase();
+  if (chapterId >= 61) return SAGA2_SCENE_BG[chapterId]?.[sceneIdx] ?? fallback;
   if (/planeta de kaio|planeta de bills/.test(t)) return "bills";
   if (chapterId === 4 && [3, 4, 5].includes(sceneIdx)) return "bills";
   if (chapterId === 4 && [0, 6].includes(sceneIdx)) return "paramo";
   if (chapterId === 2 && [0, 1].includes(sceneIdx)) return "ciudad";
   if (chapterId === 2) return "paramo";
   if (chapterId === 1 || chapterId === 3) return "paramo";
-  if (chapterId === 61) return sceneIdx >= 2 ? "torneo" : "casa";
-  if (chapterId === 62) return "playa";
-  if (chapterId === 65) return "atalaya";
-  if (chapterId === 72) return sceneIdx === 0 ? "dojo" : "casa";
-  if (chapterId === 73) return sceneIdx === 1 ? "dojo" : "casa";
-  if (chapterId === 74) return sceneIdx === 2 ? "dojo" : "ciudad";
-  if (chapterId === 75 || chapterId === 76) return "casa";
-  if (chapterId === 77) return sceneIdx === 0 || sceneIdx === 4 ? "casa" : "demonio";
-  if (chapterId === 78) return sceneIdx <= 2 ? "paramo" : "casa";
-  if (chapterId === 79 || chapterId === 80) return "casa";
-  if (chapterId === 81) return "playa";
-  if (chapterId === 82) return "atalaya";
-  if (chapterId === 83) return sceneIdx >= 2 ? "atalaya" : "sala";
-  if (chapterId === 84) return sceneIdx === 0 ? "casa" : "ciudad";
-  if (chapterId === 87) return sceneIdx === 0 ? "templo" : fallback;
-  if (chapterId === 98) return sceneIdx <= 2 ? "templo" : "demonio";
-  if (chapterId === 118 || chapterId === 119) return "capital";
-  if (chapterId === 120) return sceneIdx === 3 ? "paramo" : sceneIdx === 2 ? "bills" : "capital";
   if (/sala del espacio/.test(t)) return "sala";
   if (/atalaya/.test(t)) return "atalaya";
   if (/playa|orilla|marea|puerto|bahía|costa/.test(t)) return "playa";
   if (/dojo|gimnasio|escuela de kameshi|fiesta de la tortuga/.test(t)) return "dojo";
-  if (/templo/.test(t)) return chapterId >= 97 ? "templo" : fallback;
+  if (/templo/.test(t)) return "templo";
   if (/casa|desayuno|boda|infancia|patio|hogar/.test(t)) return "casa";
   if (/capital|reconstruir/.test(t)) return "capital";
   return fallback;

@@ -62,11 +62,11 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "enemies": [
    {
     "cardId": "yuna",
-    "level": 61
+    "level": 60
    },
    {
     "cardId": "lapis",
-    "level": 61
+    "level": 59
    }
   ],
   "rewardStones": 196,
@@ -570,7 +570,7 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "sceneName": "La familia que vuelve",
   "team": [
    {
-    "cardId": "nino-saito",
+    "cardId": "nino-saito-ssj",
     "level": 76
    },
    {
@@ -2112,27 +2112,27 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "team": [
    {
     "cardId": "hero-ssj4",
-    "level": 111
+    "level": 112
    },
    {
     "cardId": "daikon-ssj-maligno-purificado",
-    "level": 109
+    "level": 110
    },
    {
     "cardId": "yuna",
-    "level": 111
+    "level": 112
    },
    {
     "cardId": "aka-kaioken",
-    "level": 111
+    "level": 112
    },
    {
     "cardId": "nailo-orange",
-    "level": 111
+    "level": 112
    },
    {
     "cardId": "escaro",
-    "level": 111
+    "level": 112
    }
   ],
   "enemies": [

@@ -20,12 +20,18 @@ export function heroArtKey(card: CardDef, gender: HeroGender = currentHeroGender
 import namekImg from "./assets/scenes/namek.webp";
 import demonioImg from "./assets/scenes/demonio.webp";
 import vacioImg from "./assets/scenes/vacio.webp";
+import casaImg from "./assets/scenes/casa.webp";
+import playaImg from "./assets/scenes/playa.webp";
+import atalayaImg from "./assets/scenes/atalaya.webp";
+import salaImg from "./assets/scenes/sala.webp";
+import dojoImg from "./assets/scenes/dojo.webp";
+import temploImg from "./assets/scenes/templo.webp";
+import capitalImg from "./assets/scenes/capital.webp";
 
-// Escenarios: imagen cuando existe y fondo CSS propio cuando el sitio es
-// doméstico o interior (casa junto al río, playa, Atalaya, Sala, dojo,
-// templo Glind con su árbol y capital reconstruida). Así una narración de
-// casa no cae sobre la plaza del torneo ni la Sala sobre ruinas cósmicas.
-export const SCENES: Record<SceneId, { img?: string; filter: string; label: string; css?: string }> = {
+// Escenarios ilustrados: cada lugar narrado tiene su imagen (casa junto al
+// río con huerto, playa, Atalaya, interior de la Sala, dojo, templo Glind
+// con su árbol y capital reconstruida). Nada de bandas CSS abstractas.
+export const SCENES: Record<SceneId, { img: string; filter: string; label: string }> = {
   ciudad: { img: torneoImg, filter: "hue-rotate(-18deg) saturate(1.1)", label: "Ciudad" },
   paramo: { img: namekImg, filter: "hue-rotate(52deg) sepia(.45) saturate(1.2)", label: "Páramo" },
   namek: { img: namekImg, filter: "none", label: "Namek" },
@@ -34,32 +40,21 @@ export const SCENES: Record<SceneId, { img?: string; filter: string; label: stri
   demonio: { img: demonioImg, filter: "none", label: "Reino Demoníaco" },
   bills: { img: vacioImg, filter: "hue-rotate(48deg) saturate(1.15)", label: "Planeta de Bills" },
   vacio: { img: vacioImg, filter: "none", label: "Realidades rotas" },
-  casa: { filter: "none", label: "Casa junto al río", css:
-    "radial-gradient(circle at 82% 16%, rgba(255,236,170,.95) 0 5%, transparent 13%), linear-gradient(180deg,#7dd3fc 0 42%,#bae6fd 42% 52%,#86efac 52% 68%,#38bdf8 68% 82%,#166534 82%), linear-gradient(90deg,transparent 0 58%,rgba(120,72,20,.55) 58% 82%,transparent 82%)" },
-  playa: { filter: "none", label: "Playa", css:
-    "radial-gradient(circle at 84% 14%, rgba(255,244,190,.95) 0 5%, transparent 13%), linear-gradient(180deg,#38bdf8 0 34%,#7dd3fc 34% 48%,#0ea5e9 48% 66%,#fef3c7 66% 100%)" },
-  atalaya: { filter: "none", label: "Atalaya", css:
-    "radial-gradient(circle at 18% 18%, rgba(255,255,255,.9) 0 3%, transparent 9%), linear-gradient(180deg,#0ea5e9 0 55%,#bae6fd 55% 72%,#e7e5e4 72% 78%,#78716c 78%)" },
-  sala: { filter: "none", label: "Sala del Espacio-Tiempo", css:
-    "repeating-linear-gradient(90deg, rgba(148,163,184,.16) 0 2px, transparent 2px 72px), repeating-linear-gradient(0deg, rgba(148,163,184,.13) 0 2px, transparent 2px 72px), linear-gradient(180deg,#f8fafc 0 62%,#e2e8f0 62% 100%)" },
-  dojo: { filter: "none", label: "Dojo", css:
-    "repeating-linear-gradient(90deg, rgba(120,72,20,.18) 0 3px, transparent 3px 86px), linear-gradient(180deg,#fde68a 0 58%,#b45309 58% 100%)" },
-  templo: { filter: "none", label: "Templo Glind", css:
-    "radial-gradient(ellipse at 50% 24%, rgba(74,222,128,.95) 0 17%, rgba(22,101,52,.75) 28%, transparent 42%), radial-gradient(circle at 42% 20%, #facc15 0 1.6%, transparent 3%), radial-gradient(circle at 56% 17%, #facc15 0 1.6%, transparent 3%), radial-gradient(circle at 50% 30%, #fde047 0 1.6%, transparent 3%), linear-gradient(90deg,transparent 0 47%,#5b3a1e 47% 53%,transparent 53%), linear-gradient(180deg,#312e81 0 48%,#14532d 48% 100%)" },
-  capital: { filter: "none", label: "Capital reconstruida", css:
-    "radial-gradient(circle at 80% 15%, rgba(255,220,150,.95) 0 5%, transparent 13%), repeating-linear-gradient(90deg, rgba(30,41,59,.55) 0 54px, transparent 54px 76px), linear-gradient(180deg,#fda4af 0 42%,#fde68a 42% 62%,#475569 62% 100%)" },
+  casa: { img: casaImg, filter: "none", label: "Casa junto al río" },
+  playa: { img: playaImg, filter: "none", label: "Playa" },
+  atalaya: { img: atalayaImg, filter: "none", label: "Atalaya" },
+  sala: { img: salaImg, filter: "none", label: "Sala del Espacio-Tiempo" },
+  dojo: { img: dojoImg, filter: "none", label: "Dojo" },
+  templo: { img: temploImg, filter: "none", label: "Templo Glind" },
+  capital: { img: capitalImg, filter: "none", label: "Capital reconstruida" },
 };
 
 export function SceneBg({ scene, blur = true }: { scene: SceneId; blur?: boolean }) {
   const s = SCENES[scene];
   return (
     <div className="absolute inset-0 overflow-hidden" aria-hidden>
-      {s.img ? (
-        <img src={s.img} alt="" className={`h-full w-full scale-110 object-cover ${blur ? "blur-[3px]" : ""}`}
-          style={{ filter: `${s.filter} brightness(.82)` }} />
-      ) : (
-        <div className="h-full w-full" style={{ background: s.css }} />
-      )}
+      <img src={s.img} alt="" className={`h-full w-full scale-110 object-cover ${blur ? "blur-[3px]" : ""}`}
+        style={{ filter: `${s.filter} brightness(.82)` }} />
       <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/55" />
     </div>
   );

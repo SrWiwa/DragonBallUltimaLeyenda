@@ -107,7 +107,7 @@ ui = mustReplace(ui, '<img src={ART_THUMB[artKey]} alt=""', '<img src={thumbSrc}
 ui = mustReplace(ui, '<img src={full ? ART[artKey] : ART_THUMB[artKey]} alt=""', '<img src={mainSrc} alt=""', "ui tile main");
 ui = mustReplace(ui, 'from "../../server/src/catalog"', 'from "./server/catalog"', "ui catalog");
 ui = mustReplace(ui, 'from "../../server/src/story"', 'from "./server/story"', "ui story");
-for (const scene of ["torneo", "namek", "demonio", "vacio"]) {
+for (const scene of ["torneo", "namek", "demonio", "vacio", "casa", "playa", "atalaya", "sala", "dojo", "templo", "capital"]) {
   ui = mustReplace(
     ui,
     `import ${scene}Img from "./assets/scenes/${scene}.webp";`,
