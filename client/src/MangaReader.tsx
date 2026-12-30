@@ -228,6 +228,15 @@ function narrationOverride(chapterId: number, text: string):
   if (chapterId === 4 && /El planeta de Kaio del Norte era diminuto/.test(text)) {
     return { arts: ["kaito", "kaio-del-norte"] };
   }
+  // Saga 3: Saito ya es joven en la narración presente; Kael niño, sus
+  // padres y el soldado de Glacier no tienen diseño aprobado, así que
+  // esas viñetas van sin arte (nunca el Kael adulto ni Glacier).
+  if (chapterId >= 121 && /Kael niño|Kael despertó|ruinas de su pueblo|valle terrícola de casas bajas/.test(text)) {
+    return { none: true };
+  }
+  if (chapterId >= 121 && /\bSaito\b/.test(text) && !/aún era un niño/.test(text)) {
+    return { art: "joven-saito" };
+  }
   return undefined;
 }
 
@@ -297,8 +306,44 @@ const SAGA2_SCENE_BG: Record<number, SceneId[]> = {
   119: ["capital", "capital", "demonio"],
   120: ["capital", "capital", "bills", "paramo"],
 };
+// Fondo por escena Saga 3 (121-150): cada escena en su lugar narrado,
+// con cortes explícitos cuando la acción salta (tribunal, flota de
+// Glacier, umbral de Naraka, montañas de Kael, Patrulla, casa).
+const SAGA3_SCENE_BG: Record<number, SceneId[]> = {
+  121: ["casa", "casa", "playa"],
+  122: ["casa", "casa", "casa"],
+  123: ["playa", "playa", "playa"],
+  124: ["dojo", "dojo", "dojo"],
+  125: ["templo", "templo", "templo"],
+  126: ["casa", "casa", "casa"],
+  127: ["torneo", "torneo", "casa"],
+  128: ["playa", "playa", "casa"],
+  129: ["capital", "paramo", "casa"],
+  130: ["capital", "vacio", "playa"],
+  131: ["paramo", "paramo", "paramo"],
+  132: ["demonio", "demonio", "casa"],
+  133: ["templo", "templo", "templo"],
+  134: ["paramo", "paramo", "paramo"],
+  135: ["paramo", "casa", "laboratorio"],
+  136: ["casa", "casa", "casa"],
+  137: ["laboratorio", "laboratorio", "laboratorio"],
+  138: ["dojo", "dojo", "paramo"],
+  139: ["paramo", "paramo", "casa"],
+  140: ["capital", "vacio", "paramo"],
+  141: ["paramo", "paramo", "paramo"],
+  142: ["paramo", "paramo", "vacio", "paramo"],
+  143: ["demonio", "demonio", "casa"],
+  144: ["templo", "templo", "templo"],
+  145: ["casa", "casa", "paramo"],
+  146: ["paramo", "paramo", "paramo"],
+  147: ["paramo", "paramo", "paramo"],
+  148: ["paramo", "paramo", "paramo"],
+  149: ["paramo", "paramo", "casa"],
+  150: ["casa", "templo", "paramo", "demonio", "capital", "casa"],
+};
 function panelScene(chapterId: number, sceneIdx: number, title: string, fallback: SceneId): SceneId {
   const t = title.toLowerCase();
+  if (chapterId >= 121) return SAGA3_SCENE_BG[chapterId]?.[sceneIdx] ?? fallback;
   if (chapterId >= 61) return SAGA2_SCENE_BG[chapterId]?.[sceneIdx] ?? fallback;
   if (/planeta de kaio|planeta de bills/.test(t)) return "bills";
   if (chapterId === 4 && [3, 4, 5].includes(sceneIdx)) return "bills";
