@@ -619,11 +619,7 @@ export function PvEBattle({ title, scene, mode, chapterId, difficulty, onFinish,
     <div className="mx-auto w-full max-w-2xl space-y-2.5 px-3 pb-safe pt-3 lg:max-w-5xl lg:px-6 xl:max-w-6xl">
       <div className="flex items-center justify-between gap-2">
         <h2 className="font-display epic-name leading-[1.02] text-orange-300" style={{ fontSize: epicNameSize(title, 30) }}>{title}</h2>
-        {!state?.winner && (
-          <button type="button" onClick={abandon} className="shrink-0 rounded-full bg-white/10 px-3.5 py-1.5 font-bold ring-1 ring-white/20" aria-label="Abandonar combate">
-            Abandonar
-          </button>
-        )}
+        
       </div>
       {error && (
         <p role="alert" className="rounded-2xl bg-red-900/70 p-3 font-bold">
