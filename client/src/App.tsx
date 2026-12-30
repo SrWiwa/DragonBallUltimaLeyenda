@@ -22,6 +22,7 @@ import { SAGA2_DIALOGUE } from "../../server/src/story-saga2";
 import { SAGA3_DIALOGUE } from "../../server/src/story-saga3";
 import { SAGA4_DIALOGUE } from "../../server/src/story-saga4";
 import { SAGA5_DIALOGUE } from "../../server/src/story-saga5";
+import { BATTLE_CUT } from "../../server/src/battle-cuts";
 import { allMissionStates } from "../../server/src/missions";
 import type { BattleState, Choice, Difficulty, FighterInput } from "../../server/src/engine";
 import { Arena, PvEBattle, type PveRewards } from "./Battle";
@@ -669,33 +670,29 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
   if (selected) {
     const scenes = SAGA1_DIALOGUE[selected.id] ?? SAGA2_DIALOGUE[selected.id] ?? SAGA3_DIALOGUE[selected.id] ?? SAGA4_DIALOGUE[selected.id] ?? SAGA5_DIALOGUE[selected.id] ?? [];
     const done = selected.id <= progress;
-    // El combate jugable va antes de la narración que lo resuelve:
-    // presentación, combate, y después las viñetas pertinentes
-    // (huida, derrota o victoria, según la historia).
-    const splitAt = selected.noBattle || scenes.length < 2 ? scenes.length
-      : selected.id === 40 ? 2 : 1;
-    // En estos capítulos la primera escena ya narra la pelea o su
-    // resultado, así que el corte va por línea, antes de esa narración:
-    // el resto de la escena 1 se lee después del combate.
-    const PRE_LINE_CUT: Record<number, number> = {
-      43: 15, // la esfera de Biru cae
-      60: 0, // Morgana ya ataca con universos en la primera línea
-      110: 5, // Sylthara pica y Yuna salta
-      111: 5, // Brukk golpea y la línea aguanta
-      115: 6, // «Y pelearon»
-    };
-    const lineCut = phase === "pre" && !selected.noBattle
-      ? PRE_LINE_CUT[selected.id] : undefined;
-    const shownScenes = phase === "pre"
-      ? (lineCut !== undefined
-        ? (lineCut > 0 && scenes[0]
-          ? [{ ...scenes[0], lines: scenes[0].lines.slice(0, lineCut) }]
-          : [])
-        : scenes.slice(0, splitAt))
-      : (PRE_LINE_CUT[selected.id] !== undefined && scenes[0]
-        ? [{ ...scenes[0], lines: scenes[0].lines.slice(PRE_LINE_CUT[selected.id]) },
-          ...scenes.slice(1)]
-        : scenes.slice(splitAt));
+    // El combate jugable va en el momento justo en que empieza la
+    // pelea narrada: antes solo llegada/presentación del enemigo
+    // («se van a pegar»), se juega el combate y después la narración
+    // cuenta qué pasó en esa pelea. Corte auditado por capítulo.
+    const cut = selected.noBattle ? undefined : BATTLE_CUT[selected.id];
+    const cutScene = cut ? Math.min(cut[0], scenes.length) : scenes.length;
+    const cutLine = cut ? cut[1] : 0;
+    const rawShown = phase === "pre"
+      ? [...scenes.slice(0, cutScene),
+         ...(cutLine > 0 && scenes[cutScene]
+           ? [{ ...scenes[cutScene], lines: scenes[cutScene].lines.slice(0, cutLine) }]
+           : [])]
+      : (scenes[cutScene]
+          ? [{ ...scenes[cutScene], lines: scenes[cutScene].lines.slice(cutLine) },
+             ...scenes.slice(cutScene + 1)]
+          : []);
+    // Fuera notas de producción («Semilla», cabeceras de arco y reglas
+    // internas): no son narración para el jugador.
+    const shownScenes = rawShown
+      .map((sc) => ({ ...sc, lines: sc.lines.filter((l) =>
+        l.speaker !== "Semilla" && !l.text.startsWith("# ") &&
+        !/^(Tokens de género|Calendario del plazo|Regla de las grietas, visible|Escala de Yuna frente|Saga 2: Saga del Reino)/.test(l.text)) }))
+      .filter((sc) => sc.lines.length > 0);
     const isLastScene = reachedEnd || shownScenes.length === 0;
     const render = (text: string) => renderStoryText(text, heroName, gender);
     return (
@@ -723,7 +720,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
         {scenes.length > 0 && (
           <div className="min-h-0 flex-1">
           <MangaReader key={`${selected.id}-${phase}`} chapterId={selected.id} scene={selected.scene}
-            scenes={shownScenes} sceneOffset={phase === "post" && PRE_LINE_CUT[selected.id] === undefined ? splitAt : 0}
+            scenes={shownScenes} sceneOffset={phase === "post" ? cutScene : 0}
             heroName={heroName} gender={gender}
             onReachEnd={setReachedEnd} />
           </div>

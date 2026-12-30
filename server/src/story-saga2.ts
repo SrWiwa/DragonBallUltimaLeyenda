@@ -9776,6 +9776,10 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "flashback": false,
    "lines": [
     {
+     "speaker": "Narración",
+     "text": "La pelea por el umbral fue breve y sucia: Vorgath, Sylthara, Brukk, Umbrak y Pyraxis aguantaron lo que sus marcas les dejaban aguantar, y cuando las marcas empezaron a apagarse retrocedieron hacia la puerta torcida, dejando el rito en manos de Zakuro."
+    },
+    {
      "speaker": "Zakuro",
      "text": "Naraka. Hermano mayor de Nailo, hijo del reino que se quedó. Pon la mano en el rito y di «sí» como llave del reino. Escaro, guardián, di «sí» como llave del exterior. Con vuestros dos consentimientos y el mío, la Puerta Mayor se abre estable. Sin ellos, lo que haga hoy me quemará el ki y aun así no dejará pasar a Gomahra.",
      "art": "zakuro"
@@ -10193,7 +10197,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "La grieta se cerró tras ellos con un sonido de cristal roto al revés. La Tierra quedó al otro lado, inalcanzable hasta encontrar otra puerta. El Reino Demoníaco se desplegó ante el grupo: tres mundos apilados —abajo el Tercer Mundo, donde estaban, con su Tamagami y la cripta del Ojo; en medio el Segundo, de aldeas namekianas y templo Glind; arriba el Primer Mundo, con palacio, canales y aduana de Warp-sama— y, muy lejos sobre ellos, la capital coronada por un ojo de piedra.",
+     "text": "La patrulla de Vorgath no pudo con ellos: Brukk y Sylthara cubrieron la retirada de su capitán y la grieta se los tragó antes de cerrarse. La grieta se cerró tras ellos con un sonido de cristal roto al revés. La Tierra quedó al otro lado, inalcanzable hasta encontrar otra puerta. El Reino Demoníaco se desplegó ante el grupo: tres mundos apilados —abajo el Tercer Mundo, donde estaban, con su Tamagami y la cripta del Ojo; en medio el Segundo, de aldeas namekianas y templo Glind; arriba el Primer Mundo, con palacio, canales y aduana de Warp-sama— y, muy lejos sobre ellos, la capital coronada por un ojo de piedra.",
      "arts": [
       "tamagami-1"
      ]
@@ -11058,7 +11062,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Ya en el Segundo Mundo, Escaro curó en el acto el corte que la compuerta había abierto en la palma de Yuna al sostenerla: una sola herida, cerrada en esta escena, que no se convertirá en el motor repetido de los capítulos siguientes. Yuna se levantó por su propio pie y ayudó a contar a los evacuados. Lo que nadie vio fue a Baby, en la plaza del Primer Mundo, recoger en un frasco una gota de sangre de Yuna caída sobre el sello de la compuerta. La compuerta había brillado bajo su mano: no por su sangre, que es humana y corriente, sino porque Yuna la había sostenido por otros. Marca elegida, no llave biológica. Gomahra guardó el frasco sin entender del todo qué guardaba.",
+     "text": "Los héroes habían perdido aquella pelea: la compuerta se cerró tras su retirada, con la gota de sangre quedando del otro lado. Ya en el Segundo Mundo, Escaro curó en el acto el corte que la compuerta había abierto en la palma de Yuna al sostenerla: una sola herida, cerrada en esta escena, que no se convertirá en el motor repetido de los capítulos siguientes. Yuna se levantó por su propio pie y ayudó a contar a los evacuados. Lo que nadie vio fue a Baby, en la plaza del Primer Mundo, recoger en un frasco una gota de sangre de Yuna caída sobre el sello de la compuerta. La compuerta había brillado bajo su mano: no por su sangre, que es humana y corriente, sino porque Yuna la había sostenido por otros. Marca elegida, no llave biológica. Gomahra guardó el frasco sin entender del todo qué guardaba.",
      "arts": [
       "escaro",
       "yuna",
@@ -11606,6 +11610,10 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "speaker": "Zuke",
      "text": "…Yo no soy Goku. Y no soy un príncipe. Soy Zuke. Y hoy, Zuke cierra esta aduana. ¡Venid a abrirla si podéis!",
      "art": "zuke-ssj"
+    },
+    {
+     "speaker": "Narración",
+     "text": "La aduana quedó abierta: Zuke y Korn, rechazados en la pelea, se retiraron sin cerrar el paso."
     },
     {
      "speaker": "Korn",
@@ -13324,7 +13332,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "El SSJ4 de {hero} cambió sin dejar de ser SSJ4: el pelaje brilló con un rojo más profundo, la cola se tensó como una cuerda de instrumento y el aura dejó de rugir para empezar a cantar. No era ira sola ni sangre heredada. Era la cápsula y la manta quemada de un origen que nadie conoce, era Daikon eligiendo ser mentor, Yuna evacuando el centro, Saito guiando niños sin transformarse, Nasu libre y herida aguantando el flanco, Aka sin perdonar y protegiendo, Kai humano anclando el suelo, y una ciudad entera que ya no se escondía. SSJ4 Limit Breaker, ganado por familia elegida.",
+     "text": "Los dragones, contenidos por Lapis y Rudo, acabaron retrocediendo por las grietas. El SSJ4 de {hero} cambió sin dejar de ser SSJ4: el pelaje brilló con un rojo más profundo, la cola se tensó como una cuerda de instrumento y el aura dejó de rugir para empezar a cantar. No era ira sola ni sangre heredada. Era la cápsula y la manta quemada de un origen que nadie conoce, era Daikon eligiendo ser mentor, Yuna evacuando el centro, Saito guiando niños sin transformarse, Nasu libre y herida aguantando el flanco, Aka sin perdonar y protegiendo, Kai humano anclando el suelo, y una ciudad entera que ya no se escondía. SSJ4 Limit Breaker, ganado por familia elegida.",
      "arts": [
       "hero-ssj4",
       "daikon-purificado",

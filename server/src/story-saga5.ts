@@ -1917,7 +1917,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Darko y Narak se miran. No hay orden de Morgana ni grito de Glacier: solo dos hermanos de laboratorio eligiendo lo único que conocen.",
+     "text": "Acorralados tras perder la pelea, con los soldados de Glacier retirados, Darko y Narak se miraron. No había orden de Morgana ni grito de Glacier: solo dos hermanos de laboratorio eligiendo lo único que conocen.",
      "art": "darkarak"
     },
     {
@@ -3340,7 +3340,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Darko y Narak se fusionan por elección propia, con la piel clara y la mirada tranquila: Darkarak purificado, guardián del nuevo reino.",
+     "text": "La prueba terminó con los dos hermanos de pie, respirando al mismo ritmo por primera vez sin odio. Entonces, Darko y Narak se fusionan por elección propia, con la piel clara y la mirada tranquila: Darkarak purificado, guardián del nuevo reino.",
      "art": "darkarak-purificado"
     },
     {
