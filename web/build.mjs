@@ -71,17 +71,25 @@ export function useArtSrc(src: string): string {
     let alive = true;
     let pending = artPending.get(src);
     if (!pending) {
-      pending = fetch(src + ".txt?v=frontales9").then((r) => {
-        if (!r.ok) throw new Error("arte " + r.status);
-        return r.text();
-      }).then((b64) => {
-        const bin = atob(b64.trim());
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        const objectUrl = URL.createObjectURL(new Blob([bytes], { type: "image/webp" }));
-        artCache.set(src, objectUrl);
-        return objectUrl;
-      }).catch(() => src);
+      const load = (retry: boolean): Promise<string> =>
+        fetch(src + ".txt?v=frontales10" + (retry ? "&retry=1" : ""), retry ? { cache: "reload" } : undefined)
+          .then((r) => {
+            if (!r.ok) throw new Error("arte " + r.status);
+            return r.text();
+          }).then((b64) => {
+            const clean = b64.trim();
+            if (!clean.startsWith("UklGR")) throw new Error("arte no webp");
+            const bin = atob(clean);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            const objectUrl = URL.createObjectURL(new Blob([bytes], { type: "image/webp" }));
+            artCache.set(src, objectUrl);
+            return objectUrl;
+          });
+      pending = load(false).catch(() => load(true)).catch(() => {
+        artPending.delete(src);
+        return "";
+      });
       artPending.set(src, pending);
     }
     pending.then((u) => { if (alive) setUrl(u); });

@@ -208,6 +208,7 @@ export function CharacterArt({ card, heroName, displayName, rarityTier = 0, clas
   const cat = cardCategory(card);
   const name = displayName ?? cardName(card, heroName ?? null);
   const [loadedSrc, setLoadedSrc] = useState("");
+  useEffect(() => { setLoadedSrc(""); }, [artKey]);
   return (
     <div role="img" aria-label={`${name}, ${card.form}, tipo ${card.type}, raza ${cat.label}, rareza ${eff}`}
       className={`flex flex-col items-center justify-end ${className}`}>
