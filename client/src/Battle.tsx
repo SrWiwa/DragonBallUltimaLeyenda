@@ -40,14 +40,14 @@ function Plate({ fighter, team, align }: { fighter: Fighter; team: TeamState; al
           <span>Vida</span><span>{Math.round(fighter.hp)} / {Math.round(fighter.maxHp)}</span>
         </div>
         <div className="mt-0.5 h-2.5 overflow-hidden rounded-full bg-black/70 ring-1 ring-white/25">
-          <div className={`h-full rounded-full transition-all duration-700 ${hpPct > 35 ? "bg-gradient-to-r from-emerald-500 to-emerald-300" : "bg-gradient-to-r from-red-600 to-red-400"}`}
+          <div className={`h-full rounded-full transition-all duration-[1400ms] ${hpPct > 35 ? "bg-gradient-to-r from-emerald-500 to-emerald-300" : "bg-gradient-to-r from-red-600 to-red-400"}`}
             style={{ width: `${hpPct}%` }} />
         </div>
         <div className="mt-1 flex justify-between text-[10px] font-bold leading-none text-white/90">
           <span>Ki</span><span>{Math.round(fighter.ki)} / {Math.round(fighter.maxKi)}</span>
         </div>
         <div className="mt-0.5 h-2 overflow-hidden rounded-full bg-black/70 ring-1 ring-white/25">
-          <div className="h-full rounded-full bg-gradient-to-r from-sky-600 to-cyan-300 transition-all duration-700" style={{ width: `${kiPct}%` }} />
+          <div className="h-full rounded-full bg-gradient-to-r from-sky-600 to-cyan-300 transition-all duration-[1400ms]" style={{ width: `${kiPct}%` }} />
         </div>
       </div>
       <div className={`mt-1.5 flex items-center gap-1 ${align === "right" ? "justify-end" : ""}`} aria-label="Equipo y ultimates">
@@ -98,9 +98,9 @@ function Plate({ fighter, team, align }: { fighter: Fighter; team: TeamState; al
 
 // Pausas dramáticas: cada evento dura lo que merece (ultimate y fases, más).
 const FX_MS: Record<string, number> = {
-  ultimate: 1550, phase: 1650, storyEvent: 1750, faint: 1250, counter: 1100,
-  status: 1000, ki: 920, charge: 920, heal: 900, stun: 900, dodge: 860,
-  fisico: 840, switch: 820, buff: 800, debuff: 800, miss: 800, guard: 760, apoyo: 800,
+  ultimate: 2400, phase: 2400, storyEvent: 2600, faint: 1900, counter: 1700,
+  status: 1600, ki: 1500, charge: 1500, heal: 1500, stun: 1500, dodge: 1400,
+  fisico: 1400, switch: 1300, buff: 1300, debuff: 1300, miss: 1300, guard: 1300, apoyo: 1300,
 };
 const fxMs = (e?: BattleEvent) => FX_MS[e?.kind ?? ""] ?? 840;
 
