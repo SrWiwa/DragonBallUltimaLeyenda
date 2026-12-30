@@ -299,6 +299,33 @@ import a342 from "./assets/orig/anciana-matriarca.webp";
 import a343 from "./assets/orig/anciana-del-gato.webp";
 import a344 from "./assets/orig/alma-anciana.webp";
 import a345 from "./assets/orig/madre-yuna-yuto.webp";
+import a346 from "./assets/orig/boro.webp";
+import a347 from "./assets/orig/zaru.webp";
+import a348 from "./assets/orig/kroko.webp";
+import a349 from "./assets/orig/vael.webp";
+import a350 from "./assets/orig/raion.webp";
+import a351 from "./assets/orig/dialogo-anciana-cosecha.webp";
+import a352 from "./assets/orig/dialogo-anciana-flor-vael.webp";
+import a353 from "./assets/orig/dialogo-anciana-rio-kroko.webp";
+import a354 from "./assets/orig/dialogo-ancianas-agua.webp";
+import a355 from "./assets/orig/dialogo-anciano-asamblea.webp";
+import a356 from "./assets/orig/dialogo-angel-kroko.webp";
+import a357 from "./assets/orig/dialogo-angel-zaru.webp";
+import a358 from "./assets/orig/dialogo-hakaishin-vael-flashback.webp";
+import a359 from "./assets/orig/dialogo-hermano-kroko-2.webp";
+import a360 from "./assets/orig/dialogo-hermano-mayor-kroko.webp";
+import a361 from "./assets/orig/dialogo-kaioshin-raion.webp";
+import a362 from "./assets/orig/dialogo-kroko-cria.webp";
+import a363 from "./assets/orig/dialogo-madre-zaru.webp";
+import a364 from "./assets/orig/dialogo-mujer-fuente.webp";
+import a365 from "./assets/orig/dialogo-nina-reino.webp";
+import a366 from "./assets/orig/dialogo-nina-rezagada.webp";
+import a367 from "./assets/orig/dialogo-nino-maestro.webp";
+import a368 from "./assets/orig/dialogo-nino-reino.webp";
+import a369 from "./assets/orig/dialogo-padre-raion.webp";
+import a370 from "./assets/orig/dialogo-raion-cachorro.webp";
+import a371 from "./assets/orig/dialogo-vael-kaioshin-joven.webp";
+import a372 from "./assets/orig/dialogo-zaru-cria.webp";
 
 
 export const ART: Record<string, string> = {
@@ -600,4 +627,31 @@ export const ART: Record<string, string> = {
   "orig/anciana-del-gato": a343,
   "orig/alma-anciana": a344,
   "orig/madre-yuna-yuto": a345,
+  "orig/boro": a346,
+  "orig/zaru": a347,
+  "orig/kroko": a348,
+  "orig/vael": a349,
+  "orig/raion": a350,
+  "orig/dialogo-anciana-cosecha": a351,
+  "orig/dialogo-anciana-flor-vael": a352,
+  "orig/dialogo-anciana-rio-kroko": a353,
+  "orig/dialogo-ancianas-agua": a354,
+  "orig/dialogo-anciano-asamblea": a355,
+  "orig/dialogo-angel-kroko": a356,
+  "orig/dialogo-angel-zaru": a357,
+  "orig/dialogo-hakaishin-vael-flashback": a358,
+  "orig/dialogo-hermano-kroko-2": a359,
+  "orig/dialogo-hermano-mayor-kroko": a360,
+  "orig/dialogo-kaioshin-raion": a361,
+  "orig/dialogo-kroko-cria": a362,
+  "orig/dialogo-madre-zaru": a363,
+  "orig/dialogo-mujer-fuente": a364,
+  "orig/dialogo-nina-reino": a365,
+  "orig/dialogo-nina-rezagada": a366,
+  "orig/dialogo-nino-maestro": a367,
+  "orig/dialogo-nino-reino": a368,
+  "orig/dialogo-padre-raion": a369,
+  "orig/dialogo-raion-cachorro": a370,
+  "orig/dialogo-vael-kaioshin-joven": a371,
+  "orig/dialogo-zaru-cria": a372,
 };
