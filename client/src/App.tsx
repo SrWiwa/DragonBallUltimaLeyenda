@@ -397,7 +397,7 @@ function HomeTab({ data }: {
             background: "radial-gradient(circle,#fffbe6,#f59e0b 70%,transparent)", boxShadow: "0 0 12px 3px rgba(245,158,11,.85)" }} />
       ))}
       <div className="relative flex h-full items-end justify-center gap-2 px-4 pb-2">
-        <h1 className="font-display mb-[8%] text-7xl leading-none text-white drop-shadow-[0_5px_5px_rgba(0,0,0,.95)] lg:text-9xl">{shownName}</h1>
+        <h1 className="font-display mb-[8%] text-5xl leading-none sm:text-7xl text-white drop-shadow-[0_5px_5px_rgba(0,0,0,.95)] lg:text-9xl">{shownName}</h1>
         <CharacterArt card={heroCard} heroName={heroName} rarityTier={(homeOwned ?? heroOwned)?.rarityTier ?? 0} showLabel={false}
           className="anim-floaty h-[88%] w-auto shrink-0" />
       </div>
@@ -440,10 +440,10 @@ function MasHub({ data, invalidate, setNotice, startBattle, openZoom, openInfo }
     ["partida", "Partida", Menu],
   ] as const;
   return (
-    <div className="grid h-full grid-cols-2 content-center gap-3">
+    <div className="grid h-full grid-cols-1 content-center gap-2 sm:grid-cols-2 sm:gap-3">
       {opts.map(([id, label, Icon]) => (
         <button key={id} type="button" onClick={() => setView(id)}
-          className="db-plate flex h-28 flex-col items-center justify-center gap-2 font-display text-3xl text-white">
+          className="db-plate flex h-20 flex-col sm:h-28 items-center justify-center gap-2 font-display text-3xl text-white">
           <Icon size={38} aria-hidden />{label}
         </button>
       ))}
@@ -1273,7 +1273,7 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
       <section className="relative min-h-0 flex-1 overflow-hidden rounded-3xl ring-1 ring-yellow-300/50">
         <SceneBg scene="vacio" blur={false} />
         <div className="relative flex h-full flex-col p-4">
-          <h1 className="font-display text-5xl text-white drop-shadow-[0_3px_3px_rgba(0,0,0,.9)]">{b.name}</h1>
+          <h1 className="font-display text-3xl text-white drop-shadow sm:text-5xl-[0_3px_3px_rgba(0,0,0,.9)]">{b.name}</h1>
           <p className="max-w-2xl font-semibold text-white/90 drop-shadow">{b.desc}</p>
           <p className="text-sm font-bold text-orange-200">{b.rates.map(([r, w]) => `${r} ${w}%`).join(" · ")} · Pity SSR+ cada 30</p>
           <div className="flex min-h-0 flex-1 items-end justify-center gap-2">

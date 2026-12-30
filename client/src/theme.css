@@ -241,3 +241,6 @@ body {
 .anim-summon-beams { animation: summon-beams 1.7s ease-out both; background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(250,204,21,.5) 0deg 4deg, transparent 4deg 18deg); }
 @keyframes card-burst { 0% { transform: scale(.4) rotateY(90deg); filter: brightness(3); } 55% { transform: scale(1.08) rotateY(0); filter: brightness(1.6); } 100% { transform: scale(1); filter: brightness(1); } }
 .anim-card-reveal { animation: card-burst .8s cubic-bezier(.2,1.4,.4,1) both; }
+@media (max-width: 640px) {
+  .battle-pill { font-size: 1.05rem !important; padding: .45rem .8rem !important; }
+}
