@@ -1415,12 +1415,8 @@ function Training({ data, startBattle }: { data: State; startBattle: (b: BattleS
     { id: "extremo", label: "Extremo", desc: "Equipo completo parejo con jefe, cambios tácticos y ultimates al 80% de Ki para rematar.", levelDelta: 2, count: 6, maxPower: 999, xp: 1650, gems: 12, zeni: 4950, ball: "12%", scene: "vacio" },
   ];
   return (
-    <div className="space-y-4">
-      <h1 className="font-display text-3xl text-orange-300">Entrenamiento contra IA</h1>
-      <p className="font-semibold text-[var(--dim)]">
-        La experiencia depende de la dificultad y los personajes que te saca la IA son
-        siempre aleatorios. Todo combate da zeni y gemas, y rara vez una Bola de Dragón.
-      </p>
+    <div className="flex h-full min-h-0 flex-col gap-2">
+      <h1 className="shrink-0 font-display text-2xl text-orange-300 sm:text-3xl">Entrenamiento contra IA</h1>
       <section className="relative overflow-hidden rounded-3xl ring-1 ring-sky-300/40">
         <SceneBg scene="bills" />
         <div className="relative p-4">
@@ -1434,12 +1430,12 @@ function Training({ data, startBattle }: { data: State; startBattle: (b: BattleS
           </button>
         </div>
       </section>
-      <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid min-h-0 flex-1 grid-cols-2 gap-2 xl:grid-cols-4">
         {difficulties.map((d) => (
           <section key={d.id} className="relative overflow-hidden rounded-3xl ring-1 ring-white/15">
             <SceneBg scene={d.scene} />
-            <div className="relative p-4">
-              <h2 className="font-display text-2xl text-white drop-shadow-[0_2px_3px_rgba(0,0,0,.85)]">{d.label}</h2>
+            <div className="relative p-2.5 sm:p-4">
+              <h2 className="font-display text-xl sm:text-2xl text-white drop-shadow-[0_2px_3px_rgba(0,0,0,.85)]">{d.label}</h2>
               <p className="font-semibold text-white/92">{d.desc}</p>
               <p className="mt-1 text-sm font-bold text-yellow-200">
                 Victoria: +{d.xp} XP · +{d.zeni.toLocaleString("es")} zeni · +{d.gems} gemas · Bola {d.ball}
@@ -1457,10 +1453,6 @@ function Training({ data, startBattle }: { data: State; startBattle: (b: BattleS
           </section>
         ))}
       </div>
-      <p className="text-sm font-semibold text-[var(--dim)]">
-        Consejo: los ataques solo cuestan Ki, sin PP. Carga Ki para los caros, cambia ante tipos
-        desfavorables y suelta el ultimate con el Ki al 80% para rematar: es repetible al volver el Ki al 80%.
-      </p>
     </div>
   );
 }
