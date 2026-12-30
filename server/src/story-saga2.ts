@@ -5319,7 +5319,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "En el gimnasio, Yuna se prepara con sus alumnas. Lleva el pelo suelto, como siempre, y un traje sencillo que le deja moverse. Su madre, ya jubilada, le abrocha un botón con manos de enfermera.",
+     "text": "En el gimnasio, Yuna se prepara con sus alumnas. Lleva el pelo suelto, como siempre, y un traje sencillo que le deja moverse.",
      "arts": [
       "yuna"
      ]

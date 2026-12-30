@@ -251,6 +251,11 @@ export function spouseFighters(
 export function renderSpouseText(text: string, gender: "chico" | "chica"): string {
   if (gender === "chico") return text;
   return text
+    .replaceAll("campeonato", "CAMPEONATO_TMP")
+    .replaceAll("Yuna es mamá", "Yuto es papá")
+    .replaceAll("mamá Yuna", "papá Yuto")
+    .replaceAll("Una Yuna falsa", "Un Yuto falso")
+    .replaceAll("una profesional humana", "un profesional humano")
     .replaceAll("Señora Yuna", "Señor Yuto")
     .replaceAll("La Yuna verdadera", "El Yuto verdadero")
     .replaceAll("Yuna", "Yuto")
@@ -312,7 +317,8 @@ export function renderSpouseText(text: string, gender: "chico" | "chica"): strin
     .replaceAll("Ni a mi madre,", "Ni a mi padre,")
     .replaceAll("la madre con labia", "el padre con labia")
     .replaceAll("la madre reconoce", "el padre reconoce")
-    .replaceAll("la madre mira como", "el padre mira como");
+    .replaceAll("la madre mira como", "el padre mira como")
+    .replaceAll("CAMPEONATO_TMP", "campeonato");
 }
 
 /** Renderiza los tokens de género del guion según la elección chico/chica

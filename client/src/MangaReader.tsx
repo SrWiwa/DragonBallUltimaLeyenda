@@ -463,7 +463,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
   const render = (t: string) => renderStoryText(t, heroName, gender);
   const speaker = render(panel.speaker);
   const isNarration = panel.speaker === "Narración";
-  const artId = panel.effect.art ?? panel.art;
+  const artId = swapSpouseCardId(panel.effect.art ?? panel.art ?? "", gender) || undefined;
   const artCard = artId ? (() => { try { return getCard(artId); } catch { return null; } })() : null;
   const shout = !isNarration && isShout(panel);
   const thought = !isNarration && isThought(panel);

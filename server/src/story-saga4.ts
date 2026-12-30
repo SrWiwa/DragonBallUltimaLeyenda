@@ -2844,7 +2844,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Capitán sin origen",
-     "text": "El saiyan. Y su cachorro. Y la peleona. La lista era correcta.",
+     "text": "{art} {saiyan}. Y su cachorro. Y la peleona. La lista era correcta.",
      "art": "gorath"
     },
     {
@@ -4131,12 +4131,12 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kaio del Norte",
-     "text": "¡Es Morgana! ¡Desde detrás del sello, ha reclutado hechiceros y soldados del espacio para su venganza!",
+     "text": "¡Es Morgana, como temíais desde que oísteis su voz! Desde detrás del sello ha reclutado hechiceros y soldados del espacio para su venganza.",
      "art": "kaio-del-norte"
     },
     {
      "speaker": "Saito",
-     "text": "Morgana... La de la corona. La dueña. Era ella desde el principio.",
+     "text": "Morgana... Su voz en el sello y ahora un ejército. Era ella desde el principio.",
      "art": "joven-saito"
     },
     {
@@ -4245,7 +4245,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Gran hechicero sin origen",
-     "text": "La dueña os manda un saludo, saiyan. Y una advertencia: sus súbditos ya pisan vuestro mundo.",
+     "text": "La dueña os manda un saludo, {saiyan}. Y una advertencia: sus súbditos ya pisan vuestro mundo.",
      "art": "vharos"
     },
     {
@@ -6120,12 +6120,12 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Gorath",
-     "text": "¡Basta de palabras! ¡Velkor, dame la orden y aplasto al saiyan de la cola!",
+     "text": "¡Basta de palabras! ¡Velkor, dame la orden y aplasto a {art} {saiyan} de la cola!",
      "art": "gorath"
     },
     {
      "speaker": "Velkor",
-     "text": "La orden es la de siempre, Gorath: nadie pasa. Ni el saiyan de ki familiar, ni el chico, ni nadie.",
+     "text": "La orden es la de siempre, Gorath: nadie pasa. Ni {art} {saiyan} de ki familiar, ni el chico, ni nadie.",
      "art": "velkor"
     },
     {
@@ -6204,8 +6204,8 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
  ],
  "172": [
   {
-   "title": "Escena 1 — Lo que costó llegar hasta aquí",
-   "flashback": false,
+   "title": "Escena 1 — Lo que costó llegar hasta aquí — FLASHBACK",
+   "flashback": true,
    "lines": [
     {
      "speaker": "Vharos",
@@ -6214,12 +6214,12 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Aka",
-     "text": "Tus runas no vieron esto, Vharos: seguimos en pie y tu fuego se apaga.",
+     "text": "Tus runas no vieron esto, Vharos: seguimos en pie y tu hielo se derrite.",
      "art": "aka"
     },
     {
      "speaker": "Nyxara",
-     "text": "Mis orbes apagan la luz, Lapis. Sin luz, nadie puede resistirse a Morgana.",
+     "text": "Mis sombras apagan la luz, Lapis. Sin luz, nadie puede resistirse a Morgana.",
      "art": "nyxara"
     },
     {
@@ -7064,7 +7064,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Nailo",
-     "text": "Porque yo soy el mayor, Nailo, y mi fuerza aún duerme. Llegará cuando la necesite de verdad.",
+     "text": "Porque yo soy el mayor, Naraka, y tu fuerza aún duerme. Llegará cuando la necesite de verdad.",
      "art": "nailo"
     },
     {
@@ -7089,7 +7089,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Nailo",
-     "text": "Cuando despierte, estaré a tu lado, hermano mayor. Como siempre.",
+     "text": "Cuando despierte, estaré a tu lado, hermano. Como siempre.",
      "art": "nailo"
     },
     {
@@ -8084,7 +8084,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Vegeta",
-     "text": "Kakarotto, deja de presentarte como si esto fuera una fiesta. Hemos venido a entrenar a este saiyan.",
+     "text": "Kakarotto, deja de presentarte como si esto fuera una fiesta. Hemos venido a entrenar a {hero}.",
      "art": "vegeta-blue"
     },
     {
@@ -8284,7 +8284,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Vegeta",
-     "text": "Exacto. Y nadie de mi linaje se rinde por un poco de calor.",
+     "text": "Exacto. Y ningún saiyan de verdad se rinde por un poco de calor.",
      "art": "vegeta-blue"
     },
     {
@@ -8881,7 +8881,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Goku",
-     "text": "¡Eso es! ¡Con tanto {saiyan} de ki divino, Morgana tendrá que venir en persona!",
+     "text": "¡Eso es! ¡Con tanto ki divino, Morgana tendrá que venir en persona!",
      "art": "goku-blue"
     },
     {
@@ -8985,7 +8985,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Morgana",
-     "text": "Shallot en Blue, Giblet en God y el saiyan de ki familiar a las puertas del Dios. Qué familia tan divina.",
+     "text": "Shallot en Blue, Giblet en God y {art} {saiyan} de ki familiar a las puertas del ki divino. Qué familia tan divina.",
      "art": "morgana"
     },
     {
@@ -9005,7 +9005,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Morgana",
-     "text": "Mi orden es mirar, Serath. Hoy quiero ver sufrir al saiyan sin su Dios.",
+     "text": "Mi orden es mirar, Serath. Hoy quiero ver sufrir a {art} {saiyan} sin su ki divino.",
      "art": "morgana"
     },
     {
@@ -9190,7 +9190,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Giblet",
-     "text": "Mi God rojo reconoce al suyo. Bienvenido al ki divino, {hero}.",
+     "text": "Mi God rojo reconoce al suyo. Ya pisas el ki divino, {hero}.",
      "art": "giblet-god"
     },
     {
@@ -9211,7 +9211,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "{hero}",
-     "text": "Soy el Dios Super Saiyan, Morgana. Y no he venido a gritar. He venido a detenerte.",
+     "text": "Soy Super Saiyan God, Morgana. Y no he venido a gritar. He venido a detenerte.",
      "art": "hero-god"
     },
     {
@@ -9269,7 +9269,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Morgana",
-     "text": "No me retiraré ante un Dios recién despertado, saiyan. Mi ki divino es más antiguo.",
+     "text": "No me retiraré ante un ki divino recién despertado, {saiyan}. Mi ki divino es más antiguo.",
      "art": "morgana"
     },
     {
@@ -9444,7 +9444,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Goku",
-     "text": "Eso es, {hero}. Cuando peleas enfadado tu aura ruge, pero un dios no necesita rugir para que tiemble el suelo.",
+     "text": "Eso es, {hero}. Cuando peleas con rabia tu aura ruge, pero un dios no necesita rugir para que tiemble el suelo.",
      "art": "goku-blue"
     },
     {
@@ -9469,7 +9469,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Giblet",
-     "text": "Padre, no te quedes mirando. Si {hero} baja la guardia, hasta yo puedo tumbarlo de un golpe.",
+     "text": "Padre, no te quedes mirando. Si {hero} baja la guardia, hasta yo puedo tumbarte de un golpe.",
      "art": "giblet-god"
     },
     {
@@ -9535,12 +9535,12 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{hero}",
-     "text": "No me siento más fuerte que antes. Me siento más claro. Como si el ruido se hubiera ido a otra habitación.",
+     "text": "No me siento más fuerte que antes. Me siento con la mente clara. Como si el ruido se hubiera ido a otra habitación.",
      "art": "hero-god"
     },
     {
      "speaker": "Vegeta",
-     "text": "Bien. Un dios claro es más peligroso que un bruto furioso. No lo olvides cuando Morgana sonría.",
+     "text": "Bien. Un ki divino sereno es más peligroso que un bruto furioso. No lo olvides cuando Morgana sonría.",
      "art": "vegeta-blue"
     }
    ]
@@ -9670,7 +9670,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Dorgath",
-     "text": "Yo solo he venido a medir al {saiyan} de ki divino. Si me decepciona, rompo el templo y me voy.",
+     "text": "Yo solo he venido a medir a {art} {saiyan} de ki divino. Si me decepciona, rompo el templo y me voy.",
      "art": "dorgath"
     },
     {
@@ -9680,7 +9680,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{hero}",
-     "text": "Serath, Kaitha, Dorgath. Tres nombres nuevos y la misma costumbre de entrar sin llamar.",
+     "text": "Serath, Kaitha, Dorgath. Tres nombres conocidos y la misma costumbre de entrar sin llamar.",
      "art": "hero-god"
     },
     {
@@ -9695,7 +9695,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Goku",
-     "text": "Vegeta, espera. Si {hero} pelea solo, aprende más. Nosotros vigilamos que no hagan trampas.",
+     "text": "Vegeta, espera. Si {hero} pelea en solitario, aprende más. Nosotros vigilamos que no hagan trampas.",
      "art": "goku-blue"
     },
     {
@@ -9731,7 +9731,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Serath",
-     "text": "Ya es tarde para el ridículo. Morgana tendrá su informe: {hero} controla el ki divino y no pelea solo.",
+     "text": "Ya es tarde para el ridículo. Morgana tendrá su informe: {hero} controla el ki divino y no pelea en solitario.",
      "art": "serath"
     },
     {
@@ -9751,7 +9751,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Naraka",
-     "text": "Naraka ha sentido las grietas temblar durante la pelea. No era el templo. Era algo lejos, muy lejos.",
+     "text": "He sentido las grietas temblar durante la pelea. No era el templo. Era algo lejos, muy lejos.",
      "art": "naraka-potencial"
     },
     {
@@ -10010,7 +10010,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Glacier",
-     "text": "Golden. Así se llama esto. No es un disfraz, es mi sangre por fin despierta del todo.",
+     "text": "Dorado. Así se llama esto. No es un disfraz, es mi sangre por fin despierta del todo.",
      "art": "glacier-final"
     },
     {
@@ -10165,7 +10165,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Glacier",
-     "text": "Saiyan divino, no te metas. Esto es entre Kael y yo desde antes de que tuvieras ki de dios.",
+     "text": "{saiyan} de ki divino, no te metas. Esto es entre Kael y yo desde antes de que tuvieras ki de dios.",
      "art": "glacier-dorado"
     },
     {
@@ -10236,7 +10236,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Glacier",
-     "text": "Otro día, Kael. Sin ciudad, sin testigos, sin tu compañero de ki divino mirando. Solo tú y mi oro.",
+     "text": "Otro día, Kael. Sin ciudad, sin testigos, sin tu compañía de ki divino mirando. Solo tú y mi oro.",
      "art": "glacier-dorado"
     },
     {
@@ -10259,7 +10259,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Glacier",
-     "text": "Páramo vacío, Kael. Ni ciudad, ni familia, ni {saiyan} de ki divino. Como pediste sin pedirlo.",
+     "text": "Páramo vacío, Kael. Ni ciudad, ni familia, ni {art} {saiyan} de ki divino. Como pediste sin pedirlo.",
      "art": "glacier-dorado"
     },
     {
@@ -10671,7 +10671,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Kael",
-     "text": "No es piedad, Glacier. Es que protejo, no vengo. Matarte no devuelve a nadie ni cierra ninguna grieta.",
+     "text": "No es piedad, Glacier. Es que protejo, no me vengo. Matarte no devuelve a nadie ni cierra ninguna grieta.",
      "art": "kael"
     },
     {
@@ -11115,7 +11115,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Serath",
-     "text": "Saiyan divino, tu ki divino es hermoso, pero Morgana ya sabe cómo cansarlo.",
+     "text": "{saiyan} de ki divino, tu ki es hermoso, pero Morgana ya sabe cómo cansarlo.",
      "art": "serath"
     },
     {
@@ -11146,7 +11146,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Serath",
-     "text": "Morgana vendrá, Kaitha. Y cuando venga, ni el ki divino ni el llave bastarán.",
+     "text": "Morgana vendrá, Kaitha. Y cuando venga, ni el ki divino ni la llave bastarán.",
      "art": "serath"
     },
     {
@@ -11461,7 +11461,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Shallot",
-     "text": "Kael, escúchame como padre: no eres una puerta. Eres quien decide si la puerta se abre.",
+     "text": "Kael, escúchame como a un padre: no eres una puerta. Eres quien decide si la puerta se abre.",
      "art": "shallot-blue"
     },
     {
@@ -11601,7 +11601,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "{hero}",
-     "text": "Kael, nos has contado tu infancia en dos escenas y ya entiendo tu calma de otra manera.",
+     "text": "Kael, nos has contado tu infancia y ya entiendo tu calma de otra manera.",
      "art": "hero-god"
     },
     {
@@ -11669,7 +11669,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Morgana",
-     "text": "Saiyan divino, tu ki divino es bonito, pero mi forma divina lo apagará como una vela.",
+     "text": "{saiyan} de ki divino, tu ki es bonito, pero mi forma divina lo apagará como una vela.",
      "art": "morgana"
     },
     {
@@ -11829,7 +11829,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Jiren",
-     "text": "Saiyan divino. Tu ki es claro y tu familia es ruidosa. Kael ha elegido bien su sitio.",
+     "text": "{saiyan} de ki divino. Tu ki es claro y tu familia es ruidosa. Kael ha elegido bien su sitio.",
      "art": "jiren"
     },
     {
@@ -12144,7 +12144,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Goku",
-     "text": "¡Lo sabía! ¡Super Saiyan Blue! {hero} lo ha despertado en mitad de la batalla final.",
+     "text": "¡Lo sabía! ¡Super Saiyan Blue! {hero} lo ha despertado en mitad de la batalla.",
      "art": "goku-blue"
     },
     {
@@ -12159,7 +12159,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Morgana",
-     "text": "¿Azul? ¿Un ki divino azul contra mi forma divina? ¡No me harás sombra, saiyan de ki familiar!",
+     "text": "¿Azul? ¿Un ki divino azul contra mi forma divina? ¡No me harás sombra, {saiyan} de ki familiar!",
      "art": "morgana-divina"
     }
    ]

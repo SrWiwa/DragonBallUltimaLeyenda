@@ -118,7 +118,12 @@ function load(): Save {
     if (!Array.isArray(save.profile.achievements)) save.profile.achievements = [];
     // Migración nombre canónico: Shion (chico) / Shara (chica). La partida
     // antigua conserva todo su progreso; solo cambia el nombre mostrado.
-    save.profile.heroGender = save.profile.heroGender === "chica" ? "chica" : "chico";
+    // Género guardado manda; si una partida antigua/importada no lo trae,
+    // se detecta por el nombre canónico: Shara = chica (Yuto), Shion = chico (Yuna).
+    const rawGender = (parsed.profile as { heroGender?: unknown } | undefined)?.heroGender;
+    save.profile.heroGender = rawGender === "chica" || rawGender === "chico"
+      ? rawGender
+      : save.profile.heroName === "Shara" ? "chica" : "chico";
     if (save.profile.heroName) save.profile.heroName = heroNameFor(save.profile.heroGender);
     if (!save.profile.achievements.includes(SAGA1_MARKER)) save.profile.storyChapter = 0;
     save.profile.storyChapter = Math.min(
@@ -221,8 +226,8 @@ function sanitizeImportedSave(raw: unknown): Save {
   const save: Save = {
     ...base,
     profile: {
-      heroName: heroName ? heroNameFor(p.heroGender === "chica" ? "chica" : "chico") : null,
-      heroGender: p.heroGender === "chica" ? "chica" : "chico",
+      heroName: heroName ? heroNameFor(p.heroGender === "chica" || p.heroGender === "chico" ? p.heroGender : heroName === "Shara" ? "chica" : "chico") : null,
+      heroGender: p.heroGender === "chica" || p.heroGender === "chico" ? p.heroGender : heroName === "Shara" ? "chica" : "chico",
       displayName: typeof p.displayName === "string" ? p.displayName.slice(0, 60) : null,
       zeni: clampInt(p.zeni, 0, 999_999_999, 0),
       stones: clampInt(p.stones, 0, 999_999_999, 0),
