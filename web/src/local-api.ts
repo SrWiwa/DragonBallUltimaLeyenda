@@ -12,7 +12,7 @@ import {
   canonicalTeamForGender, isBannerLocked, isCardVisibleForGender, mergeChosenCounterpartOwned,
   RARITY_XP_PER_DUPE, defaultEquipped,
   getCard, heroNameFor, isArtPending, learnedMoves, learnset, maxRarityTier, rarityTierForXp,
-  leagueFor, seasonKey, xpForLevel, SAGA3_CARD_IDS, type Rarity,
+  leagueFor, seasonKey, xpForLevel, SAGA3_CARD_IDS, SAGA4_CARD_IDS, type Rarity,
 } from "./server/catalog";
 import {
   aiChoice, createBattle, resolveRound,
@@ -470,7 +470,7 @@ function planPveRewards(
     won, zeni, stones, xp, dragonBall, reminder, grantedCards, dupeCard, leveled, autoLearned,
     ...(mode === "story" ? {
       firstClear, chapterId, storyChapter: p.storyChapter,
-      bannerUnlocked: firstClear && chapterId !== undefined && (chapterId === 60 || chapterId === 120 || chapterId >= CHAPTERS.length),
+      bannerUnlocked: firstClear && chapterId !== undefined && (chapterId === 60 || chapterId === 120 || chapterId === 150 || chapterId >= CHAPTERS.length),
     } : {}),
   };
 }
@@ -654,6 +654,7 @@ export const api = {
       const pool = CARDS.filter((c) => c.obtain === "gacha" && !isArtPending(c.id)
         && isCardVisibleForGender(c.id, p.heroGender)
         && (p.storyChapter >= 150 || !SAGA3_CARD_IDS.has(c.id))
+        && (p.storyChapter >= 210 || !SAGA4_CARD_IDS.has(c.id))
         && (c.rarity === "LR" || c.rarity === "DIVINA"));
       const divina = pool.filter((c) => c.rarity === "DIVINA");
       const lr = pool.filter((c) => c.rarity === "LR");
@@ -693,7 +694,7 @@ export const api = {
     // Pity SSR+ con fallback: banners sin UR (Saga 3) dan SSR/DIVINA
     // según sus tasas, nunca una rareza inexistente en su pool.
     const pickPity = (): string => {
-      if (pool.some((c) => c.rarity === "UR")) return pick(Math.random() < 0.25 ? "UR" : "SSR");
+      if (pool.some((c) => c.rarity === "UR") && pool.some((c) => c.rarity === "SSR")) return pick(Math.random() < 0.25 ? "UR" : "SSR");
       const options = banner.rates.filter(([r]) =>
         RARITY_ORDER.indexOf(r) >= RARITY_ORDER.indexOf("SSR")
         && pool.some((c) => c.rarity === r));
@@ -753,7 +754,7 @@ export const api = {
     return {
       ok: true, firstClear: true, zeni: chapter.rewardZeni, stones: chapter.rewardStones,
       grantedCards: chapter.grantCards.map((id) => swapSpouseCardId(id, p.heroGender)), storyChapter: chapter.id,
-      bannerUnlocked: chapter.id === 60 || chapter.id === 120 || chapter.id >= CHAPTERS.length,
+      bannerUnlocked: chapter.id === 60 || chapter.id === 120 || chapter.id === 150 || chapter.id >= CHAPTERS.length,
     };
   },
 

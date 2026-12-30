@@ -166,6 +166,15 @@ const NARRATION_ART: [RegExp, string][] = [
   [/Super C-17|Super 17/, "super-c17-gt"], [/Eis Shenron/, "eis-shenron"],
   [/Nuova Shenron/, "nuova-shenron"], [/\bBaby\b/, "baby"],
   [/\bWhis\b/, "whis"], [/\bPan\b/, "pan"],
+  [/Morgana transformada|Morgana divina/, "morgana-divina"],
+  [/Naraka Potencial|Potencial Desatado de Naraka/, "naraka-potencial"],
+  [/\bNailaro\b/, "nailaro"], [/\bVharos\b/, "vharos"], [/\bNyxara\b/, "nyxara"],
+  [/\bOrvath\b/, "orvath"], [/\bZhalia\b/, "zhalia"], [/\bGorath\b/, "gorath"],
+  [/\bVelkor\b/, "velkor"], [/\bSerath\b/, "serath"], [/\bKaitha\b/, "kaitha"],
+  [/\bDorgath\b/, "dorgath"], [/\bJiren\b/, "jiren"],
+  [/Glacier Golden|Golden Glacier/, "glacier-dorado"],
+  [/Goku Blue/, "goku-blue"], [/Vegeta Blue/, "vegeta-blue"],
+  [/Shallot Blue/, "shallot-blue"], [/Giblet God/, "giblet-god"],
   [/\bKael\b/, "kael"], [/\bVexal\b/, "vexal"], [/\bBront\b/, "bront"],
   [/C-17/, "c17"],
 ];
@@ -191,6 +200,16 @@ const SPEAKER_ART: Record<string, string> = {
   Lira: "madre-de-kael", Doran: "padre-de-kael",
   "Soldado de Glacier": "soldado-raso-glacier",
   Vexal: "vexal", Bront: "bront", Kael: "kael", "C-17": "c17",
+  Vharos: "vharos", Nyxara: "nyxara", Orvath: "orvath", Zhalia: "zhalia",
+  Gorath: "gorath", Velkor: "velkor", Serath: "serath", Kaitha: "kaitha",
+  Dorgath: "dorgath", Nailaro: "nailaro", Jiren: "jiren",
+  "Morgana transformada": "morgana-divina", "Morgana divina": "morgana-divina",
+  "Naraka Potencial Desatado": "naraka-potencial",
+  "Goku Blue": "goku-blue", "Vegeta Blue": "vegeta-blue",
+  "Shallot Blue": "shallot-blue", "Giblet God": "giblet-god",
+  "Glacier Golden": "glacier-dorado", "Kaio del Norte": "kaio-del-norte",
+  "Voz de Kaio del Norte": "kaio-del-norte", Biru: "biru",
+  Daikon: "daikon-purificado", Zuke: "zuke-ssj", Korn: "korn-ssj", Nasu: "nasu-ssj",
 };
 
 // Solo viñetas: notas de guion, tokens y resúmenes de arco que el documento
@@ -235,11 +254,11 @@ function narrationOverride(chapterId: number, text: string):
   }
   // Saga 3: Saito ya es joven en la narración presente; en el flashback
   // del pueblo Kael sale niño con su diseño propio, nunca el adulto.
-  if (chapterId >= 121 && /joven Kael|Kael despertó|ruinas de su pueblo|valle terrícola de casas bajas/.test(text)) {
+  if (chapterId >= 121 && chapterId <= 150 && /joven Kael|Kael despertó|ruinas de su pueblo|valle terrícola de casas bajas/.test(text)) {
     return { art: "kael-nino" };
   }
   if (chapterId >= 121 && /\bSaito\b/.test(text) && !/aún era un niño/.test(text)) {
-    return { art: "joven-saito" };
+    return { art: /Super Saiyan 2|SSJ2/.test(text) ? "joven-saito-ssj2" : "joven-saito" };
   }
   return undefined;
 }
@@ -347,6 +366,18 @@ const SAGA3_SCENE_BG: Record<number, SceneId[]> = {
 };
 function panelScene(chapterId: number, sceneIdx: number, title: string, fallback: SceneId): SceneId {
   const t = title.toLowerCase();
+  if (chapterId >= 151) {
+    if (/casa|hogar|desayuno|familia/.test(t)) return "casa";
+    if (/atalaya/.test(t)) return "atalaya";
+    if (/templo|umbral|namek/.test(t)) return "templo";
+    if (/capital|patrulla|ciudad/.test(t)) return "capital";
+    if (/dojo|escuela|entrenamiento/.test(t)) return "dojo";
+    if (/playa|orilla|costa/.test(t)) return "playa";
+    if (/laboratorio|taller/.test(t)) return "laboratorio";
+    if (/bills|biru|dios destructor/.test(t)) return "bills";
+    if (/espacio|flota|universos|sello|grieta/.test(t)) return "vacio";
+    return fallback;
+  }
   if (chapterId >= 121) return SAGA3_SCENE_BG[chapterId]?.[sceneIdx] ?? fallback;
   if (chapterId >= 61) return SAGA2_SCENE_BG[chapterId]?.[sceneIdx] ?? fallback;
   if (/planeta de kaio|planeta de bills/.test(t)) return "bills";

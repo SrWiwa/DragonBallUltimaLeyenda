@@ -258,6 +258,18 @@ import a302 from "./assets/thumb/orig/kael-nino.webp";
 import a303 from "./assets/thumb/orig/soldado-raso-glacier.webp";
 import a304 from "./assets/thumb/orig/vexal.webp";
 import a305 from "./assets/thumb/orig/bront.webp";
+import a306 from "./assets/thumb/orig/morgana-divina.webp";
+import a307 from "./assets/thumb/orig/vharos.webp";
+import a308 from "./assets/thumb/orig/nyxara.webp";
+import a309 from "./assets/thumb/orig/orvath.webp";
+import a310 from "./assets/thumb/orig/zhalia.webp";
+import a311 from "./assets/thumb/orig/gorath.webp";
+import a312 from "./assets/thumb/orig/velkor.webp";
+import a313 from "./assets/thumb/orig/serath.webp";
+import a314 from "./assets/thumb/orig/kaitha.webp";
+import a315 from "./assets/thumb/orig/dorgath.webp";
+import a316 from "./assets/thumb/orig/naraka-potencial.webp";
+import a317 from "./assets/thumb/orig/nailaro.webp";
 
 export const ART_THUMB: Record<string, string> = {
   "orig/protagonista-base": a0,
@@ -518,4 +530,16 @@ export const ART_THUMB: Record<string, string> = {
   "orig/soldado-raso-glacier": a303,
   "orig/vexal": a304,
   "orig/bront": a305,
+  "orig/morgana-divina": a306,
+  "orig/vharos": a307,
+  "orig/nyxara": a308,
+  "orig/orvath": a309,
+  "orig/zhalia": a310,
+  "orig/gorath": a311,
+  "orig/velkor": a312,
+  "orig/serath": a313,
+  "orig/kaitha": a314,
+  "orig/dorgath": a315,
+  "orig/naraka-potencial": a316,
+  "orig/nailaro": a317,
 };

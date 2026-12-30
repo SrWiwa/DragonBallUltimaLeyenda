@@ -259,6 +259,18 @@ import a302 from "./assets/orig/kael-nino.webp";
 import a303 from "./assets/orig/soldado-raso-glacier.webp";
 import a304 from "./assets/orig/vexal.webp";
 import a305 from "./assets/orig/bront.webp";
+import a306 from "./assets/orig/morgana-divina.webp";
+import a307 from "./assets/orig/vharos.webp";
+import a308 from "./assets/orig/nyxara.webp";
+import a309 from "./assets/orig/orvath.webp";
+import a310 from "./assets/orig/zhalia.webp";
+import a311 from "./assets/orig/gorath.webp";
+import a312 from "./assets/orig/velkor.webp";
+import a313 from "./assets/orig/serath.webp";
+import a314 from "./assets/orig/kaitha.webp";
+import a315 from "./assets/orig/dorgath.webp";
+import a316 from "./assets/orig/naraka-potencial.webp";
+import a317 from "./assets/orig/nailaro.webp";
 
 
 export const ART: Record<string, string> = {
@@ -520,4 +532,16 @@ export const ART: Record<string, string> = {
   "orig/soldado-raso-glacier": a303,
   "orig/vexal": a304,
   "orig/bront": a305,
+  "orig/morgana-divina": a306,
+  "orig/vharos": a307,
+  "orig/nyxara": a308,
+  "orig/orvath": a309,
+  "orig/zhalia": a310,
+  "orig/gorath": a311,
+  "orig/velkor": a312,
+  "orig/serath": a313,
+  "orig/kaitha": a314,
+  "orig/dorgath": a315,
+  "orig/naraka-potencial": a316,
+  "orig/nailaro": a317,
 };

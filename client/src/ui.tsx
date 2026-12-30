@@ -107,13 +107,13 @@ const CATEGORIES: Record<string, Category> = {
 };
 export function cardCategory(card: CardDef): Category {
   const id = card.id; const form = card.form;
-  if (id.startsWith("shallet") || /Fusión/.test(form) || ["gogeta", "gogeta-ssj", "gogeta-blue", "vegetto", "kefla", "kefla-ssj2", "darkarak", "lapis-rudo"].includes(id))
+  if (id.startsWith("shallet") || /Fusión/.test(form) || ["gogeta", "gogeta-ssj", "gogeta-blue", "vegetto", "kefla", "kefla-ssj2", "darkarak", "lapis-rudo", "nailaro"].includes(id))
     return CATEGORIES.fusion!;
   // Linaje antes que Maligno: Freezer, Cooler y Glacier son Raza de Freezer
   // en todas sus formas; Darko y Narak son Namekiano aunque sean oscuros.
   if (["freezer", "cooler", "glacier", "soldado-raso-glacier", "vexal", "bront"].some((p) => id.startsWith(p)))
     return CATEGORIES.razaFreezer!;
-  if (id === "darko" || id === "narak" || id === "naraka" || id === "escaro") return CATEGORIES.namekiano!;
+  if (id === "darko" || id === "narak" || id.startsWith("naraka") || id === "escaro") return CATEGORIES.namekiano!;
   if (["capitan-escarcha", "granizo", "ventisca", "bruma", "helada"].includes(id))
     return CATEGORIES.exploradoresHielo!;
   // Daikon purificado ya no es maligno: saiyan puro, como su linaje.
@@ -121,7 +121,7 @@ export function cardCategory(card: CardDef): Category {
     return CATEGORIES.saiyan!;
   if (id === "c17" || id.startsWith("super-c17")) return CATEGORIES.androide!;
   if (/Maligno|maligno|Corrupto|oscuro|Black/.test(form) || id.startsWith("daikon") ||
-      ["zuke", "korn", "nasu", "cellion", "hatchi", "morgana", "baby", "super-baby"].some((p) => id.startsWith(p)) ||
+      ["zuke", "korn", "nasu", "cellion", "hatchi", "morgana", "baby", "super-baby", "vharos", "nyxara", "orvath", "zhalia", "gorath", "velkor", "serath", "kaitha", "dorgath"].some((p) => id.startsWith(p)) ||
       ["cell-base", "cell", "moro", "moro-androide", "moro-merus", "gas", "gas-full", "gas-esqueletico", "zamasu", "goku-black"].includes(id))
     return CATEGORIES.maligno!;
   if (/Dios|Ángel|Hakaishin|Ultra|Beast|divina|Destrucción|Purificado|Rey de Todo/.test(form) ||

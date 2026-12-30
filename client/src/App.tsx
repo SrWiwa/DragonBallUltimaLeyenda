@@ -20,6 +20,7 @@ import {
 import { SAGA1_DIALOGUE } from "../../server/src/story-saga1-dialogue";
 import { SAGA2_DIALOGUE } from "../../server/src/story-saga2";
 import { SAGA3_DIALOGUE } from "../../server/src/story-saga3";
+import { SAGA4_DIALOGUE } from "../../server/src/story-saga4";
 import { allMissionStates } from "../../server/src/missions";
 import type { BattleState, Choice, Difficulty, FighterInput } from "../../server/src/engine";
 import { Arena, PvEBattle, type PveRewards } from "./Battle";
@@ -92,8 +93,11 @@ export function App() {
         lines.push(`Capítulo ${chapter.id} repetido: recompensa reducida, sin cartas nuevas.`);
       }
       if (r.bannerUnlocked && (r.storyChapter ?? 0) >= CHAPTERS.length) {
+        lines.push("¡Has completado la Saga 4 entera! Banner «Saga 4» desbloqueado en Invocar.");
+        lines.push("SAGA 5 — Black Glacier. Continuará...");
+      } else if (r.bannerUnlocked && (r.storyChapter ?? 0) >= 150) {
         lines.push("¡Has completado la Saga 3 entera! Banner «Saga 3» desbloqueado en Invocar.");
-        lines.push("SAGA 4 — Continuará...");
+        lines.push("La Saga 4, la venganza de Morgana, ya te espera en Historia.");
       } else if (r.bannerUnlocked && (r.storyChapter ?? 0) >= 120) {
         lines.push("¡Has completado la Saga 2 entera! Banner «Saga 2» desbloqueado en Invocar.");
         lines.push("La Saga 3, el terrícola más fuerte, ya te espera en Historia.");
@@ -611,7 +615,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
   const gender = data.profile.heroGender ?? "chico";
   const progress = Math.min(CHAPTERS.length, Math.max(0, data.profile.storyChapter));
   const [selectedId, setSelectedId] = useState<number | null>(null);
-  const [arcSel, setArcSel] = useState(() => Math.min(15, data.profile.storyChapter >= 120 ? 11 + Math.floor(Math.min(29, data.profile.storyChapter - 120) / 6) : Math.floor(Math.min(119, Math.max(0, data.profile.storyChapter)) / 12) + 1));
+  const [arcSel, setArcSel] = useState(() => (STORY_ARCS.find((a) => data.profile.storyChapter < a.to) ?? STORY_ARCS[STORY_ARCS.length - 1]!).arc);
   const [reachedEnd, setReachedEnd] = useState(false);
   useEffect(() => {
     document.body.classList.toggle("modal-open", selectedId !== null);
@@ -636,8 +640,11 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
         `Progreso de historia: ${r.storyChapter}/${CHAPTERS.length}.`,
       ];
       if (r.bannerUnlocked && (r.storyChapter ?? 0) >= CHAPTERS.length) {
+        lines.push("¡Has completado la Saga 4 entera! Banner «Saga 4» desbloqueado en Invocar.");
+        lines.push("SAGA 5 — Black Glacier. Continuará...");
+      } else if (r.bannerUnlocked && (r.storyChapter ?? 0) >= 150) {
         lines.push("¡Has completado la Saga 3 entera! Banner «Saga 3» desbloqueado en Invocar.");
-        lines.push("SAGA 4 — Continuará...");
+        lines.push("La Saga 4, la venganza de Morgana, ya te espera en Historia.");
       } else if (r.bannerUnlocked && (r.storyChapter ?? 0) >= 120) {
         lines.push("¡Has completado la Saga 2 entera! Banner «Saga 2» desbloqueado en Invocar.");
         lines.push("La Saga 3, el terrícola más fuerte, ya te espera en Historia.");
@@ -652,7 +659,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
   });
 
   if (selected) {
-    const scenes = SAGA1_DIALOGUE[selected.id] ?? SAGA2_DIALOGUE[selected.id] ?? SAGA3_DIALOGUE[selected.id] ?? [];
+    const scenes = SAGA1_DIALOGUE[selected.id] ?? SAGA2_DIALOGUE[selected.id] ?? SAGA3_DIALOGUE[selected.id] ?? SAGA4_DIALOGUE[selected.id] ?? [];
     const done = selected.id <= progress;
     const isLastScene = reachedEnd;
     const render = (text: string) => renderStoryText(text, heroName, gender);
@@ -759,7 +766,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
         <h1 className="font-display text-4xl text-orange-300">Historia</h1>
         <p className="font-bold text-yellow-200">{progress}/{CHAPTERS.length} · Siguiente: {Math.min(CHAPTERS.length, progress + 1)}</p>
       </div>
-      <div className="grid shrink-0 grid-cols-5 gap-1.5 lg:grid-cols-[repeat(15,minmax(0,1fr))]">
+      <div className="grid shrink-0 grid-cols-7 gap-1 lg:grid-cols-[repeat(21,minmax(0,1fr))]">
         {STORY_ARCS.map((a) => (
           <button key={a.arc} type="button" onClick={() => setArcSel(a.arc)}
             className={`rounded-xl px-1 py-2 font-display text-lg ${a.arc === arcSel ? "bg-orange-600 text-white" : "bg-white/10 text-[var(--dim)]"}`}>
@@ -791,7 +798,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
           );
         })}
       </div>
-      {progress >= CHAPTERS.length && <p className="shrink-0 text-center font-display text-2xl text-yellow-200">SAGA 4 — Continuará...</p>}
+      {progress >= CHAPTERS.length && <p className="shrink-0 text-center font-display text-2xl text-yellow-200">SAGA 5 — Black Glacier. Continuará...</p>}
     </div>
   );
 }

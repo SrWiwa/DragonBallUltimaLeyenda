@@ -247,7 +247,7 @@ const SAGA2: Tuple[] = [
   ["pyraxis", "Pyraxis", "Ejército Demoníaco", "UR", "AGL", "orig/pyraxis", 172, "veloz", "Dos Espadas de Pyraxis", "Cruce Demoníaco", undefined, "gacha"],
   ["gomahra-tercer-ojo", "Gomahra", "Tercer Ojo", "DIVINA", "STR", "orig/gomahra-tercer-ojo", 252, "fisico", "Puño del Tercer Ojo", "Rayo del Tercer Ojo", undefined, "gacha"],
   ["zakuro", "Zakuro", "Kaioshin Glind", "LR", "INT", "orig/zakuro", 216, "apoyo", "Parálisis", "Juicio del Reino Demoníaco", undefined, "gacha"],
-  ["naraka", "Naraka", "Hermano Mayor de Nailo", "UR", "PHY", "orig/naraka", 180, "tanque", "Makankosappo Oscuro", "Granada Infernal", undefined, "gacha"],
+  ["naraka", "Naraka", "Hermano Mayor de Nailo", "UR", "PHY", "orig/naraka", 180, "tanque", "Makankosappo Oscuro", "Granada Infernal", "naraka-potencial", "gacha"],
 ];
 export const SAGA2_CARD_IDS: ReadonlySet<string> = new Set(SAGA2.map((t) => t[0]));
 
@@ -269,6 +269,27 @@ const SAGA3: Tuple[] = [
   ["bront", "Bront", "Oficial de Glacier", "SSR", "PHY", "orig/bront", 100, "tanque", "Puño de Bront", "Muro de Bront", undefined, "gacha"],
 ];
 export const SAGA3_CARD_IDS: ReadonlySet<string> = new Set(SAGA3.map((t) => t[0]));
+
+// Saga 4: diseños aprobados por Pkm uno a uno (2026-12-30). Hechiceros y
+// soldados reclutados por Morgana, su élite, Naraka Potencial Desatado,
+// Nailaro (fusión Nailo + Escaro) y Morgana transformada divina. Banner
+// «Saga 4» bloqueado hasta completar el capítulo 210; hasta entonces no
+// se filtran a Leyendas/Divino/Personajes Historia/Shenron.
+const SAGA4: Tuple[] = [
+  ["vharos", "Vharos", "Hechicero de Morgana", "UR", "INT", "orig/vharos", 184, "ki", "Sello de Vharos", "Juicio del Sello Roto", undefined, "gacha"],
+  ["nyxara", "Nyxara", "Hechicera de Morgana", "UR", "TEQ", "orig/nyxara", 182, "ki", "Orbes de Nyxara", "Eclipse Esmeralda", undefined, "gacha"],
+  ["orvath", "Orvath", "Hechicero de Morgana", "UR", "INT", "orig/orvath", 186, "apoyo", "Cristal de Orvath", "Pacto del Anciano", undefined, "gacha"],
+  ["zhalia", "Zhalia", "Soldada del Espacio", "UR", "AGL", "orig/zhalia", 184, "veloz", "Ráfaga de Zhalia", "Orden de la Capitana", undefined, "gacha"],
+  ["gorath", "Gorath", "Soldado del Espacio", "UR", "PHY", "orig/gorath", 188, "tanque", "Embate de Gorath", "Muro de la Legión", undefined, "gacha"],
+  ["velkor", "Velkor", "Soldado del Espacio", "UR", "AGL", "orig/velkor", 182, "veloz", "Disparo de Velkor", "Caza Violeta", undefined, "gacha"],
+  ["serath", "Serath", "Élite de Morgana", "LR", "INT", "orig/serath", 206, "ki", "Hoja de Serath", "Sentencia de la Élite", undefined, "gacha"],
+  ["kaitha", "Kaitha", "Élite de Morgana", "LR", "AGL", "orig/kaitha", 204, "veloz", "Danza de Kaitha", "Eclipse de la Élite", undefined, "gacha"],
+  ["dorgath", "Dorgath", "Élite de Morgana", "LR", "PHY", "orig/dorgath", 208, "tanque", "Puño de Dorgath", "Juicio de la Élite", undefined, "gacha"],
+  ["naraka-potencial", "Naraka", "Potencial Desatado", "LR", "PHY", "orig/naraka-potencial", 214, "tanque", "Makankosappo", "Granada Infernal Máxima", undefined, "gacha"],
+  ["nailaro", "Nailaro", "Fusión de Nailo y Escaro", "LR", "TEQ", "orig/nailaro", 220, "apoyo", "Makankosappo", "Bendición del Guardián Fusionado", undefined, "gacha"],
+  ["morgana-divina", "Morgana", "Transformada Divina", "DIVINA", "INT", "orig/morgana-divina", 256, "ki", "Sello Divino de Morgana", "Venganza entre Universos", undefined, "gacha"],
+];
+export const SAGA4_CARD_IDS: ReadonlySet<string> = new Set(SAGA4.map((t) => t[0]));
 
 const REAL: Tuple[] = [
   ["goku", "Goku", "Base", "SSR", "AGL", "real/goku-base", 130, "equilibrado", "Kamehameha", "Genkidama"],
@@ -423,6 +444,7 @@ export const CARDS: CardDef[] = [
   ...HISTORIA.map((t) => toCard(t, "original")),
   ...SAGA2.map((t) => toCard(t, "original")),
   ...SAGA3.map((t) => toCard(t, "original")),
+  ...SAGA4.map((t) => toCard(t, "original")),
   ...REAL.map((t) => toCard(t, "real")),
 ];
 export const CARD_MAP = new Map(CARDS.map((c) => [c.id, c]));
@@ -663,6 +685,18 @@ const FAMILIES: [string, string[]][] = [
   ["narak", ["Makankosappo Oscuro", "Granada Infernal", "Brazo Elástico", "Masenko"]],
   ["darkarak", ["Makankosappo Oscuro", "Granada Infernal", "Onda Demoníaca Explosiva", "Masenko"]],
   ["hatchi", ["Control Tecnológico", "Posesión Tsufur", "Bola Mortal de la Venganza"]],
+  ["vharos", ["Sello de Vharos", "Telequinesis", "Barrera de Ki", "Juicio del Sello Roto"]],
+  ["nyxara", ["Orbes de Nyxara", "Barrera de Energía", "Eclipse Esmeralda", "Telequinesis"]],
+  ["orvath", ["Cristal de Orvath", "Telequinesis", "Pacto del Anciano", "Barrera de Ki"]],
+  ["zhalia", ["Ráfaga de Zhalia", "Disparo de Bláster", "Zanzoken", "Orden de la Capitana"]],
+  ["gorath", ["Embate de Gorath", "Onda de Choque", "Muro de la Legión", "Puño Sísmico"]],
+  ["velkor", ["Disparo de Velkor", "Zanzoken", "Caza Violeta", "Ráfaga Violeta"]],
+  ["serath", ["Hoja de Serath", "Telequinesis", "Sentencia de la Élite", "Sello Violeta"]],
+  ["kaitha", ["Danza de Kaitha", "Zanzoken", "Eclipse de la Élite", "Hoja Azul"]],
+  ["dorgath", ["Puño de Dorgath", "Onda de Choque", "Juicio de la Élite", "Muro Naranja"]],
+  ["naraka-potencial", ["Makankosappo", "Brazo Elástico", "Granada Infernal Máxima", "Onda de Choque"]],
+  ["nailaro", ["Makankosappo", "Curación", "Granada Infernal", "Bendición del Guardián Fusionado"]],
+  ["morgana-divina", ["Sello Divino de Morgana", "Telequinesis", "Absorción de Energía", "Venganza entre Universos"]],
   ["morgana", ["Hechizo de Morgana", "Magia Devuelta", "Telequinesis", "Absorción de Energía"]],
   ["capitan-escarcha", ["Garra de Hielo", "Rayo Mortal", "Disco de Hielo", "Cero Absoluto"]],
   ["granizo", ["Puño Avalancha", "Meteoro de Granizo", "Carga de Glaciar"]],
@@ -870,22 +904,25 @@ export interface Banner {
   lockedUntilStory?: number;
   /** Saga que hay que completar para desbloquearlo (1 = caps. 1-60,
    *  2 = caps. 61-120 cuando exista). */
-  lockedUntilSaga?: 1 | 2 | 3;
+  lockedUntilSaga?: 1 | 2 | 3 | 4;
 }
 export function isBannerLocked(banner: Banner, storyChapter: number): boolean {
   return !!banner.lockedUntilStory && storyChapter < banner.lockedUntilStory;
 }
 export function bannerLockProgress(banner: Banner, storyChapter: number): [number, number] {
+  if (banner.lockedUntilSaga === 4) return [Math.max(0, Math.min(60, storyChapter - 150)), 60];
   if (banner.lockedUntilSaga === 3) return [Math.max(0, Math.min(30, storyChapter - 120)), 30];
   if (banner.lockedUntilSaga === 2) return [Math.max(0, Math.min(60, storyChapter - 60)), 60];
   return [Math.min(storyChapter, banner.lockedUntilStory ?? 60), banner.lockedUntilStory ?? 60];
 }
 export function bannerDescription(banner: Banner, storyChapter: number): string {
   if (banner.id !== "personajes-historia") return banner.desc;
-  const count = storyChapter >= 150 ? 113 : 106;
-  const saga3 = storyChapter >= 150
-    ? "incluidas las 7 de la Saga 3"
-    : "las 7 de la Saga 3 se unen al completar la Saga 3";
+  const count = storyChapter >= 210 ? 125 : storyChapter >= 150 ? 113 : 106;
+  const saga3 = storyChapter >= 210
+    ? "incluidas las 7 de la Saga 3 y las 12 de la Saga 4"
+    : storyChapter >= 150
+      ? "incluidas las 7 de la Saga 3; las 12 de la Saga 4 se unen al completar la Saga 4"
+      : "las 7 de la Saga 3 se unen al completar la Saga 3";
   return "Solo personajes creados de la historia: Aka, Kai, Kaito, Kaio del Norte, Nailo, Glacier, "
     + "los Exploradores de Hielo, Morgana, Daikon, Shallot, Giblet, Shallet, la contraparte opuesta "
     + `de tu protagonista, los de la Saga 2 y todos los demás (${count} cartas en tu ruta; ${saga3}). `
@@ -947,17 +984,26 @@ export const BANNERS: Banner[] = [
     // solo rarezas que existen en su pool.
     rates: [["SR", 70], ["SSR", 25], ["DIVINA", 5]], lockedUntilStory: 150, lockedUntilSaga: 3,
   },
+  {
+    id: "saga-4", name: "Saga 4",
+    desc: "Solo personajes de la Saga 4: los hechiceros Vharos, Nyxara y Orvath, los soldados Zhalia, Gorath y Velkor, la élite Serath, Kaitha y Dorgath, Naraka Potencial Desatado, Nailaro y Morgana Transformada Divina (12 cartas). Se desbloquea al completar la Saga 4 entera.",
+    cost1: 10, cost10: 100,
+    pool: (c) => SAGA4_CARD_IDS.has(c.id),
+    // Tasas propias: el banner solo tiene UR, LR y DIVINA.
+    rates: [["UR", 70], ["LR", 25], ["DIVINA", 5]], lockedUntilStory: 210, lockedUntilSaga: 4,
+  },
 ];
 
 /** Pool real de un banner en tu ruta: fuera la contraparte que ya eres. */
 export function bannerPoolForGender(
-  banner: Banner, gender: HeroGender, storyChapter = 150,
+  banner: Banner, gender: HeroGender, storyChapter = 0,
 ): CardDef[] {
   return CARDS.filter((c) => banner.pool(c) && isCardVisibleForGender(c.id, gender)
     // Las 7 de la Saga 3 no se filtran a Leyendas/Divino/Personajes
     // Historia antes de completar el capítulo 150; en su banner propio
     // salen como destacadas aunque siga bloqueado.
-    && (banner.id === "saga-3" || storyChapter >= 150 || !SAGA3_CARD_IDS.has(c.id)));
+    && (banner.id === "saga-3" || storyChapter >= 150 || !SAGA3_CARD_IDS.has(c.id))
+    && (banner.id === "saga-4" || storyChapter >= 210 || !SAGA4_CARD_IDS.has(c.id)));
 }
 
 export function leagueFor(points: number, gender?: "chico" | "chica"): string {

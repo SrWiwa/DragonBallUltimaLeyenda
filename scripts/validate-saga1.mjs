@@ -1,6 +1,6 @@
-// Validación de las Sagas 1, 2 y 3 + misiones infinitas + banners de historia.
+// Validación de las Sagas 1, 2, 3 y 4 + misiones infinitas + banners de historia.
 // Uso: bun scripts/validate-saga1.mjs
-// Comprueba 150 capítulos, cartas existentes, desbloqueos, niveles parejos,
+// Comprueba 210 capítulos, cartas existentes, desbloqueos, niveles parejos,
 // dificultad por cálculo contra statsAt, género sin barras, pool del banner
 // y fórmula/migración de misiones. Falla con código 1 si algo no cuadra.
 import {
@@ -12,7 +12,8 @@ import { CHAPTERS, SPOUSE_BY_GENDER, STORY_ARCS, STORY_BATTLE_EVENTS, renderStor
 import { SAGA1_DIALOGUE } from "../server/src/story-saga1-dialogue.ts";
 import { SAGA2_DIALOGUE } from "../server/src/story-saga2.ts";
 import { SAGA3_DIALOGUE } from "../server/src/story-saga3.ts";
-const DIALOGUE = { ...SAGA1_DIALOGUE, ...SAGA2_DIALOGUE, ...SAGA3_DIALOGUE };
+import { SAGA4_DIALOGUE } from "../server/src/story-saga4.ts";
+const DIALOGUE = { ...SAGA1_DIALOGUE, ...SAGA2_DIALOGUE, ...SAGA3_DIALOGUE, ...SAGA4_DIALOGUE };
 import { aiChoice, canUltimate, createBattle, estimateDamage, resolveRound } from "../server/src/engine.ts";
 import { classifyStoryLine, isFlashbackScene, FLASHBACK_SCENES } from "../client/src/story-effects.ts";
 import {
@@ -22,8 +23,8 @@ import {
 const errors = [];
 const check = (cond, msg) => { if (!cond) errors.push(msg); };
 
-check(CHAPTERS.length === 150, `capítulos: ${CHAPTERS.length} != 150`);
-check(STORY_ARCS.length === 15, "arcos != 15");
+check(CHAPTERS.length === 210, `capítulos: ${CHAPTERS.length} != 150`);
+check(STORY_ARCS.length === 21, "arcos != 15");
 CHAPTERS.forEach((c, i) => {
   check(c.id === i + 1, `id capítulo ${c.id} fuera de orden`);
   check(STORY_ARCS.some((a) => a.arc === c.arc && c.id >= a.from && c.id <= a.to && a.title === c.arcTitle), `arco capítulo ${c.id}`);
@@ -123,13 +124,16 @@ for (const c of CHAPTERS) {
   for (const id of c.grantCards) {
     if (c.id <= 60) check(!/^hero-(ssj4-lb|god|blue|ui|ultra|final)/.test(id),
       `forma divina concedida en la Saga 1: ${id} cap ${c.id}`);
-    check(!/^hero-(god|blue|ui|ultra|final)/.test(id),
+    if (c.id < 189) check(!/^hero-(god|blue|ui|ultra|final)/.test(id),
       `ki divino concedido antes de tiempo: ${id} cap ${c.id}`);
+    if (c.id < 209) check(id !== "hero-blue", `Blue concedido antes del final cap ${c.id}`);
+    check(!/^hero-(blue-evo|ui|ultra|final)/.test(id), `forma sobre Blue en Saga 4 cap ${c.id}: ${id}`);
   }
   for (const f of c.team) {
     if (f.cardId.startsWith("hero-")) {
-      check(["hero-base", "hero-ssj", "hero-ssj2", "hero-ssj3", "hero-ssj4", "hero-ssj4-lb"].includes(f.cardId) && (f.cardId !== "hero-ssj4-lb" || c.id >= 118),
-        `protagonista pasa de SSJ4 en cap ${c.id}: ${f.cardId}`);
+      const allowed = c.id >= 208 ? ["hero-god", "hero-blue"] : c.id >= 190 ? ["hero-god"] : ["hero-base", "hero-ssj", "hero-ssj2", "hero-ssj3", "hero-ssj4", "hero-ssj4-lb"];
+      check(allowed.includes(f.cardId) && (f.cardId !== "hero-ssj4-lb" || c.id >= 118),
+        `protagonista forma fuera de canon cap ${c.id}: ${f.cardId}`);
     }
   }
 }
@@ -164,14 +168,14 @@ for (const c of CHAPTERS) {
         c.id < 50 || (c.id === 50 && sceneIdx <= 3) || (c.id === 4 && sceneIdx >= 5),
         `Kaito fusión fuera de tramo cap ${c.id} escena ${sceneIdx + 1}`);
       if (line.speaker.includes("Kaio del Norte")) check(
-        (c.id === 4 && sceneIdx >= 2 && sceneIdx <= 4) || c.id === 50,
+        (c.id === 4 && sceneIdx >= 2 && sceneIdx <= 4) || c.id === 50 || c.id >= 151,
         `Kaio aparte fuera de tramo cap ${c.id} escena ${sceneIdx + 1}`);
       // Ninguna viñeta con arte de diseño equivocado, hable quien hable.
-      if (line.art === "kaito") check(line.speaker === "Kai",
+      if (line.art === "kaito" && c.id < 151) check(line.speaker === "Kai",
         `arte Kai humano sin Kai cap ${c.id}: ${line.speaker}`);
       if (line.art === "kaito-fusion") check(line.speaker === "Kaito",
         `arte Kaito fusión sin Kaito cap ${c.id}: ${line.speaker}`);
-      if (line.art === "kaio-del-norte") check(line.speaker.includes("Kaio del Norte"),
+      if (line.art === "kaio-del-norte" && c.id < 151) check(line.speaker.includes("Kaio del Norte"),
         `arte Kaio sin Kaio cap ${c.id}: ${line.speaker}`);
       for (const gender of ["chico", "chica"]) {
         const rendered = renderStoryText(
@@ -184,7 +188,7 @@ for (const c of CHAPTERS) {
     }
   }
 }
-console.log(`diálogos: ${lines} réplicas/narraciones en 150 capítulos`);
+console.log(`diálogos: ${lines} réplicas/narraciones en 210 capítulos`);
 check(renderStoryText("{art} {ultimo} {saiyan}, {hijo} de Shallot y {nieto} de Daikon", "A", "chica")
   === "la última saiyana, hija de Shallot y nieta de Daikon", "render género chica");
 check(renderStoryText("{art} {ultimo} {saiyan}, {hijo} de Shallot y {nieto} de Daikon", "A", "chico")
@@ -205,12 +209,14 @@ const historia = BANNERS.find((b) => b.id === "personajes-historia");
 check(!!historia, "falta banner personajes-historia");
 check(historia?.name === "Personajes Historia", "nombre del banner");
 check(historia?.lockedUntilStory === 60, "banner no bloqueado hasta el capítulo 60");
-const pool = bannerPoolForGender(historia, "chica", 150);
-check(pool.length === 113, `pool Personajes Historia chica tras Saga 3: ${pool.length} != 113`);
-check(bannerPoolForGender(historia, "chico", 150).length === 113, "pool Personajes Historia chico tras Saga 3 != 113");
+const pool = bannerPoolForGender(historia, "chica", 210);
+check(pool.length === 125, `pool Personajes Historia chica tras Saga 4: ${pool.length} != 125`);
+check(bannerPoolForGender(historia, "chico", 210).length === 125, "pool Personajes Historia chico tras Saga 4 != 125");
+check(bannerPoolForGender(historia, "chica", 209).length === 113, "Saga 4 filtrada a Personajes Historia antes del 210");
 check(bannerPoolForGender(historia, "chica", 149).length === 106, "Saga 3 filtrada a Personajes Historia antes del 150");
 check(bannerDescription(historia, 149).includes("106 cartas"), "desc Personajes Historia antes del 150 != 106");
 check(bannerDescription(historia, 150).includes("113 cartas"), "desc Personajes Historia tras el 150 != 113");
+check(bannerDescription(historia, 210).includes("125 cartas"), "desc Personajes Historia tras el 210 != 125");
 const saga3Banner = BANNERS.find((b) => b.id === "saga-3");
 check(JSON.stringify(bannerLockProgress(saga3Banner, 120)) === "[0,30]", "progreso Saga 3 en 120 != 0/30");
 check(JSON.stringify(bannerLockProgress(saga3Banner, 121)) === "[1,30]", "progreso Saga 3 en 121 != 1/30");
@@ -218,13 +224,14 @@ check(JSON.stringify(bannerLockProgress(saga3Banner, 149)) === "[29,30]", "progr
 check(bannerLockMessage(saga3Banner, 121).includes("1/30 capítulos de la Saga 3"), "mensaje bloqueo Saga 3 no cuenta 0-30");
 check(CHAPTERS[82].team.some((f) => f.cardId === "nino-saito"), "cap 83 equipo sin Niño Saito base");
 check(!CHAPTERS[82].team.some((f) => f.cardId === "nino-saito-ssj"), "cap 83 equipo ya SSJ: evento muerto");
-check(CARDS.length === 271, `catálogo: ${CARDS.length} != 271`);
+check(CARDS.length === 283, `catálogo: ${CARDS.length} != 283`);
+check(new Set(CARDS.map((c) => c.id)).size === CARDS.length, "IDs de carta duplicados");
 check(pool.every((c) => c.origin === "original" && !c.id.startsWith("hero-")),
   "pool Personajes Historia con cartas no creadas o protagonista");
 for (const rarity of historia.rates.map(([r]) => r)) {
   check(pool.some((c) => c.rarity === rarity), `banner Historia anuncia ${rarity} sin cartas`);
 }
-for (const b of BANNERS.filter((x) => !["personajes-historia", "saga-2", "saga-3"].includes(x.id))) {
+for (const b of BANNERS.filter((x) => !["personajes-historia", "saga-2", "saga-3", "saga-4"].includes(x.id))) {
   check(CARDS.filter(b.pool).some((c) => c.id === "morgana"),
     `los creados han salido del banner ${b.id}`);
   check(CARDS.filter(b.pool).some((c) => c.id === "gomahra-tercer-ojo"),
@@ -244,15 +251,15 @@ for (const rarity of saga2.rates.map(([r]) => r)) {
 // la elegida se funde en hero-* sin duplicar colección/equipo/banners.
 for (const [gender, chosen, opposite] of [["chica", "shara", "shion"], ["chico", "shion", "shara"]]) {
   const visible = CARDS.filter((c) => isCardVisibleForGender(c.id, gender));
-  check(visible.length === 258, `colección visible ${gender}: ${visible.length} != 258`);
+  check(visible.length === 270, `colección visible ${gender}: ${visible.length} != 270`);
   check(!visible.some((c) => c.id.startsWith(`${chosen}-`)), `${chosen} visible en ruta ${gender}`);
   check(visible.filter((c) => c.id.startsWith(`${opposite}-`)).length === 13,
     `${opposite} no conserva 13 en ruta ${gender}`);
   for (const banner of BANNERS) {
-    const bannerPool = bannerPoolForGender(banner, gender);
+    const bannerPool = bannerPoolForGender(banner, gender, 210);
     check(!bannerPool.some((c) => c.id.startsWith(`${chosen}-`)),
       `${chosen} en banner ${banner.id} ruta ${gender}`);
-    if (!["saga-2", "saga-3"].includes(banner.id)) {
+    if (!["saga-2", "saga-3", "saga-4"].includes(banner.id)) {
       check(bannerPool.filter((c) => c.id.startsWith(`${opposite}-`)).length === 13,
         `${opposite} fuera de banner ${banner.id} ruta ${gender}`);
       check(bannerPool.some((c) => c.id === "yuna") && bannerPool.some((c) => c.id === "yuto"),
@@ -454,7 +461,7 @@ for (const [chapterId, pattern] of [
     && renderStoryText("{conyugeTitulo}", "Prueba", "chica") === "marido",
     "tokens de cónyuge no resuelven");
   // Ruta chica: Yuto en viñetas, sin Yuna ni mamá-cónyuge; Saito papá/mamá.
-  const rutaChica = Object.values(SAGA2_DIALOGUE).flatMap((sc) => sc)
+  const rutaChica = [...Object.values(SAGA2_DIALOGUE), ...Object.values(SAGA4_DIALOGUE)].flatMap((sc) => sc)
     .flatMap((sc) => sc.lines).filter((l) => l.speaker !== "Semilla")
     .map((l) => renderStoryText(`${l.speaker}: ${l.text}`, "Prueba", "chica"));
   check(!rutaChica.some((t) => /\bYuna\b/.test(t)), "ruta chica con Yuna en viñetas");
@@ -533,9 +540,41 @@ for (const [chapterId, pattern] of [
   console.log("Saga 3: Naraka/Ojo, Vexal/Bront, medición y pools OK");
 }
 
+// Saga 4: canon, banner, Blue solo final, ancla al final, Morgana muere.
+{
+  const saga4Text = Object.entries(SAGA4_DIALOGUE).map(([id, scenes]) => scenes.flatMap((sc) => sc.lines).map((l) => `${id} ${l.speaker}: ${l.text}`).join("\n")).join("\n");
+  const before203 = Object.entries(SAGA4_DIALOGUE).filter(([id]) => Number(id) < 203).flatMap(([, scenes]) => scenes.flatMap((sc) => sc.lines.map((l) => l.text))).join("\n");
+  check(!/\bancla\b/i.test(before203), "secreto ancla revelado antes del capítulo 203");
+  check(/ancla/.test(saga4Text) && /Jiren/.test(saga4Text), "falta ancla/Jiren en Saga 4");
+  check(!CHAPTERS.some((c) => c.id < 208 && [...c.team, ...c.enemies].some((f) => f.cardId === "hero-blue")), "hero-blue en combate antes de la batalla final");
+  check(CHAPTERS[207].team.some((f) => f.cardId === "hero-god"), "cap 208 no empieza en God para evento Blue");
+  check(STORY_BATTLE_EVENTS[208]?.some((e) => e.toCardId === "hero-blue"), "sin evento Blue cap 208");
+  check(STORY_BATTLE_EVENTS[189]?.some((e) => e.toCardId === "hero-god"), "sin evento God cap 189");
+  check(STORY_BATTLE_EVENTS[177]?.some((e) => e.toCardId === "naraka-potencial"), "sin evento Naraka Potencial");
+  check(STORY_BATTLE_EVENTS[179]?.some((e) => e.toCardId === "nailaro" && e.partnerCardId === "escaro"), "sin fusión Nailaro");
+  check(STORY_BATTLE_EVENTS[194]?.some((e) => e.toCardId === "glacier-dorado"), "sin evento Golden Glacier");
+  check(CHAPTERS[197].team.some((f) => f.cardId === "kael") && CHAPTERS[197].enemies.some((f) => f.cardId === "glacier-dorado"), "cap 198 Kael vs Glacier Golden ausente");
+  check(/Kael gana|has perdido/.test(saga4Text) && /dejarte vivo|dejó vivo|No voy a acabar contigo/.test(saga4Text), "Kael no gana dejando vivo a Glacier");
+  check(/Morgana ha muerto|Muere de verdad, Morgana/.test(saga4Text), "Morgana no muere de verdad");
+  check(saga4Text.includes("Es el momento del exterminio") && saga4Text.includes("Black Glacier"), "falta teaser Black Glacier");
+  check(!CHAPTERS.some((c) => c.id >= 151 && c.team.some((f) => f.cardId.startsWith("biru"))), "Biru ayuda en equipo Saga 4");
+  const saga4 = BANNERS.find((b) => b.id === "saga-4");
+  check(saga4?.lockedUntilStory === 210 && saga4?.lockedUntilSaga === 4, "banner Saga 4 no bloqueado hasta 210");
+  check(bannerPoolForGender(saga4, "chico", 209).length === 12, "pool Saga 4 != 12");
+  check(saga4.cost1 === 10 && saga4.cost10 === 100, "banner Saga 4 no es 10/100");
+  check(saga4.rates.reduce((s, [, w]) => s + w, 0) === 100, "tasas Saga 4 no suman 100");
+  for (const [rarity] of saga4.rates) check(bannerPoolForGender(saga4, "chico", 210).some((c) => c.rarity === rarity), `Saga 4 anuncia ${rarity} sin cartas`);
+  check(JSON.stringify(bannerLockProgress(saga4, 150)) === "[0,60]", "progreso Saga 4 en 150 != 0/60");
+  check(JSON.stringify(bannerLockProgress(saga4, 209)) === "[59,60]", "progreso Saga 4 en 209 != 59/60");
+  for (const b of BANNERS.filter((x) => x.id !== "saga-4")) {
+    check(!bannerPoolForGender(b, "chico", 209).some((c) => c.id === "morgana-divina"), `Morgana divina filtrada a ${b.id} antes del 210`);
+  }
+  console.log("Saga 4: ancla, God/Blue, Golden, Morgana muere, banner y pools OK");
+}
+
 if (errors.length) {
   console.error(`\n${errors.length} errores:`);
   for (const e of errors) console.error(" -", e);
   process.exit(1);
 }
-console.log("\nValidación Sagas 1, 2 y 3 OK: 150 capítulos, dificultad pareja, banner y misiones correctos.");
+console.log("\nValidación Sagas 1, 2, 3 y 4 OK: 210 capítulos, dificultad pareja, banner y misiones correctos.");

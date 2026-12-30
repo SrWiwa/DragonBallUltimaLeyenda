@@ -1,6 +1,7 @@
 import type { StoryBattleEvent } from "./engine";
 import { CHAPTERS_SAGA2 } from "./story-saga2";
 import { CHAPTERS_SAGA3 } from "./story-saga3";
+import { CHAPTERS_SAGA4 } from "./story-saga4";
 // Saga 1: Saga de Morgana (60 capítulos, 5 arcos de 12).
 // Títulos, tipos, niveles recomendados, combates, recompensas y sinopsis
 // salen del documento de la saga aprobado por Pkm; los diálogos completos
@@ -51,6 +52,12 @@ export const STORY_ARCS: { arc: number; title: string; from: number; to: number 
   { arc: 13, title: "La sombra de Kael", from: 133, to: 138 },
   { arc: 14, title: "El legado de Jiren", from: 139, to: 144 },
   { arc: 15, title: "La grieta", from: 145, to: 150 },
+  { arc: 16, title: "Enemigos sin origen", from: 151, to: 160 },
+  { arc: 17, title: "Súbditos de Morgana", from: 161, to: 172 },
+  { arc: 18, title: "Élites y dioses", from: 173, to: 182 },
+  { arc: 19, title: "Ki divino", from: 183, to: 192 },
+  { arc: 20, title: "Glacier contra Kael", from: 193, to: 202 },
+  { arc: 21, title: "Morgana divina", from: 203, to: 210 },
 ];
 
 const CHAPTERS_SAGA1: Chapter[] = [
@@ -116,7 +123,7 @@ const CHAPTERS_SAGA1: Chapter[] = [
   {"id": 60, "title": "La última leyenda", "arc": 5, "arcTitle": "Morgana", "kind": "Combate final", "level": 60, "scene": "vacio", "sceneName": "Cráter de la puerta", "team": [{"cardId": "hero-ssj4", "level": 60}, {"cardId": "daikon", "level": 60, "displayLabel": "Daikon purificado"}, {"cardId": "aka-kaioken", "level": 60}, {"cardId": "nasu-ssj", "level": 60}, {"cardId": "biru", "level": 60}, {"cardId": "glacier-negro", "level": 60, "displayLabel": "Glacier"}], "enemies": [{"cardId": "zuke-maligno", "level": 59, "displayLabel": "Réplica maligna de Morgana"}, {"cardId": "bujin", "level": 59, "displayLabel": "Réplica de Morgana"}, {"cardId": "darkarak", "level": 59, "displayLabel": "Réplica de Morgana"}, {"cardId": "cellion-perfecto", "level": 60, "displayLabel": "Réplica de Morgana"}, {"cardId": "gomahra-monstruo", "level": 60, "displayLabel": "Réplica de Morgana"}, {"cardId": "morgana", "level": 62, "boss": true, "displayLabel": "Morgana con el poder de la puerta"}], "rewardStones": 390, "rewardZeni": 26000, "grantCards": ["morgana"]},
 ];
 
-export const CHAPTERS: Chapter[] = [...CHAPTERS_SAGA1, ...CHAPTERS_SAGA2, ...CHAPTERS_SAGA3];
+export const CHAPTERS: Chapter[] = [...CHAPTERS_SAGA1, ...CHAPTERS_SAGA2, ...CHAPTERS_SAGA3, ...CHAPTERS_SAGA4];
 
 /** Eventos guionizados de batalla de historia: transformación/fusión
  *  narrativa SOLO cuando el guion lo permite (turno o umbral de Vida).
@@ -188,6 +195,22 @@ export const STORY_BATTLE_EVENTS: Record<number, StoryBattleEvent[]> = {
   119: [{ id: "ch119-ojo-arrancado", side: "b", cardId: "gomahra-tercer-ojo", toCardId: "gomahra-monstruo",
     trigger: { type: "hpBelow", ratio: 0.35 }, label: "¡OJO ARRANCADO!", boss: true,
     text: "★ ¡El Tercer Ojo sale de la frente de Gomahra! Contención conseguida: el Ojo se sella aparte y Gomahra vive, destronado." }],
+  // Saga 4: transformaciones/fusión solo donde manda el guion.
+  177: [{ id: "ch177-naraka-potencial", side: "a", cardId: "naraka", toCardId: "naraka-potencial",
+    trigger: { type: "turn", turn: 3 }, label: "¡POTENCIAL DESATADO!",
+    text: "★ La piel de Naraka tira a amarillo, el aura blanca estalla con rayos y sus ojos siguen siendo los suyos: ¡POTENCIAL DESATADO!" }],
+  179: [{ id: "ch179-nailaro", side: "a", cardId: "nailo-dios", partnerCardId: "escaro",
+    toCardId: "nailaro", trigger: { type: "turn", turn: 2 }, label: "¡NAILARO!",
+    text: "★ Nailo y Escaro se miran, asienten… ¡y se fusionan en NAILARO, guardián de la Tierra y de Namek!" }],
+  189: [{ id: "ch189-hero-god", side: "a", cardId: "hero-ssj4-lb", toCardId: "hero-god",
+    trigger: { type: "turn", turn: 3 }, label: "¡DIOS SUPER SAIYAN!",
+    text: "★ El lago se aquieta: pelo rojo, aura de fuego tranquilo y ki divino limpio. ¡DIOS SUPER SAIYAN!" }],
+  194: [{ id: "ch194-glacier-golden", side: "a", cardId: "glacier-final", toCardId: "glacier-dorado",
+    trigger: { type: "turn", turn: 2 }, label: "¡GOLDEN GLACIER!",
+    text: "★ El oro de su linaje despierta célula a célula: ¡GOLDEN GLACIER!" }],
+  208: [{ id: "ch208-hero-blue", side: "a", cardId: "hero-god", toCardId: "hero-blue",
+    trigger: { type: "turn", turn: 2 }, label: "¡SUPER SAIYAN BLUE!",
+    text: "★ Solo en la batalla final, el río bajo el hielo rompe la superficie: ¡SUPER SAIYAN BLUE!" }],
 };
 
 export const STORY_TOTAL = CHAPTERS.length;
