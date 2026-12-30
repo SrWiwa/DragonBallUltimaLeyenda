@@ -220,7 +220,7 @@ function narrationOverride(chapterId: number, text: string):
   { art?: string; arts?: string[]; none?: boolean } | undefined {
   if (chapterId === 1 && /Silencio\. Aka deja la taza/.test(text)) return { arts: ["aka", "rudo"] };
   if (chapterId === 2 && /(hangar en llamas|El bebé se calla|Escribe algo en un papel|La cápsula despega)/.test(text)) {
-    return { art: "bardock" };
+    return { art: "shallot" };
   }
   if (chapterId === 2 && /La cápsula cayó en la Tierra/.test(text)) return { none: true };
   if (chapterId === 2 && /El flashback se cierra/.test(text)) return { arts: ["hero-base", "shallot"] };
