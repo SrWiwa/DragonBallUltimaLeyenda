@@ -196,3 +196,44 @@ body {
 .anim-manga-beam { animation: manga-beam .7s ease-out both; }
 .anim-manga-ono { animation: manga-ono .5s ease-out both; }
 .anim-manga-label { animation: manga-label .55s ease-out both; }
+
+/* ── Mega actualización visual Dragon Ball ── */
+.db-plate{clip-path:polygon(3% 0,100% 0,97% 100%,0 100%);background:linear-gradient(100deg,#111827 0%,#1f2937 55%,#7c2d12 130%);box-shadow:0 10px 24px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.18)}
+.db-plate-orange{clip-path:polygon(3% 0,100% 0,97% 100%,0 100%);background:linear-gradient(100deg,#ea580c,#f97316 55%,#facc15 135%);box-shadow:0 10px 24px rgba(234,88,12,.45),inset 0 2px 0 rgba(255,255,255,.35)}
+.db-nav{backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(10,16,48,.88),rgba(5,8,24,.97));border-top:2px solid rgba(249,115,22,.55)}
+.db-nav button{transition:transform .18s ease,background .18s ease}
+.db-nav button[aria-current="page"]{transform:translateY(-6px) scale(1.06)}
+@keyframes home-zoom{from{transform:scale(1.12)}to{transform:scale(1.02)}}
+.anim-home-zoom{animation:home-zoom 9s ease-out both}
+@keyframes ki-rise{0%{transform:translateY(24px);opacity:0}25%{opacity:1}100%{transform:translateY(-150px);opacity:0}}
+.anim-ki-rise{animation:ki-rise 2.8s ease-out infinite both}
+.battle-pill{clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);transition:transform .16s ease,filter .16s ease;text-align:left}
+.battle-pill:hover:not(:disabled),.battle-pill:focus-visible{transform:translateX(-8px) scale(1.04);filter:brightness(1.18)}
+.battle-pill-selected{transform:translateX(-12px) scale(1.07);filter:brightness(1.22) drop-shadow(0 0 14px rgba(250,204,21,.75))}
+@keyframes beam-shot{0%{transform:scaleX(0);opacity:0}18%{opacity:1}70%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.anim-beam-shot{animation:beam-shot .72s ease-out both;transform-origin:left center}
+.anim-beam-shot-r{animation:beam-shot .72s ease-out both;transform-origin:right center}
+@keyframes disc-fly{0%{transform:translate(0,0) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(38vw,-90px) rotate(720deg);opacity:0}}
+.anim-disc{animation:disc-fly .72s ease-in both}
+@keyframes disc-fly-l{0%{transform:translate(0,0) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(-38vw,80px) rotate(-720deg);opacity:0}}
+.anim-disc-l{animation:disc-fly-l .72s ease-in both}
+@keyframes teleport-pop{0%{opacity:1;transform:scale(1)}35%{opacity:0;transform:scale(.7)}60%{opacity:0;transform:translate(46px,-24px) scale(.7)}100%{opacity:1;transform:translate(0,0) scale(1)}}
+.anim-teleport{animation:teleport-pop .68s ease both}
+@keyframes barrage{0%,100%{transform:translate(0,0)}20%{transform:translate(18px,-10px)}40%{transform:translate(4px,-18px)}60%{transform:translate(22px,-6px)}80%{transform:translate(8px,-14px)}}
+.anim-barrage{animation:barrage .7s ease both}
+@keyframes ult-cutin{0%{transform:translateX(-110%) skewX(-12deg);opacity:0}22%{transform:translateX(0) skewX(-12deg);opacity:1}78%{transform:translateX(0) skewX(-12deg);opacity:1}100%{transform:translateX(110%) skewX(-12deg);opacity:0}}
+.anim-ult-cutin{animation:ult-cutin 1.5s ease both}
+@keyframes summon-portal{from{transform:rotate(0) scale(.85);opacity:.75}to{transform:rotate(360deg) scale(1.08);opacity:1}}
+.anim-summon-portal{animation:summon-portal 2.4s linear infinite alternate}
+@keyframes summon-flash{0%{opacity:0}35%{opacity:.95}100%{opacity:0}}
+.anim-summon-flash{animation:summon-flash 1.5s ease both}
+@keyframes manga-kenburns{from{transform:scale(1.08) translate(1.5%,1%)}to{transform:scale(1.16) translate(-1.5%,-1%)}}
+.anim-manga-kenburns{animation:manga-kenburns 7s ease-in-out infinite alternate}
+@keyframes manga-enter-l{from{transform:translateX(-46px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes manga-enter-r{from{transform:translateX(46px);opacity:0}to{transform:translateX(0);opacity:1}}
+.anim-manga-enter-l{animation:manga-enter-l .55s ease both}
+.anim-manga-enter-r{animation:manga-enter-r .55s ease both}
+@keyframes bubble-pop{from{transform:scale(.86) translateY(10px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.anim-bubble-pop{animation:bubble-pop .38s cubic-bezier(.2,1.4,.4,1) both}
+.card-modern{transition:transform .18s ease}
+.card-modern:hover{transform:translateY(-4px) scale(1.02)}

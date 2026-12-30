@@ -94,7 +94,7 @@ export interface BattleEvent {
    *  la barra ya mostraba el daño rival mientras aún se veía cargar Ki,
    *  defender o lanzar el ultimate, y parecía que esas acciones costaban
    *  Vida. No cuestan: solo daña el rival/estado. */
-  vitals?: Record<"a" | "b", { hp: number; maxHp: number }>;
+  vitals?: Record<"a" | "b", { hp: number; maxHp: number; ki?: number; maxKi?: number }>;
   /** Líneas de registro visibles hasta este evento (inclusive). */
   logUpTo?: number;
   /** Evento de historia: carta antes/después para animar el cambio de arte. */
@@ -293,7 +293,7 @@ export function estimateDamage(atk: Fighter, def: Fighter, move: MoveDef): {
 
 function pushEvent(s: BattleState, e: BattleEvent) {
   const a = activeFighter(s.a); const b = activeFighter(s.b);
-  e.vitals = { a: { hp: a.hp, maxHp: a.maxHp }, b: { hp: b.hp, maxHp: b.maxHp } };
+  e.vitals = { a: { hp: a.hp, maxHp: a.maxHp, ki: a.ki, maxKi: a.maxKi }, b: { hp: b.hp, maxHp: b.maxHp, ki: b.ki, maxKi: b.maxKi } };
   // El evento se registra justo antes de su línea de registro.
   e.logUpTo = s.log.length + 1;
   (s.events ??= []).push(e);

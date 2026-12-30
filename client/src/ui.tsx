@@ -298,7 +298,7 @@ export function CardTile({ card, heroName, level, owned = true, dupes = 0, rarit
   const name = cardName(card, heroName);
   const corner = "pointer-events-none absolute z-20 h-5 w-5 border-white/80";
   return (
-    <div className={`relative aspect-[3/4.2] select-none rounded-[20px] ${owned ? "" : "opacity-60 grayscale"}`}
+    <div className={`card-modern relative aspect-[3/4.2] select-none rounded-[20px] ${owned ? "" : "opacity-60 grayscale"}`}
       style={{ background: epic.frame, padding: small ? 2.5 : 3.5, boxShadow: `0 12px 26px rgba(0,0,0,.6), 0 0 22px ${epic.glow}` }}>
       <div className="relative h-full w-full overflow-hidden rounded-[16px]" style={{ background: TYPE_BG[card.type] }}>
         {/* Fondo: el propio arte agrandado y difuminado llena toda la carta */}
@@ -367,6 +367,9 @@ export function CardTile({ card, heroName, level, owned = true, dupes = 0, rarit
           </span>
           <span className="block font-bold leading-tight text-white/90" style={{ fontSize: small ? 9 : 11 }}>
             {card.form}{level ? ` · Nv ${level}` : ""}
+          </span>
+          <span className="font-display block leading-none text-yellow-300" style={{ fontSize: small ? 13 : 20 }}>
+            {"★".repeat(RARITY_STYLE[eff].stars)} · {card.power}
           </span>
         </div>
         {onClick && (

@@ -108,11 +108,12 @@ const FX_MS: Record<string, number> = {
 };
 const fxMs = (e?: BattleEvent) => FX_MS[e?.kind ?? ""] ?? 840;
 
-export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waitingText }: {
+export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, busy, waitingText }: {
   state: BattleState; mySide: "a" | "b"; scene?: SceneId;
-  onChoice?: (choice: Choice) => void; busy?: boolean; waitingText?: string;
+  onChoice?: (choice: Choice) => void; onAbandon?: () => void; busy?: boolean; waitingText?: string;
 }) {
-  const [showSwitch, setShowSwitch] = useState(false);
+  const [menu, setMenu] = useState<"main" | "attack" | "defense" | "switch">("main");
+  const [sel, setSel] = useState("attack");
   const [fxIdx, setFxIdx] = useState(-1);
   const seenTurn = useRef<string>("");
   const me = state[mySide];
@@ -155,7 +156,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
   // Vida mostrada = foto tras el evento en pantalla, no la final del turno.
   const shownFighter = (fighter: Fighter, side: "a" | "b"): Fighter => {
     const v = fx?.vitals?.[side];
-    let shown = v ? { ...fighter, hp: v.hp, maxHp: v.maxHp } : fighter;
+    let shown = v ? { ...fighter, hp: v.hp, maxHp: v.maxHp, ki: v.ki ?? fighter.ki, maxKi: v.maxKi ?? fighter.maxKi } : fighter;
     // Evento de historia aún por reproducir: se ve la forma anterior hasta
     // que la viñeta del evento cambia el arte a la forma/fusión nueva.
     if (displayFxIdx >= 0) {
@@ -173,7 +174,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
   const canAct = !!onChoice && !state.winner && !busy && !waitingText && !animating;
   const moves = equippedMoves(myFighter);
   const ult = ultimateMove(fighterCard(myFighter));
-  const choose = (c: Choice) => { setShowSwitch(false); onChoice?.(c); };
+  const choose = (c: Choice) => { setMenu("main"); onChoice?.(c); };
 
   const fighterAnim = (side: "a" | "b", isFoe: boolean): string => {
     const fighter = side === mySide ? myFighter : foeFighter;
@@ -182,6 +183,9 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
     const actor = fx.side === side;
     const target = fx.side !== side;
     if (actor) {
+      const mn = (fx.moveName ?? "").toLowerCase();
+      if (/teletransporte|transmisión|desaparece/.test(mn)) return "anim-teleport";
+      if (/ráfaga|rafaga|ametralladora|lluvia|barrage/.test(mn)) return "anim-barrage";
       if (fx.kind === "fisico" || fx.kind === "counter") return isFoe ? "anim-lunge-l" : "anim-lunge-r";
       if (fx.kind === "ki" || fx.kind === "ultimate") return "anim-ult-zoom";
       if (fx.kind === "storyEvent" || fx.kind === "phase") return "anim-manga-pop";
@@ -282,7 +286,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
         {(fx?.kind === "storyEvent" || fx?.kind === "ultimate" || fx?.kind === "phase") && (
           <div aria-hidden className="anim-flash pointer-events-none absolute inset-0 z-30 bg-white" />
         )}
-        <div className="relative h-[min(42dvh,500px)] min-h-[300px] sm:min-h-[372px] lg:h-[min(42dvh,470px)] lg:min-h-[360px]">
+        <div className="relative h-[min(56dvh,640px)] min-h-[360px] sm:min-h-[440px] lg:h-[min(58dvh,620px)] lg:min-h-[460px]">
           {/* Rival: sprite y HUD arriba a la derecha */}
           <div className="absolute right-2 top-2 z-20 w-full">
             <Plate fighter={shownFighter(foeFighter, foeSide)} team={foe} align="right" />
@@ -310,14 +314,26 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
             <Plate fighter={shownFighter(myFighter, mySide)} team={me} align="left" />
           </div>
           {/* Proyectil de Ki */}
-          {fx && (fx.kind === "ki" || fx.kind === "ultimate") && (
-            <span aria-hidden
-              className={`absolute z-30 rounded-full ${fx.side === mySide ? "anim-blast-foe left-[24%] top-[56%]" : "anim-blast-me right-[24%] top-[30%]"}`}
-              style={{
-                width: fx.kind === "ultimate" ? 62 : 40, height: fx.kind === "ultimate" ? 62 : 40,
-                background: "radial-gradient(circle at 40% 35%, #ffffff, #7dd3fc 45%, #2563eb 80%)",
-                boxShadow: "0 0 32px 10px rgba(56,189,248,.9)",
-              }} />
+          {fx && (fx.kind === "ki" || fx.kind === "ultimate") && (() => {
+            const mn = (fx.moveName ?? "").toLowerCase();
+            const mine = fx.side === mySide;
+            if (/disco|kienz|destructo/.test(mn)) return (
+              <span aria-hidden className={`absolute z-30 rounded-full ${mine ? "anim-disc left-[24%] top-[56%]" : "anim-disc-l right-[24%] top-[30%]"}`}
+                style={{ width: 54, height: 54, background: "radial-gradient(circle,#fff 0 18%,#fde68a 35%,#f59e0b 70%,transparent 72%)", boxShadow: "0 0 30px 8px rgba(245,158,11,.9)" }} />
+            );
+            if (/kame|galick|final|cañón|canon|onda|rayo|haz|makank|special beam/.test(mn) || fx.kind === "ultimate") return (
+              <span aria-hidden className={`absolute z-30 h-10 rounded-full ${mine ? "anim-beam-shot left-[22%] top-[52%] w-[58%]" : "anim-beam-shot-r right-[22%] top-[28%] w-[58%]"}`}
+                style={{ background: "linear-gradient(90deg,#fff,#7dd3fc 35%,#2563eb 80%,transparent)", boxShadow: "0 0 34px 12px rgba(56,189,248,.9)", transform: mine ? "rotate(-14deg)" : "rotate(180deg)" }} />
+            );
+            return (
+              <span aria-hidden className={`absolute z-30 rounded-full ${mine ? "anim-blast-foe left-[24%] top-[56%]" : "anim-blast-me right-[24%] top-[30%]"}`}
+                style={{ width: 44, height: 44, background: "radial-gradient(circle at 40% 35%, #ffffff, #7dd3fc 45%, #2563eb 80%)", boxShadow: "0 0 32px 10px rgba(56,189,248,.9)" }} />
+            );
+          })()}
+          {fx?.kind === "ultimate" && (
+            <div aria-hidden className="anim-ult-cutin absolute inset-x-0 top-[38%] z-40 bg-gradient-to-r from-fuchsia-700 via-orange-500 to-yellow-400 py-2 text-center shadow-2xl">
+              <span className="font-display text-4xl text-white drop-shadow-[0_3px_3px_rgba(0,0,0,.8)]">★ {fx.moveName}</span>
+            </div>
           )}
           {/* Banner del momento: movimiento o nota dramática (fase, expuesto…) */}
           {(fx?.moveName || fx?.note) && (
@@ -361,7 +377,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
 
       <div className="space-y-0.5 rounded-2xl bg-black/55 px-3 py-2 ring-1 ring-white/10"
         aria-live="polite" aria-label="Registro de combate">
-        {[...shownLog].slice(-3).map((line, i, arr) => (
+        {[...shownLog].slice(-1).map((line, i, arr) => (
           <p key={`${shownLog.length}-${i}`} className={`${i < arr.length - 2 ? "hidden sm:block " : ""}${i === arr.length - 1 ? "text-[15px] font-bold leading-snug text-white" : "text-[13px] font-semibold leading-snug text-white/50"}`}>{line}</p>
         ))}
         <details className="pt-1">
@@ -410,7 +426,45 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
       ) : canAct ? (
         <div className="space-y-2">
           {mustSwitch && <p className="text-center font-bold text-yellow-200">Tu luchador ha caído. Elige quién entra:</p>}
-          {!mustSwitch && !showSwitch && (
+          {!mustSwitch && menu === "main" && (
+            <div className="ml-auto flex w-full max-w-sm flex-col gap-2" role="menu" aria-label="Menú de combate">
+              {([
+                ["attack", "⚔ ATACAR", "linear-gradient(100deg,#ea580c,#f97316)"],
+                ["defense", "🛡 DEFENSA", "linear-gradient(100deg,#065f46,#059669)"],
+                ["ki", "⚡ KI · Cargar", "linear-gradient(100deg,#075985,#0284c7)"],
+                ["switch", "⇄ CAMBIAR", "linear-gradient(100deg,#334155,#64748b)"],
+                ["abandon", "✕ ABANDONAR", "linear-gradient(100deg,#450a0a,#991b1b)"],
+              ] as const).map(([id, label, bg]) => (
+                <button key={id} type="button" role="menuitem"
+                  onMouseEnter={() => setSel(id)} onFocus={() => setSel(id)}
+                  onClick={() => {
+                    if (id === "attack") setMenu("attack");
+                    else if (id === "defense") setMenu("defense");
+                    else if (id === "switch") setMenu("switch");
+                    else if (id === "ki") choose({ kind: "charge" });
+                    else onAbandon?.();
+                  }}
+                  className={`battle-pill px-6 py-3 font-display text-3xl text-white ${sel === id ? "battle-pill-selected" : ""}`}
+                  style={{ background: bg }}>
+                  {sel === id ? "▶ " : ""}{label}
+                </button>
+              ))}
+              <p className="text-right text-xs font-bold text-[var(--dim)]">
+                {fighterCard(myFighter).spd + myFighter.level >= fighterCard(foeFighter).spd + foeFighter.level
+                  ? "Actúas primero por velocidad" : "El rival actúa primero por velocidad"}
+              </p>
+            </div>
+          )}
+          {!mustSwitch && menu === "defense" && (
+            <div className="ml-auto flex w-full max-w-sm flex-col gap-2" role="menu" aria-label="Defensa">
+              <button type="button" onClick={() => choose({ kind: "guard" })} className="battle-pill px-6 py-3 text-left font-display text-3xl text-white" style={{ background: "linear-gradient(100deg,#065f46,#059669)" }}>
+                ▶ BLOQUEO / ESQUIVA
+                <span className="block font-sans text-xs font-bold text-emerald-100">Reduce daño, esquiva físicos, contraataca y +Ki</span>
+              </button>
+              <button type="button" onClick={() => setMenu("main")} className="battle-pill bg-white/10 px-6 py-2.5 font-display text-2xl text-white">◀ Volver</button>
+            </div>
+          )}
+          {!mustSwitch && menu === "attack" && (
             <>
               <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
                 {moves.map((m) => {
@@ -494,40 +548,10 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
                       })()}
                 </span>
               </button>
-              <div className="grid grid-cols-3 gap-2">
-                <button type="button" onClick={() => choose({ kind: "charge" })}
-                  aria-label="Cargar Ki: recuperas mucho Ki pero quedas expuesto"
-                  className="min-h-[68px] lg:min-h-[56px] rounded-2xl p-2.5 lg:p-2 text-left font-bold ring-1 ring-sky-300/50"
-                  style={{ background: "linear-gradient(160deg,#075985,#082f49)" }}>
-                  <span className="font-display flex items-center gap-1 text-base leading-none text-white">
-                    <Zap size={17} className="shrink-0 text-sky-300" /> Cargar Ki
-                  </span>
-                  <span className="mt-1 block text-[11px] font-semibold leading-tight text-sky-200">+45% Ki, pero quedas ⚠ expuesto</span>
-                </button>
-                <button type="button" onClick={() => choose({ kind: "guard" })}
-                  aria-label="Defender: reduces el daño, puedes esquivar y contraatacar, y recuperas Ki"
-                  className="min-h-[68px] lg:min-h-[56px] rounded-2xl p-2.5 lg:p-2 text-left font-bold ring-1 ring-emerald-300/50"
-                  style={{ background: "linear-gradient(160deg,#065f46,#022c22)" }}>
-                  <span className="font-display flex items-center gap-1 text-base leading-none text-white">
-                    <Shield size={17} className="shrink-0 text-emerald-300" /> Defender
-                  </span>
-                  <span className="mt-1 block text-[11px] font-semibold leading-tight text-emerald-200">Guardia, esquiva, contraataque y +Ki</span>
-                </button>
-                <button type="button" onClick={() => setShowSwitch(true)} aria-label="Cambiar de luchador"
-                  className="min-h-[68px] lg:min-h-[56px] rounded-2xl bg-white/10 p-2.5 lg:p-2 text-left font-bold ring-1 ring-white/25">
-                  <span className="font-display flex items-center gap-1 text-base leading-none text-white">
-                    <Repeat size={17} className="shrink-0" /> Cambiar
-                  </span>
-                  <span className="mt-1 block text-[11px] font-semibold leading-tight text-[var(--dim)]">
-                    {typeMultiplier(fighterCard(myFighter).type, fighterCard(foeFighter).type) < 1
-                      ? "Tu tipo pierde: busca ventaja ▲"
-                      : `Equipo de ${me.fighters.length} · ultimate propio`}
-                  </span>
-                </button>
-              </div>
+              <button type="button" onClick={() => setMenu("main")} className="battle-pill bg-white/10 px-6 py-2.5 font-display text-2xl text-white">◀ Volver</button>
             </>
           )}
-          {(mustSwitch || showSwitch) && (
+          {(mustSwitch || menu === "switch") && (
             <div className="space-y-2">
               <div className="grid grid-cols-3 gap-2 lg:grid-cols-6">
                 {me.fighters.map((f, i) => {
@@ -565,8 +589,8 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
                 })}
               </div>
               {!mustSwitch && (
-                <button type="button" onClick={() => setShowSwitch(false)} className="w-full rounded-2xl bg-white/10 py-2.5 font-bold">
-                  Volver a los ataques
+                <button type="button" onClick={() => setMenu("main")} className="w-full rounded-2xl bg-white/10 py-2.5 font-bold">
+                  ◀ Volver
                 </button>
               )}
             </div>
@@ -610,7 +634,7 @@ export function PvEBattle({ title, scene, mode, chapterId, difficulty, onFinish,
         const next = JSON.parse(r.stateJson) as BattleState;
         setState(next);
         if (r.rewards) setRewards(r.rewards);
-        const wait = Math.min(7000, 350 + (next.events ?? []).reduce((sum, e) => sum + fxMs(e), 0));
+        const wait = 350 + (next.events ?? []).reduce((sum, e) => sum + fxMs(e), 0);
         setTimeout(() => setBusy(false), wait);
       })
       .catch((e) => {
@@ -643,7 +667,7 @@ export function PvEBattle({ title, scene, mode, chapterId, difficulty, onFinish,
       {!state && !error && (
         <p className="py-16 text-center font-display text-3xl text-orange-300">Preparando combate…</p>
       )}
-      {state && <Arena state={state} mySide="a" scene={scene} onChoice={applyChoice} busy={busy} />}
+      {state && <Arena state={state} mySide="a" scene={scene} onChoice={applyChoice} onAbandon={abandon} busy={busy} />}
       {state?.winner && !busy && rewards && (
         <button type="button" onClick={() => onFinish(rewards)}
           className="anim-pop w-full rounded-2xl bg-[var(--accent)] py-3.5 text-lg font-bold text-white">

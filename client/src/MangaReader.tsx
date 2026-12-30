@@ -394,7 +394,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
         }}
         className={`relative min-h-0 w-full flex-1 cursor-pointer touch-manipulation select-none overflow-hidden rounded-[4px] bg-black shadow-[8px_8px_0_rgba(0,0,0,.55)] ring-4 outline-none focus-visible:ring-orange-400 ${
           panel.flashback ? "ring-[#4a3418]" : "ring-black"}`}>
-        <div aria-hidden className="absolute inset-0"
+        <div aria-hidden className="anim-manga-kenburns absolute inset-0"
           style={panel.flashback ? { filter: "sepia(.8) grayscale(.45) contrast(1.06) brightness(.9)" } : undefined}>
           <SceneBg scene={panel.sceneBg} blur={false} />
         </div>
@@ -415,7 +415,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
                 let card = null;
                 try { card = getCard(id); } catch { card = null; }
                 return card ? (
-                  <div key={id} className="h-full max-w-[260px] shrink"
+                  <div key={id} className="anim-manga-enter-r h-full max-w-[260px] shrink"
                     style={{ width: `${Math.min(36, 100 / panel.arts!.length)}%` }}>
                     <CharacterArt card={card} heroName={heroName}
                       displayName={id.startsWith("hero-") ? (gender === "chica" ? "Shara" : "Shion") : card.name}
@@ -427,7 +427,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
           ) : artCard && (
             <div className={`absolute bottom-0 z-[3] h-[66%] w-[52%] max-w-[320px] ${
               panel.side === "left" ? "left-0" : "right-0"} ${shake ? "anim-manga-shake" : ""} ${
-              panel.effect.kind === "transformacion" ? "anim-manga-pop" : ""}`}
+              panel.effect.kind === "transformacion" ? "anim-manga-pop" : panel.side === "left" ? "anim-manga-enter-l" : "anim-manga-enter-r"}`}
               style={panel.flashback ? { filter: "sepia(.55) grayscale(.35) contrast(1.04)" } : undefined}>
               <CharacterArt card={artCard} heroName={heroName} displayName={speaker}
                 showLabel={false} className="h-full w-full" />
@@ -455,7 +455,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
 
           {/* Bocadillo / cartela de narración: siempre por encima de efectos */}
           {isNarration ? (
-            <div className={`absolute inset-x-3 z-[8] border-[3px] p-3 text-zinc-900 shadow-[5px_5px_0_rgba(0,0,0,.55)] ${
+            <div className={`anim-bubble-pop absolute inset-x-3 z-[8] border-[3px] p-3 text-zinc-900 shadow-[5px_5px_0_rgba(0,0,0,.55)] ${
               panel.flashback ? "border-[#4a3418] bg-[#f3e2b8]" : "border-black bg-[#fff8e1]"} ${
               "top-3"}`}>
               <p lang="es" className={`break-words font-semibold italic leading-[1.35] [hyphens:auto] ${
@@ -466,7 +466,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
               </p>
             </div>
           ) : (
-            <div className={`absolute top-3 z-[8] w-fit max-w-[92%] sm:max-w-[72%] ${
+            <div className={`anim-bubble-pop absolute top-3 z-[8] w-fit max-w-[92%] sm:max-w-[72%] ${
               panel.side === "left" ? "left-3" : "right-3"}`}>
               <div className={`relative p-3 text-zinc-900 shadow-[5px_5px_0_rgba(0,0,0,.55)] ${
                 panel.flashback ? "bg-[#fff3d6]" : "bg-white"} ${
@@ -497,7 +497,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
             </span>
           )}
           {!isLast && (
-            <span aria-hidden className="absolute bottom-2 right-3 z-[8] rounded-full bg-black/65 px-2.5 py-0.5 text-xs font-black text-white ring-1 ring-white/40">
+            <span aria-hidden className="absolute bottom-16 right-3 z-[8] rounded-full bg-black/65 px-2.5 py-0.5 text-xs font-black text-white ring-1 ring-white/40">
               Toca para seguir ▸
             </span>
           )}

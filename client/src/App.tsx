@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { SafeAreaTopScrim, useSpaceViewer } from "@hatch/space-sdk/client";
 import {
-  BookOpen, ChevronLeft, ChevronRight, Download, Dumbbell, Gem, Home, Layers, Lock, Sparkles,
-  Swords, Trash2, Trophy, Upload, Volume2, VolumeX, X,
+  BookOpen, ChevronLeft, ChevronRight, Download, Dumbbell, Gem, Home, Layers, ListTodo, Lock, Menu, Sparkles,
+  Swords, Trash2, Trophy, Upload, Users, Volume2, VolumeX, X,
 } from "lucide-react";
 import { api, type ApiResponse } from "./api";
 import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
@@ -33,7 +33,7 @@ const FIELDS = actionFields<typeof Actions>();
 
 type State = ApiResponse<typeof api, "getState">;
 type Owned = State["owned"][number];
-type Tab = "inicio" | "historia" | "coleccion" | "invocar" | "entrenar" | "online";
+type Tab = "inicio" | "historia" | "equipo" | "cartas" | "invocar" | "misiones" | "mas";
 
 interface BattleSession {
   title: string; difficulty?: Difficulty;
@@ -136,7 +136,7 @@ export function App() {
       return (
         <div className="p-6 text-center">
           <p className="font-bold">Necesitas al menos una carta en tu equipo.</p>
-          <button type="button" className="mt-3 rounded-xl bg-[var(--accent)] px-5 py-2.5 font-bold text-white" onClick={() => { setBattle(null); setTab("coleccion"); }}>
+          <button type="button" className="mt-3 rounded-xl bg-[var(--accent)] px-5 py-2.5 font-bold text-white" onClick={() => { setBattle(null); setTab("equipo"); }}>
             Ir a mi colección
           </button>
         </div>
@@ -158,10 +158,11 @@ export function App() {
   const tabs: { id: Tab; label: string; Icon: typeof Home }[] = [
     { id: "inicio", label: "Inicio", Icon: Home },
     { id: "historia", label: "Historia", Icon: BookOpen },
-    { id: "coleccion", label: "Equipo", Icon: Layers },
+    { id: "equipo", label: "Equipo", Icon: Users },
+    { id: "cartas", label: "Cartas", Icon: Layers },
     { id: "invocar", label: "Invocar", Icon: Sparkles },
-    { id: "entrenar", label: "Entrenar", Icon: Dumbbell },
-    { id: "online", label: "Ranked", Icon: Trophy },
+    { id: "misiones", label: "Misiones", Icon: ListTodo },
+    { id: "mas", label: "Más", Icon: Menu },
   ];
   const pendingOwned = data.owned.find((o) => o.pendingLearn.length > 0);
 
@@ -204,16 +205,22 @@ export function App() {
           <StoryTab data={data} go={setTab} startBattle={setBattle} invalidate={invalidate}
             setNotice={setNotice} onResult={setResultMsg} openZoom={openZoom} />
         )}
-        {tab === "coleccion" && (
-          <Collection data={data} invalidate={invalidate} setNotice={setNotice} openZoom={openZoom} openInfo={setDetail} />
+        {(tab === "equipo" || tab === "cartas") && (
+          <Collection key={tab} mode={tab} data={data} invalidate={invalidate} setNotice={setNotice} openZoom={openZoom} openInfo={setDetail} />
         )}
         {tab === "invocar" && <Summon data={data} invalidate={invalidate} setNotice={setNotice} openZoom={openZoom} />}
-        {tab === "entrenar" && <Training data={data} startBattle={setBattle} />}
-        {tab === "online" && <Online data={data} invalidate={invalidate} setNotice={setNotice} />}
+        {tab === "misiones" && <RewardsPanel data={data} invalidate={invalidate} setNotice={setNotice} />}
+        {tab === "mas" && (
+          <div className="space-y-6">
+            <Training data={data} startBattle={setBattle} />
+            <Online data={data} invalidate={invalidate} setNotice={setNotice} />
+            <SaveManager invalidate={invalidate} setNotice={setNotice} />
+          </div>
+        )}
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0a1030]/96 pb-safe backdrop-blur" aria-label="Secciones del juego">
-        <div className="mx-auto grid w-full max-w-4xl grid-cols-6 px-1 py-1 lg:max-w-6xl lg:px-6 xl:max-w-7xl">
+      <nav className="db-nav fixed inset-x-0 bottom-0 z-40 pb-safe" aria-label="Secciones del juego">
+        <div className="mx-auto grid w-full max-w-4xl grid-cols-7 px-1 py-1 lg:max-w-6xl lg:px-6 xl:max-w-7xl">
           {tabs.map(({ id, label, Icon }) => (
             <button key={id} type="button" onClick={() => setTab(id)} aria-label={label} aria-current={tab === id ? "page" : undefined}
               className={`flex min-w-0 flex-col items-center gap-0.5 rounded-2xl px-0.5 py-1.5 text-[10px] font-bold transition min-[420px]:text-[11px] lg:py-2.5 lg:text-sm ${
@@ -370,7 +377,7 @@ function towerBattle(data: State): BattleSession {
   };
 }
 
-function HomeTab({ data, go, startBattle, openZoom, openInfo, invalidate, setNotice }: {
+function HomeTab({ data, go, startBattle, openZoom, openInfo }: {
   data: State; go: (t: Tab) => void; startBattle: (b: BattleSession) => void;
   openZoom: (c: CardDef) => void; openInfo: (c: CardDef) => void;
   invalidate: () => void; setNotice: (s: string) => void;
@@ -382,84 +389,51 @@ function HomeTab({ data, go, startBattle, openZoom, openInfo, invalidate, setNot
     .sort((a, b) => getCard(b.cardId).power - getCard(a.cardId).power)[0];
   const heroCard = heroOwned ? getCard(heroOwned.cardId) : getCard("hero-base");
   return (
-    <div className="space-y-5">
-      {/* Banner principal con escenario y radar */}
-      <section className="relative overflow-hidden rounded-3xl ring-1 ring-white/20">
-        <SceneBg scene="vacio" blur={false} />
-        <div className="relative flex items-end gap-2 px-4 pb-4 pt-9">
-          <div className="min-w-0 flex-1 pb-1">
-            <h1 className="font-display text-4xl leading-9 text-white drop-shadow-[0_3px_3px_rgba(0,0,0,.85)]">{heroName}</h1>
-            <p className="font-semibold leading-5 text-white/90 drop-shadow-[0_2px_2px_rgba(0,0,0,.8)]">
-              {data.profile.heroGender === "chica"
-                ? "La última saiyana de su época. Su origen es un misterio incluso para ella."
-                : "El último saiyan de su época. Su origen es un misterio incluso para él."}
-            </p>
-            <p className="mt-1 text-sm font-bold text-yellow-200 drop-shadow-[0_2px_2px_rgba(0,0,0,.8)]">
-              {heroCard.form} · Nv {heroOwned?.level ?? 1}
-            </p>
-          </div>
-          <CharacterArt card={heroCard} heroName={heroName} rarityTier={heroOwned?.rarityTier ?? 0}
-            className="h-36 w-24 shrink-0 min-[420px]:h-40 min-[420px]:w-28 sm:h-48 sm:w-36 lg:h-60 lg:w-44" />
-          <div className="hidden shrink-0 flex-col items-center gap-1 sm:flex">
-            <DragonRadar balls={data.profile.dragonBalls} size={104} />
-            <span className="text-[11px] font-bold text-white/90">Radar Dragón</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="flex items-center gap-4 rounded-3xl bg-[var(--surface)] p-4 ring-1 ring-white/10 sm:hidden">
-        <DragonRadar balls={data.profile.dragonBalls} size={96} />
-        <div>
-          <h2 className="font-display text-2xl text-emerald-300">Radar Dragón</h2>
-          <p className="text-sm font-semibold leading-5 text-[var(--dim)]">
-            {data.profile.dragonBalls >= 7
-              ? "¡Tienes las 7 Bolas! Invoca a Shenron en Invocar."
-              : `Te faltan ${7 - data.profile.dragonBalls} Bolas. Caen rara vez en cualquier combate.`}
-          </p>
-        </div>
-      </section>
-
-      <section className="grid grid-cols-4 gap-2 text-center">
-        {[
-          [`${data.owned.length}`, "Cartas"],
-          [`${data.profile.storyChapter}/${CHAPTERS.length}`, "Historia"],
-          [`Piso ${data.profile.towerFloor}`, "Torre"],
-          [`${data.profile.rankedPoints}`, `Ranked · ${leagueFor(data.profile.rankedPoints, data.profile.heroGender ?? "chico")}`],
-        ].map(([v, l]) => (
-          <div key={l} className="rounded-2xl bg-[var(--surface)] p-2.5 ring-1 ring-white/10">
-            <p className="font-display truncate text-xl text-orange-300">{v}</p>
-            <p className="truncate text-[11px] font-bold text-[var(--dim)]">{l}</p>
-          </div>
+    <div className="space-y-4">
+      <section className="relative -mx-3 -mt-3 overflow-hidden lg:-mx-6" style={{ minHeight: "min(78dvh, 760px)" }}>
+        <div className="anim-home-zoom absolute inset-0"><SceneBg scene="vacio" blur={false} /></div>
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#070b1e] via-transparent to-black/35" />
+        {[12, 30, 52, 74, 90].map((x, i) => (
+          <span key={x} aria-hidden className="anim-ki-rise absolute bottom-[12%] rounded-full"
+            style={{ left: `${x}%`, width: 7, height: 7, animationDelay: `${i * 0.55}s`,
+              background: "radial-gradient(circle,#fffbe6,#f59e0b 70%,transparent)", boxShadow: "0 0 12px 3px rgba(245,158,11,.85)" }} />
         ))}
-      </section>
-
-      <section className="relative overflow-hidden rounded-3xl ring-1 ring-orange-300/40">
-        <SceneBg scene="vacio" />
-        <div className="relative p-4">
-          <p className="text-sm font-bold uppercase tracking-wide text-white/85">Historia · Sagas 1 y 2</p>
-          <h2 className="font-display text-3xl text-white drop-shadow-[0_2px_3px_rgba(0,0,0,.85)]">Morgana y el Reino Demoníaco</h2>
-          <p className="font-semibold text-white/85">
-            {data.profile.storyChapter >= CHAPTERS.length
-              ? "Saga 2 completada. SAGA 3 — Continuará... Y el banner Saga 2 está desbloqueado."
-              : `120 capítulos con diálogos completos y combates. Llevas ${data.profile.storyChapter}/${CHAPTERS.length}: sigue donde lo dejaste.`}
-          </p>
-          <button type="button" onClick={() => go("historia")}
-            className="mt-2 flex items-center gap-1.5 rounded-2xl bg-white px-5 py-2.5 font-bold text-orange-700">
-            <BookOpen size={18} /> {data.profile.storyChapter > 0 ? "Seguir la historia" : "Empezar la historia"}
-          </button>
+        <div className="relative flex min-h-[min(78dvh,760px)] flex-col justify-end px-4 pb-6 pt-16 lg:px-8">
+          <div className="flex items-end gap-3">
+            <div className="min-w-0 flex-1">
+              <p className="db-plate-orange inline-block px-4 py-1 font-display text-lg text-white">
+                {heroCard.form} · Nv {heroOwned?.level ?? 1}
+              </p>
+              <h1 className="font-display mt-2 text-6xl leading-[.95] text-white drop-shadow-[0_4px_4px_rgba(0,0,0,.9)] lg:text-8xl">{heroName}</h1>
+              <p className="mt-1 max-w-md font-bold text-white/90 drop-shadow-[0_2px_3px_rgba(0,0,0,.9)]">
+                {data.profile.heroGender === "chica" ? "La última saiyana. Su origen es un misterio." : "El último saiyan. Su origen es un misterio."}
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <button type="button" onClick={() => go("historia")} className="db-plate-orange px-6 py-3 font-display text-2xl text-white">
+                  {data.profile.storyChapter > 0 ? "▶ Seguir historia" : "▶ Empezar historia"}
+                </button>
+                <button type="button" onClick={() => go("invocar")} className="db-plate px-6 py-3 font-display text-2xl text-white">✦ Invocar</button>
+                <button type="button" onClick={() => startBattle(towerBattle(data))} className="db-plate px-6 py-3 font-display text-2xl text-white">⚔ Torre {data.profile.towerFloor}</button>
+              </div>
+              <p className="mt-3 text-sm font-black text-white/85 drop-shadow">
+                Historia {data.profile.storyChapter}/{CHAPTERS.length} · Cartas {data.owned.length} · Ranked {leagueFor(data.profile.rankedPoints, data.profile.heroGender ?? "chico")}
+              </p>
+            </div>
+            <CharacterArt card={heroCard} heroName={heroName} rarityTier={heroOwned?.rarityTier ?? 0} showLabel={false}
+              className="anim-floaty h-72 w-44 shrink-0 sm:h-96 sm:w-60 lg:h-[520px] lg:w-80" />
+          </div>
         </div>
       </section>
-
       <section>
         <div className="mb-2 flex items-center justify-between">
           <h2 className="font-display text-2xl text-orange-300">Tu equipo</h2>
-          <button type="button" onClick={() => go("coleccion")} className="font-bold text-sky-300">Editar equipo</button>
+          <button type="button" onClick={() => go("equipo")} className="font-bold text-sky-300">Editar</button>
         </div>
         {data.team.length === 0 ? (
           <p className="rounded-2xl bg-[var(--surface)] p-3 font-semibold">Equipo vacío. Elige hasta 6 cartas en Equipo.</p>
         ) : (
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-            {data.team.map((id) => (
+            {[...new Set(data.team)].map((id) => (
               <CardTile key={id} card={getCard(id)} heroName={heroName} level={ownedMap.get(id)?.level}
                 rarityTier={ownedMap.get(id)?.rarityTier} dupes={ownedMap.get(id)?.dupes}
                 pending={(ownedMap.get(id)?.pendingLearn.length ?? 0) > 0}
@@ -468,34 +442,6 @@ function HomeTab({ data, go, startBattle, openZoom, openInfo, invalidate, setNot
           </div>
         )}
       </section>
-
-      <section className="grid grid-cols-2 gap-2 lg:grid-cols-4">
-        <button type="button" onClick={() => go("invocar")} className="rounded-3xl bg-[var(--surface)] p-4 text-left ring-1 ring-white/10">
-          <Sparkles className="text-fuchsia-300" size={26} aria-hidden />
-          <span className="font-display block text-xl text-white">Invocar</span>
-          <span className="text-sm font-semibold text-[var(--dim)]">{data.profile.stones} gemas · hasta Divina · misiones infinitas</span>
-        </button>
-        <button type="button" onClick={() => go("online")} className="rounded-3xl bg-[var(--surface)] p-4 text-left ring-1 ring-white/10">
-          <Trophy className="text-yellow-300" size={26} aria-hidden />
-          <span className="font-display block text-xl text-white">Ranked Online</span>
-          <span className="text-sm font-semibold text-[var(--dim)]">Liga {leagueFor(data.profile.rankedPoints, data.profile.heroGender ?? "chico")} · temporada {data.profile.season}</span>
-        </button>
-        <button type="button" onClick={() => startBattle(towerBattle(data))} className="rounded-3xl bg-[var(--surface)] p-4 text-left ring-1 ring-white/10">
-          <Swords className="text-sky-300" size={26} aria-hidden />
-          <span className="font-display block text-xl text-white">Torre piso {data.profile.towerFloor}</span>
-          <span className="text-sm font-semibold text-[var(--dim)]">Rivales aleatorios contra IA</span>
-        </button>
-        <button type="button" onClick={() => go("entrenar")} className="rounded-3xl bg-[var(--surface)] p-4 text-left ring-1 ring-white/10">
-          <Dumbbell className="text-emerald-300" size={26} aria-hidden />
-          <span className="font-display block text-xl text-white">Entrenar</span>
-          <span className="text-sm font-semibold text-[var(--dim)]">XP según dificultad · rivales random</span>
-        </button>
-      </section>
-      <p className="text-center text-sm font-semibold text-[var(--dim)]">
-        Zeni solo para entrenar cartas · Gemas para summons · Todo combate da zeni y gemas
-      </p>
-
-      <SaveManager invalidate={invalidate} setNotice={setNotice} />
     </div>
   );
 }
@@ -707,9 +653,9 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
           </button>
           <nav className="flex flex-wrap items-center gap-1" aria-label="Secciones del juego">
             {([
-              ["inicio", "Inicio", Home], ["coleccion", "Equipo", Layers],
-              ["invocar", "Invocar", Sparkles], ["entrenar", "Entrenar", Dumbbell],
-              ["online", "Ranked", Trophy],
+              ["inicio", "Inicio", Home], ["equipo", "Equipo", Layers],
+              ["invocar", "Invocar", Sparkles], ["mas", "Entrenar", Dumbbell],
+              ["mas", "Ranked", Trophy],
             ] as [Tab, string, typeof Home][]).map(([id, label, Icon]) => (
               <button key={id} type="button" aria-label={label}
                 onClick={() => { setSelectedId(null); setReachedEnd(false); go(id); }}
@@ -883,7 +829,8 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
   );
 }
 
-function Collection({ data, invalidate, setNotice, openZoom, openInfo }: {
+function Collection({ mode, data, invalidate, setNotice, openZoom, openInfo }: {
+  mode: "equipo" | "cartas";
   data: State; invalidate: () => void; setNotice: (s: string) => void;
   openZoom: (c: CardDef) => void; openInfo: (c: CardDef) => void;
 }) {
@@ -923,6 +870,7 @@ function Collection({ data, invalidate, setNotice, openZoom, openInfo }: {
 
   return (
     <div className="space-y-4">
+      {mode === "equipo" && (
       <section>
         <h1 className="font-display text-3xl text-orange-300">Tu equipo ({team.length}/6)</h1>
         <p className="mb-2 font-semibold text-[var(--dim)]">
@@ -948,9 +896,10 @@ function Collection({ data, invalidate, setNotice, openZoom, openInfo }: {
           ))}
         </div>
       </section>
-
+      )}
+      {mode === "cartas" && (
       <section className="space-y-2">
-        <h2 className="font-display text-2xl text-orange-300">Colección ({data.owned.length}/{visibleCards.length})</h2>
+        <h2 className="font-display text-3xl text-orange-300">Cartas ({data.owned.length}/{visibleCards.length})</h2>
         <div className="flex flex-wrap gap-2">
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar carta…" aria-label="Buscar carta"
             className="min-w-0 flex-1 basis-40 rounded-2xl bg-[var(--surface)] px-3 py-2 font-semibold ring-1 ring-white/15 outline-none" />
@@ -1010,6 +959,7 @@ function Collection({ data, invalidate, setNotice, openZoom, openInfo }: {
           </button>
         )}
       </section>
+      )}
     </div>
   );
 }
@@ -1367,8 +1317,6 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
         Rarezas: SR → SSR → UR → LR → Divina. Los duplicados se consumen al instante
         y se convierten en XP de rareza: nunca quedan duplicados en tu colección.
       </p>
-      <RewardsPanel data={data} invalidate={invalidate} setNotice={setNotice} />
-
       {/* Invocación especial por Bolas de Dragón */}
       <section className="relative overflow-hidden rounded-3xl ring-1 ring-emerald-300/40">
         <SceneBg scene="vacio" />
@@ -1401,8 +1349,8 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
         const [lockDone, lockTotal] = bannerLockProgress(b, data.profile.storyChapter);
         const lockSaga = b.lockedUntilSaga ?? 1;
         return (
-        <section key={b.id} className={`rounded-3xl bg-[var(--surface)] p-4 ring-1 ${locked ? "ring-white/10" : "ring-yellow-300/40"}`}>
-          <h2 className="flex items-center gap-2 font-display text-2xl text-white">
+        <section key={b.id} className={`db-plate p-5 ring-1 ${locked ? "ring-white/10" : "ring-yellow-300/50"}`}>
+          <h2 className="flex items-center gap-2 font-display text-4xl text-white">
             {locked && <Lock className="text-yellow-200" size={22} aria-hidden />}{b.name}
           </h2>
           <p className="font-semibold text-[var(--dim)]">{b.desc}</p>
@@ -1452,8 +1400,8 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
           <SceneBg scene={shenron ? "demonio" : "vacio"} blur={false} />
           {phase === "charging" && (
             <div className="relative flex h-full flex-col items-center justify-center gap-5 p-6 text-center">
-              <div className="anim-lightning absolute inset-0 bg-white/25" aria-hidden />
-              <div className="anim-summon-charge relative h-44 w-44" aria-hidden>
+              <div className="anim-summon-flash absolute inset-0 bg-white/70" aria-hidden />
+              <div className="anim-summon-portal relative h-52 w-52 rounded-full ring-4 ring-sky-300/70" style={{background:"conic-gradient(from 0deg,rgba(56,189,248,.0),rgba(56,189,248,.55),rgba(250,204,21,.65),rgba(56,189,248,0))"}} aria-hidden>
                 {[0, 1, 2, 3, 4, 5, 6].map((n) => {
                   const angle = (n / 7) * Math.PI * 2;
                   return (
