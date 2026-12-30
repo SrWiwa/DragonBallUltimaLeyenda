@@ -387,7 +387,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
 
       {state.winner ? (
         <p className="font-display anim-pop text-center text-5xl text-yellow-300" style={{ textShadow: "0 3px 0 rgba(0,0,0,.8), 0 0 26px rgba(250,204,21,.7)" }}>
-          {state.winner === mySide ? "¡VICTORIA!" : "DERROTA"}
+          {state.scriptedMeasurement && state.winner === mySide ? "MEDICIÓN COMPLETA" : state.winner === mySide ? "¡VICTORIA!" : "DERROTA"}
         </p>
       ) : waitingText ? (
         <p className="absolute bottom-3 right-3 z-40 rounded-2xl bg-black/65 p-3 text-center font-bold text-white">{waitingText}</p>

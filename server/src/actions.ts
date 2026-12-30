@@ -7,6 +7,7 @@ import {
   canonicalTeamForGender, isBannerLocked, isCardVisibleForGender, isChosenCounterpartCard,
   mergeChosenCounterpartOwned, RARITY_XP_PER_DUPE, defaultEquipped, getCard,
   heroNameFor, leagueFor, learnedMoves, learnset, maxRarityTier, rarityTierForXp, seasonKey, xpForLevel,
+  SAGA3_CARD_IDS,
   type Rarity,
 } from "./catalog";
 import {
@@ -1177,7 +1178,7 @@ export const Actions = {
   }),
 
   summon: defineAction({
-    description: "Invocación con gemas en un banner (Leyendas, Divino, Personajes Historia bloqueado hasta completar la Saga 1, o Saga 2 solo con sus 22 cartas bloqueado hasta completar la Saga 2) o invocación especial de Shenron con 7 Bolas de Dragón.",
+    description: "Invocación con gemas en un banner (Leyendas, Divino, Personajes Historia bloqueado hasta completar la Saga 1, Saga 2 solo con sus 23 cartas bloqueado hasta completar la Saga 2, o Saga 3 solo con sus 7 cartas bloqueado hasta completar la Saga 3) o invocación especial de Shenron con 7 Bolas de Dragón.",
     request: z.object({
       bannerId: z.string(), count: z.union([z.literal(1), z.literal(10)]),
       idempotencyKey: z.string().trim().min(8).max(64).optional(),
@@ -1235,6 +1236,7 @@ export const Actions = {
         }
         const pool = CARDS.filter((c) => c.obtain === "gacha"
           && isCardVisibleForGender(c.id, profile.heroGender === "chica" ? "chica" : "chico")
+          && (profile.storyChapter >= 150 || !SAGA3_CARD_IDS.has(c.id))
           && (c.rarity === "LR" || c.rarity === "DIVINA"));
         const divina = pool.filter((c) => c.rarity === "DIVINA");
         const lr = pool.filter((c) => c.rarity === "LR");
@@ -1269,7 +1271,7 @@ export const Actions = {
         throw new Error(bannerLockMessage(banner, profile.storyChapter));
       }
       const cost = args.count === 10 ? banner.cost10 : banner.cost1;
-      const pool = bannerPoolForGender(banner, profile.heroGender === "chica" ? "chica" : "chico");
+      const pool = bannerPoolForGender(banner, profile.heroGender === "chica" ? "chica" : "chico", profile.storyChapter);
       const rollRarity = (): Rarity => {
         const total = banner.rates.reduce((sum, [, w]) => sum + w, 0);
         let r = Math.random() * total;
@@ -1285,6 +1287,18 @@ export const Actions = {
           }
         }
         return candidates[Math.floor(Math.random() * candidates.length)]!.id;
+      };
+      // Pity SSR+ con fallback: banners sin UR (Saga 3) dan SSR/DIVINA
+      // según sus tasas, nunca una rareza inexistente en su pool.
+      const pickPity = (): string => {
+        if (pool.some((c) => c.rarity === "UR")) return pick(Math.random() < 0.25 ? "UR" : "SSR");
+        const options = banner.rates.filter(([r]) =>
+          RARITY_ORDER.indexOf(r) >= RARITY_ORDER.indexOf("SSR")
+          && pool.some((c) => c.rarity === r));
+        const total = options.reduce((sum, [, w]) => sum + w, 0);
+        let roll = Math.random() * total;
+        for (const [rarity, w] of options) { roll -= w; if (roll <= 0) return pick(rarity); }
+        return pick(options[options.length - 1]![0]);
       };
       // El pity se reclama junto al gasto dentro de la transacción: dos
       // summons en paralelo no pueden gastar el mismo pity garantizado; el
@@ -1304,7 +1318,7 @@ export const Actions = {
           pity += 1;
           const tier = RARITY_ORDER.indexOf(getCard(cardIds[i]!).rarity);
           if (tier >= RARITY_ORDER.indexOf("SSR")) pity = 0;
-          else if (pity >= 30) { cardIds[i] = pick(Math.random() < 0.25 ? "UR" : "SSR"); pity = 0; }
+          else if (pity >= 30) { cardIds[i] = pickPity(); pity = 0; }
         }
         const simAttempt = new Map([...sim].map(([k, v]) => [k, { ...v }]));
         const payload: SummonPayload = {
@@ -1505,7 +1519,9 @@ export const Actions = {
       // entrenamiento y torre nunca los reciben.
       const state = createBattle(playerTeam, enemyTeam, undefined,
         args.mode === "story" && chapterId !== null
-          ? STORY_BATTLE_EVENTS[chapterId] : undefined);
+          ? STORY_BATTLE_EVENTS[chapterId] : undefined,
+        args.mode === "story" && chapterId !== null
+          ? chapterById(chapterId)?.measurementTurns : undefined);
       try {
         const batchResults = await runBatch(db, [
           db.delete(schema.pveBattles)

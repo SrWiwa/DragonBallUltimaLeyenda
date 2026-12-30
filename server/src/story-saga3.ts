@@ -87,7 +87,7 @@ export const CHAPTERS_SAGA3: Chapter[] = [
   "enemies": [
    {
     "cardId": "kaito-potencial",
-    "level": 116,
+    "level": 118,
     "boss": true,
     "displayLabel": "Kai, entrenamiento"
    }
@@ -135,40 +135,25 @@ export const CHAPTERS_SAGA3: Chapter[] = [
   "arcTitle": "Buscando al más fuerte",
   "kind": "Combate de entrenamiento",
   "level": 117,
-  "scene": "torneo",
+  "scene": "dojo",
   "sceneName": "Gimnasio de la capital",
   "team": [
    {
     "cardId": "joven-saito",
-    "level": 117
-   },
-   {
-    "cardId": "aka-potencial",
-    "level": 117
-   },
-   {
-    "cardId": "kaito-potencial",
-    "level": 117
-   },
-   {
-    "cardId": "lapis-super",
-    "level": 117
-   },
-   {
-    "cardId": "rudo-super",
     "level": 117
    }
   ],
   "enemies": [
    {
     "cardId": "c17",
-    "level": 118,
+    "level": 117,
     "boss": true,
-    "displayLabel": "C-17, medición amistosa"
+    "displayLabel": "C-17, medición amistosa (conteniéndose)"
    }
   ],
   "rewardStones": 222,
   "rewardZeni": 47400,
+  "measurementTurns": 5,
   "grantCards": []
  },
  {
@@ -272,45 +257,16 @@ export const CHAPTERS_SAGA3: Chapter[] = [
   "title": "El hombre que no se mete",
   "arc": 13,
   "arcTitle": "La sombra de Kael",
-  "kind": "Combate",
+  "kind": "Historia",
   "level": 119,
   "scene": "paramo",
   "sceneName": "Valle de Kael",
-  "team": [
-   {
-    "cardId": "joven-saito",
-    "level": 119
-   },
-   {
-    "cardId": "aka-potencial",
-    "level": 119
-   },
-   {
-    "cardId": "nailo-orange",
-    "level": 119
-   }
-  ],
-  "enemies": [
-   {
-    "cardId": "capitan-escarcha",
-    "level": 120,
-    "boss": true,
-    "displayLabel": "Capitán Escarcha, Explorador de Hielo"
-   },
-   {
-    "cardId": "granizo",
-    "level": 119,
-    "displayLabel": "Granizo, Explorador de Hielo"
-   },
-   {
-    "cardId": "helada",
-    "level": 119,
-    "displayLabel": "Helada, Explorador de Hielo"
-   }
-  ],
+  "team": [],
+  "enemies": [],
   "rewardStones": 236,
   "rewardZeni": 53700,
-  "grantCards": []
+  "grantCards": [],
+  "noBattle": true
  },
  {
   "id": 135,
@@ -375,11 +331,11 @@ export const CHAPTERS_SAGA3: Chapter[] = [
     "level": 120
    },
    {
-    "cardId": "aka-potencial",
+    "cardId": "aka-kaioken",
     "level": 120
    },
    {
-    "cardId": "kaito-potencial",
+    "cardId": "kaito-kaioken",
     "level": 120
    }
   ],
@@ -390,12 +346,12 @@ export const CHAPTERS_SAGA3: Chapter[] = [
     "displayLabel": "Nailo, entrenamiento"
    },
    {
-    "cardId": "lapis",
+    "cardId": "lapis-super",
     "level": 120,
     "displayLabel": "Lapis, entrenamiento"
    },
    {
-    "cardId": "rudo",
+    "cardId": "rudo-super",
     "level": 121,
     "displayLabel": "Rudo, entrenamiento"
    }
@@ -545,20 +501,21 @@ export const CHAPTERS_SAGA3: Chapter[] = [
   "sceneName": "Valle de Kael",
   "team": [
    {
-    "cardId": "joven-saito-ssj",
+    "cardId": "joven-saito",
     "level": 123
    }
   ],
   "enemies": [
    {
     "cardId": "kael",
-    "level": 78,
+    "level": 125,
     "boss": true,
     "displayLabel": "Kael, medición (conteniéndose)"
    }
   ],
   "rewardStones": 260,
   "rewardZeni": 64500,
+  "measurementTurns": 6,
   "grantCards": []
  },
  {
@@ -579,13 +536,14 @@ export const CHAPTERS_SAGA3: Chapter[] = [
   "enemies": [
    {
     "cardId": "kael",
-    "level": 80,
+    "level": 126,
     "boss": true,
     "displayLabel": "Kael, medición (conteniéndose)"
    }
   ],
   "rewardStones": 262,
   "rewardZeni": 65400,
+  "measurementTurns": 6,
   "grantCards": [
    "joven-saito-ssj2"
   ]
@@ -608,13 +566,14 @@ export const CHAPTERS_SAGA3: Chapter[] = [
   "enemies": [
    {
     "cardId": "kael",
-    "level": 84,
+    "level": 127,
     "boss": true,
     "displayLabel": "Kael, medición final (conteniéndose)"
    }
   ],
   "rewardStones": 264,
   "rewardZeni": 66300,
+  "measurementTurns": 6,
   "grantCards": []
  },
  {
@@ -630,9 +589,7 @@ export const CHAPTERS_SAGA3: Chapter[] = [
   "enemies": [],
   "rewardStones": 226,
   "rewardZeni": 67200,
-  "grantCards": [
-   "kael"
-  ],
+  "grantCards": [],
   "noBattle": true
  },
  {
@@ -912,7 +869,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Biru",
-     "text": "Yo me quedo a comer y luego me voy. Si ese terrícola resulta ser un problema, me avisáis. Si no, dejadlo en paz: los que se esconden suelen tener motivos.",
+     "text": "Yo me quedo a comer y luego vuelvo a mi planeta. Si ese terrícola resulta ser un problema, me avisáis. Si no, dejadlo en paz: los que se esconden suelen tener motivos. Y no me llaméis por un rumor.",
      "art": "biru"
     }
    ]
@@ -1439,17 +1396,17 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Naraka",
-     "text": "Porque lo es. Soy su guardián. Y contenedor de lo que quedó sellado tras arrancar el Tercer Ojo a Gomahra.",
+     "text": "Porque lo es. Soy su guardián. El Tercer Ojo que se arrancó a Gomahra quedó sellado aparte, en un contenedor separado de mí.",
      "art": "naraka"
     },
     {
      "speaker": "Lapis",
-     "text": "El Ojo no está suelto, entonces. Está dentro de tu sello.",
+     "text": "El Ojo no está suelto, entonces. Está en ese contenedor, no dentro de ti.",
      "art": "lapis"
     },
     {
      "speaker": "Naraka",
-     "text": "Dentro, dormido y vigilado. Que nadie lo toque ni lo nombre a la ligera.",
+     "text": "Sellado, dormido y vigilado desde fuera. Mi marca está apagada y seguirá así. Que nadie toque el contenedor ni lo nombre a la ligera.",
      "art": "naraka"
     },
     {
@@ -1460,12 +1417,12 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
    ]
   },
   {
-   "title": "Escena 2 — Guardián y contenedor — FLASHBACK",
+   "title": "Escena 2 — Guardián del umbral — FLASHBACK",
    "flashback": true,
    "lines": [
     {
      "speaker": "Narración",
-     "text": "FLASHBACK. Tras la derrota de Gomahra, el Tercer Ojo quedó sellado aparte. Hacía falta alguien capaz de contenerlo sin usarlo."
+     "text": "FLASHBACK. Tras la derrota de Gomahra, el Tercer Ojo quedó sellado aparte. Hacía falta alguien capaz de vigilar el umbral y el contenedor separado sin usarlo jamás."
     },
     {
      "speaker": "Naraka",
@@ -1474,7 +1431,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Merus",
-     "text": "Naraka, contener el Ojo te atará al umbral. Podrías negarte.",
+     "text": "Naraka, guardar el umbral y vigilar el contenedor te atará a este sitio. Podrías negarte.",
      "art": "merus"
     },
     {
@@ -1555,12 +1512,12 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Nailo",
-     "text": "¿El Ojo se mueve, hermano?",
+     "text": "¿El contenedor se mueve, hermano?",
      "art": "nailo"
     },
     {
      "speaker": "Naraka",
-     "text": "Duerme. Pero últimamente duerme más ligero.",
+     "text": "El Ojo duerme dentro de su contenedor. Pero últimamente duerme más ligero.",
      "art": "naraka"
     }
    ]
@@ -2467,8 +2424,18 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
      "text": "FLASHBACK. Las naves bajaron sin avisar. Buscaban recursos, un punto en un mapa y silencio. Era la época en que Freezer mandaba y Glacier, su hijo, ejecutaba."
     },
     {
+     "speaker": "Vexal",
+     "text": "Soldado, marca el sector y retira a quien se resista. Sin teatro: Glacier quiere resultados, no una pose de la garra.",
+     "art": "vexal"
+    },
+    {
+     "speaker": "Bront",
+     "text": "Y si el pueblo protesta, que proteste bajito. Yo me encargo de los que griten.",
+     "art": "bront"
+    },
+    {
      "speaker": "Soldado de Glacier",
-     "text": "Sector marcado. Glacier quiere el valle vacío antes del amanecer.",
+     "text": "Sector marcado, oficial Vexal. Glacier quiere el valle vacío antes del amanecer.",
      "art": "soldado-raso-glacier"
     },
     {
@@ -2696,16 +2663,16 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
  ],
  "133": [
   {
-   "title": "Escena 1 — El contenedor del Ojo",
+   "title": "Escena 1 — El contenedor separado",
    "flashback": false,
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Umbral guardado, días después. El grupo ha vuelto a ver a Naraka con comida y herramientas; nadie toca el sello."
+     "text": "Umbral guardado, días después. El grupo ha vuelto a ver a Naraka con comida y herramientas; nadie toca el contenedor sellado."
     },
     {
      "speaker": "Naraka",
-     "text": "No toquéis ese sello. El Ojo duerme dentro y no pienso despertarlo por curiosidad.",
+     "text": "No toquéis ese contenedor. El Ojo duerme dentro de él, separado de mí, y no pienso despertarlo por curiosidad.",
      "art": "naraka"
     },
     {
@@ -2715,17 +2682,17 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Naraka",
-     "text": "Estoy entero. Guardián del umbral y contenedor del Ojo: dos trabajos, ningún descanso.",
+     "text": "Estoy entero. Guardián del umbral y vigilante del contenedor: dos trabajos, ningún descanso. El Ojo no está en mí.",
      "art": "naraka"
     },
     {
      "speaker": "Lapis",
-     "text": "Tu pulso de ki se mezcla con el del sello. ¿Duele?",
+     "text": "Tu marca sigue apagada y el contenedor no emite nada. ¿Pesa igual?",
      "art": "lapis"
     },
     {
      "speaker": "Naraka",
-     "text": "Pesa. Como llevar una puerta a la espalda.",
+     "text": "Pesa el puesto. Como llevar una puerta a la espalda sin ser la cerradura.",
      "art": "naraka"
     },
     {
@@ -2735,7 +2702,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Naraka",
-     "text": "Si aparece un contenedor mejor y un guardián mejor. Hasta entonces, no.",
+     "text": "Si aparece un guardián mejor para el umbral y el contenedor. Hasta entonces, no.",
      "art": "naraka"
     },
     {
@@ -2745,7 +2712,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Naraka",
-     "text": "Bien. Usarlo sería dejar que me asimile. Y yo no me asimilo a nadie.",
+     "text": "Bien. Usarlo sería abrir lo que Gomahra perdió. Y yo no abro puertas que no debo.",
      "art": "naraka"
     }
    ]
@@ -2822,7 +2789,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Lapis",
-     "text": "Puedo reforzar el marco del sello desde fuera. Sin tocar el Ojo.",
+     "text": "Puedo reforzar el marco del contenedor desde fuera. Sin tocar el Ojo ni tu marca.",
      "art": "lapis"
     },
     {
@@ -2842,12 +2809,12 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Nailo",
-     "text": "Puerta y Ojo, hermano. Dos pesos y un solo par de hombros: deja que te eche una mano con el marco, al menos.",
+     "text": "Puerta y contenedor, hermano. Dos pesos y un solo par de hombros: deja que te eche una mano con el marco, al menos.",
      "art": "nailo"
     },
     {
      "speaker": "Naraka",
-     "text": "No lo digas muy alto, hermano. El Ojo podría creérselo.",
+     "text": "No lo digas muy alto, hermano. El contenedor podría creérselo.",
      "art": "naraka"
     }
    ]
@@ -3828,7 +3795,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Naraka",
-     "text": "Mi sello aguanta. El Ojo duerme ligero, pero duerme.",
+     "text": "El umbral aguanta y el contenedor sigue sellado aparte. El Ojo duerme ligero, pero duerme.",
      "art": "naraka"
     },
     {
@@ -3927,7 +3894,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Glacier",
-     "text": "Ese valle terrícola tiene un guardián que podría venir a por mí. Y elige no hacerlo.",
+     "text": "Los informes antiguos de Vexal y Bront hablaban de un niño que sobrevivió en ese valle. Y los sensores de mi antigua garra acaban de confirmar que creció: tiene un guardián que podría venir a por mí. Y elige no hacerlo.",
      "art": "glacier"
     },
     {
@@ -4069,7 +4036,11 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "FLASHBACK. Años después de perder su pueblo, Kael ya no era un niño: era un joven alto y cerrado que entrenaba cada amanecer entre las piedras marcadas de su tierra, bajo la mirada de Jiren."
+     "text": "FLASHBACK. Años después de perder su pueblo, Kael ya no era un niño: era un joven alto y cerrado que entrenaba cada amanecer entre las piedras marcadas de su tierra, bajo la mirada de Jiren.",
+     "arts": [
+      "kael",
+      "jiren"
+     ]
     },
     {
      "speaker": "Jiren",
@@ -4078,7 +4049,8 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kael",
-     "text": "¡Quiero que paguen por lo que hicieron!"
+     "text": "¡Quiero que paguen por lo que hicieron!",
+     "art": "kael"
     },
     {
      "speaker": "Jiren",
@@ -4087,7 +4059,8 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kael",
-     "text": "¿Entonces olvido a mi pueblo?"
+     "text": "¿Entonces olvido a mi pueblo?",
+     "art": "kael"
     },
     {
      "speaker": "Jiren",
@@ -4096,7 +4069,8 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Kael",
-     "text": "Estar en pie. No vengar."
+     "text": "Estar en pie. No vengar.",
+     "art": "kael"
     },
     {
      "speaker": "Jiren",
@@ -4105,7 +4079,11 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Jiren volvió durante años, cada vez con menos palabras y más exigencia. El día que Kael defendió el camino sin rabia y sin testigos, el maestro asintió una sola vez y se marchó. Kael se quedó. Era su sitio."
+     "text": "Jiren volvió durante años, cada vez con menos palabras y más exigencia. El día que Kael defendió el camino sin rabia y sin testigos, el maestro asintió una sola vez y se marchó. Kael se quedó. Era su sitio.",
+     "arts": [
+      "kael",
+      "jiren"
+     ]
     }
    ]
   },
@@ -4288,7 +4266,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Glacier",
-     "text": "Ese guardián podría venir a por mí y elige no hacerlo. Que siga eligiendo. Seguid rumbo.",
+     "text": "Ese guardián podría venir a por mí y elige no hacerlo; lo sé por Vexal, por Bront y por el silencio de mi garra retirada. Que siga eligiendo. Seguid rumbo.",
      "art": "glacier"
     }
    ]
@@ -4411,12 +4389,12 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Naraka",
-     "text": "No uses el Ojo como excusa, Zakuro. Ni lo mires.",
+     "text": "No uses el Ojo sellado aparte como excusa, Zakuro. Ni mires hacia el contenedor.",
      "art": "naraka"
     },
     {
      "speaker": "Zakuro",
-     "text": "Tu Ojo dormido no me interesa hoy, guardián.",
+     "text": "Ese Ojo dormido en su contenedor no me interesa hoy, guardián.",
      "art": "zakuro"
     },
     {
@@ -4523,12 +4501,12 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Naraka",
-     "text": "Que mire. Mirar no abre puertas. Y el Ojo sigue contenido en mí.",
+     "text": "Que mire. Mirar no abre puertas. Y el Ojo sigue sellado en su contenedor, separado de mí, con mi marca apagada.",
      "art": "naraka"
     },
     {
      "speaker": "Lapis",
-     "text": "¿El sello pesa más que la semana pasada?",
+     "text": "¿El contenedor pesa más que la semana pasada?",
      "art": "lapis"
     },
     {
@@ -4620,12 +4598,12 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Saito",
-     "text": "¿Tu puerta? ¿El Ojo?",
+     "text": "¿Tu puerta? ¿El sello del contenedor separado?",
      "art": "joven-saito"
     },
     {
      "speaker": "Naraka",
-     "text": "La puerta está firme. El Ojo duerme. Lo que cruje está más lejos, y no es mío.",
+     "text": "La puerta está firme y el contenedor sigue sellado. Lo que cruje está más lejos, y no es mío.",
      "art": "naraka"
     },
     {
@@ -4729,7 +4707,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Nailo",
-     "text": "Naraka guardará el umbral y el Ojo. Zakuro sigue vigilado por Glorio y Panzy. Cada uno en su puesto, Saito: tú, a pedirlo bien.",
+     "text": "Naraka guardará el umbral y vigilará el contenedor separado. Zakuro sigue vigilado por Glorio y Panzy. Cada uno en su puesto, Saito: tú, a pedirlo bien.",
      "art": "nailo"
     },
     {
@@ -5323,8 +5301,13 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
    "flashback": false,
    "lines": [
     {
+     "speaker": "Narración",
+     "text": "Corte breve al umbral: Naraka manda su parte por mensaje, sin abandonar su puesto. De vuelta en las montañas, C-17 llega a pie por el camino, con las manos en los bolsillos.",
+     "art": "c17"
+    },
+    {
      "speaker": "Naraka",
-     "text": "Yo seguiré en el umbral, conteniendo el Ojo. Que nadie me traiga flores; traed comida.",
+     "text": "Yo seguiré en el umbral, vigilando el contenedor separado. Que nadie me traiga flores; traed comida.",
      "art": "naraka"
     },
     {
@@ -5344,7 +5327,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "C-17",
-     "text": "Yo vuelvo a mi isla. Kael, si un día te cansas de no llevar bandera, en mi reserva tampoco la llevamos.",
+     "text": "He venido a despedirme en persona. Yo vuelvo a mi isla. Kael, si un día te cansas de no llevar bandera, en mi reserva tampoco la llevamos.",
      "art": "c17"
     },
     {
@@ -5497,7 +5480,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Naraka",
-     "text": "La puerta aguanta y el Ojo duerme dentro de mí. Lo que cruje no es mío, Nailo. Es más viejo y está más lejos.",
+     "text": "La puerta aguanta, el contenedor sigue sellado aparte y mi marca sigue apagada. Lo que cruje no es mío, Nailo. Es más viejo y está más lejos.",
      "art": "naraka"
     }
    ]
@@ -5559,6 +5542,11 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
      "speaker": "Merus",
      "text": "General, los sensores marcan una fluctuación en el sello. Pequeña, pero real.",
      "art": "merus"
+    },
+    {
+     "speaker": "General Luno",
+     "text": "Mis antenas han vibrado antes que tus sensores, Merus. Lo he oído: un crujido donde no debería haber sonido.",
+     "art": "general-luno"
     },
     {
      "speaker": "General Luno",

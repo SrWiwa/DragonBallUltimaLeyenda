@@ -111,7 +111,7 @@ export function cardCategory(card: CardDef): Category {
     return CATEGORIES.fusion!;
   // Linaje antes que Maligno: Freezer, Cooler y Glacier son Raza de Freezer
   // en todas sus formas; Darko y Narak son Namekiano aunque sean oscuros.
-  if (["freezer", "cooler", "glacier"].some((p) => id.startsWith(p)))
+  if (["freezer", "cooler", "glacier", "soldado-raso-glacier", "vexal", "bront"].some((p) => id.startsWith(p)))
     return CATEGORIES.razaFreezer!;
   if (id === "darko" || id === "narak" || id === "naraka" || id === "escaro") return CATEGORIES.namekiano!;
   if (["capitan-escarcha", "granizo", "ventisca", "bruma", "helada"].includes(id))
@@ -131,7 +131,7 @@ export function cardCategory(card: CardDef): Category {
   if (["lapis", "rudo", "c18"].some((p) => id.startsWith(p))) return CATEGORIES.androide!;
   if (["gomahra", "gomah", "tamagami", "glorio", "panzy", "arinsu", "degesu", "janemba", "capitan-vorgath", "sylthara", "brukk", "umbrak", "pyraxis"].some((p) => id.startsWith(p))) return CATEGORIES.demonio!;
   if (["buu", "buu-flaco", "super-buu", "kid-buu", "bujin", "majuub", "majin-kuu", "majin-duu"].includes(id)) return CATEGORIES.majin!;
-  if (["aka", "kaito", "krilin", "tenshinhan", "pan", "uub", "kameshi", "yuna", "yuto"].some((p) => id.startsWith(p))) return CATEGORIES.humano!;
+  if (["aka", "kaito", "krilin", "tenshinhan", "pan", "uub", "kameshi", "yuna", "yuto", "kael", "madre-de-kael", "padre-de-kael"].some((p) => id.startsWith(p))) return CATEGORIES.humano!;
   if (["hero-", "shion-", "shara-", "goku", "vegeta", "gohan", "goten", "trunks", "bardock", "cabba", "caulifla", "kale", "broly", "shallot", "giblet", "nino-saito", "joven-saito", "adulto-saito"]
         .some((p) => id.startsWith(p))) return CATEGORIES.saiyan!;
   return CATEGORIES.guerrero!;

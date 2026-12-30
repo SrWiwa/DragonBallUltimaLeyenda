@@ -12,7 +12,7 @@ import {
   canonicalTeamForGender, isBannerLocked, isCardVisibleForGender, mergeChosenCounterpartOwned,
   RARITY_XP_PER_DUPE, defaultEquipped,
   getCard, heroNameFor, isArtPending, learnedMoves, learnset, maxRarityTier, rarityTierForXp,
-  leagueFor, seasonKey, xpForLevel, type Rarity,
+  leagueFor, seasonKey, xpForLevel, SAGA3_CARD_IDS, type Rarity,
 } from "./server/catalog";
 import {
   aiChoice, createBattle, resolveRound,
@@ -653,6 +653,7 @@ export const api = {
       }
       const pool = CARDS.filter((c) => c.obtain === "gacha" && !isArtPending(c.id)
         && isCardVisibleForGender(c.id, p.heroGender)
+        && (p.storyChapter >= 150 || !SAGA3_CARD_IDS.has(c.id))
         && (c.rarity === "LR" || c.rarity === "DIVINA"));
       const divina = pool.filter((c) => c.rarity === "DIVINA");
       const lr = pool.filter((c) => c.rarity === "LR");
@@ -673,7 +674,7 @@ export const api = {
     }
     const cost = args.count === 10 ? banner.cost10 : banner.cost1;
     if (p.stones < cost) throw new Error("No tienes gemas suficientes. Las gemas se ganan en cualquier combate.");
-    const pool = bannerPoolForGender(banner, p.heroGender);
+    const pool = bannerPoolForGender(banner, p.heroGender, p.storyChapter);
     for (const [rarity] of banner.rates) {
       if (!pool.some((c) => c.rarity === rarity)) {
         throw new Error(`El banner ${banner.name} anuncia rareza ${rarity} pero no tiene cartas de esa rareza. No se te ha cobrado nada.`);
@@ -689,6 +690,18 @@ export const api = {
       const candidates = pool.filter((c) => c.rarity === rarity);
       return candidates[Math.floor(Math.random() * candidates.length)]!.id;
     };
+    // Pity SSR+ con fallback: banners sin UR (Saga 3) dan SSR/DIVINA
+    // según sus tasas, nunca una rareza inexistente en su pool.
+    const pickPity = (): string => {
+      if (pool.some((c) => c.rarity === "UR")) return pick(Math.random() < 0.25 ? "UR" : "SSR");
+      const options = banner.rates.filter(([r]) =>
+        RARITY_ORDER.indexOf(r) >= RARITY_ORDER.indexOf("SSR")
+        && pool.some((c) => c.rarity === r));
+      const total = options.reduce((sum, [, w]) => sum + w, 0);
+      let roll = Math.random() * total;
+      for (const [rarity, w] of options) { roll -= w; if (roll <= 0) return pick(rarity); }
+      return pick(options[options.length - 1]![0]);
+    };
     const cardIds: string[] = [];
     for (let i = 0; i < args.count; i++) cardIds.push(pick(rollRarity()));
     if (args.count === 10 && !cardIds.some((id) => RARITY_ORDER.indexOf(getCard(id).rarity) >= RARITY_ORDER.indexOf("SR"))) {
@@ -699,7 +712,7 @@ export const api = {
       pity += 1;
       const tier = RARITY_ORDER.indexOf(getCard(cardIds[i]!).rarity);
       if (tier >= RARITY_ORDER.indexOf("SSR")) pity = 0;
-      else if (pity >= 30) { cardIds[i] = pick(Math.random() < 0.25 ? "UR" : "SSR"); pity = 0; }
+      else if (pity >= 30) { cardIds[i] = pickPity(); pity = 0; }
     }
     p.stones -= cost;
     p.summonPity = pity;
@@ -809,7 +822,9 @@ export const api = {
     // Eventos guionizados SOLO en batallas de historia con capítulo.
     const state = createBattle(playerTeam, enemyTeam, undefined,
       args.mode === "story" && chapterId !== null
-        ? STORY_BATTLE_EVENTS[chapterId] : undefined);
+        ? STORY_BATTLE_EVENTS[chapterId] : undefined,
+      args.mode === "story" && chapterId !== null
+        ? chapterById(chapterId)?.measurementTurns : undefined);
     const id = save.nextBattleId++;
     save.pve = {
       id, mode: args.mode, chapterId, difficulty, state,

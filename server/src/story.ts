@@ -29,6 +29,9 @@ export interface Chapter {
   rewardStones: number; rewardZeni: number;
   grantCards: string[];
   noBattle?: boolean;
+  /** Medición guionizada: Kael gana y para antes de hacer daño; completar
+   *  los turnos cuenta como superar el capítulo sin derrotarlo. */
+  measurementTurns?: number;
   originalId?: number;
 }
 
@@ -176,9 +179,12 @@ export const STORY_BATTLE_EVENTS: Record<number, StoryBattleEvent[]> = {
   118: [{ id: "ch118-lb", side: "a", cardId: "hero-ssj4", toCardId: "hero-ssj4-lb",
     trigger: { type: "turn", turn: 3 }, label: "¡SSJ4 LIMIT BREAKER!",
     text: "★ Sin ki divino y sin atajos: el SSJ4 rompe su límite por su familia. ¡LIMIT BREAKER!" }],
+  146: [{ id: "ch146-saito-ssj", side: "a", cardId: "joven-saito", toCardId: "joven-saito-ssj",
+    trigger: { type: "turn", turn: 3 }, label: "¡SUPER SAIYAN!",
+    text: "★ Saito deja de contenerse por los suyos: ¡SUPER SAIYAN controlado! Kael asiente, sin retroceder." }],
   147: [{ id: "ch147-saito-ssj2", side: "a", cardId: "joven-saito-ssj", toCardId: "joven-saito-ssj2",
     trigger: { type: "turn", turn: 2 }, label: "¡SAITO SUPER SAIYAN 2!",
-    text: "★ Los rayos rodean a Saito y su ki se afila: ¡SUPER SAIYAN 2! Kael, por fin, levanta la mirada." }],
+    text: "★ Las rocas caen hacia el camino y Saito se interpone por los suyos: rayos, ki afilado… ¡SUPER SAIYAN 2 protegiendo, no atacando! Kael levanta la mirada." }],
   119: [{ id: "ch119-ojo-arrancado", side: "b", cardId: "gomahra-tercer-ojo", toCardId: "gomahra-monstruo",
     trigger: { type: "hpBelow", ratio: 0.35 }, label: "¡OJO ARRANCADO!", boss: true,
     text: "★ ¡El Tercer Ojo sale de la frente de Gomahra! Contención conseguida: el Ojo se sella aparte y Gomahra vive, destronado." }],

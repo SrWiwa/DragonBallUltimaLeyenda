@@ -876,7 +876,7 @@ function Collection({ mode, data, invalidate, setNotice, openZoom, openInfo }: {
             <option value="">Categoría</option>
             {[["saiyan", "Saiyan"], ["divino", "Poder divino"], ["namekiano", "Namekiano"], ["androide", "Androide"],
               ["raza-freezer", "Raza de Freezer"], ["demonio", "Reino Demoníaco"], ["majin", "Majin"],
-              ["humano", "Terrícola"], ["fusion", "Fusión"], ["maligno", "Maligno"],
+              ["humano", "Terrícola"], ["exploradores-hielo", "Exploradores de Hielo"], ["fusion", "Fusión"], ["maligno", "Maligno"],
               ["guerrero", "Guerrero"]].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
           <button type="button" onClick={() => setOnlyOwned(!onlyOwned)} aria-pressed={onlyOwned}
@@ -1260,7 +1260,7 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
   const b = BANNERS.find((x) => x.id === bannerSel) ?? BANNERS[0];
   const locked = isBannerLocked(b, data.profile.storyChapter);
   const [lockDone, lockTotal] = bannerLockProgress(b, data.profile.storyChapter);
-  const featured = bannerPool(b, data.profile.heroGender ?? "chico")
+  const featured = bannerPool(b, data.profile.heroGender ?? "chico", data.profile.storyChapter)
     .sort((x, y) => y.power - x.power).slice(0, 4);
   return (
     <div className="flex h-full min-h-0 flex-col gap-2">
@@ -1280,7 +1280,7 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
       <section className="relative min-h-0 flex-1 overflow-hidden rounded-3xl ring-1 ring-yellow-300/50">
         <SceneBg scene="vacio" blur={false} />
         <div className="relative flex h-full flex-col p-4">
-          <h1 className="font-display text-3xl text-white drop-shadow sm:text-5xl-[0_3px_3px_rgba(0,0,0,.9)]">{b.name}</h1>
+          <h1 className="font-display text-3xl text-white drop-shadow sm:text-5xl drop-shadow-[0_3px_3px_rgba(0,0,0,.9)]">{b.name}</h1>
           <p className="max-w-2xl font-semibold text-white/90 drop-shadow">{b.desc}</p>
           <p className="text-sm font-bold text-orange-200">{b.rates.map(([r, w]) => `${r} ${w}%`).join(" · ")} · Pity SSR+ cada 30</p>
           <div className="flex min-h-0 flex-1 items-end justify-center gap-2">

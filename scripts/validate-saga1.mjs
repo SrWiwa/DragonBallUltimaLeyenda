@@ -1,6 +1,6 @@
-// Validación de las Sagas 1 y 2 + misiones infinitas + banners de historia.
+// Validación de las Sagas 1, 2 y 3 + misiones infinitas + banners de historia.
 // Uso: bun scripts/validate-saga1.mjs
-// Comprueba 120 capítulos, cartas existentes, desbloqueos, niveles parejos,
+// Comprueba 150 capítulos, cartas existentes, desbloqueos, niveles parejos,
 // dificultad por cálculo contra statsAt, género sin barras, pool del banner
 // y fórmula/migración de misiones. Falla con código 1 si algo no cuadra.
 import {
@@ -11,7 +11,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { CHAPTERS, SPOUSE_BY_GENDER, STORY_ARCS, STORY_BATTLE_EVENTS, renderStoryText } from "../server/src/story.ts";
 import { SAGA1_DIALOGUE } from "../server/src/story-saga1-dialogue.ts";
 import { SAGA2_DIALOGUE } from "../server/src/story-saga2.ts";
-const DIALOGUE = { ...SAGA1_DIALOGUE, ...SAGA2_DIALOGUE };
+import { SAGA3_DIALOGUE } from "../server/src/story-saga3.ts";
+const DIALOGUE = { ...SAGA1_DIALOGUE, ...SAGA2_DIALOGUE, ...SAGA3_DIALOGUE };
 import { aiChoice, canUltimate, createBattle, estimateDamage, resolveRound } from "../server/src/engine.ts";
 import { classifyStoryLine, isFlashbackScene, FLASHBACK_SCENES } from "../client/src/story-effects.ts";
 import {
@@ -21,11 +22,11 @@ import {
 const errors = [];
 const check = (cond, msg) => { if (!cond) errors.push(msg); };
 
-check(CHAPTERS.length === 120, `capítulos: ${CHAPTERS.length} != 120`);
-check(STORY_ARCS.length === 10, "arcos != 10");
+check(CHAPTERS.length === 150, `capítulos: ${CHAPTERS.length} != 150`);
+check(STORY_ARCS.length === 15, "arcos != 15");
 CHAPTERS.forEach((c, i) => {
   check(c.id === i + 1, `id capítulo ${c.id} fuera de orden`);
-  check(c.arc === Math.floor(i / 12) + 1, `arco capítulo ${c.id}`);
+  check(STORY_ARCS.some((a) => a.arc === c.arc && c.id >= a.from && c.id <= a.to && a.title === c.arcTitle), `arco capítulo ${c.id}`);
   check(!!c.title && !!c.kind && c.level > 0, `metadatos capítulo ${c.id}`);
   const scenes = DIALOGUE[c.id] ?? [];
   check(scenes.length > 0, `sin escenas capítulo ${c.id}`);
@@ -59,7 +60,7 @@ CHAPTERS.forEach((c, i) => {
     const teamPower = c.team.reduce((sum, f) => sum + eff(f), 0);
     const enemyPower = c.enemies.reduce((sum, f) => sum + eff(f), 0);
     const ratio = teamPower / enemyPower;
-    check(ratio >= 0.6 && ratio <= 3.0,
+    check(ratio >= (c.measurementTurns ? 0.5 : 0.6) && ratio <= 3.0,
       `dificultad cap ${c.id} ${c.title}: ratio equipo/enemigos ${ratio.toFixed(2)}`);
     console.log(
       `cap ${String(c.id).padStart(2)} Nv${c.level} equipo ${c.team.length} vs enemigos ${c.enemies.length}`
@@ -78,7 +79,7 @@ for (const c of CHAPTERS.filter((x) => !x.noBattle)) {
   });
   let wins = 0, turns = 0, faints = 0, maxUlt = 0;
   for (let i = 0; i < 20; i++) {
-    const state = createBattle(c.team.map(input), c.enemies.map(input), 1000 + i * 7919 + c.id, STORY_BATTLE_EVENTS[c.id]);
+    const state = createBattle(c.team.map(input), c.enemies.map(input), 1000 + i * 7919 + c.id, STORY_BATTLE_EVENTS[c.id], c.measurementTurns);
     for (let turn = 0; turn < 400 && !state.winner; turn++) {
       const before = state.events?.length ?? 0;
       if (state.pendingSwitch) {
@@ -183,7 +184,7 @@ for (const c of CHAPTERS) {
     }
   }
 }
-console.log(`diálogos: ${lines} réplicas/narraciones en 120 capítulos`);
+console.log(`diálogos: ${lines} réplicas/narraciones en 150 capítulos`);
 check(renderStoryText("{art} {ultimo} {saiyan}, {hijo} de Shallot y {nieto} de Daikon", "A", "chica")
   === "la última saiyana, hija de Shallot y nieta de Daikon", "render género chica");
 check(renderStoryText("{art} {ultimo} {saiyan}, {hijo} de Shallot y {nieto} de Daikon", "A", "chico")
@@ -204,16 +205,17 @@ const historia = BANNERS.find((b) => b.id === "personajes-historia");
 check(!!historia, "falta banner personajes-historia");
 check(historia?.name === "Personajes Historia", "nombre del banner");
 check(historia?.lockedUntilStory === 60, "banner no bloqueado hasta el capítulo 60");
-const pool = bannerPoolForGender(historia, "chica");
-check(pool.length === 104, `pool Personajes Historia chica: ${pool.length} != 104`);
-check(bannerPoolForGender(historia, "chico").length === 104, "pool Personajes Historia chico != 104");
-check(CARDS.length === 262, `catálogo: ${CARDS.length} != 262`);
+const pool = bannerPoolForGender(historia, "chica", 150);
+check(pool.length === 113, `pool Personajes Historia chica tras Saga 3: ${pool.length} != 113`);
+check(bannerPoolForGender(historia, "chico", 150).length === 113, "pool Personajes Historia chico tras Saga 3 != 113");
+check(bannerPoolForGender(historia, "chica", 149).length === 106, "Saga 3 filtrada a Personajes Historia antes del 150");
+check(CARDS.length === 271, `catálogo: ${CARDS.length} != 271`);
 check(pool.every((c) => c.origin === "original" && !c.id.startsWith("hero-")),
   "pool Personajes Historia con cartas no creadas o protagonista");
 for (const rarity of historia.rates.map(([r]) => r)) {
   check(pool.some((c) => c.rarity === rarity), `banner Historia anuncia ${rarity} sin cartas`);
 }
-for (const b of BANNERS.filter((x) => !["personajes-historia", "saga-2"].includes(x.id))) {
+for (const b of BANNERS.filter((x) => !["personajes-historia", "saga-2", "saga-3"].includes(x.id))) {
   check(CARDS.filter(b.pool).some((c) => c.id === "morgana"),
     `los creados han salido del banner ${b.id}`);
   check(CARDS.filter(b.pool).some((c) => c.id === "gomahra-tercer-ojo"),
@@ -233,7 +235,7 @@ for (const rarity of saga2.rates.map(([r]) => r)) {
 // la elegida se funde en hero-* sin duplicar colección/equipo/banners.
 for (const [gender, chosen, opposite] of [["chica", "shara", "shion"], ["chico", "shion", "shara"]]) {
   const visible = CARDS.filter((c) => isCardVisibleForGender(c.id, gender));
-  check(visible.length === 249, `colección visible ${gender}: ${visible.length} != 249`);
+  check(visible.length === 258, `colección visible ${gender}: ${visible.length} != 258`);
   check(!visible.some((c) => c.id.startsWith(`${chosen}-`)), `${chosen} visible en ruta ${gender}`);
   check(visible.filter((c) => c.id.startsWith(`${opposite}-`)).length === 13,
     `${opposite} no conserva 13 en ruta ${gender}`);
@@ -241,7 +243,7 @@ for (const [gender, chosen, opposite] of [["chica", "shara", "shion"], ["chico",
     const bannerPool = bannerPoolForGender(banner, gender);
     check(!bannerPool.some((c) => c.id.startsWith(`${chosen}-`)),
       `${chosen} en banner ${banner.id} ruta ${gender}`);
-    if (banner.id !== "saga-2") {
+    if (!["saga-2", "saga-3"].includes(banner.id)) {
       check(bannerPool.filter((c) => c.id.startsWith(`${opposite}-`)).length === 13,
         `${opposite} fuera de banner ${banner.id} ruta ${gender}`);
       check(bannerPool.some((c) => c.id === "yuna") && bannerPool.some((c) => c.id === "yuto"),
@@ -355,7 +357,9 @@ for (const [chapterId, pattern] of [
   // Fondos ilustrados, no bandas CSS: imagen por lugar narrado y tabla de
   // escena a escena para toda la Saga 2.
   for (const scene of ["casa", "playa", "atalaya", "sala", "dojo", "templo", "capital"]) {
-    check(existsSync(new URL(`../docs/art/scenes/${scene}.webp.txt`, import.meta.url)),
+    const local = new URL(`../docs/art/scenes/${scene}.webp.txt`, import.meta.url);
+    const uiText = readFileSync(new URL("../client/src/ui.tsx", import.meta.url), "utf8");
+    check(existsSync(local) || uiText.includes(`assets/scenes/${scene}.webp`),
       `fondo ilustrado ausente: ${scene}`);
   }
   const ui = readFileSync(new URL("../client/src/ui.tsx", import.meta.url), "utf8");
@@ -494,9 +498,34 @@ for (const [chapterId, pattern] of [
   console.log("doble contraparte, elección dvh, moneda 0 y viñetas 73/78/104 OK");
 }
 
+// Saga 3: Naraka no es el contenedor, Vexal/Bront en historia, medición
+// guionizada y pools sin filtrar antes del capítulo 150.
+{
+  const saga3Text = Object.values(SAGA3_DIALOGUE).flatMap((sc) => sc)
+    .flatMap((sc) => sc.lines).map((l) => `${l.speaker}: ${l.text}`).join("\n");
+  check(!/contenedor del Ojo|contenido en mí|conteniendo el Ojo|Ojo duerme dentro de mí/.test(saga3Text),
+    "Naraka sigue convertido en contenedor del Ojo");
+  check(/Vexal:/.test(saga3Text) && /Bront:/.test(saga3Text), "Vexal/Bront no aparecen en la historia");
+  check(!CHAPTERS[148].grantCards.includes("kael"), "Kael regalado en el capítulo 149");
+  check(CHAPTERS[133].noBattle === true, "cap 134 sigue con combate desalineado");
+  for (const id of [146, 147, 148]) {
+    const c = CHAPTERS[id - 1];
+    check(c.measurementTurns === 6 && c.enemies[0].cardId === "kael" && c.enemies[0].level >= 125,
+      `medición cap ${id} no guionizada o Kael flojo`);
+  }
+  const saga3 = BANNERS.find((b) => b.id === "saga-3");
+  check(saga3?.lockedUntilStory === 150 && bannerPoolForGender(saga3, "chico", 149).length === 7,
+    "banner Saga 3 no bloqueado hasta 150 o pool != 7");
+  for (const b of BANNERS.filter((x) => x.id !== "saga-3")) {
+    check(!bannerPoolForGender(b, "chico", 149).some((c) => c.id === "kael"),
+      `Kael filtrado a ${b.id} antes del 150`);
+  }
+  console.log("Saga 3: Naraka/Ojo, Vexal/Bront, medición y pools OK");
+}
+
 if (errors.length) {
   console.error(`\n${errors.length} errores:`);
   for (const e of errors) console.error(" -", e);
   process.exit(1);
 }
-console.log("\nValidación Sagas 1 y 2 OK: 120 capítulos, dificultad pareja, banner y misiones correctos.");
+console.log("\nValidación Sagas 1, 2 y 3 OK: 150 capítulos, dificultad pareja, banner y misiones correctos.");

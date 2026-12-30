@@ -262,11 +262,11 @@ export const SAGA2_CARD_IDS: ReadonlySet<string> = new Set(SAGA2.map((t) => t[0]
 const SAGA3: Tuple[] = [
   ["kael", "Kael", "Legado de Jiren", "DIVINA", "INT", "orig/kael", 240, "equilibrado", "Impacto de Poder", "Legado Terrícola", undefined, "gacha"],
   ["madre-de-kael", "Madre de Kael", "Defensora del Valle", "SR", "TEQ", "orig/madre-de-kael", 90, "apoyo", "Voz del Valle", "Que Quede Alguien que Recuerde", undefined, "gacha"],
-  ["padre-de-kael", "Padre de Kael", "Defensor del Valle", "SR", "PHY", "orig/padre-de-kael", 94, "tanque", "Puño del Valle", "Última Resistencia del Valle", undefined, "gacha"],
-  ["kael-nino", "Kael Niño", "Defensor del Valle", "SSR", "INT", "orig/kael-nino", 118, "equilibrado", "Puño Cerrado", "Defensor del Valle", "kael", "gacha"],
-  ["soldado-raso-glacier", "Soldado Raso de Glacier", "Ejército de Glacier", "SR", "AGL", "orig/soldado-raso-glacier", 72, "veloz", "Disparo de Bláster", "Sector Marcado", undefined, "gacha"],
-  ["vexal", "Vexal", "Oficial de Glacier", "SSR", "INT", "orig/vexal", 102, "ki", "Rayo Violeta", "Orden de Vexal", undefined, "gacha"],
-  ["bront", "Bront", "Oficial de Glacier", "SSR", "PHY", "orig/bront", 100, "tanque", "Puño de Bront", "Embate de Bront", undefined, "gacha"],
+  ["padre-de-kael", "Padre de Kael", "Defensor del Valle", "SR", "PHY", "orig/padre-de-kael", 94, "tanque", "Puño del Valle", "Que Nadie Toque el Valle", undefined, "gacha"],
+  ["kael-nino", "Kael Niño", "Defensor del Valle", "SSR", "INT", "orig/kael-nino", 96, "equilibrado", "Puño Cerrado", "Puño del Pueblo", "kael", "gacha"],
+  ["soldado-raso-glacier", "Soldado Raso de Glacier", "Ejército de Glacier", "SR", "AGL", "orig/soldado-raso-glacier", 72, "veloz", "Disparo de Bláster", "Fuego de Cobertura", undefined, "gacha"],
+  ["vexal", "Vexal", "Oficial de Glacier", "SSR", "INT", "orig/vexal", 102, "ki", "Rayo Violeta", "Sentencia Violeta", undefined, "gacha"],
+  ["bront", "Bront", "Oficial de Glacier", "SSR", "PHY", "orig/bront", 100, "tanque", "Puño de Bront", "Muro de Bront", undefined, "gacha"],
 ];
 export const SAGA3_CARD_IDS: ReadonlySet<string> = new Set(SAGA3.map((t) => t[0]));
 
@@ -567,12 +567,12 @@ const FAMILIES: [string, string[]][] = [
   ["hit", ["Salto Temporal", "Puño Destello", "Jaula del Tiempo", "Prisión del Tiempo"]],
   ["jiren", ["Impacto de Poder", "Puño Invisible", "Onda de Energía a Máxima Potencia"]],
   ["kael", ["Impacto de Poder", "Puño Invisible", "Legado Terrícola"]],
-  ["madre-de-kael", ["Voz del Valle", "Barrera de Ki", "Que Quede Alguien que Recuerde"]],
-  ["padre-de-kael", ["Puño del Valle", "Onda de Choque", "Última Resistencia del Valle"]],
-  ["kael-nino", ["Puño Cerrado", "Onda de Ki", "Defensor del Valle"]],
-  ["soldado-raso-glacier", ["Disparo de Bláster", "Ráfaga de Bláster", "Sector Marcado"]],
-  ["vexal", ["Rayo Violeta", "Telequinesis", "Orden de Vexal"]],
-  ["bront", ["Puño de Bront", "Onda de Choque", "Embate de Bront"]],
+  ["madre-de-kael", ["Voz del Valle", "Barrera de Ki", "Recuerdo del Valle", "Abrazo del Valle", "Raíz que Aguanta", "Luz de la Casa"]],
+  ["padre-de-kael", ["Puño del Valle", "Onda de Choque", "Última Resistencia del Valle", "Guardia del Camino", "Golpe de la Tierra", "Muro del Valle"]],
+  ["kael-nino", ["Puño Cerrado", "Onda de Ki", "Defensor del Valle", "Carrera del Valle", "Golpe Valiente", "Grito del Pueblo"]],
+  ["soldado-raso-glacier", ["Disparo de Bláster", "Ráfaga de Bláster", "Sector Marcado", "Orden Recibida", "Tiro de Cobertura", "Retirada Táctica"]],
+  ["vexal", ["Rayo Violeta", "Telequinesis", "Orden de Vexal", "Hoja de Ki Violeta", "Mirada del Oficial", "Círculo Violeta"]],
+  ["bront", ["Puño de Bront", "Onda de Choque", "Embate de Bront", "Carga del Oficial", "Golpe Sísmico", "Presión de Bront"]],
   ["toppo-base", ["Destello de la Justicia", "Tornado de la Justicia"]],
   ["toppo", ["Hakai", "Energía de la Destrucción", "Destello de la Justicia", "Esfera de la Destrucción", "Barrera de la Destrucción"]],
   ["granolah", ["Rayo de Dedo", "Disparo Certero", "Teletransporte"]],
@@ -757,7 +757,7 @@ function qualifierIndex(core: string, qualifier?: string): number {
   if (/(ción|sión|dad|tud)$/.test(first)) return 1;
   if (["luz", "orden", "goma", "venganza", "explosión", "destrucción", "supernova",
     "ráfaga", "onda", "barrera", "magia", "furia", "energía", "garra", "ayuda",
-    "llama", "niebla", "congelación", "electricidad", "esfera", "bola", "alma",
+    "llama", "niebla", "voz", "raíz", "luz", "carrera", "retirada", "mirada", "carga", "presión", "congelación", "electricidad", "esfera", "bola", "alma",
     "artillería", "cúpula", "guadaña", "hoz", "jaula", "danza", "andanada",
     "jabalina", "catástrofe", "telequinesis", "granada", "prisión", "volea",
     "aura", "mirada", "genkidama"].includes(first)) return 1;
@@ -915,7 +915,7 @@ export const BANNERS: Banner[] = [
   },
   {
     id: "personajes-historia", name: "Personajes Historia",
-    desc: "Solo personajes creados de la historia: Aka, Kai, Kaito, Kaio del Norte, Nailo, Glacier, los Exploradores de Hielo, Morgana, Daikon, Shallot, Giblet, Shallet, la contraparte opuesta de tu protagonista, los de la Saga 2 y todos los demás (113 cartas en tu ruta). Se desbloquea al completar la Saga 1 entera.",
+    desc: "Solo personajes creados de la historia: Aka, Kai, Kaito, Kaio del Norte, Nailo, Glacier, los Exploradores de Hielo, Morgana, Daikon, Shallot, Giblet, Shallet, la contraparte opuesta de tu protagonista, los de la Saga 2 y todos los demás (106 cartas en tu ruta; las 7 de la Saga 3 se unen al completar la Saga 3). Se desbloquea al completar la Saga 1 entera.",
     cost1: 10, cost10: 100,
     pool: (c) => c.origin === "original" && c.obtain === "gacha",
     rates: BASE_RATES, lockedUntilStory: 60, lockedUntilSaga: 1,
@@ -939,8 +939,14 @@ export const BANNERS: Banner[] = [
 ];
 
 /** Pool real de un banner en tu ruta: fuera la contraparte que ya eres. */
-export function bannerPoolForGender(banner: Banner, gender: HeroGender): CardDef[] {
-  return CARDS.filter((c) => banner.pool(c) && isCardVisibleForGender(c.id, gender));
+export function bannerPoolForGender(
+  banner: Banner, gender: HeroGender, storyChapter = 150,
+): CardDef[] {
+  return CARDS.filter((c) => banner.pool(c) && isCardVisibleForGender(c.id, gender)
+    // Las 7 de la Saga 3 no se filtran a Leyendas/Divino/Personajes
+    // Historia antes de completar el capítulo 150; en su banner propio
+    // salen como destacadas aunque siga bloqueado.
+    && (banner.id === "saga-3" || storyChapter >= 150 || !SAGA3_CARD_IDS.has(c.id)));
 }
 
 export function leagueFor(points: number, gender?: "chico" | "chica"): string {

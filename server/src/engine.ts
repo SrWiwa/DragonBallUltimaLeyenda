@@ -106,6 +106,9 @@ export interface BattleState {
   events?: BattleEvent[];
   /** Eventos guionizados pendientes (solo batallas de historia). */
   storyEvents?: StoryBattleEvent[];
+  /** Medición guionizada de historia (Kael): nadie cae y al cumplir los
+   *  turnos Kael para antes de hacer daño; winner "a" = capítulo superado. */
+  scriptedMeasurement?: { turns: number; floored?: string[] };
   /** Última elección de cada lado: la IA la lee para adaptarse. */
   memory?: { a?: string; b?: string };
 }
@@ -181,7 +184,7 @@ export function normalizeState(s: BattleState): BattleState {
 
 export function createBattle(
   teamA: FighterInput[], teamB: FighterInput[], seed = Date.now() % 2147483647,
-  storyEvents?: StoryBattleEvent[],
+  storyEvents?: StoryBattleEvent[], measurementTurns?: number,
 ): BattleState {
   const b = { fighters: teamB.slice(0, 6).map(makeFighter), active: 0 };
   const boss = b.fighters.find((f) => f.boss);
@@ -195,6 +198,7 @@ export function createBattle(
     // Solo la historia inyecta eventos guionizados; sin ellos, nadie se
     // transforma ni se fusiona en combate.
     storyEvents: storyEvents?.length ? [...storyEvents] : undefined,
+    scriptedMeasurement: measurementTurns ? { turns: measurementTurns } : undefined,
     rng: Math.abs(seed) || 12345,
   };
 }
@@ -428,6 +432,19 @@ function checkBossPhase(s: BattleState, team: TeamState): boolean {
 
 function checkFaint(s: BattleState, team: TeamState, side: "a" | "b") {
   const f = activeFighter(team);
+  if (s.scriptedMeasurement && f.hp <= 0 && !f.fainted) {
+    // Medición: Kael no cae (queda muy por encima) y Saito aguanta de pie
+    // hasta que Kael pare la medición; nadie gana por KO.
+    f.hp = side === "b" ? Math.max(1, Math.round(f.maxHp * 0.35)) : 1;
+    s.scriptedMeasurement.floored ??= [];
+    if (!s.scriptedMeasurement.floored.includes(side)) {
+      s.scriptedMeasurement.floored.push(side);
+      s.log.push(side === "b"
+        ? `★ ${fighterName(f)} sigue en pie, sin inmutarse: la medición no se gana por KO.`
+        : `★ ${fighterName(f)} aguanta de pie por los suyos; el rival no busca hacer daño.`);
+    }
+    return;
+  }
   if (f.hp <= 0 && !f.fainted) {
     f.fainted = true; f.hp = 0; f.combo = 0; f.guard = false;
     pushEvent(s, { side, kind: "faint", note: "¡Ha caído!" });
@@ -660,6 +677,12 @@ function endOfRound(s: BattleState) {
     if ((f.ultimateDelay ?? 0) > 0) f.ultimateDelay = (f.ultimateDelay ?? 0) - 1;
     f.guard = false;
     if (f.exposedTurns > 0) f.exposedTurns -= 1;
+  }
+  if (s.scriptedMeasurement && s.turn >= s.scriptedMeasurement.turns) {
+    s.winner = "a";
+    s.pendingSwitch = null;
+    s.log.push(`★ Medición completa: ${fighterName(activeFighter(s.b))} gana fácilmente y para antes de hacer daño. ${fighterName(activeFighter(s.a))} ha aprendido dónde está.`);
+    return;
   }
   const aAlive = teamAlive(s.a); const bAlive = teamAlive(s.b);
   if (!aAlive || !bAlive) {

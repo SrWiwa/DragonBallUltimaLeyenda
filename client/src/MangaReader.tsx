@@ -164,8 +164,10 @@ const NARRATION_ART: [RegExp, string][] = [
   [/\bShin\b|\bNahare\b/, "shin-adulto"], [/\bArinsu\b/, "arinsu"],
   [/\bDegesu\b/, "degesu"], [/\bTamagami\b/, "tamagami-1"],
   [/Super C-17|Super 17/, "super-c17-gt"], [/Eis Shenron/, "eis-shenron"],
-  [/Nouva Shenron/, "nouva-shenron"], [/\bBaby\b/, "baby"],
+  [/Nuova Shenron/, "nuova-shenron"], [/\bBaby\b/, "baby"],
   [/\bWhis\b/, "whis"], [/\bPan\b/, "pan"],
+  [/\bKael\b/, "kael"], [/\bVexal\b/, "vexal"], [/\bBront\b/, "bront"],
+  [/C-17/, "c17"],
 ];
 function narrationArt(text: string): string | undefined {
   let best: { at: number; art: string } | undefined;
@@ -184,10 +186,11 @@ const SPEAKER_ART: Record<string, string> = {
   "Goku Daima": "goku-daima-ssj4", "Vegeta Daima": "vegeta-daima-ssj3",
   "Super C-17": "super-c17-gt", "Super 17": "super-c17-gt",
   Freezer: "freezer", "Eis Shenron": "eis-shenron",
-  "Nouva Shenron": "nouva-shenron", Saito: "nino-saito",
+  "Nuova Shenron": "nuova-shenron", Saito: "nino-saito",
   "Niño Saito": "nino-saito",
   "Madre de Kael": "madre-de-kael", "Padre de Kael": "padre-de-kael",
   "Soldado de Glacier": "soldado-raso-glacier",
+  Vexal: "vexal", Bront: "bront", Kael: "kael", "C-17": "c17",
 };
 
 // Solo viñetas: notas de guion, tokens y resúmenes de arco que el documento
@@ -317,8 +320,8 @@ const SAGA3_SCENE_BG: Record<number, SceneId[]> = {
   124: ["dojo", "dojo", "dojo"],
   125: ["templo", "templo", "templo"],
   126: ["casa", "casa", "casa"],
-  127: ["torneo", "torneo", "casa"],
-  128: ["playa", "playa", "casa"],
+  127: ["dojo", "dojo", "casa"],
+  128: ["casa", "playa", "casa"],
   129: ["capital", "paramo", "casa"],
   130: ["capital", "vacio", "playa"],
   131: ["paramo", "paramo", "paramo"],
@@ -328,7 +331,7 @@ const SAGA3_SCENE_BG: Record<number, SceneId[]> = {
   135: ["paramo", "casa", "laboratorio"],
   136: ["casa", "casa", "casa"],
   137: ["laboratorio", "laboratorio", "laboratorio"],
-  138: ["dojo", "dojo", "paramo"],
+  138: ["paramo", "dojo", "paramo"],
   139: ["paramo", "paramo", "casa"],
   140: ["capital", "vacio", "paramo"],
   141: ["paramo", "paramo", "paramo"],
