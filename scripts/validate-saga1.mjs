@@ -225,7 +225,7 @@ check(JSON.stringify(bannerLockProgress(saga3Banner, 149)) === "[29,30]", "progr
 check(bannerLockMessage(saga3Banner, 121).includes("1/30 capítulos de la Saga 3"), "mensaje bloqueo Saga 3 no cuenta 0-30");
 check(CHAPTERS[82].team.some((f) => f.cardId === "nino-saito"), "cap 83 equipo sin Niño Saito base");
 check(!CHAPTERS[82].team.some((f) => f.cardId === "nino-saito-ssj"), "cap 83 equipo ya SSJ: evento muerto");
-check(CARDS.length === 283, `catálogo: ${CARDS.length} != 283`);
+check(CARDS.length === 290, `catálogo: ${CARDS.length} != 290`);
 check(new Set(CARDS.map((c) => c.id)).size === CARDS.length, "IDs de carta duplicados");
 check(pool.every((c) => c.origin === "original" && !c.id.startsWith("hero-")),
   "pool Personajes Historia con cartas no creadas o protagonista");
@@ -252,7 +252,7 @@ for (const rarity of saga2.rates.map(([r]) => r)) {
 // la elegida se funde en hero-* sin duplicar colección/equipo/banners.
 for (const [gender, chosen, opposite] of [["chica", "shara", "shion"], ["chico", "shion", "shara"]]) {
   const visible = CARDS.filter((c) => isCardVisibleForGender(c.id, gender));
-  check(visible.length === 270, `colección visible ${gender}: ${visible.length} != 270`);
+  check(visible.length === 277, `colección visible ${gender}: ${visible.length} != 277`);
   check(!visible.some((c) => c.id.startsWith(`${chosen}-`)), `${chosen} visible en ruta ${gender}`);
   check(visible.filter((c) => c.id.startsWith(`${opposite}-`)).length === 13,
     `${opposite} no conserva 13 en ruta ${gender}`);

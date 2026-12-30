@@ -151,12 +151,20 @@ export const CHAPTERS_SAGA5: Chapter[] = [
   "enemies": [
    {
     "cardId": "darko",
-    "level": 161
+    "level": 166
    },
    {
     "cardId": "narak",
-    "level": 164,
+    "level": 168,
     "boss": true
+   },
+   {
+    "cardId": "soldado-raso-glacier",
+    "level": 165
+   },
+   {
+    "cardId": "soldado-raso-glacier",
+    "level": 165
    }
   ],
   "rewardStones": 260,
@@ -348,12 +356,20 @@ export const CHAPTERS_SAGA5: Chapter[] = [
   "enemies": [
    {
     "cardId": "darko",
-    "level": 165
+    "level": 168
    },
    {
     "cardId": "narak",
-    "level": 168,
+    "level": 172,
     "boss": true
+   },
+   {
+    "cardId": "soldado-raso-glacier",
+    "level": 167
+   },
+   {
+    "cardId": "soldado-raso-glacier",
+    "level": 167
    }
   ],
   "rewardStones": 280,
@@ -375,14 +391,6 @@ export const CHAPTERS_SAGA5: Chapter[] = [
     "level": 169
    },
    {
-    "cardId": "naraka-potencial",
-    "level": 169
-   },
-   {
-    "cardId": "nailaro",
-    "level": 169
-   },
-   {
     "cardId": "aka-kaioken",
     "level": 169
    }
@@ -390,7 +398,8 @@ export const CHAPTERS_SAGA5: Chapter[] = [
   "enemies": [
    {
     "cardId": "darkarak",
-    "level": 165
+    "level": 172,
+    "boss": true
    }
   ],
   "rewardStones": 284,
@@ -587,20 +596,28 @@ export const CHAPTERS_SAGA5: Chapter[] = [
   "enemies": [
    {
     "cardId": "soldado-raso-glacier",
-    "level": 170
+    "level": 174
    },
    {
     "cardId": "soldado-raso-glacier",
-    "level": 170
+    "level": 174
    },
    {
     "cardId": "vexal",
-    "level": 170
+    "level": 174
    },
    {
     "cardId": "bront",
-    "level": 173,
+    "level": 176,
     "boss": true
+   },
+   {
+    "cardId": "capitan-escarcha",
+    "level": 174
+   },
+   {
+    "cardId": "granizo",
+    "level": 174
    }
   ],
   "rewardStones": 308,
@@ -633,7 +650,16 @@ export const CHAPTERS_SAGA5: Chapter[] = [
   "enemies": [
    {
     "cardId": "glacier-dorado",
-    "level": 171
+    "level": 177,
+    "boss": true
+   },
+   {
+    "cardId": "vexal",
+    "level": 173
+   },
+   {
+    "cardId": "bront",
+    "level": 173
    }
   ],
   "rewardStones": 312,
