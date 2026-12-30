@@ -30,8 +30,7 @@ function Plate({ fighter, team, align }: { fighter: Fighter; team: TeamState; al
             {name}
           </p>
           <p className={`flex flex-wrap items-center gap-1 text-[11px] font-bold leading-tight text-orange-200 ${align === "right" ? "justify-end" : ""}`}>
-            Nv {fighter.level}
-            <RarityBadge rarity={effectiveRarity(card, fighter.rarityTier)} tier={fighter.rarityTier} size={10} />
+            {card.type}
           </p>
         </div>
       </div>
@@ -43,12 +42,7 @@ function Plate({ fighter, team, align }: { fighter: Fighter; team: TeamState; al
           <div className={`h-full rounded-full transition-all duration-[1400ms] ${hpPct > 35 ? "bg-gradient-to-r from-emerald-500 to-emerald-300" : "bg-gradient-to-r from-red-600 to-red-400"}`}
             style={{ width: `${hpPct}%` }} />
         </div>
-        <div className="mt-1 flex justify-between text-[10px] font-bold leading-none text-white/90">
-          <span>Ki</span><span>{Math.round(fighter.ki)} / {Math.round(fighter.maxKi)}</span>
-        </div>
-        <div className="mt-0.5 h-2 overflow-hidden rounded-full bg-black/70 ring-1 ring-white/25">
-          <div className="h-full rounded-full bg-gradient-to-r from-sky-600 to-cyan-300 transition-all duration-[1400ms]" style={{ width: `${kiPct}%` }} />
-        </div>
+        
       </div>
       <div className={`mt-1.5 flex items-center gap-1 ${align === "right" ? "justify-end" : ""}`} aria-label="Equipo y ultimates">
         {team.fighters.map((f, i) => (
