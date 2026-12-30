@@ -694,7 +694,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
         )}
 
         {isLastScene && (
-          <section className="flex h-full min-h-0 flex-col gap-2 rounded-3xl bg-[var(--surface)] p-3 ring-1 ring-yellow-300/30">
+          <section className="flex shrink-0 flex-col gap-2 rounded-3xl bg-[var(--surface)] p-3 ring-1 ring-yellow-300/30">
             {!done && (
               <p className="rounded-2xl bg-amber-500/20 px-3 py-2 font-bold text-amber-100 ring-1 ring-amber-300/40">
                 Recompensa al completar: +{selected.rewardStones} gemas · +{selected.rewardZeni.toLocaleString("es")} zeni
