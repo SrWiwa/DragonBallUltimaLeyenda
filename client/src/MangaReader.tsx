@@ -191,10 +191,24 @@ const SPEAKER_ART: Record<string, string> = {
 // Solo viñetas: notas de guion, tokens y resúmenes de arco que el documento
 // trae al final de algunos capítulos no son viñetas y no se muestran.
 function isMetaLine(speaker: string, text: string): boolean {
-  return /^- /.test(text) || /^## /.test(text)
+  return /^- /.test(text) || /^#{1,3} /.test(text)
     || /^Narración final( del arco)?:/.test(text)
     || /^Saga 2: Saga del Reino/.test(text)
+    || /^Tokens de género/.test(text) || /^Tokens de género/.test(speaker)
+    || /`\{hero\}`/.test(text)
     || /^(Calendario del plazo|Regla de las grietas|Escala de Yuna|Niveles recomendados|Tokens de género|Geografía fija|Marca de Neva|Centro Daima|Daima y GT)$/.test(speaker);
+}
+// Texto visible limpio: el guion puede traer markdown de autor (asteriscos
+// de acotación/énfasis, almohadillas, comillas de código) y en la viñeta
+// solo se lee el texto, sin símbolos literales.
+function cleanVisibleText(t: string): string {
+  return t
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\*\(([^)]+)\)\*/g, "($1)")
+    .replace(/\*([^*]+)\*/g, "$1")
+    .replace(/\*/g, "")
+    .replace(/^#{1,3} /, "")
+    .replace(/`([^`]+)`/g, "$1");
 }
 function displaySpeaker(speaker: string): string {
   return /^Flashback marcado/.test(speaker) ? "Narración" : speaker;
@@ -321,7 +335,9 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
           ? narrationOverride(chapterId, line.text) : undefined;
         out.push({
           sceneIdx, sceneTitle: sc.title, lineIdx,
-          speaker: sideKey, text: line.text.replace(/^\. /, ""), note: line.note,
+          speaker: cleanVisibleText(sideKey),
+          text: cleanVisibleText(line.text.replace(/^\. /, "")),
+          note: line.note ? cleanVisibleText(line.note) : line.note,
           arts: override?.arts ?? line.arts,
           art: override?.none ? undefined
             : override?.art ?? line.art ?? line.arts?.[0]
@@ -426,7 +442,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
           {/* Onomatopeya anclada al personaje que actúa */}
           {panel.effect.onomatopoeia && !panel.effect.label && artCard && (
             <p aria-hidden className={`anim-manga-ono font-display absolute z-[6] -rotate-6 text-5xl leading-none text-yellow-300 sm:text-6xl ${
-              panel.flashback ? "bottom-[13%]" : "bottom-[6%]"} ${
+              panel.flashback ? "bottom-[24%]" : "bottom-[6%]"} ${
               panel.side === "left" ? "left-[5%]" : "right-[5%]"}`}
               style={{ textShadow: "3px 3px 0 #7c2d12, -2px -2px 0 #000, 0 0 24px rgba(255,150,0,.8)" }}>
               {panel.effect.onomatopoeia}
@@ -472,7 +488,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
           )}
 
           {panel.flashback && (
-            <span className="font-display absolute bottom-2 left-3 z-[8] -rotate-2 bg-[#2b1d0e] px-2.5 py-1 text-sm tracking-[.22em] text-amber-100 shadow-[3px_3px_0_rgba(0,0,0,.6)] ring-1 ring-amber-200/70">
+            <span className="font-display absolute bottom-16 left-3 z-[8] -rotate-2 bg-[#2b1d0e] px-2.5 py-1 text-sm tracking-[.22em] text-amber-100 shadow-[3px_3px_0_rgba(0,0,0,.6)] ring-1 ring-amber-200/70">
               FLASHBACK
             </span>
           )}

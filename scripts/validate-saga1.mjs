@@ -5,7 +5,7 @@
 // y fórmula/migración de misiones. Falla con código 1 si algo no cuadra.
 import { BANNERS, CARDS, CARD_MAP, getCard, learnset, statsAt, ultimateMove } from "../server/src/catalog.ts";
 import { existsSync, readFileSync } from "node:fs";
-import { CHAPTERS, STORY_ARCS, STORY_BATTLE_EVENTS, renderStoryText } from "../server/src/story.ts";
+import { CHAPTERS, SPOUSE_BY_GENDER, STORY_ARCS, STORY_BATTLE_EVENTS, renderStoryText } from "../server/src/story.ts";
 import { SAGA1_DIALOGUE } from "../server/src/story-saga1-dialogue.ts";
 import { SAGA2_DIALOGUE } from "../server/src/story-saga2.ts";
 const DIALOGUE = { ...SAGA1_DIALOGUE, ...SAGA2_DIALOGUE };
@@ -362,6 +362,41 @@ for (const [chapterId, pattern] of [
     check(!canUltimate(f), `ultimate de apertura disponible: ${f.cardId}`);
   }
   console.log("siete errores Saga 2: fondos, artes, presente, SAGA 3 y ultimate de apertura OK");
+}
+
+// Markdown visible y rótulo FLASHBACK sin tapar placas de nombre.
+{
+  let visible = 0;
+  for (const [id, scenes] of Object.entries(DIALOGUE)) {
+    for (const scene of scenes) {
+      check(!scene.title.includes("*"), `asterisco en título cap ${id}: ${scene.title}`);
+      for (const line of scene.lines) {
+        if (line.speaker === "Semilla") continue;
+        visible++;
+        check(!line.text.includes("*") && !line.speaker.includes("*"),
+          `asterisco visible cap ${id}: ${line.text.slice(0, 70)}`);
+        // Encabezados y notas de tokens son meta: el lector los filtra.
+        check(!line.text.includes("Niño Saito") && !line.speaker.includes("Niño Saito"),
+          `Niño Saito en historia cap ${id} (solo nombre de carta): ${line.text.slice(0, 70)}`);
+      }
+    }
+  }
+  const reader = readFileSync(new URL("../client/src/MangaReader.tsx", import.meta.url), "utf8");
+  check(/cleanVisibleText/.test(reader), "lector sin limpieza de markdown visible");
+  check(/absolute bottom-16 left-3[^"]*FLASHBACK|FLASHBACK/.test(reader)
+    && /bottom-16 left-3/.test(reader) && !/bottom-2 left-3/.test(reader),
+    "rótulo FLASHBACK sigue abajo del todo tapando placas");
+  check(!CHAPTERS.some((c) => c.title.includes("Niño Saito")),
+    "Niño Saito en título de capítulo (solo nombre de carta)");
+  check(getCard("nino-saito").name === "Niño Saito"
+    && getCard("nino-saito-ssj").name === "Niño Saito",
+    "la carta debe seguir llamándose Niño Saito");
+  check(SPOUSE_BY_GENDER.chico?.name === "Yuna" && SPOUSE_BY_GENDER.chica === null,
+    "cónyuge: Yuna con chico, contraparte chica pendiente de diseño");
+  check(renderStoryText("{conyuge}", "Prueba", "chico") === "Yuna"
+    && renderStoryText("{conyugeTitulo}", "Prueba", "chica") === "marido",
+    "tokens de cónyuge no resuelven");
+  console.log(`markdown visible: ${visible} líneas sin asteriscos; rótulo FLASHBACK sobre las placas; Saito a secas en historia`);
 }
 
 if (errors.length) {

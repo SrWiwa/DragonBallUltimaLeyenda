@@ -561,7 +561,7 @@ export const CHAPTERS_SAGA2: Chapter[] = [
  },
  {
   "id": 83,
-  "title": "Niño Saito, Super Saiyan",
+  "title": "Saito, Super Saiyan",
   "arc": 7,
   "arcTitle": "La familia que vuelve",
   "kind": "Combate de entrenamiento",
@@ -596,7 +596,7 @@ export const CHAPTERS_SAGA2: Chapter[] = [
  },
  {
   "id": 84,
-  "title": "Niño Saito y la grieta grande",
+  "title": "Saito y la grieta grande",
   "arc": 7,
   "arcTitle": "La familia que vuelve",
   "kind": "Combate",
@@ -2590,14 +2590,14 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Goku *(eco, alegre)*: ¡Qué bien! ¡Si gano, comemos todos! ¡Y si pierdo... también comemos todos, que para eso hemos venido!",
+     "text": "Goku (eco, alegre): ¡Qué bien! ¡Si gano, comemos todos! ¡Y si pierdo... también comemos todos, que para eso hemos venido!",
      "arts": [
       "goku"
      ]
     },
     {
      "speaker": "Narración",
-     "text": "Vegeta *(eco, seco)*: Kakarot, algún día tu estómago nos meterá en una guerra.",
+     "text": "Vegeta (eco, seco): Kakarot, algún día tu estómago nos meterá en una guerra.",
      "arts": [
       "vegeta"
      ]
@@ -2708,11 +2708,11 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Roshi *(eco)*: Escuchadme bien, porque esto no viene en ningún libro. Se entrena para vivir mejor, no para vivir peleando. El que solo sabe golpear, un día se queda sin nada que proteger. Moveos bien, comed bien, descansad bien... y cuando toque pelear, pelead con todo el corazón. Esa es la Escuela Tortuga."
+     "text": "Roshi (eco): Escuchadme bien, porque esto no viene en ningún libro. Se entrena para vivir mejor, no para vivir peleando. El que solo sabe golpear, un día se queda sin nada que proteger. Moveos bien, comed bien, descansad bien... y cuando toque pelear, pelead con todo el corazón. Esa es la Escuela Tortuga."
     },
     {
      "speaker": "Narración",
-     "text": "Goku *(eco, jovencísimo, con la boca llena)*: ¡Sí, maestro! ¿Puedo repetir arroz?",
+     "text": "Goku (eco, jovencísimo, con la boca llena): ¡Sí, maestro! ¿Puedo repetir arroz?",
      "arts": [
       "goku"
      ]
@@ -3168,7 +3168,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Goku mini *(eco, alegre, con su bastón)*: ¡Eh, Vegeta! ¡Siendo pequeño salto más alto! ¡Mira, mira!",
+     "text": "Goku mini (eco, alegre, con su bastón): ¡Eh, Vegeta! ¡Siendo pequeño salto más alto! ¡Mira, mira!",
      "arts": [
       "goku",
       "vegeta"
@@ -3176,28 +3176,28 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Vegeta mini *(eco, furioso y diminuto)*: ¡Kakarot, deja de hacer el idiota! ¡Nos han robado el cuerpo, no la dignidad!",
+     "text": "Vegeta mini (eco, furioso y diminuto): ¡Kakarot, deja de hacer el idiota! ¡Nos han robado el cuerpo, no la dignidad!",
      "arts": [
       "vegeta"
      ]
     },
     {
      "speaker": "Narración",
-     "text": "Shin *(eco, nervioso)*: Por favor, bajad la voz... Este reino no perdona a los que llaman la atención.",
+     "text": "Shin (eco, nervioso): Por favor, bajad la voz... Este reino no perdona a los que llaman la atención.",
      "arts": [
       "shin-adulto"
      ]
     },
     {
      "speaker": "Narración",
-     "text": "Panzy *(eco, práctica)*: Pues van a tener que perdonarnos mucho, porque estos dos no saben ni comprar sin pelearse.",
+     "text": "Panzy (eco, práctica): Pues van a tener que perdonarnos mucho, porque estos dos no saben ni comprar sin pelearse.",
      "arts": [
       "panzy"
      ]
     },
     {
      "speaker": "Narración",
-     "text": "Glorio *(eco, seco)*: Que se peleen entre ellos. Mientras no se peleen con todo el barrio, me vale.",
+     "text": "Glorio (eco, seco): Que se peleen entre ellos. Mientras no se peleen con todo el barrio, me vale.",
      "arts": [
       "glorio"
      ]
@@ -3702,7 +3702,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Roshi *(eco)*: Esto, muchachos, no es vanidad. Es guardar la fuerza hasta que hace falta. La tortuga parece lenta... hasta que muerde."
+     "text": "Roshi (eco): Esto, muchachos, no es vanidad. Es guardar la fuerza hasta que hace falta. La tortuga parece lenta... hasta que muerde."
     },
     {
      "speaker": "Kameshi",
@@ -4002,7 +4002,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Goku SSJ4 *(eco, sereno tras la tormenta)*: Ya está. Soy yo. El poder no me ha cambiado. Me ha devuelto a mí mismo.",
+     "text": "Goku SSJ4 (eco, sereno tras la tormenta): Ya está. Soy yo. El poder no me ha cambiado. Me ha devuelto a mí mismo.",
      "arts": [
       "goku"
      ]
@@ -4599,7 +4599,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "- Saito, solo Niño y cronología clara. Saito, hijo híbrido humano y saiyan de {hero} y Yuna, nace en el capítulo 76; tiene 3 años en el 77, 4 en el 78 y el 79, está camino de los 5 en el 80, cumple 5 antes del 81, entra con 5 en la Sala del Espacio-Tiempo en el 82, sale con 6 en el 83 y sigue siendo un niño de 6 años en el 84. En todo el arco es Niño Saito, con pecas: no hay etapa de joven luchador ni salto a adolescente. Su Super Saiyan 1 solo aparece dentro de la Sala en el capítulo 83, con control imperfecto la primera vez; fuera de la Sala no se transforma a voluntad ni sostiene el SSJ; como mucho, más adelante, un destello breve e involuntario al proteger a alguien, que se apaga en segundos. No existe Super Saiyan 2 para él en esta saga.",
+     "text": "- Saito, solo Niño y cronología clara. Saito, hijo híbrido humano y saiyan de {hero} y Yuna, nace en el capítulo 76; tiene 3 años en el 77, 4 en el 78 y el 79, está camino de los 5 en el 80, cumple 5 antes del 81, entra con 5 en la Sala del Espacio-Tiempo en el 82, sale con 6 en el 83 y sigue siendo un niño de 6 años en el 84. En todo el arco es Saito, con pecas: no hay etapa de joven luchador ni salto a adolescente. Su Super Saiyan 1 solo aparece dentro de la Sala en el capítulo 83, con control imperfecto la primera vez; fuera de la Sala no se transforma a voluntad ni sostiene el SSJ; como mucho, más adelante, un destello breve e involuntario al proteger a alguien, que se apaga en segundos. No existe Super Saiyan 2 para él en esta saga.",
      "arts": [
       "hero-base",
       "yuna",
@@ -5152,7 +5152,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Aka",
-     "text": "A tu manera. — *(a {hero})* — Y tú, no la estropees. Es mejor que tú en lo de pensar antes de pegar.",
+     "text": "A tu manera. — (a {hero}) — Y tú, no la estropees. Es mejor que tú en lo de pensar antes de pegar.",
      "art": "aka"
     },
     {
@@ -5267,7 +5267,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Aka",
-     "text": "Lo tienes torcido de nervios. Déjame. — *(le arregla el cuello con cuidado brusco)* — Ya. Ahora pareces una persona adulta que se casa por voluntad propia.",
+     "text": "Lo tienes torcido de nervios. Déjame. — (le arregla el cuello con cuidado brusco) — Ya. Ahora pareces una persona adulta que se casa por voluntad propia.",
      "art": "aka"
     },
     {
@@ -5277,7 +5277,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Aka",
-     "text": "Lo sé. Por eso estoy así. — *(respira)* — {hero}, cuando te conocí eras {ultimo} {saiyan} que se escondía en una montaña. Nadie sabía de dónde venías, y seguimos sin saberlo. Hoy te casas con una mujer que te ha elegido sabiendo quién eres. No sé si estoy orgullosa o aterrada.",
+     "text": "Lo sé. Por eso estoy así. — (respira) — {hero}, cuando te conocí eras {ultimo} {saiyan} que se escondía en una montaña. Nadie sabía de dónde venías, y seguimos sin saberlo. Hoy te casas con una mujer que te ha elegido sabiendo quién eres. No sé si estoy orgullosa o aterrada.",
      "art": "aka"
     },
     {
@@ -5287,7 +5287,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Aka",
-     "text": "Las dos cosas. Toma. — *(abre la caja: dentro hay una manta pequeña, remendada, con un borde chamuscado)* — La guardé. La manta de tu cápsula. Pensé que hoy debía estar aquí. No como tristeza y no como pista de tu origen, porque no dice quién te envió ni de quién desciendes. Como prueba de que llegaste.",
+     "text": "Las dos cosas. Toma. — (abre la caja: dentro hay una manta pequeña, remendada, con un borde chamuscado) — La guardé. La manta de tu cápsula. Pensé que hoy debía estar aquí. No como tristeza y no como pista de tu origen, porque no dice quién te envió ni de quién desciendes. Como prueba de que llegaste.",
      "art": "aka"
     },
     {
@@ -7259,7 +7259,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "El ki de Saito se ordena primero y explota después, demasiado: la onda agrieta las baldosas junto a la entrada, le quema las suelas y lo deja temblando dentro de un aura que no sabe regular. El pelo se le levanta dorado, los ojos se le aclaran y las pecas siguen ahí, en medio del aura, como una firma. Niño Saito Super Saiyan 1, solo dentro de la Sala, sin rabia ciega: con lágrimas, miedo, decisión y un control imperfecto que le pasa factura al instante.",
+     "text": "El ki de Saito se ordena primero y explota después, demasiado: la onda agrieta las baldosas junto a la entrada, le quema las suelas y lo deja temblando dentro de un aura que no sabe regular. El pelo se le levanta dorado, los ojos se le aclaran y las pecas siguen ahí, en medio del aura, como una firma. Saito Super Saiyan 1, solo dentro de la Sala, sin rabia ciega: con lágrimas, miedo, decisión y un control imperfecto que le pasa factura al instante.",
      "arts": [
       "nino-saito-ssj"
      ]
@@ -7399,7 +7399,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Saito",
-     "text": "¡Soy Niño Saito, dentro de la Sala me puse dorado una vez y como verduras!",
+     "text": "¡Soy Saito, dentro de la Sala me puse dorado una vez y como verduras!",
      "art": "nino-saito"
     }
    ]
@@ -7741,7 +7741,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Saga 2: Saga del Reino Demoníaco, con peso sobre todo de Daima en la trama demoníaca y espejos de GT. La invasión al mundo exterior empieza contenida por las propias grietas: ultimátum, secuaces de Gomahra uno a uno porque solo cruzan individuos marcados, Naraka y Zakuro como piezas centrales con decisiones, combates y revelaciones, Glorio y Panzy de vuelta como guías, y ecos GT —Baby, Super C-17 y un dragón maligno— que ayudan al Reino Demoníaco con motivos propios y a cambio de un precio, sin robarle el centro a Gomahra ni ser réplicas de Morgana. {hero} pelea en SSJ4 dominado, sin ki divino y sin forma nueva en este arco; Niño Saito, fuera de la Sala del Espacio-Tiempo, solo produce destellos SSJ breves e inestables al proteger a alguien: no sostiene un SSJ pleno ni estrena forma. Daikon es abuelo de Saito por elección, no por sangre. Glacier será aliado repentino cuando la invasión toque su imperio, sin confianza y sin perdón de Aka. Niveles parejos: enemigos normales a ±1-2 del recomendado y jefes como máximo +2/+3, siempre con compensación jugable.",
+     "text": "Saga 2: Saga del Reino Demoníaco, con peso sobre todo de Daima en la trama demoníaca y espejos de GT. La invasión al mundo exterior empieza contenida por las propias grietas: ultimátum, secuaces de Gomahra uno a uno porque solo cruzan individuos marcados, Naraka y Zakuro como piezas centrales con decisiones, combates y revelaciones, Glorio y Panzy de vuelta como guías, y ecos GT —Baby, Super C-17 y un dragón maligno— que ayudan al Reino Demoníaco con motivos propios y a cambio de un precio, sin robarle el centro a Gomahra ni ser réplicas de Morgana. {hero} pelea en SSJ4 dominado, sin ki divino y sin forma nueva en este arco; Saito, fuera de la Sala del Espacio-Tiempo, solo produce destellos SSJ breves e inestables al proteger a alguien: no sostiene un SSJ pleno ni estrena forma. Daikon es abuelo de Saito por elección, no por sangre. Glacier será aliado repentino cuando la invasión toque su imperio, sin confianza y sin perdón de Aka. Niveles parejos: enemigos normales a ±1-2 del recomendado y jefes como máximo +2/+3, siempre con compensación jugable.",
      "arts": [
       "gomahra",
       "naraka",
@@ -7779,7 +7779,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "La casa de {hero} e Yuna olía a desayuno y a entrenamiento recién terminado. Niño Saito, con 6 años cumplidos en la Sala y pecas intactas, intentaba atarse las botas de su madre sin soltar el cuenco. Fuera, Daikon meditaba con la cola enroscada en la hierba, como un anciano cualquiera que hubiera vivido mil años y hubiera decidido, por fin, vivir despacio.",
+     "text": "La casa de {hero} e Yuna olía a desayuno y a entrenamiento recién terminado. Saito, con 6 años cumplidos en la Sala y pecas intactas, intentaba atarse las botas de su madre sin soltar el cuenco. Fuera, Daikon meditaba con la cola enroscada en la hierba, como un anciano cualquiera que hubiera vivido mil años y hubiera decidido, por fin, vivir despacio.",
      "arts": [
       "hero-ssj4",
       "yuna",
@@ -7793,7 +7793,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "yuna"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "Es que el abuelo Daikon —abuelo de elección, como dice él— dice que el ki se escucha mejor con el estómago vacío.",
      "art": "nino-saito"
     },
@@ -7821,7 +7821,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      ]
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "¿Eso ha sido… el cielo?",
      "art": "nino-saito"
     },
@@ -7887,7 +7887,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "yuna"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "¿Y si la pelea me busca a mí?",
      "art": "nino-saito"
     },
@@ -7897,7 +7897,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "yuna"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "Entendido, mamá.",
      "art": "nino-saito"
     }
@@ -8118,7 +8118,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "yuna"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "O que quiere que tengamos miedo antes de verlo.",
      "art": "nino-saito"
     },
@@ -8210,7 +8210,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "daikon-purificado"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "¿Y nosotros qué hacemos en tres días?",
      "art": "nino-saito"
     },
@@ -8292,7 +8292,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "sylthara"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "Mi madre nunca dice «no mires atrás». Mi madre dice «mira, aprende y luego corre». ¡Tú no eres mi madre!",
      "note": "retrocediendo, con un destello dorado involuntario que se apagó en segundos, sin SSJ sostenido",
      "art": "nino-saito"
@@ -8440,7 +8440,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      ]
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "Vale. Delgado no significa débil. Apuntado para siempre.",
      "art": "nino-saito"
     },
@@ -8502,7 +8502,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-ssj4"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "¡Cierro, cierro…! ¡Mamá, las barcas!",
      "note": "con las manos temblando pero firmes y un destello que se encendió y se apagó sin sostenerse",
      "art": "nino-saito"
@@ -8712,7 +8712,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "daikon-purificado"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "¿Y si su ritmo es más rápido que el nuestro?",
      "art": "nino-saito"
     },
@@ -8801,7 +8801,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "pyraxis"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "¿Naraka? Ese nombre lo dijo Sylthara para herir a Nailo.",
      "art": "nino-saito"
     },
@@ -9305,7 +9305,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "glacier"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "No me estudie, señor Glacier. No soy un registro.",
      "art": "nino-saito"
     },
@@ -9560,7 +9560,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "yuna"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "¡Entendido! ¡Kameshi, al 100% si hace falta!",
      "art": "nino-saito"
     },
@@ -9870,7 +9870,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "yuna"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "¡Protejo, mamá! ¡{padre}, la puerta no se cierra!",
      "note": "con un destello breve e inestable que aguantó una barrera pequeña unos segundos y se apagó, mientras Kameshi cubría el hueco",
      "art": "nino-saito"
@@ -9924,11 +9924,11 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Marca de Neva, ley de firma Glind y puerta que sostiene",
-     "text": "Neva dejó su marca en los Tamagami y en las puertas mayores para que no respondieran a un rey ni a una sangre, sino a quien las sostiene y asume el coste. La ley de firma Glind exige que un Glind *del Reino* firme/sostenga la puerta con su ki; la firma es personal, no transferible, y si se fuerza consume y petrifica a quien firma. Shin nació Glind como Nahare, pero al marcharse y ser Kaioshin del exterior dejó de ser Glind del Reino a efectos de esa ley: su firma ya no vale aquí y no puede firmar en lugar de Zakuro (sembrado en el cap. 98; la frase plena puede llegar en el Arco 5). Una «marca elegida» nace cuando alguien se interpone y sostiene una puerta por otros; la puerta responde a ese acto de sostener, no a la genética."
+     "text": "Neva dejó su marca en los Tamagami y en las puertas mayores para que no respondieran a un rey ni a una sangre, sino a quien las sostiene y asume el coste. La ley de firma Glind exige que un Glind del Reino firme/sostenga la puerta con su ki; la firma es personal, no transferible, y si se fuerza consume y petrifica a quien firma. Shin nació Glind como Nahare, pero al marcharse y ser Kaioshin del exterior dejó de ser Glind del Reino a efectos de esa ley: su firma ya no vale aquí y no puede firmar en lugar de Zakuro (sembrado en el cap. 98; la frase plena puede llegar en el Arco 5). Una «marca elegida» nace cuando alguien se interpone y sostiene una puerta por otros; la puerta responde a ese acto de sostener, no a la genética."
     },
     {
      "speaker": "Centro Daima, espejo GT",
-     "text": "este arco se apoya sobre todo en *Dragon Ball Daima* y su Reino Demoníaco —los tres mundos demoníacos, Warp-sama como transporte entre ellos, los Tamagami y las bolas de dragón demoníacas de Neva —guardianes, no creadores de los dragones malignos de GT, que nacen de la energía negativa acumulada en las bolas del exterior—, el origen Glind de Shin/Nahare, Arinsu y Degesu, y el Tercer Ojo de Gomah como precedente del de Gomahra— y usa *GT* como espejo: el SSJ4 de Goku y su Limit Breaker, y villanos de GT (Baby, Super 17 y los dragones malignos) como fuerzas aliadas de Gomahra con motivos propios, no como cameos. Glorio y Panzy vuelven para ayudar como guías de los mundos demoníacos. Zakuro y Naraka tienen arcos propios de peso: el Glind que se quedó y el namekiano que se quedó, dos caras del mismo abandono."
+     "text": "este arco se apoya sobre todo en Dragon Ball Daima y su Reino Demoníaco —los tres mundos demoníacos, Warp-sama como transporte entre ellos, los Tamagami y las bolas de dragón demoníacas de Neva —guardianes, no creadores de los dragones malignos de GT, que nacen de la energía negativa acumulada en las bolas del exterior—, el origen Glind de Shin/Nahare, Arinsu y Degesu, y el Tercer Ojo de Gomah como precedente del de Gomahra— y usa GT como espejo: el SSJ4 de Goku y su Limit Breaker, y villanos de GT (Baby, Super 17 y los dragones malignos) como fuerzas aliadas de Gomahra con motivos propios, no como cameos. Glorio y Panzy vuelven para ayudar como guías de los mundos demoníacos. Zakuro y Naraka tienen arcos propios de peso: el Glind que se quedó y el namekiano que se quedó, dos caras del mismo abandono."
     }
    ]
   }
@@ -9981,7 +9981,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "yuna"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "Yo también.",
      "art": "nino-saito"
     },
@@ -9991,7 +9991,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-ssj4"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "¡{padre}!",
      "art": "nino-saito"
     },
@@ -10001,7 +10001,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-ssj4"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "Eso es lo que decís siempre los adultos cuando queréis pelear solos. Mamá me enseñó a caer sin romperme y tú me enseñaste el Super Saiyan en la Sala del Espacio y el Tiempo. ¿Para qué, si luego me dejáis en casa?",
      "art": "nino-saito"
     },
@@ -10028,7 +10028,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "yuna"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "Vale. Con cabeza.",
      "art": "nino-saito"
     },
@@ -10150,7 +10150,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Capitán Vorgath",
-     "text": "Entonces sois contrabando. — *(desenvaina)* — Sylthara, avisa a palacio en el Primer Mundo. Que Warp-sama cierre su aduana. Tenemos visitas del exterior. Y traen al saiyan.",
+     "text": "Entonces sois contrabando. — (desenvaina) — Sylthara, avisa a palacio en el Primer Mundo. Que Warp-sama cierre su aduana. Tenemos visitas del exterior. Y traen al saiyan.",
      "art": "capitan-vorgath"
     },
     {
@@ -10329,7 +10329,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    ]
   },
   {
-   "title": "Escena 2 — **[FLASHBACK]** Shin y Kibito",
+   "title": "Escena 2 — [FLASHBACK] Shin y Kibito",
    "flashback": true,
    "lines": [
     {
@@ -10394,7 +10394,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    ]
   },
   {
-   "title": "Escena 2 — **[FLASHBACK]** Shin y Kibito",
+   "title": "Escena 2 — [FLASHBACK] Shin y Kibito",
    "flashback": false,
    "lines": [
     {
@@ -10515,7 +10515,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Naraka",
-     "text": "Porque es casa, sanador. La vuestra es la copia que huyó. — *(mirando a Nailo)* — Tú. Tienes la cara de nuestro patriarca y el ki de la aldea que nos parió en huevos; los namekianos no tenemos madre, y tú lo sabes. Eres Nailo.",
+     "text": "Porque es casa, sanador. La vuestra es la copia que huyó. — (mirando a Nailo) — Tú. Tienes la cara de nuestro patriarca y el ki de la aldea que nos parió en huevos; los namekianos no tenemos madre, y tú lo sabes. Eres Nailo.",
      "note": "saliendo de la casa mayor, alto, de piel verde oscura y marcas demoníacas",
      "art": "naraka"
     },
@@ -10579,7 +10579,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Naraka",
-     "text": "Qué bonito. El heredero del Dios Namekiano viene a darme lecciones. — *(su ki se despliega, enorme y contenido)* — Demuéstrame que el exterior te ha hecho algo más que un título, hermanito.",
+     "text": "Qué bonito. El heredero del Dios Namekiano viene a darme lecciones. — (su ki se despliega, enorme y contenido) — Demuéstrame que el exterior te ha hecho algo más que un título, hermanito.",
      "art": "naraka"
     },
     {
@@ -10595,7 +10595,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Naraka",
-     "text": "Tu hermano tiene buenos amigos, Nailo. — *(baja los brazos)* — No os dejaré pasar a la capital por mi ciudad. Pero tampoco os entregaré a Gomahra. Es todo lo que puedo daros hoy.",
+     "text": "Tu hermano tiene buenos amigos, Nailo. — (baja los brazos) — No os dejaré pasar a la capital por mi ciudad. Pero tampoco os entregaré a Gomahra. Es todo lo que puedo daros hoy.",
      "art": "naraka"
     },
     {
@@ -10707,7 +10707,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Gomahra",
-     "text": "Y lo serás. Libre de elegir qué puerta sostienes. — *(se gira)* — Tráeme al saiyan cuando el ojo despierte. Su ki me resulta familiar y la grieta respondió cuando se interpuso a sostenerla: quiero esa marca elegida bajo mi control, y quiero a su familia lejos de él, porque a solas se rompe. No sé de dónde viene y no me importa; me importa que la puerta lo reconoció sosteniendo.",
+     "text": "Y lo serás. Libre de elegir qué puerta sostienes. — (se gira) — Tráeme al saiyan cuando el ojo despierte. Su ki me resulta familiar y la grieta respondió cuando se interpuso a sostenerla: quiero esa marca elegida bajo mi control, y quiero a su familia lejos de él, porque a solas se rompe. No sé de dónde viene y no me importa; me importa que la puerta lo reconoció sosteniendo.",
      "art": "gomahra"
     }
    ]
@@ -10799,7 +10799,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Zakuro",
-     "text": "Estatuas con las manos en la puerta. Eso es lo que me ofrece. Y aun así… ¿a dónde voy a ir, si rompo con él? ¿Al exterior, a pedirle a Shin que me perdone por existir? Ni siquiera podría firmar por mí: ya no es Glind del Reino. Arinsu quiso usar a Gomah y acabó creando majins para no sentirse sirvienta. Degesu se vendió por un despacho. Yo… yo solo quiero que los Glind seamos libres sin convertirnos en estatuas. — *(ríe sin alegría)* — Llevo desde aquella generación siendo el que se quedó. No sé ser otra cosa. Todavía.",
+     "text": "Estatuas con las manos en la puerta. Eso es lo que me ofrece. Y aun así… ¿a dónde voy a ir, si rompo con él? ¿Al exterior, a pedirle a Shin que me perdone por existir? Ni siquiera podría firmar por mí: ya no es Glind del Reino. Arinsu quiso usar a Gomah y acabó creando majins para no sentirse sirvienta. Degesu se vendió por un despacho. Yo… yo solo quiero que los Glind seamos libres sin convertirnos en estatuas. — (ríe sin alegría) — Llevo desde aquella generación siendo el que se quedó. No sé ser otra cosa. Todavía.",
      "note": "para sí",
      "art": "zakuro"
     }
@@ -10818,7 +10818,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Glorio",
-     "text": "Warp-sama no tiene llave. Tiene memoria. Y se acuerda de quién le trató bien. — *(silba; un pez colosal asoma entre las nubes rojas y los sube del Segundo al Primer Mundo)* — Nos lleva hasta la aduana y los canales de palacio, pero no hasta palacio. Gomahra ha puesto guardias y un Tamagami despierto vigilando el acceso a la capital.",
+     "text": "Warp-sama no tiene llave. Tiene memoria. Y se acuerda de quién le trató bien. — (silba; un pez colosal asoma entre las nubes rojas y los sube del Segundo al Primer Mundo) — Nos lleva hasta la aduana y los canales de palacio, pero no hasta palacio. Gomahra ha puesto guardias y un Tamagami despierto vigilando el acceso a la capital.",
      "art": "glorio"
     },
     {
@@ -10839,7 +10839,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    ]
   },
   {
-   "title": "Escena 2 — **[ECO]** Goku y Vegeta contra Gomah",
+   "title": "Escena 2 — [ECO] Goku y Vegeta contra Gomah",
    "flashback": true,
    "lines": [
     {
@@ -10876,7 +10876,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    ]
   },
   {
-   "title": "Escena 2 — **[ECO]** Goku y Vegeta contra Gomah",
+   "title": "Escena 2 — [ECO] Goku y Vegeta contra Gomah",
    "flashback": false,
    "lines": [
     {
@@ -10902,7 +10902,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "En el palacio del Primer Mundo, Zakuro sostenía la caja del Tercer Ojo con las manos temblando. Había llegado esa misma mañana por el único transporte que la cripta permite: un Tamagami la subió Tercer Mundo → Segundo Mundo → Primer Mundo por las aduanas de Warp-sama, bajo sello de Neva, y el Tamagami de la puerta de palacio —el mismo que ahora vigila el acceso— la escoltó el último tramo y quedó forzado en su puesto. Sin ese viaje nombrado y pagado en aduanas, ni caja ni Tamagami estarían en el Primer Mundo.* Gomahra se arrodilló, no por humildad, sino como quien se deja coronar por la historia.",
+     "text": "En el palacio del Primer Mundo, Zakuro sostenía la caja del Tercer Ojo con las manos temblando. Había llegado esa misma mañana por el único transporte que la cripta permite: un Tamagami la subió Tercer Mundo → Segundo Mundo → Primer Mundo por las aduanas de Warp-sama, bajo sello de Neva, y el Tamagami de la puerta de palacio —el mismo que ahora vigila el acceso— la escoltó el último tramo y quedó forzado en su puesto. Sin ese viaje nombrado y pagado en aduanas, ni caja ni Tamagami estarían en el Primer Mundo. Gomahra se arrodilló, no por humildad, sino como quien se deja coronar por la historia.",
      "arts": [
       "zakuro",
       "tamagami-1",
@@ -10960,7 +10960,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "yuna"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "¡Eso! ¡Familia que pelea junta!",
      "art": "nino-saito"
     }
@@ -11047,7 +11047,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Glacier",
-     "text": "No voy a traicionaros. — *(se coloca entre Aka y Eis Shenron)* — Y no porque me hayáis perdonado. Porque Gomahra colecciona agraviados y yo ya fui coleccionado una vez por mi propio orgullo. No repito.",
+     "text": "No voy a traicionaros. — (se coloca entre Aka y Eis Shenron) — Y no porque me hayáis perdonado. Porque Gomahra colecciona agraviados y yo ya fui coleccionado una vez por mi propio orgullo. No repito.",
      "art": "glacier"
     }
    ]
@@ -11067,7 +11067,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      ]
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "Mamá, ¿estás bien?",
      "art": "nino-saito"
     },
@@ -11112,12 +11112,12 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Yuna",
-     "text": "Ven aquí. — *(le ajusta la camiseta, la suya, que él lleva con las mangas y el pantalón saiyan de su {padre})* — Cuando tengas miedo, acuérdate de esto: no eres el hijo de una leyenda. Eres mi hijo. Y eso ya es mucho. Tú te quedas con los evacuados; pelear, peleamos los adultos.",
+     "text": "Ven aquí. — (le ajusta la camiseta, la suya, que él lleva con las mangas y el pantalón saiyan de su {padre}) — Cuando tengas miedo, acuérdate de esto: no eres el hijo de una leyenda. Eres mi hijo. Y eso ya es mucho. Tú te quedas con los evacuados; pelear, peleamos los adultos.",
      "note": "de pie, organizando la evacuación del refugio, a Saito",
      "art": "yuna"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "Mamá, si Baby vuelve…",
      "art": "nino-saito"
     },
@@ -11129,7 +11129,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    ]
   },
   {
-   "title": "Escena 2 — **[ECO]** Gohan",
+   "title": "Escena 2 — [ECO] Gohan",
    "flashback": true,
    "lines": [
     {
@@ -11156,7 +11156,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "baby"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "No toques a mi madre.",
      "art": "nino-saito"
     },
@@ -11166,7 +11166,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "baby"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "O te echo de mi casa. ¡Esta es mi familia! ¡No eres bienvenido!",
      "note": "se interpone ante los evacuados; un destello dorado breve e inestable de Super Saiyan, sin rayos, sin SSJ2 y sin forma nueva, que se apaga temblando",
      "art": "nino-saito"
@@ -11192,7 +11192,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "hero-ssj4"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "¡Lo sé, {padre}! ¡Por eso puedo!",
      "art": "nino-saito"
     },
@@ -11213,7 +11213,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "aka"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "No soy un enano. Y… tengo hambre. Mucha hambre.",
      "art": "nino-saito"
     },
@@ -11270,7 +11270,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    ]
   },
   {
-   "title": "Escena 2 — **[ECO]** El Limit Breaker de Goku",
+   "title": "Escena 2 — [ECO] El Limit Breaker de Goku",
    "flashback": true,
    "lines": [
     {
@@ -11312,7 +11312,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Gomahra",
-     "text": "Impresionante. El Limit Breaker. Sin dioses, sin rituales. — *(el ojo se abre)* — Pero has venido a solas, {hero}, separado de quienes te sostienen. Y lo que se carga a solas se rompe a solas.",
+     "text": "Impresionante. El Limit Breaker. Sin dioses, sin rituales. — (el ojo se abre) — Pero has venido a solas, {hero}, separado de quienes te sostienen. Y lo que se carga a solas se rompe a solas.",
      "art": "gomahra-tercer-ojo"
     },
     {
@@ -11344,7 +11344,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Daikon",
      "text": "No aguanta porque lo has intentado a solas y con miedo. Levántate. Tu familia ha venido a buscarte y a sacarte de aquí: hoy el objetivo era sobrevivir, no vencer. Aprende la diferencia.",
-     "note": "llegando con Yuna y Niño Saito a buscar a {hero}, tras subir por la ruta de canales que Panzy fuerza a costa de su mejor invento",
+     "note": "llegando con Yuna y Saito a buscar a {hero}, tras subir por la ruta de canales que Panzy fuerza a costa de su mejor invento",
      "art": "daikon-purificado",
      "arts": [
       "hero-ssj4",
@@ -11358,7 +11358,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
  ],
  "105": [
   {
-   "title": "Escena 1 — **[FLASHBACK]** Los hijos de Daikon",
+   "title": "Escena 1 — [FLASHBACK] Los hijos de Daikon",
    "flashback": true,
    "lines": [
     {
@@ -11391,7 +11391,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Daikon",
-     "text": "Escúchame bien, {hero}, porque no voy a mentirte para consolarte: no sé de dónde vienes. Nadie en esta guerra lo sabe. Tu ki me resulta familiar, sí, como les resulta familiar a Morgana y a Gomahra, pero un ki familiar no es un apellido y no voy a afirmar que seas hijo de Shallot ni nieto mío. Si un día se sabe, se sabrá; hoy no es eso lo que te sostiene. Esto es lo que te sostiene. — *(señala a Yuna de guardia con Aka, a Saito dormido a salvo, a Escaro sanando a un evacuado, a Panzy reparando su invento)* — Una familia que elegiste y que te eligió. Yo soy tu familia porque te elijo y me eliges, no porque una sangre lo ordene. El Limit Breaker no se carga con culpa ni con linaje. Se carga con manos.",
+     "text": "Escúchame bien, {hero}, porque no voy a mentirte para consolarte: no sé de dónde vienes. Nadie en esta guerra lo sabe. Tu ki me resulta familiar, sí, como les resulta familiar a Morgana y a Gomahra, pero un ki familiar no es un apellido y no voy a afirmar que seas hijo de Shallot ni nieto mío. Si un día se sabe, se sabrá; hoy no es eso lo que te sostiene. Esto es lo que te sostiene. — (señala a Yuna de guardia con Aka, a Saito dormido a salvo, a Escaro sanando a un evacuado, a Panzy reparando su invento) — Una familia que elegiste y que te eligió. Yo soy tu familia porque te elijo y me eliges, no porque una sangre lo ordene. El Limit Breaker no se carga con culpa ni con linaje. Se carga con manos.",
      "art": "daikon-purificado"
     },
     {
@@ -11512,13 +11512,13 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "cellion-perfecto"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "Pues ven a casa, Cellion.",
      "art": "nino-saito"
     },
     {
      "speaker": "Cellion",
-     "text": "No. — *(baja la mano y se aparta de la puerta)* — No voy a mataros hoy, porque mataros sería obedecer a Gomahra y quiero que mi primera decisión propia sea mía. Pero tampoco voy a unirme a vosotros. Elijo seguir siendo vuestro antagonista, {hero}, hasta saber quién soy sin copiar a nadie. Si me buscáis en la invasión, me encontraréis enfrente. Y pelearé en serio.",
+     "text": "No. — (baja la mano y se aparta de la puerta) — No voy a mataros hoy, porque mataros sería obedecer a Gomahra y quiero que mi primera decisión propia sea mía. Pero tampoco voy a unirme a vosotros. Elijo seguir siendo vuestro antagonista, {hero}, hasta saber quién soy sin copiar a nadie. Si me buscáis en la invasión, me encontraréis enfrente. Y pelearé en serio.",
      "note": "tras una pausa larga",
      "art": "cellion-perfecto"
     },
@@ -11535,7 +11535,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Cellion",
-     "text": "Voy. — *(a {hero}, en voz baja)* — Datos corregidos: la puerta mayor no se abre con sangre legendaria, porque eso no existe como llave. Se abre con la firma de un Glind del Reino, un Tamagami que reconozca la marca de Neva y alguien que sostenga la marca elegida. Gomahra cree tener las tres cosas. No dejéis que las junte. Eso no es ayuda. Es… equilibrio de datos.",
+     "text": "Voy. — (a {hero}, en voz baja) — Datos corregidos: la puerta mayor no se abre con sangre legendaria, porque eso no existe como llave. Se abre con la firma de un Glind del Reino, un Tamagami que reconozca la marca de Neva y alguien que sostenga la marca elegida. Gomahra cree tener las tres cosas. No dejéis que las junte. Eso no es ayuda. Es… equilibrio de datos.",
      "art": "cellion-perfecto"
     }
    ]
@@ -11563,7 +11563,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Korn",
-     "text": "Zuke. Respira. — *(a {hero})* — Mi deuda es con los saiyans que murieron sirviendo a otros. Gomahra promete que no serviremos a nadie. Sé que miente. Pero es la primera mentira que nos trata como pueblo y no como armas.",
+     "text": "Zuke. Respira. — (a {hero}) — Mi deuda es con los saiyans que murieron sirviendo a otros. Gomahra promete que no serviremos a nadie. Sé que miente. Pero es la primera mentira que nos trata como pueblo y no como armas.",
      "art": "korn-ssj"
     },
     {
@@ -11580,7 +11580,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    ]
   },
   {
-   "title": "Escena 2 — **[ECO]** El orgullo de Vegeta",
+   "title": "Escena 2 — [ECO] El orgullo de Vegeta",
    "flashback": true,
    "lines": [
     {
@@ -11599,7 +11599,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    ]
   },
   {
-   "title": "Escena 2 — **[ECO]** El orgullo de Vegeta",
+   "title": "Escena 2 — [ECO] El orgullo de Vegeta",
    "flashback": false,
    "lines": [
     {
@@ -11620,7 +11620,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Zuke",
-     "text": "¡No me des sermones, Nasu! — *(en voz baja)* — …Gracias.",
+     "text": "¡No me des sermones, Nasu! — (en voz baja) — …Gracias.",
      "art": "zuke-ssj"
     }
    ]
@@ -11709,7 +11709,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Nouva Shenron",
-     "text": "Eis, no. Esto no es libertad para los dragones. Es otra deuda. — *(se aparta de la puerta)* — Yo no cruzo para conquistar. Que Gomahra lo apunte en su lista.",
+     "text": "Eis, no. Esto no es libertad para los dragones. Es otra deuda. — (se aparta de la puerta) — Yo no cruzo para conquistar. Que Gomahra lo apunte en su lista.",
      "note": "mirando a los niños namekianos evacuados",
      "art": "nuova-shenron"
     },
@@ -11778,7 +11778,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "El Reino Demoníaco deja de infiltrarse y declara la guerra al mundo exterior. Gomahra, sin corona desde la Saga 1, vuelve con el Tercer Ojo Demoníaco y con sus secuaces Vorgath, Sylthara, Brukk, Umbrak y Pyraxis, además de Zakuro y Naraka. Los héroes ya no son un refugio escondido: son una familia con generaciones que proteger. {hero} y Yuna han formado una familia, Niño Saito crece como hijo de ambos entre lo saiyano y lo humano, y el origen de {hero} sigue siendo desconocido: nadie ha probado un linaje de sangre para {hero}, y su familia es la elegida y construida, con Daikon como mentor elegido, no como pariente demostrado, Nasu es aliada y Glacier sigue siendo un aliado incómodo, sin perdón. Cellion, Zuke y Korn siguen siendo antagonistas: nadie les regala una redención.",
+     "text": "El Reino Demoníaco deja de infiltrarse y declara la guerra al mundo exterior. Gomahra, sin corona desde la Saga 1, vuelve con el Tercer Ojo Demoníaco y con sus secuaces Vorgath, Sylthara, Brukk, Umbrak y Pyraxis, además de Zakuro y Naraka. Los héroes ya no son un refugio escondido: son una familia con generaciones que proteger. {hero} y Yuna han formado una familia, Saito crece como hijo de ambos entre lo saiyano y lo humano, y el origen de {hero} sigue siendo desconocido: nadie ha probado un linaje de sangre para {hero}, y su familia es la elegida y construida, con Daikon como mentor elegido, no como pariente demostrado, Nasu es aliada y Glacier sigue siendo un aliado incómodo, sin perdón. Cellion, Zuke y Korn siguen siendo antagonistas: nadie les regala una redención.",
      "arts": [
       "gomahra-tercer-ojo",
       "capitan-vorgath",
@@ -11823,7 +11823,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "daikon-purificado"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "¡Pero yo puedo pelear! Entrené en la Sala del Espacio y el Tiempo, desperté el Super Saiyan en la Sala, no soy un crío.",
      "art": "nino-saito"
     },
@@ -11835,7 +11835,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{hero}",
-     "text": "A pelear por alguien. Tu madre tiene razón, como casi siempre. — *(mirando a Yuna)* — Cuídate en el puerto.",
+     "text": "A pelear por alguien. Tu madre tiene razón, como casi siempre. — (mirando a Yuna) — Cuídate en el puerto.",
      "art": "hero-ssj4"
     },
     {
@@ -11929,7 +11929,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "yuna"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "¡Por aquí! ¡No miréis el cielo, miradme a mí! ¡Eso es! ¡Casi estamos!",
      "note": "corriendo entre la gente, cargando a dos niños",
      "art": "nino-saito"
@@ -12237,7 +12237,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "nasu"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "Respira… gira… ¡ahora!",
      "note": "conteniéndose, sin transformarse",
      "art": "nino-saito"
@@ -12283,7 +12283,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "daikon-purificado"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "¿Crees que algún día seré tan fuerte como {hero}?",
      "art": "nino-saito"
     },
@@ -12421,7 +12421,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "gomahra-tercer-ojo"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "Mamá… ¿y si el Ojo es más fuerte que {hero}?",
      "note": "junto a Yuna, mirando el portal",
      "art": "nino-saito"
@@ -12908,7 +12908,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "nasu"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "¿Y si vuelven mañana como enemigos?",
      "art": "nino-saito"
     },
@@ -13172,7 +13172,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      ]
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "¡No toques a mi familia! ¡Ni a mi madre, ni a Daikon, ni a nadie de esta ciudad!",
      "note": "llorando, agarrado a Yuna, con el ki a punto de estallar",
      "art": "nino-saito"
@@ -13184,7 +13184,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "yuna"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "…Vale. ¡Niños, conmigo! ¡Sin mirar el cielo! ¡Daikon, aguanta, que vuelvo con Escaro!",
      "note": "tragando el destello, agarrando la cuerda con manos temblorosas",
      "art": "nino-saito"
@@ -13299,7 +13299,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "yuna"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "¡{padre}! ¡He sacado a los niños como me pedisteis! ¡No te doy mi ki ni me transformo: te sostengo haciendo mi parte! ¡Por la familia!",
      "note": "en la boca del túnel, sin transformarse, con la cuerda de evacuación aún en la mano",
      "art": "nino-saito"
@@ -13394,7 +13394,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "yuna"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "¡Mamá, el hilo va a la camilla de Daikon! ¡No me transformo, te lo marco! ¡Escaro, a tu izquierda!",
      "note": "junto a Yuna, viendo un hilo de la maldición ir hacia el túnel y eligiendo avisar en vez de transformarse",
      "art": "nino-saito"
@@ -13721,7 +13721,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "yuna"
     },
     {
-     "speaker": "Niño Saito",
+     "speaker": "Saito",
      "text": "¡Cuando crezca, seré más fuerte que vosotros dos! ¡Y protegeré la casa, el puerto y hasta el Reino Demoníaco si Panzy me deja!",
      "note": "riendo, en base",
      "art": "nino-saito"

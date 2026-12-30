@@ -116,7 +116,7 @@ const OVERRIDES: Override[] = [
     effect: { kind: "serio", serioTone: "purificacion", art: "daikon" } },
   // Cap. 83: Niño Saito SSJ1 solo dentro de la Sala, arte dorado.
   { chapter: 83, pattern: /el pelo se le levanta dorado/,
-    effect: { kind: "transformacion", label: "¡NIÑO SAITO SSJ!", color: "#facc15", art: "nino-saito-ssj" } },
+    effect: { kind: "transformacion", label: "¡SAITO SSJ!", color: "#facc15", art: "nino-saito-ssj" } },
   // Cap. 118: SSJ4 Limit Breaker sin ki divino.
   { chapter: 118, pattern: /limit breaker/,
     effect: { kind: "transformacion", label: "¡SSJ4 LIMIT BREAKER!", color: "#f97316", art: "hero-ssj4-lb" } },

@@ -162,7 +162,7 @@ export const STORY_BATTLE_EVENTS: Record<number, StoryBattleEvent[]> = {
     trigger: { type: "hpBelow", ratio: 0.4 }, label: "¡BIRU PURIFICADO!",
     text: "★ La corrupción se agrieta y se deshace: la luz morada se apaga y Biru vuelve a ser Biru." }],
   83: [{ id: "ch83-saito-ssj", side: "a", cardId: "nino-saito", toCardId: "nino-saito-ssj",
-    trigger: { type: "turn", turn: 2 }, label: "¡NIÑO SAITO SUPER SAIYAN!",
+    trigger: { type: "turn", turn: 2 }, label: "¡SAITO SUPER SAIYAN!",
     text: "★ En la Sala, el pelo de Saito se vuelve dorado: ¡SUPER SAIYAN! Fuera solo serán destellos breves e inestables, sin SSJ2." }],
   104: [{ id: "ch104-lb-fallado", side: "a", cardId: "hero-ssj4", toCardId: "hero-ssj4-lb",
     trigger: { type: "turn", turn: 3 }, label: "¡LIMIT BREAKER FALLADO!",
@@ -179,6 +179,21 @@ export const STORY_TOTAL = CHAPTERS.length;
 export function chapterById(id: number): Chapter | undefined {
   return CHAPTERS.find((c) => c.id === id);
 }
+
+/** Cónyuge según la elección chico/chica. Con protagonista chico es Yuna,
+ *  luchadora profesional y madre de Saito. Con protagonista chica será un
+ *  terrícola chico contraparte, pero su diseño aún no está aprobado por
+ *  Pkm: no se inventa nombre ni arte en el juego todavía. La estructura
+ *  queda preparada (tokens {conyuge}, {conyugePron}, {conyugeTitulo}) para
+ *  cuando exista ese diseño; mientras tanto el guion sigue nombrando a
+ *  Yuna y la carta/arte son los de Yuna en ambos casos. */
+export const SPOUSE_BY_GENDER: Record<
+  "chico" | "chica",
+  { name: string; cardId: string } | null
+> = {
+  chico: { name: "Yuna", cardId: "yuna" },
+  chica: null, // pendiente de diseño aprobado por Pkm
+};
 
 /** Renderiza los tokens de género del guion según la elección chico/chica
  *  y el nombre del jugador. Nunca aparecen barras de género en pantalla:
@@ -214,5 +229,10 @@ export function renderStoryText(
     .replaceAll("{preparado}", chica ? "preparada" : "preparado")
     .replaceAll("{vivo}", chica ? "viva" : "vivo")
     .replaceAll("{elegido}", chica ? "elegida" : "elegido")
-    .replaceAll("{seguro}", chica ? "segura" : "seguro");
+    .replaceAll("{seguro}", chica ? "segura" : "seguro")
+    // Cónyuge: nombre solo cuando el diseño existe (Yuna); sin diseño
+    // aprobado para la contraparte, fórmula genérica sin inventar nombre.
+    .replaceAll("{conyuge}", chica ? "tu marido" : "Yuna")
+    .replaceAll("{conyugePron}", chica ? "él" : "ella")
+    .replaceAll("{conyugeTitulo}", chica ? "marido" : "esposa");
 }
