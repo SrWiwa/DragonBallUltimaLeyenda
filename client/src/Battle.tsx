@@ -480,17 +480,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
                   <Star size={22} className="shrink-0 text-yellow-200" fill="currentColor" />
                   <span className="font-display epic-name leading-[1.02]" style={{ fontSize: epicNameSize(ult.name, 24) }}>{ult.name}</span>
                 </span>
-                <span className="relative block text-xs font-bold text-white/90">
-                  {!canUltimate(myFighter)
-                    ? (myFighter.ultimateDelay ?? 0) > 0
-                      ? `★ ULTIMATE · se carga durante los primeros turnos · necesita el Ki al 80% (${myFighter.ki}/${myFighter.maxKi})`
-                      : `★ ULTIMATE · necesita el Ki al 80% (${myFighter.ki}/${myFighter.maxKi}) · repetible`
-                    : (() => {
-                        const est = estimateDamage(myFighter, foeFighter, ult);
-                        return `★ ULTIMATE · Ki ≥80% · repetible · ≈${est.min}–${est.max} daño${est.canKo ? " · ¡REMATA!" : ""} · te deja sin Ki y expuesto`;
-                      })()}
-                </span>
-              </button>
+                </button>
               <button type="button" onClick={() => setMenu("main")} className="battle-pill bg-white/10 px-6 py-2.5 font-display text-2xl text-white">◀ Volver</button>
             </>
           )}
