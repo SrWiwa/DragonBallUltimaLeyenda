@@ -1477,7 +1477,7 @@ function Online({ data, invalidate, setNotice }: { data: State; invalidate: () =
   const active = pvp?.status === "active";
 
   return (
-    <div className="space-y-4">
+    <div className="h-full space-y-4 overflow-y-auto pb-4 pr-1">
       <h1 className="font-display text-3xl text-orange-300">Ranked Online</h1>
       <section className="grid grid-cols-3 gap-2 text-center">
         <div className="rounded-2xl bg-[var(--surface)] p-3 ring-1 ring-white/10"><p className="font-display text-2xl text-orange-300">{leagueFor(data.profile.rankedPoints, data.profile.heroGender ?? "chico")}</p><p className="text-xs font-bold text-[var(--dim)]">Liga</p></div>
