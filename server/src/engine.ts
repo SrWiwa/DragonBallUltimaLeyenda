@@ -189,7 +189,7 @@ export function createBattle(
     a: { fighters: teamA.slice(0, 6).map(makeFighter), active: 0 },
     b, turn: 1,
     log: boss
-      ? ["¡Comienza el combate!", `⚠ ${fighterName(boss)} es un JEFE: cambiará de fase al perder Vida.`]
+      ? ["¡Comienza el combate!"]
       : ["¡Comienza el combate!"],
     winner: null, pendingSwitch: null, events: [], memory: {},
     // Solo la historia inyecta eventos guionizados; sin ellos, nadie se
