@@ -375,29 +375,12 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
         </div>
       </div>
 
-      <div className="absolute bottom-2 left-2 z-40 max-w-[46%] space-y-0.5 rounded-2xl bg-black/55 px-3 py-2 ring-1 ring-white/10"
+      <div className="absolute bottom-2 left-2 z-10 max-w-[38%] space-y-0.5 rounded-2xl bg-black/55 px-3 py-2 ring-1 ring-white/10"
         aria-live="polite" aria-label="Registro de combate">
         {[...shownLog].slice(-1).map((line, i, arr) => (
           <p key={`${shownLog.length}-${i}`} className={`${i < arr.length - 2 ? "hidden sm:block " : ""}${i === arr.length - 1 ? "text-[15px] font-bold leading-snug text-white" : "text-[13px] font-semibold leading-snug text-white/50"}`}>{line}</p>
         ))}
-        <details className="pt-1">
-          <summary className="cursor-pointer text-xs font-black text-sky-300">Cómo ganar con estrategia</summary>
-          <p className="pt-1 text-xs font-semibold leading-relaxed text-white/75">
-            Rueda de tipos: STR vence a PHY · PHY a INT · INT a TEQ · TEQ a AGL · AGL a STR
-            (ventaja ×1,65, desventaja ×0,6: cambiar de luchador importa).
-            Cargar Ki, defender y el ultimate <b>no cuestan Vida</b>: si tu Vida baja ese turno es por el ataque rival (o una quemadura). Cargar Ki da mucho Ki pero te deja <b>expuesto</b> (+35% de daño recibido y más críticos);
-            gastar un ataque caro o el ultimate también expone. El <b>ultimate</b> se suelta con
-            el Ki al 80% o más y es <b>repetible</b>: al volver el Ki al 80% puedes usarlo otra vez,
-            pero te deja sin Ki y expuesto. <b>Cada carta lucha en su forma</b>: no hay
-            transformarse ni fusionarse en combate; las formas y fusiones son cartas aparte
-            que se consiguen y se ponen en el equipo. Solo en batallas de historia, cuando el
-            guion lo permite, alguien puede transformarse o fusionarse como evento narrativo.
-            <b> Defender</b> reduce el daño, esquiva físicos, bloquea estados y bajadas, recupera Ki
-            y puede contraatacar. Los ataques de Ki fuertes pueden <b>quemar</b> y los físicos fuertes
-            <b> paralizar</b>. Encadenar golpes sube tu <b>combo</b> (+4% por golpe, hasta +20%);
-            fallar o que te esquiven lo rompe. Los jefes cambian de fase al perder Vida.
-          </p>
-        </details>
+        
       </div>
 
       {canAct && !mustSwitch && (() => {
