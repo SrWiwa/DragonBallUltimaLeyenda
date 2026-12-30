@@ -194,7 +194,7 @@ for (const c of CHAPTERS) for (const scene of DIALOGUE[c.id] ?? []) for (const l
     `fuga género chica cap ${c.id}: ${rendered.slice(0, 100)}`);
 }
 
-// Banner Personajes Historia: 91 creadas (68 Saga 1 + 23 Saga 2),
+// Banner Personajes Historia: 117 creadas (68 Saga 1 + 23 Saga 2 + Shion/Shara 26),
 // protagonista fuera, bloqueado al 60. Banner Saga 2: solo sus 23,
 // bloqueado hasta completar la Saga 2 (capítulo 120).
 const historia = BANNERS.find((b) => b.id === "personajes-historia");
@@ -202,8 +202,8 @@ check(!!historia, "falta banner personajes-historia");
 check(historia?.name === "Personajes Historia", "nombre del banner");
 check(historia?.lockedUntilStory === 60, "banner no bloqueado hasta el capítulo 60");
 const pool = CARDS.filter(historia.pool);
-check(pool.length === 91, `pool Personajes Historia: ${pool.length} != 91`);
-check(CARDS.length === 236, `catálogo: ${CARDS.length} != 236`);
+check(pool.length === 117, `pool Personajes Historia: ${pool.length} != 117`);
+check(CARDS.length === 262, `catálogo: ${CARDS.length} != 262`);
 check(pool.every((c) => c.origin === "original" && !c.id.startsWith("hero-")),
   "pool Personajes Historia con cartas no creadas o protagonista");
 for (const rarity of historia.rates.map(([r]) => r)) {
@@ -225,6 +225,18 @@ check(poolSaga2.every((c) => c.origin === "original"), "pool Saga 2 con cartas n
 for (const rarity of saga2.rates.map(([r]) => r)) {
   check(poolSaga2.some((c) => c.rarity === rarity), `banner Saga 2 anuncia ${rarity} sin cartas`);
 }
+// Shion y Shara: 13 formas invocables cada uno, Yuna y Yuto siempre, y
+// nombre canónico en historia aunque la partida antigua trajera otro.
+for (const who of ["shion", "shara"]) {
+  const forms = CARDS.filter((c) => c.id.startsWith(`${who}-`));
+  check(forms.length === 13, `${who}: ${forms.length} formas != 13`);
+  check(forms.every((c) => c.obtain === "gacha" && c.name === (who === "shara" ? "Shara" : "Shion")),
+    `${who}: no invocable o nombre mal`);
+  check(forms.every((c) => pool.some((p) => p.id === c.id)), `${who} fuera de Personajes Historia`);
+}
+check(CARDS.some((c) => c.id === "yuna") && CARDS.some((c) => c.id === "yuto"), "faltan Yuna/Yuto");
+check(renderStoryText("{hero} y Saito", "NombreViejo", "chico") === "Shion y Saito", "canónico chico");
+check(renderStoryText("{hero} y Saito", "NombreViejo", "chica") === "Shara y Saito", "canónico chica");
 console.log(`banner Saga 2: ${poolSaga2.length} cartas, bloqueado hasta completar la Saga 2`);
 console.log(`banner Personajes Historia: ${pool.length} cartas, bloqueado hasta capítulo 60`);
 
@@ -404,7 +416,7 @@ for (const [chapterId, pattern] of [
   check(!rutaChica.some((t) => /\bYuna\b/.test(t)), "ruta chica con Yuna en viñetas");
   check(rutaChica.some((t) => t.startsWith("Yuto:")), "ruta chica sin Yuto hablando");
   check(renderStoryText("Saito, con tu madre. ¡Protejo, mamá! {hero} es tu {padre}.", "Prueba", "chica")
-    === "Saito, con tu padre. ¡Protejo, papá! Prueba es tu mamá.",
+    === "Saito, con tu padre. ¡Protejo, papá! Shara es tu mamá.",
     "mamá/papá de Saito en ruta chica");
   const yuto = getCard("yuto"), yuna = getCard("yuna");
   check(yuto.rarity === yuna.rarity && yuto.type === yuna.type

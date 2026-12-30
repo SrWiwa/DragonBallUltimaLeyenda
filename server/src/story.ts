@@ -280,7 +280,7 @@ export function renderStoryText(
   const chica = gender === "chica";
   return renderSpouseText(text, gender)
     .replaceAll("{art} {ultimo}", chica ? "la última" : "el último")
-    .replaceAll("{hero}", heroName ?? "Protagonista")
+    .replaceAll("{hero}", chica ? "Shara" : "Shion")
     .replaceAll("{art}", chica ? "la" : "el")
     .replaceAll("{pron}", chica ? "ella" : "él")
     .replaceAll("{hijo}", chica ? "hija" : "hijo")

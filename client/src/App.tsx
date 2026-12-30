@@ -295,11 +295,10 @@ function LearnModal({ owned, data, invalidate, setNotice }: {
 }
 
 function Onboarding({ onDone }: { onDone: () => void }) {
-  const [name, setName] = useState("Arcamus");
   const [gender, setGender] = useState<HeroGender>("chico");
   const [error, setError] = useState("");
   const create = useMutation({
-    mutationFn: (args: { name: string; gender: HeroGender }) => api.createHero(args),
+    mutationFn: (args: { gender: HeroGender }) => api.createHero(args),
     onSuccess: onDone,
     onError: (e) => setError(String(e)),
   });
@@ -324,7 +323,7 @@ function Onboarding({ onDone }: { onDone: () => void }) {
                 gender === g
                   ? "ring-4 ring-orange-400 shadow-[0_0_24px_rgba(251,146,60,.65)]"
                   : "opacity-75 ring-1 ring-white/25 hover:opacity-100"}`}>
-              <CharacterArt card={hero} heroGender={g} displayName={g === "chica" ? "Chica" : "Chico"}
+              <CharacterArt card={hero} heroGender={g} displayName={g === "chica" ? "Shara" : "Shion"}
                 className="anim-floaty h-56 w-full min-[420px]:h-64 lg:h-96" />
             </button>
           ))}
@@ -333,18 +332,12 @@ function Onboarding({ onDone }: { onDone: () => void }) {
           {gender === "chica"
             ? "Eres la última saiyana de tu época tras el exterminio de Glacier. No conoces a tu familia ni tu origen: solo sabes que, si te detectan, vendrán a por ti."
             : "Eres el último saiyan de tu época tras el exterminio de Glacier. No conoces a tu familia ni tu origen: solo sabes que, si te detectan, vendrán a por ti."}
-          {" "}La Saga 1, la Saga de Morgana, te espera en Historia. ¿Cómo te llamas?
+          {" "}Te llamas {gender === "chica" ? "Shara" : "Shion"}. La Saga 1, la Saga de Morgana, te espera en Historia.
         </p>
         <form className="mt-4 w-full max-w-xl space-y-3" onSubmit={(e) => {
           e.preventDefault();
-          const n = name.trim();
-          if (n.length < 2) { setError("Elige un nombre de al menos 2 letras."); return; }
-          create.mutate({ name: n, gender });
+          create.mutate({ gender });
         }}>
-          <label className="block text-left font-bold" htmlFor="hero-name">Nombre {gender === "chica" ? "de la protagonista" : "del protagonista"}</label>
-          <input id="hero-name" {...FIELDS.createHero.name} value={name} onChange={(e) => setName(e.target.value)}
-            placeholder="Ej.: Arcamus" autoComplete="off"
-            className="w-full rounded-2xl bg-black/60 px-4 py-3 text-lg font-bold text-white ring-1 ring-white/30 outline-none backdrop-blur focus:ring-orange-400" />
           {error && <p role="alert" className="font-bold text-red-300">{error}</p>}
           <button type="submit" disabled={create.isPending} className="anim-aura w-full rounded-2xl bg-[var(--accent)] py-3.5 text-lg font-bold text-white disabled:opacity-50">
             {create.isPending ? "Creando…" : "Empezar la leyenda"}

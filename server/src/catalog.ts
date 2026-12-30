@@ -27,6 +27,12 @@ export interface CardDef {
   origin: "original" | "real";
 }
 
+/** Nombre canónico del protagonista: Shion si es chico, Shara si es chica.
+ *  Ya no se elige nombre; las partidas antiguas se migran a este. */
+export function heroNameFor(gender: "chico" | "chica"): string {
+  return gender === "chica" ? "Shara" : "Shion";
+}
+
 type Tuple = [string, string, string, Rarity, CardType, string, number, Archetype, string, string, (string | undefined)?, ("gacha" | "story" | "starter" | undefined)?];
 
 const ORIG: Tuple[] = [
@@ -44,6 +50,21 @@ const ORIG: Tuple[] = [
   ["hero-ultra-ego", "{hero}", "Ultra Ego", "DIVINA", "STR", "orig/protagonista-ultra-ego", 238, "fisico", "Hakai", "Explosión Final", undefined, "story"],
   ["hero-final", "{hero}", "Ultra Ego del Instinto", "DIVINA", "INT", "orig/protagonista-ultra-ego-instinto", 262, "equilibrado", "Dos Caminos, Uno", "La Última Leyenda", undefined, "story"],
 ];
+
+// Shion y Shara completos como cartas invocables (13 formas cada uno),
+// elijas al protagonista que elijas: mismas stats, formas y técnicas que
+// las cartas hero-* del protagonista, con el arte chico/chica que toca.
+const CONTRAPARTES: Tuple[] = (["shion", "shara"] as const).flatMap((who) =>
+  ORIG.map((t): Tuple => [
+    t[0].replace("hero-", `${who}-`),
+    who === "shara" ? "Shara" : "Shion",
+    t[2], t[3], t[4],
+    who === "shara" ? t[5].replace("orig/protagonista-", "orig/protagonista-chica-") : t[5],
+    t[6], t[7], t[8], t[9],
+    t[10]?.replace("hero-", `${who}-`),
+    "gacha",
+  ]),
+);
 
 // Shallot y Giblet (hijos de Daikon) y su fusión Shallet, con armaduras
 // modernas y el Blue Dark inventado por Pkm. Salen en summons (gacha).
@@ -308,6 +329,7 @@ function toCard(t: Tuple, origin: "original" | "real"): CardDef {
 
 export const CARDS: CardDef[] = [
   ...ORIG.map((t) => toCard(t, "original")),
+  ...CONTRAPARTES.map((t) => toCard(t, "original")),
   ...LEGENDS.map((t) => toCard(t, "original")),
   ...HISTORIA.map((t) => toCard(t, "original")),
   ...SAGA2.map((t) => toCard(t, "original")),
@@ -505,6 +527,8 @@ const FAMILIES: [string, string[]][] = [
   ["hero-ui", ["Ultra Instinto", "Ultra Kamehameha", "Cañón Salvaje", "Kamehameha Instantáneo"]],
   ["hero-ultra-ego", ["Hakai", "Destello Final", "Cañón Salvaje", "Explosión Final"]],
   ["hero-final", ["Ultra Instinto", "Hakai", "Kamehameha Final", "Cañón Salvaje", "Genkidama", "La Última Leyenda"]],
+  ["shion-", ["Cañón Salvaje", "Kamehameha", "Taiyoken", "Cañón Galick", "Kamehameha Instantáneo", "Ataque Big Bang", "Destello Final", "Genkidama", "Puño del Dragón", "Kamehameha Final"]],
+  ["shara-", ["Cañón Salvaje", "Kamehameha", "Taiyoken", "Cañón Galick", "Kamehameha Instantáneo", "Ataque Big Bang", "Destello Final", "Genkidama", "Puño del Dragón", "Kamehameha Final"]],
   ["hero-", ["Cañón Salvaje", "Kamehameha", "Taiyoken", "Cañón Galick", "Kamehameha Instantáneo", "Ataque Big Bang", "Destello Final", "Genkidama", "Puño del Dragón", "Kamehameha Final"]],
   ["giblet", ["Cañón Salvaje", "Puño Escarlata", "Kamehameha", "Cañón Galick", "Ataque Big Bang", "Destello Final"]],
   ["shallot", ["Cañón Salvaje", "Kamehameha", "Cañón Galick", "Kienzan", "Kikoho", "Ataque Big Bang", "Destello Final", "Genkidama"]],
@@ -776,13 +800,13 @@ const BASE_RATES: [Rarity, number][] = [["SR", 80], ["SSR", 12.5], ["UR", 5], ["
 // generales y, además, en su banner propio «Personajes Historia» (las 48
 // cartas creadas de la historia anterior + las 11 de Shallot, Giblet y
 // Shallet, Daikon purificado, los 5 Exploradores de Hielo, Kaito
-// (fusión de Kai y Kaio), Kaio del Norte y las 23 de la Saga 2 = 91 cartas,
+// (fusión de Kai y Kaio), Kaio del Norte y las 23 de la Saga 2 = 117 cartas,
 // protagonista fuera), bloqueado hasta completar la Saga 1 entera
 // (capítulo 60). Además, banner «Saga 2» solo con sus 23 cartas, bloqueado
 // hasta completar la Saga 2 (capítulo 120 cuando exista; hoy imposible).
 export const BANNERS: Banner[] = [
   {
-    id: "leyendas", name: "Leyendas", desc: "Héroes y villanos de Dragon Ball, Shallot, Giblet y Shallet.",
+    id: "leyendas", name: "Leyendas", desc: "Héroes y villanos de Dragon Ball, Shion, Shara, Shallot, Giblet y Shallet.",
     cost1: 10, cost10: 100, pool: (c) => c.obtain === "gacha", rates: BASE_RATES,
   },
   {
@@ -792,7 +816,7 @@ export const BANNERS: Banner[] = [
   },
   {
     id: "personajes-historia", name: "Personajes Historia",
-    desc: "Solo personajes creados de la historia: Aka, Kai, Kaito, Kaio del Norte, Nailo, Glacier, los Exploradores de Hielo, Morgana, Daikon, Shallot, Giblet, Shallet, los de la Saga 2 y todos los demás (91 cartas). Se desbloquea al completar la Saga 1 entera.",
+    desc: "Solo personajes creados de la historia: Aka, Kai, Kaito, Kaio del Norte, Nailo, Glacier, los Exploradores de Hielo, Morgana, Daikon, Shallot, Giblet, Shallet, Shion, Shara, los de la Saga 2 y todos los demás (117 cartas). Se desbloquea al completar la Saga 1 entera.",
     cost1: 10, cost10: 100,
     pool: (c) => c.origin === "original" && c.obtain === "gacha",
     rates: BASE_RATES, lockedUntilStory: 60, lockedUntilSaga: 1,

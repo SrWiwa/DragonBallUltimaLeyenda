@@ -9,7 +9,7 @@
 // por eso importa de "./server/..." (copia de server/src/catalog|story|engine).
 import {
   BANNERS, CARDS, CARD_MAP, RARITY_ORDER, bannerLockMessage, isBannerLocked, RARITY_XP_PER_DUPE, defaultEquipped,
-  getCard, isArtPending, learnedMoves, learnset, maxRarityTier, rarityTierForXp,
+  getCard, heroNameFor, isArtPending, learnedMoves, learnset, maxRarityTier, rarityTierForXp,
   leagueFor, seasonKey, xpForLevel, type Rarity,
 } from "./server/catalog";
 import {
@@ -30,7 +30,7 @@ function storyFighterInput(save: Save, f: StoryFighter): FighterInput {
   return {
     cardId: f.cardId, level: f.level, boss: f.boss,
     displayName: f.displayLabel
-      ?? (card.name === "{hero}" ? (save.profile.heroName ?? "Protagonista") : undefined),
+      ?? (card.name === "{hero}" ? heroNameFor(save.profile.heroGender) : undefined),
     anonymous: !!f.displayLabel,
   };
 }
@@ -114,6 +114,10 @@ function load(): Save {
     // cartas; un progreso de historia sin marca es de la historia borrada
     // y la saga nueva empieza en 0. El resto de la partida se queda.
     if (!Array.isArray(save.profile.achievements)) save.profile.achievements = [];
+    // Migración nombre canónico: Shion (chico) / Shara (chica). La partida
+    // antigua conserva todo su progreso; solo cambia el nombre mostrado.
+    save.profile.heroGender = save.profile.heroGender === "chica" ? "chica" : "chico";
+    if (save.profile.heroName) save.profile.heroName = heroNameFor(save.profile.heroGender);
     if (!save.profile.achievements.includes(SAGA1_MARKER)) save.profile.storyChapter = 0;
     save.profile.storyChapter = Math.min(
       CHAPTERS.length, Math.max(0, save.profile.storyChapter || 0));
@@ -194,7 +198,7 @@ function sanitizeImportedSave(raw: unknown): Save {
   const save: Save = {
     ...base,
     profile: {
-      heroName,
+      heroName: heroName ? heroNameFor(p.heroGender === "chica" ? "chica" : "chico") : null,
       heroGender: p.heroGender === "chica" ? "chica" : "chico",
       displayName: typeof p.displayName === "string" ? p.displayName.slice(0, 60) : null,
       zeni: clampInt(p.zeni, 0, 999_999_999, 0),
@@ -344,7 +348,7 @@ function teamInputs(save: Save): FighterInput[] {
     const card = getCard(cardId);
     return {
       cardId, level: o.level, rarityTier: o.rarityTier, equipped: [...o.equipped],
-      displayName: card.name === "{hero}" ? (save.profile.heroName ?? "Protagonista") : card.name,
+      displayName: card.name === "{hero}" ? heroNameFor(save.profile.heroGender) : card.name,
     };
   });
 }
@@ -501,15 +505,15 @@ export const api = {
     };
   },
 
-  async createHero(args: { name: string; gender?: "chico" | "chica" }) {
+  async createHero(args: { name?: string; gender?: "chico" | "chica" }) {
     const save = load();
-    const name = args.name.trim();
-    if (name.length < 2 || name.length > 18) throw new Error("Elige un nombre de 2 a 18 letras.");
+    const gender = args.gender === "chica" ? "chica" as const : "chico" as const;
+    const name = heroNameFor(gender);
     if (save.profile.achievements.includes("__starter_v1")) return { ok: true };
     if (save.profile.heroName && Object.keys(save.owned).length > 0) return { ok: true };
     const team = ["hero-base"];
     save.profile.heroName = name;
-    save.profile.heroGender = args.gender === "chica" ? "chica" : "chico";
+    save.profile.heroGender = gender;
     save.profile.zeni += 500000;
     save.profile.stones += 3000;
     save.profile.achievements.push("__starter_v1");
@@ -519,11 +523,10 @@ export const api = {
     return { ok: true };
   },
 
-  async renameHero(args: { name: string }) {
+  async renameHero(_args: { name?: string }) {
     const save = load();
-    const name = args.name.trim();
-    if (name.length < 2 || name.length > 18) throw new Error("Elige un nombre de 2 a 18 letras.");
-    save.profile.heroName = name;
+    // Ya no se elige nombre: siempre el canónico según chico/chica.
+    save.profile.heroName = heroNameFor(save.profile.heroGender);
     store(save);
     return { ok: true };
   },

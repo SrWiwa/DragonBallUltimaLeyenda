@@ -418,7 +418,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
                   <div key={id} className="h-full max-w-[260px] shrink"
                     style={{ width: `${Math.min(36, 100 / panel.arts!.length)}%` }}>
                     <CharacterArt card={card} heroName={heroName}
-                      displayName={id.startsWith("hero-") ? (heroName ?? card.name) : card.name}
+                      displayName={id.startsWith("hero-") ? (gender === "chica" ? "Shara" : "Shion") : card.name}
                       showLabel={true} className="h-full w-full" />
                   </div>
                 ) : null;

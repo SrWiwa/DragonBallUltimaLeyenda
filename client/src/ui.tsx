@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Brain, Crosshair, Flame, Info, Shield, Wind, X } from "lucide-react";
-import { effectiveRarity, type CardDef, type CardType, type Rarity } from "../../server/src/catalog";
+import { effectiveRarity, heroNameFor, type CardDef, type CardType, type Rarity } from "../../server/src/catalog";
 import type { SceneId } from "../../server/src/story";
 import { ART } from "./art";
 import { ART_THUMB } from "./art-thumb";
@@ -132,13 +132,13 @@ export function cardCategory(card: CardDef): Category {
   if (["gomahra", "gomah", "tamagami", "glorio", "panzy", "arinsu", "degesu", "janemba", "capitan-vorgath", "sylthara", "brukk", "umbrak", "pyraxis"].some((p) => id.startsWith(p))) return CATEGORIES.demonio!;
   if (["buu", "buu-flaco", "super-buu", "kid-buu", "bujin", "majuub", "majin-kuu", "majin-duu"].includes(id)) return CATEGORIES.majin!;
   if (["aka", "kaito", "krilin", "tenshinhan", "pan", "uub", "kameshi", "yuna", "yuto"].some((p) => id.startsWith(p))) return CATEGORIES.humano!;
-  if (["hero-", "goku", "vegeta", "gohan", "goten", "trunks", "bardock", "cabba", "caulifla", "kale", "broly", "shallot", "giblet", "nino-saito", "joven-saito", "adulto-saito"]
+  if (["hero-", "shion-", "shara-", "goku", "vegeta", "gohan", "goten", "trunks", "bardock", "cabba", "caulifla", "kale", "broly", "shallot", "giblet", "nino-saito", "joven-saito", "adulto-saito"]
         .some((p) => id.startsWith(p))) return CATEGORIES.saiyan!;
   return CATEGORIES.guerrero!;
 }
 
 export function cardName(card: CardDef, heroName: string | null): string {
-  return card.name === "{hero}" ? (heroName ?? "Protagonista") : card.name;
+  return card.name === "{hero}" ? heroNameFor(currentHeroGender) : card.name;
 }
 
 // ── Emblemas de tipo y rarezas épicas ────────────────────────────────────

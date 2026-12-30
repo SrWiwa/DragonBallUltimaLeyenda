@@ -4,7 +4,7 @@ import type { BatchItem } from "drizzle-orm/batch";
 import * as schema from "./schema";
 import {
   BANNERS, CARDS, CARD_MAP, RARITY_ORDER, bannerLockMessage, isBannerLocked, RARITY_XP_PER_DUPE, defaultEquipped, getCard,
-  leagueFor, learnedMoves, learnset, maxRarityTier, rarityTierForXp, seasonKey, xpForLevel,
+  heroNameFor, leagueFor, learnedMoves, learnset, maxRarityTier, rarityTierForXp, seasonKey, xpForLevel,
   type Rarity,
 } from "./catalog";
 import {
@@ -26,11 +26,11 @@ function hasSaga1Marker(achievementsJson: string): boolean {
     return Array.isArray(list) && list.includes(SAGA1_MARKER);
   } catch { return false; }
 }
-function storyFighterInput(f: StoryFighter, heroName: string | null): FighterInput {
+function storyFighterInput(f: StoryFighter, gender: "chico" | "chica"): FighterInput {
   const card = getCard(f.cardId);
   return {
     cardId: f.cardId, level: f.level, boss: f.boss,
-    displayName: f.displayLabel ?? (card.name === "{hero}" ? (heroName ?? "Protagonista") : undefined),
+    displayName: f.displayLabel ?? (card.name === "{hero}" ? heroNameFor(gender) : undefined),
     anonymous: !!f.displayLabel,
   };
 }
@@ -286,7 +286,7 @@ async function addXp(db: Db, profileId: string, cardIds: string[], xp: number) {
   return { leveled, autoLearned };
 }
 
-async function teamInputs(db: Db, profileId: string, heroName: string | null): Promise<FighterInput[]> {
+async function teamInputs(db: Db, profileId: string, gender: "chico" | "chica"): Promise<FighterInput[]> {
   const slots = await db.select().from(schema.teamSlots)
     .where(eq(schema.teamSlots.profileId, profileId)).orderBy(asc(schema.teamSlots.slot));
   const owned = await db.select().from(schema.ownedCards).where(eq(schema.ownedCards.profileId, profileId));
@@ -301,7 +301,7 @@ async function teamInputs(db: Db, profileId: string, heroName: string | null): P
     return {
       cardId, level: o.level, rarityTier: o.rarityTier,
       equipped: JSON.parse(o.equipped) as string[],
-      displayName: card.name === "{hero}" ? (heroName ?? "Protagonista") : card.name,
+      displayName: card.name === "{hero}" ? heroNameFor(gender) : card.name,
     };
   });
 }
@@ -322,7 +322,7 @@ const ownedSchema = z.object({
 
 function publicProfile(p: typeof schema.profiles.$inferSelect) {
   return {
-    heroName: p.heroName, heroGender: p.heroGender === "chica" ? "chica" as const : "chico" as const,
+    heroName: p.heroName ? heroNameFor(p.heroGender === "chica" ? "chica" : "chico") : null, heroGender: p.heroGender === "chica" ? "chica" as const : "chico" as const,
     displayName: p.displayName, zeni: p.zeni, stones: p.stones,
     dragonBalls: p.dragonBalls, moveReminders: p.moveReminders,
     storyChapter: Math.min(CHAPTERS.length, Math.max(0, p.storyChapter)), towerFloor: p.towerFloor, rankedPoints: p.rankedPoints,
@@ -580,7 +580,7 @@ async function createHeroOnce(
     claimSpend(db, claimId, "{}", sql`exists (
       select 1 from profiles where id = ${profile.id} and hero_name is null)`),
     db.update(schema.profiles).set({
-      heroName: name, heroGender: gender,
+      heroName: heroNameFor(gender), heroGender: gender,
       zeni: sql`${schema.profiles.zeni} + 500000`,
       stones: sql`${schema.profiles.stones} + 3000`,
       updatedAt: new Date(),
@@ -720,7 +720,7 @@ function sanitizeImportedSave(raw: unknown): SanitizedSave {
   }
   return {
     profile: {
-      heroName,
+      heroName: heroName ? heroNameFor(p.heroGender === "chica" ? "chica" : "chico") : null,
       heroGender: p.heroGender === "chica" ? "chica" : "chico",
       displayName: typeof p.displayName === "string" ? p.displayName.slice(0, 60) : null,
       zeni: clampInt(p.zeni, 0, 999_999_999, 0),
@@ -809,7 +809,7 @@ export const Actions = {
         const myMove = side === "a" ? mine.moveA : mine.moveB;
         pvp = {
           battleId: mine.id, side,
-          opponentName: opp?.displayName ?? opp?.heroName ?? "Rival",
+          opponentName: opp?.displayName ?? (opp ? heroNameFor(opp.heroGender === "chica" ? "chica" : "chico") : "Rival"),
           stateJson: mine.state,
           waitingOpponent: mine.status === "active" && myMove !== null,
           status: mine.status,
@@ -832,7 +832,7 @@ export const Actions = {
         inQueue: queue.length > 0,
         pvp,
         leaderboard: top.filter((p) => p.heroName).map((p) => ({
-          name: p.displayName ?? p.heroName ?? "Jugador", heroName: p.heroName,
+          name: p.displayName ?? heroNameFor(p.heroGender === "chica" ? "chica" : "chico"), heroName: heroNameFor(p.heroGender === "chica" ? "chica" : "chico"),
           points: p.rankedPoints, wins: p.wins, losses: p.losses, isYou: p.id === profile.id,
           heroGender: p.heroGender === "chica" ? "chica" as const : "chico" as const,
         })),
@@ -841,9 +841,9 @@ export const Actions = {
   }),
 
   createHero: defineAction({
-    description: "Crea el protagonista (chico o chica) con el nombre elegido y entrega el equipo inicial.",
+    description: "Crea el protagonista (Shion si es chico, Shara si es chica) y entrega el equipo inicial.",
     request: z.object({
-      name: z.string().trim().min(2).max(18),
+      name: z.string().trim().max(18).optional(),
       gender: z.enum(["chico", "chica"]).default("chico"),
     }),
     response: z.object({ ok: z.boolean() }),
@@ -851,15 +851,15 @@ export const Actions = {
       const db = ctx.db<typeof schema>();
       requireWrite(ctx);
       const profile = await ensureProfile(ctx);
-      await createHeroOnce(db, profile, args.name, args.gender);
+      await createHeroOnce(db, profile, heroNameFor(args.gender), args.gender);
       ctx.invalidateQueries();
       return { ok: true };
     },
   }),
 
   renameHero: defineAction({
-    description: "Cambia el nombre del protagonista (si aún no tiene héroe, lo crea con su equipo inicial).",
-    request: z.object({ name: z.string().trim().min(2).max(18) }),
+    description: "Deja el nombre canónico del protagonista, Shion o Shara (si aún no tiene héroe, lo crea con su equipo inicial).",
+    request: z.object({ name: z.string().trim().max(18).optional() }),
     response: z.object({ ok: z.boolean() }),
     async handler(ctx, args) {
       const db = ctx.db<typeof schema>();
@@ -868,9 +868,9 @@ export const Actions = {
       if (!profile.heroName) {
         // Renombrar sin héroe creado equivale a crearlo: nunca puede dejar
         // al jugador con nombre pero sin equipo inicial ni moneda.
-        await createHeroOnce(db, profile, args.name);
+        await createHeroOnce(db, profile, heroNameFor(profile.heroGender === "chica" ? "chica" : "chico"), profile.heroGender === "chica" ? "chica" : "chico");
       } else {
-        await db.update(schema.profiles).set({ heroName: args.name, updatedAt: new Date() })
+        await db.update(schema.profiles).set({ heroName: heroNameFor(profile.heroGender === "chica" ? "chica" : "chico"), updatedAt: new Date() })
           .where(eq(schema.profiles.id, profile.id));
         // Partidas antiguas que quedaron sin equipo inicial se reparan aquí.
         await ensureStarterTeam(db, profile.id);
@@ -1348,11 +1348,11 @@ export const Actions = {
       // torre sí usan el equipo del jugador.
       let playerTeam: FighterInput[] = [];
       if (args.mode !== "story") {
-        playerTeam = await teamInputs(db, profile.id, profile.heroName);
+        playerTeam = await teamInputs(db, profile.id, profile.heroGender === "chica" ? "chica" : "chico");
         if (playerTeam.length === 0) {
           // Partida antigua sin equipo inicial: se entrega y se reintenta.
           await ensureStarterTeam(db, profile.id);
-          playerTeam = await teamInputs(db, profile.id, profile.heroName);
+          playerTeam = await teamInputs(db, profile.id, profile.heroGender === "chica" ? "chica" : "chico");
         }
         if (playerTeam.length === 0) throw new Error("Necesitas al menos una carta en tu equipo.");
       }
@@ -1372,8 +1372,8 @@ export const Actions = {
             + `Completa antes el capítulo ${profile.storyChapter + 1}.`);
         }
         const gender = profile.heroGender === "chica" ? "chica" as const : "chico" as const;
-        playerTeam = spouseFighters(chapter.team, gender).map((f) => storyFighterInput(f, profile.heroName));
-        enemyTeam = spouseFighters(chapter.enemies, gender).map((f) => storyFighterInput(f, profile.heroName));
+        playerTeam = spouseFighters(chapter.team, gender).map((f) => storyFighterInput(f, gender));
+        enemyTeam = spouseFighters(chapter.enemies, gender).map((f) => storyFighterInput(f, gender));
         difficulty = "normal";
         chapterId = chapter.id;
       } else if (args.mode === "training") {
@@ -1594,8 +1594,8 @@ export const Actions = {
         await db.insert(schema.pvpQueue).values({ profileId: profile.id }).onConflictDoNothing();
         return { matched: false, battleId: null };
       }
-      const teamA = await teamInputs(db, rival.profileId, rivalProfile.heroName);
-      const teamB = await teamInputs(db, profile.id, profile.heroName);
+      const teamA = await teamInputs(db, rival.profileId, rivalProfile.heroGender === "chica" ? "chica" : "chico");
+      const teamB = await teamInputs(db, profile.id, profile.heroGender === "chica" ? "chica" : "chico");
       if (teamA.length === 0 || teamB.length === 0) throw new Error("Ambos jugadores necesitan equipo.");
       // Reclamar al rival de la cola atómicamente: si otra petición se lo
       // llevó en paralelo, esta se pone en cola en vez de duplicar combate.
@@ -1990,7 +1990,7 @@ export const Actions = {
   }),
 
   resetSave: defineAction({
-    description: "Reinicia la partida del propietario conservando el nombre del protagonista, con 3000 gemas y 500000 zeni para probar (una sola vez).",
+    description: "Reinicia la partida del propietario conservando a Shion o Shara según la elección, con 3000 gemas y 500000 zeni para probar (una sola vez).",
     request: z.object({ heroName: z.string().trim().min(2).max(18) }),
     response: z.object({ ok: z.boolean(), alreadyDone: z.boolean() }),
     async handler(ctx, args) {
@@ -2022,7 +2022,7 @@ export const Actions = {
         db.delete(schema.pveBattles)
           .where(and(eq(schema.pveBattles.profileId, profile.id), guard)),
         db.update(schema.profiles).set({
-          heroName: args.heroName, zeni: 500000, stones: 3000, dragonBalls: 0, moveReminders: 5,
+          heroName: heroNameFor(profile.heroGender === "chica" ? "chica" : "chico"), zeni: 500000, stones: 3000, dragonBalls: 0, moveReminders: 5,
           storyChapter: 0, towerFloor: 1, rankedPoints: 1000, wins: 0, losses: 0,
           summonPity: 0, lastDaily: "", achievements: JSON.stringify(["__reset_v13"]),
           updatedAt: new Date(),
