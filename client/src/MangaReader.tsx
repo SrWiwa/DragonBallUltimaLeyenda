@@ -4,7 +4,7 @@ import { getCard } from "../../server/src/catalog";
 import { renderStoryText, swapSpouseCardId, type SceneId } from "../../server/src/story";
 import type { StoryScene } from "../../server/src/story-saga1-dialogue";
 import { classifyStoryLine, isFlashbackScene, isShout, isThought, type StoryEffect } from "./story-effects";
-import { CharacterArt, SceneBg } from "./ui";
+import { CharacterArt, DialogueArt, SceneBg } from "./ui";
 
 // Lector de historia en viñetas manga: una viñeta por réplica, avance
 // tocando la viñeta (o con botones/teclas), bocadillos con rabillo hacia el
@@ -210,6 +210,12 @@ const SPEAKER_ART: Record<string, string> = {
   "Glacier Golden": "glacier-dorado", "Kaio del Norte": "kaio-del-norte",
   "Voz de Kaio del Norte": "kaio-del-norte", Biru: "biru",
   Daikon: "daikon-purificado", Zuke: "zuke-ssj", Korn: "korn-ssj", Nasu: "nasu-ssj",
+  // Solo diálogo, no jugables: diseño propio sin carta en el catálogo.
+  Bulma: "dialogo-bulma", "Madre de Aka": "dialogo-madre-de-aka",
+};
+const DIALOGUE_ART: Record<string, string> = {
+  "dialogo-bulma": "orig/bulma",
+  "dialogo-madre-de-aka": "orig/madre-de-aka",
 };
 
 // Solo viñetas: notas de guion, tokens y resúmenes de arco que el documento
@@ -465,6 +471,8 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
   const isNarration = panel.speaker === "Narración";
   const artId = swapSpouseCardId(panel.effect.art ?? panel.art ?? "", gender) || undefined;
   const artCard = artId ? (() => { try { return getCard(artId); } catch { return null; } })() : null;
+  const dialogueArtKey = artId ? DIALOGUE_ART[artId] : undefined;
+  const hasArt = !!artCard || !!dialogueArtKey;
   const shout = !isNarration && isShout(panel);
   const thought = !isNarration && isThought(panel);
   const nextSceneStart = panels.findIndex((p) => p.sceneIdx === panel.sceneIdx + 1);
@@ -497,7 +505,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
         <span aria-hidden className="absolute inset-0 z-[1] opacity-25"
           style={{ backgroundImage: "radial-gradient(rgba(0,0,0,.55) 1px, transparent 1.4px)", backgroundSize: "7px 7px" }} />
         <div key={idx} className="manga-panel-anim absolute inset-0">
-          <EffectLayers effect={panel.effect} side={panel.side} hasArt={!!artCard} />
+          <EffectLayers effect={panel.effect} side={panel.side} hasArt={hasArt} />
 
           {/* Grupo de personajes nombrados en la narración, todos visibles */}
           {panel.arts && panel.arts.length > 1 ? (
@@ -516,18 +524,22 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
                 ) : null;
               })}
             </div>
-          ) : artCard && (
+          ) : hasArt && (
             <div className={`absolute bottom-0 z-[3] h-[66%] w-[52%] max-w-[320px] ${
               panel.side === "left" ? "left-0" : "right-0"} ${shake ? "anim-manga-shake" : ""} ${
               panel.effect.kind === "transformacion" ? "anim-manga-pop" : panel.side === "left" ? "anim-manga-enter-l" : "anim-manga-enter-r"}`}
               style={panel.flashback ? { filter: "sepia(.55) grayscale(.35) contrast(1.04)" } : undefined}>
-              <CharacterArt card={artCard} heroName={heroName} displayName={speaker}
-                showLabel={false} className="h-full w-full" />
+              {artCard ? (
+                <CharacterArt card={artCard} heroName={heroName} displayName={speaker}
+                  showLabel={false} className="h-full w-full" />
+              ) : (
+                <DialogueArt artKey={dialogueArtKey!} name={speaker} className="h-full w-full" />
+              )}
             </div>
           )}
 
           {/* Rótulo de técnica / forma, estilo manga, sin tapar el bocadillo */}
-          {panel.effect.label && artCard && (
+          {panel.effect.label && hasArt && (
             <p aria-hidden className={`anim-manga-label font-display absolute bottom-[4%] z-[6] max-w-[86%] -rotate-2 px-3 py-1 text-3xl leading-none text-white sm:text-4xl ${
               panel.side === "left" ? "right-[3%] text-right" : "left-[3%]"}`}
               style={{ textShadow: `3px 3px 0 #000, -2px -2px 0 #000, 0 0 22px ${panel.effect.color ?? "#facc15"}` }}>
@@ -536,7 +548,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
           )}
 
           {/* Onomatopeya anclada al personaje que actúa */}
-          {panel.effect.onomatopoeia && !panel.effect.label && artCard && (
+          {panel.effect.onomatopoeia && !panel.effect.label && hasArt && (
             <p aria-hidden className={`anim-manga-ono font-display absolute z-[6] -rotate-6 text-5xl leading-none text-yellow-300 sm:text-6xl ${
               panel.flashback ? "bottom-[24%]" : "bottom-[6%]"} ${
               panel.side === "left" ? "left-[5%]" : "right-[5%]"}`}

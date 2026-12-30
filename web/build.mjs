@@ -51,8 +51,8 @@ function artMap(file, prefix, exportName, expected) {
   const entries = keys.map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(`${prefix}${k}.webp`)},`).join("\n");
   return `export const ${exportName}: Record<string, string> = {\n${entries}\n};\n`;
 }
-write("art.ts", artMap("client/src/art.ts", "art/", "ART", 277)); // 270 artes frontales
-write("art-thumb.ts", artMap("client/src/art-thumb.ts", "art/thumb/", "ART_THUMB", 277));
+write("art.ts", artMap("client/src/art.ts", "art/", "ART", 279)); // 277 de carta + Bulma y Madre de Aka solo diálogo
+write("art-thumb.ts", artMap("client/src/art-thumb.ts", "art/thumb/", "ART_THUMB", 279));
 
 // ui.tsx: escenas como ficheros art/scenes/*.webp
 let ui = read("client/src/ui.tsx");
@@ -107,6 +107,16 @@ ui = mustReplace(ui, `  const name = displayName ?? cardName(card, heroName ?? n
   `  const name = displayName ?? cardName(card, heroName ?? null);
   const artSrc = useArtSrc(ART[artKey]!);`, "ui character hook");
 ui = mustReplace(ui, '<img src={ART[artKey]} alt=""', '<img src={artSrc} alt=""', "ui character img");
+ui = mustReplace(ui, `export function DialogueArt({ artKey, name, className = "" }: {
+  artKey: string; name: string; className?: string;
+}) {
+  return (`,
+  `export function DialogueArt({ artKey, name, className = "" }: {
+  artKey: string; name: string; className?: string;
+}) {
+  const artSrc = useArtSrc(ART[artKey]!);
+  return (`, "ui dialogue hook");
+ui = mustReplace(ui, '<img src={ART[artKey]} alt={name}', '<img src={artSrc} alt={name}', "ui dialogue img");
 ui = mustReplace(ui, `  const corner = "pointer-events-none absolute z-20 h-5 w-5 border-white/80";`,
   `  const corner = "pointer-events-none absolute z-20 h-5 w-5 border-white/80";
   const thumbSrc = useArtSrc(ART_THUMB[artKey]!);

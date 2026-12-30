@@ -277,6 +277,8 @@ import a321 from "./assets/thumb/orig/darkarak-purificado.webp";
 import a322 from "./assets/thumb/orig/giran.webp";
 import a323 from "./assets/thumb/orig/tsura.webp";
 import a324 from "./assets/thumb/orig/tsuon.webp";
+import a325 from "./assets/thumb/orig/bulma.webp";
+import a326 from "./assets/thumb/orig/madre-de-aka.webp";
 
 export const ART_THUMB: Record<string, string> = {
   "orig/protagonista-base": a0,
@@ -556,4 +558,6 @@ export const ART_THUMB: Record<string, string> = {
   "orig/giran": a322,
   "orig/tsura": a323,
   "orig/tsuon": a324,
+  "orig/bulma": a325,
+  "orig/madre-de-aka": a326,
 };

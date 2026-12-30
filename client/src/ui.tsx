@@ -233,6 +233,23 @@ export function CharacterArt({ card, heroName, displayName, rarityTier = 0, clas
   );
 }
 
+// Arte solo de diálogo (Bulma, Madre de Aka): se ven en sus viñetas pero
+// no son cartas ni jugables; sin marco, rareza ni placa de combate.
+export function DialogueArt({ artKey, name, className = "" }: {
+  artKey: string; name: string; className?: string;
+}) {
+  return (
+    <div role="img" aria-label={name} className={`flex flex-col items-center justify-end ${className}`}>
+      <div className="relative flex min-h-0 w-full flex-1 items-end justify-center">
+        <span aria-hidden className="anim-ki-aura absolute bottom-[4%] left-1/2 h-[72%] w-[86%] -translate-x-1/2 rounded-[50%]"
+          style={{ background: "radial-gradient(50% 50% at 50% 62%, rgba(251,191,36,.45), transparent 72%)" }} />
+        <img src={ART[artKey]} alt={name} draggable={false} decoding="async"
+          className="relative h-full max-h-full w-full object-contain object-bottom drop-shadow-[0_12px_16px_rgba(0,0,0,.6)]" />
+      </div>
+    </div>
+  );
+}
+
 export function DragonBallIcon({ size = 22, stars = 4, dim = false }: { size?: number; stars?: number; dim?: boolean }) {
   const pos: [number, number][] = [[50, 34], [34, 52], [66, 52], [50, 68], [38, 38], [62, 38], [50, 52]];
   return (

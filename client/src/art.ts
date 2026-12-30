@@ -278,6 +278,8 @@ import a321 from "./assets/orig/darkarak-purificado.webp";
 import a322 from "./assets/orig/giran.webp";
 import a323 from "./assets/orig/tsura.webp";
 import a324 from "./assets/orig/tsuon.webp";
+import a325 from "./assets/orig/bulma.webp";
+import a326 from "./assets/orig/madre-de-aka.webp";
 
 
 export const ART: Record<string, string> = {
@@ -558,4 +560,6 @@ export const ART: Record<string, string> = {
   "orig/giran": a322,
   "orig/tsura": a323,
   "orig/tsuon": a324,
+  "orig/bulma": a325,
+  "orig/madre-de-aka": a326,
 };
