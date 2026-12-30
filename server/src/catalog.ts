@@ -3,7 +3,7 @@
 // reales de Dragon Ball, las 11 de Shallot, Giblet y su fusión Shallet,
 // las 48 cartas creadas de la historia anterior, restauradas tal cual, y
 // los 5 Exploradores de Hielo de Glacier (capítulo 3 y flashbacks),
-// Kaito (fusión de Kai y Kaio del Norte), Kaio del Norte y las 22 cartas
+// Kaito (fusión de Kai y Kaio del Norte), Kaio del Norte y las 23 cartas
 // de la Saga 2 (aliados, Saito, secuaces demoníacos, Gomahra Tercer Ojo,
 // Zakuro y Naraka), añadidas antes de implementar la Saga 2.
 // existían antes de borrarse la historia (solo obtain pasa a gacha para
@@ -131,7 +131,7 @@ const HISTORIA: Tuple[] = [
 
 // Saga 2: diseños aprobados por Pkm (2026-12-29), cartas añadidas antes de
 // implementar la saga. Salen en banners generales e Historia como el resto
-// de creados, y además en el banner «Saga 2» (solo estas 22), bloqueado
+// de creados, y además en el banner «Saga 2» (solo estas 23), bloqueado
 // hasta completar la Saga 2 (capítulo 120 cuando exista).
 const SAGA2: Tuple[] = [
   ["general-luno", "General Luno", "General Galáctico", "UR", "INT", "orig/general-luno", 176, "apoyo", "Orden Galáctica", "Juicio de la Patrulla", undefined, "gacha"],
@@ -139,6 +139,7 @@ const SAGA2: Tuple[] = [
   ["kameshi", "Kameshi", "Escuela Tortuga", "SR", "PHY", "orig/kameshi-base", 104, "equilibrado", "Corriente Serena", "Kamehameha", "kameshi-100", "gacha"],
   ["kameshi-100", "Kameshi", "100% de Poder", "UR", "STR", "orig/kameshi-100", 152, "fisico", "Caparazón de Ki", "Kamehameha Máximo", undefined, "gacha"],
   ["yuna", "Yuna", "Luchadora Profesional", "SSR", "AGL", "orig/yuna", 116, "veloz", "Patada Giratoria de Yuna", "Combo de la Campeona", undefined, "gacha"],
+  ["yuto", "Yuto", "Luchador Profesional", "SSR", "AGL", "orig/yuto", 116, "veloz", "Patada Giratoria de Yuto", "Combo del Campeón", undefined, "gacha"],
   ["nino-saito", "Niño Saito", "Base", "SR", "STR", "orig/nino-saito-base", 102, "equilibrado", "Puño del Híbrido", "Masenko", "nino-saito-ssj", "gacha"],
   ["nino-saito-ssj", "Niño Saito", "Super Saiyan", "SSR", "STR", "orig/nino-saito-ssj", 136, "fisico", "Kamehameha", "Masenko Dorado", undefined, "gacha"],
   ["joven-saito", "Joven Saito", "Base", "SSR", "AGL", "orig/joven-saito-base", 140, "equilibrado", "Masenko", "Kamehameha", "joven-saito-ssj", "gacha"],
@@ -523,6 +524,7 @@ const FAMILIES: [string, string[]][] = [
   ["escaro", ["Curación", "Barrera de Ki", "Makankosappo", "Bendición del Guardián"]],
   ["kameshi", ["Corriente Serena", "Caparazón de Ki", "Kamehameha", "Taiyoken", "Kamehameha Máximo"]],
   ["yuna", ["Patada Giratoria de Yuna", "Zanzoken", "Kiai", "Combo de la Campeona"]],
+  ["yuto", ["Patada Giratoria de Yuto", "Zanzoken", "Kiai", "Combo del Campeón"]],
   ["nino-saito", ["Puño del Híbrido", "Masenko", "Kamehameha", "Masenko Dorado"]],
   ["joven-saito", ["Masenko", "Kamehameha", "Masenko Dorado", "Kamehameha Padre-Hijo", "Rayo del Linaje"]],
   ["adulto-saito", ["Masenko", "Kamehameha", "Puño del Linaje", "Destello Final", "Kamehameha Máximo", "Puño del Dragón", "Kamehameha x10"]],
@@ -774,9 +776,9 @@ const BASE_RATES: [Rarity, number][] = [["SR", 80], ["SSR", 12.5], ["UR", 5], ["
 // generales y, además, en su banner propio «Personajes Historia» (las 48
 // cartas creadas de la historia anterior + las 11 de Shallot, Giblet y
 // Shallet, Daikon purificado, los 5 Exploradores de Hielo, Kaito
-// (fusión de Kai y Kaio), Kaio del Norte y las 22 de la Saga 2 = 90 cartas,
+// (fusión de Kai y Kaio), Kaio del Norte y las 23 de la Saga 2 = 91 cartas,
 // protagonista fuera), bloqueado hasta completar la Saga 1 entera
-// (capítulo 60). Además, banner «Saga 2» solo con sus 22 cartas, bloqueado
+// (capítulo 60). Además, banner «Saga 2» solo con sus 23 cartas, bloqueado
 // hasta completar la Saga 2 (capítulo 120 cuando exista; hoy imposible).
 export const BANNERS: Banner[] = [
   {
@@ -790,14 +792,14 @@ export const BANNERS: Banner[] = [
   },
   {
     id: "personajes-historia", name: "Personajes Historia",
-    desc: "Solo personajes creados de la historia: Aka, Kai, Kaito, Kaio del Norte, Nailo, Glacier, los Exploradores de Hielo, Morgana, Daikon, Shallot, Giblet, Shallet, los de la Saga 2 y todos los demás (90 cartas). Se desbloquea al completar la Saga 1 entera.",
+    desc: "Solo personajes creados de la historia: Aka, Kai, Kaito, Kaio del Norte, Nailo, Glacier, los Exploradores de Hielo, Morgana, Daikon, Shallot, Giblet, Shallet, los de la Saga 2 y todos los demás (91 cartas). Se desbloquea al completar la Saga 1 entera.",
     cost1: 10, cost10: 100,
     pool: (c) => c.origin === "original" && c.obtain === "gacha",
     rates: BASE_RATES, lockedUntilStory: 60, lockedUntilSaga: 1,
   },
   {
     id: "saga-2", name: "Saga 2",
-    desc: "Solo personajes de la Saga 2: General Luno, Escaro, Kameshi, Yuna, Saito en todas sus etapas, el ejército demoníaco de Gomahra, Gomahra Tercer Ojo, Zakuro y Naraka (22 cartas). Se desbloquea al completar la Saga 2 entera.",
+    desc: "Solo personajes de la Saga 2: General Luno, Escaro, Kameshi, Yuna, Yuto, Saito en todas sus etapas, el ejército demoníaco de Gomahra, Gomahra Tercer Ojo, Zakuro y Naraka (23 cartas). Se desbloquea al completar la Saga 2 entera.",
     cost1: 10, cost10: 100,
     pool: (c) => SAGA2_CARD_IDS.has(c.id),
     rates: BASE_RATES, lockedUntilStory: 120, lockedUntilSaga: 2,

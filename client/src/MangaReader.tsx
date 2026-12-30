@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, FastForward, RotateCcw, SkipForward } from "lucide-react";
 import { getCard } from "../../server/src/catalog";
-import { renderStoryText, type SceneId } from "../../server/src/story";
+import { renderStoryText, swapSpouseCardId, type SceneId } from "../../server/src/story";
 import type { StoryScene } from "../../server/src/story-saga1-dialogue";
 import { classifyStoryLine, isFlashbackScene, isShout, isThought, type StoryEffect } from "./story-effects";
 import { CharacterArt, SceneBg } from "./ui";
@@ -153,7 +153,7 @@ const NARRATION_ART: [RegExp, string][] = [
   [/\bFreezer\b/, "freezer"], [/\bCell\b/, "cell"],
   [/\bBroly\b/, "broly-super-base"],
   // Saga 2: nombrados visibles también cuando la línea no trae arte.
-  [/\bKameshi\b/, "kameshi"], [/\bYuna\b/, "yuna"],
+  [/\bKameshi\b/, "kameshi"], [/\bYuna\b|\bYuto\b/, "yuna"],
   [/Niño Saito|\bSaito\b/, "nino-saito"], [/\bEscaro\b/, "escaro"],
   [/General Luno|\bLuno\b/, "general-luno"], [/\bMerus\b/, "merus"],
   [/Capitán Vorgath|\bVorgath\b/, "capitan-vorgath"],
@@ -338,11 +338,15 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
           speaker: cleanVisibleText(sideKey),
           text: cleanVisibleText(line.text.replace(/^\. /, "")),
           note: line.note ? cleanVisibleText(line.note) : line.note,
-          arts: override?.arts ?? line.arts,
+          // Cónyuge según género: Yuna con chico, Yuto con chica, sin
+          // duplicar al personaje en la ruta contraria.
+          arts: (override?.arts ?? line.arts)?.map((id) => swapSpouseCardId(id, gender)),
           art: override?.none ? undefined
-            : override?.art ?? line.art ?? line.arts?.[0]
-              ?? SPEAKER_ART[line.speaker]
-              ?? (sideKey === "Narración" ? narrationArt(line.text) : undefined),
+            : swapSpouseCardId(
+              override?.art ?? line.art ?? line.arts?.[0]
+                ?? SPEAKER_ART[line.speaker]
+                ?? (sideKey === "Narración" ? narrationArt(line.text) : undefined)
+                ?? "", gender) || undefined,
           flashback: isFlashbackScene(chapterId, sceneIdx, sc.title, sc.flashback),
           sceneBg: panelScene(chapterId, sceneIdx, sc.title, scene),
           effect: classifyStoryLine(line, { chapterId, sceneTitle: sc.title }),
@@ -352,7 +356,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
       });
     });
     return out;
-  }, [chapterId, scene, scenes]);
+  }, [chapterId, scene, scenes, gender]);
 
   const [idx, setIdx] = useState(0);
   const panelRef = useRef<HTMLDivElement>(null);

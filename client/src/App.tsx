@@ -14,7 +14,7 @@ import {
   type CardDef, type Rarity,
 } from "../../server/src/catalog";
 import {
-  CHAPTERS, STORY_ARCS, renderStoryText, type SceneId,
+  CHAPTERS, STORY_ARCS, renderStoryText, spouseFighters, swapSpouseCardId, type SceneId,
 } from "../../server/src/story";
 import { SAGA1_DIALOGUE } from "../../server/src/story-saga1-dialogue";
 import { SAGA2_DIALOGUE } from "../../server/src/story-saga2";
@@ -669,7 +669,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
         return;
       }
       const lines = [
-        `¡Capítulo ${chapterId} completado${chapter ? `: ${chapter.title}` : ""}!`,
+        `¡Capítulo ${chapterId} completado${chapter ? `: ${renderStoryText(chapter.title, heroName, gender)}` : ""}!`,
         `+${r.stones} gemas`, `+${r.zeni.toLocaleString("es")} zeni`,
         ...r.grantedCards.map((id) =>
           `Nueva carta desbloqueada: ${cardName(getCard(id), heroName)} · ${getCard(id).form}`),
@@ -729,7 +729,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
               <p className="rounded-2xl bg-amber-500/20 px-3 py-2 font-bold text-amber-100 ring-1 ring-amber-300/40">
                 Recompensa al completar: +{selected.rewardStones} gemas · +{selected.rewardZeni.toLocaleString("es")} zeni
                 {selected.grantCards.length > 0 && (
-                  <> · Nueva carta: {selected.grantCards.map((id) =>
+                  <> · Nueva carta: {selected.grantCards.map((id) => swapSpouseCardId(id, gender)).map((id) =>
                     `${cardName(getCard(id), heroName)} · ${getCard(id).form}`).join(", ")}</>
                 )}
               </p>
@@ -757,19 +757,19 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
                   personajes por guion. Tu equipo propio de Equipo va {data.team.length}/6 y no se toca.
                 </p>
                 <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-                  {selected.team.map((f, i) => (
+                  {spouseFighters(selected.team, gender).map((f, i) => (
                     <CardTile key={`t-${i}`} card={getCard(f.cardId)} heroName={heroName}
                       level={f.level} small onClick={() => openZoom(getCard(f.cardId))} />
                   ))}
                 </div>
                 <p className="text-sm font-bold text-red-300">
-                  Rivales: {selected.enemies.map((f) =>
+                  Rivales: {spouseFighters(selected.enemies, gender).map((f) =>
                     `${f.displayLabel ?? cardName(getCard(f.cardId), heroName)} Nv ${f.level}${f.boss ? " (jefe)" : ""}`,
                   ).join(" · ")}
                 </p>
                 <button type="button"
                   onClick={() => startBattle({
-                    title: `Capítulo ${selected.id} · ${selected.title}`,
+                    title: `Capítulo ${selected.id} · ${renderStoryText(selected.title, heroName, gender)}`,
                     scene: selected.scene, mode: "story", chapterId: selected.id,
                   })}
                   className="anim-aura flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-orange-500 to-red-600 py-3.5 text-lg font-bold text-white">
@@ -830,8 +830,8 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
                 <button key={chapter.id} type="button" disabled={!unlocked}
                   onClick={() => { setSelectedId(chapter.id); setReachedEnd(false); }}
                   aria-label={unlocked
-                    ? `${done ? "Releer" : "Jugar"} capítulo ${chapter.id}: ${chapter.title}`
-                    : `Capítulo ${chapter.id} bloqueado: ${chapter.title}. Completa antes el capítulo ${chapter.id - 1}`}
+                    ? `${done ? "Releer" : "Jugar"} capítulo ${chapter.id}: ${renderStoryText(chapter.title, heroName, gender)}`
+                    : `Capítulo ${chapter.id} bloqueado: ${renderStoryText(chapter.title, heroName, gender)}. Completa antes el capítulo ${chapter.id - 1}`}
                   className={`flex w-full items-center gap-3 rounded-2xl p-3 text-left ring-1 transition ${
                     done ? "bg-emerald-950/55 ring-emerald-400/35"
                       : unlocked ? "bg-[var(--surface)] ring-orange-300/45"
@@ -842,7 +842,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-display text-xl leading-5 text-white">
-                      {chapter.id}. {chapter.title}
+                      {chapter.id}. {renderStoryText(chapter.title, heroName, gender)}
                     </span>
                     <span className="block text-sm font-semibold leading-5 text-[var(--dim)]">
                       {chapter.kind} · Nivel recomendado {chapter.level}

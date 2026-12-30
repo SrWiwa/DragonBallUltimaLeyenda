@@ -16,7 +16,7 @@ import {
   aiChoice, createBattle, resolveRound,
   type BattleState, type Choice, type Difficulty, type FighterInput,
 } from "./server/engine";
-import { CHAPTERS, STORY_BATTLE_EVENTS, chapterById, type StoryFighter } from "./server/story";
+import { CHAPTERS, STORY_BATTLE_EVENTS, chapterById, spouseFighters, swapSpouseCardId, type StoryFighter } from "./server/story";
 import {
   MISSIONS, allMissionStates, missionById, missionClaimId, missionProgressValue,
   missionReward, missionState, type MissionProgress,
@@ -381,7 +381,7 @@ function planPveRewards(
     if (!won) { zeni = 250; stones = 4; }
     else if (firstClear) {
       stones = chapter.rewardStones; zeni = chapter.rewardZeni;
-      for (const cardId of chapter.grantCards) {
+      for (const cardId of chapter.grantCards.map((id) => swapSpouseCardId(id, p.heroGender))) {
         grant(cardId, chapter.level);
         grantedCards.push(cardId);
       }
@@ -688,11 +688,11 @@ export const api = {
     p.stones += chapter.rewardStones;
     p.storyChapter = chapter.id;
     if (!p.achievements.includes(SAGA1_MARKER)) p.achievements.push(SAGA1_MARKER);
-    for (const cardId of chapter.grantCards) grantCard(save, cardId, chapter.level);
+    for (const cardId of chapter.grantCards.map((id) => swapSpouseCardId(id, p.heroGender))) grantCard(save, cardId, chapter.level);
     store(save);
     return {
       ok: true, firstClear: true, zeni: chapter.rewardZeni, stones: chapter.rewardStones,
-      grantedCards: [...chapter.grantCards], storyChapter: chapter.id,
+      grantedCards: chapter.grantCards.map((id) => swapSpouseCardId(id, p.heroGender)), storyChapter: chapter.id,
       bannerUnlocked: chapter.id === 60 || chapter.id >= CHAPTERS.length,
     };
   },
@@ -715,8 +715,8 @@ export const api = {
           `Capítulo bloqueado: la historia se juega en orden. `
           + `Completa antes el capítulo ${save.profile.storyChapter + 1}.`);
       }
-      playerTeam = chapter.team.map((f) => storyFighterInput(save, f));
-      enemyTeam = chapter.enemies.map((f) => storyFighterInput(save, f));
+      playerTeam = spouseFighters(chapter.team, save.profile.heroGender).map((f) => storyFighterInput(save, f));
+      enemyTeam = spouseFighters(chapter.enemies, save.profile.heroGender).map((f) => storyFighterInput(save, f));
       difficulty = "normal";
       chapterId = chapter.id;
     } else if (args.mode === "training") {

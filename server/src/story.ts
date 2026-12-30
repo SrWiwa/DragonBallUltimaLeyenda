@@ -180,20 +180,96 @@ export function chapterById(id: number): Chapter | undefined {
   return CHAPTERS.find((c) => c.id === id);
 }
 
-/** Cónyuge según la elección chico/chica. Con protagonista chico es Yuna,
- *  luchadora profesional y madre de Saito. Con protagonista chica será un
- *  terrícola chico contraparte, pero su diseño aún no está aprobado por
- *  Pkm: no se inventa nombre ni arte en el juego todavía. La estructura
- *  queda preparada (tokens {conyuge}, {conyugePron}, {conyugeTitulo}) para
- *  cuando exista ese diseño; mientras tanto el guion sigue nombrando a
- *  Yuna y la carta/arte son los de Yuna en ambos casos. */
+/** Cónyuge según la elección chico/chica: con protagonista chico es Yuna
+ *  y con protagonista chica es Yuto, luchador profesional terrícola con el
+ *  mismo papel (torneo, boda, padre de Saito). En la historia nunca salen
+ *  los dos: el guion está escrito con Yuna y se transforma a Yuto en la
+ *  ruta chica (nombre, pronombres, mamá/papá, arte y carta de combate),
+ *  sin duplicar al personaje en la ruta contraria. En colección/banners
+ *  existen ambas cartas. */
 export const SPOUSE_BY_GENDER: Record<
   "chico" | "chica",
-  { name: string; cardId: string } | null
+  { name: string; cardId: string }
 > = {
   chico: { name: "Yuna", cardId: "yuna" },
-  chica: null, // pendiente de diseño aprobado por Pkm
+  chica: { name: "Yuto", cardId: "yuto" },
 };
+export function spouseCardId(gender: "chico" | "chica"): string {
+  return SPOUSE_BY_GENDER[gender].cardId;
+}
+/** Carta del cónyuge que toca según género; el resto de ids no cambia. */
+export function swapSpouseCardId(id: string, gender: "chico" | "chica"): string {
+  if (id !== "yuna" && id !== "yuto") return id;
+  return spouseCardId(gender);
+}
+export function spouseFighters(
+  fighters: StoryFighter[], gender: "chico" | "chica",
+): StoryFighter[] {
+  return fighters.map((f) => ({ ...f, cardId: swapSpouseCardId(f.cardId, gender) }));
+}
+/** Texto de la ruta Yuna leído en ruta Yuto: nombre, pronombres y
+ *  mamá/papá de Saito (con protagonista chica, ella es mamá y Yuto papá).
+ *  La madre de Yuna/Yuto sigue siendo su madre y no se toca. */
+export function renderSpouseText(text: string, gender: "chico" | "chica"): string {
+  if (gender === "chico") return text;
+  return text
+    .replaceAll("Señora Yuna", "Señor Yuto")
+    .replaceAll("La Yuna verdadera", "El Yuto verdadero")
+    .replaceAll("Yuna", "Yuto")
+    .replaceAll("la campeona", "el campeón")
+    .replaceAll("una campeona", "un campeón")
+    .replaceAll("campeona", "campeón")
+    .replaceAll("Campeona", "Campeón")
+    .replaceAll("luchadora", "luchador")
+    .replaceAll("Luchadora", "Luchador")
+    .replaceAll("alumnas", "alumnos")
+    .replaceAll("la esposa", "el esposo")
+    .replaceAll("una mujer que te ha elegido", "un hombre que te ha elegido")
+    .replaceAll("Yuto: humana,", "Yuto: humano,")
+    .replaceAll("con ella cerca", "con él cerca")
+    .replaceAll("detrás de ella sin convertirlo", "detrás de él sin convertirlo")
+    .replaceAll("que ella sostuvo", "que él sostuvo")
+    .replaceAll("El público la conoce. El público la adora.",
+      "El público lo conoce. El público lo adora.")
+    .replaceAll("pelo suelto cayéndole por la espalda", "pelo alborotado")
+    .replaceAll("la profesional de pelo suelto", "el profesional de pelo alborotado")
+    .replaceAll("El pelo suelto le tapa la cara", "El flequillo le tapa la cara")
+    .replaceAll("Lleva el pelo suelto, como siempre", "Lleva el pelo alborotado, como siempre")
+    .replaceAll("Pelo suelto, guardia alta", "Pelo alborotado, guardia alta")
+    .replaceAll("estoy enfadada", "estoy enfadado")
+    .replaceAll("una cría enfadada", "un crío enfadado")
+    .replaceAll("conocerme entera", "conocerme entero")
+    // Saito: mamá es la protagonista y papá es Yuto.
+    .replaceAll("yo soy tu mamá. La que te va a enseñar",
+      "yo soy tu papá. El que te va a enseñar")
+    .replaceAll("yo soy mamá y {hero} es tu {padre}",
+      "yo soy papá y {hero} es tu {padre}")
+    .replaceAll("cuida a mamá", "cuida a papá")
+    .replaceAll("mamá me da agua", "papá me da agua")
+    .replaceAll("en mamá, en estar en casa", "en papá, en estar en casa")
+    .replaceAll("Son como las tuyas, mamá", "Son como las tuyas, papá")
+    .replaceAll("Guardia compartida, mamá", "Guardia compartida, papá")
+    .replaceAll("¡Protejo, mamá!", "¡Protejo, papá!")
+    .replaceAll("Entendido, mamá. Primero abrazo", "Entendido, papá. Primero abrazo")
+    .replaceAll("Entendido, mamá.", "Entendido, papá.")
+    .replaceAll("tu madre", "tu padre")
+    .replaceAll("abrázala primero", "abrázalo primero")
+    .replaceAll("corre directo a su madre", "corre directo a su padre")
+    .replaceAll("botas de su madre", "botas de su padre")
+    .replaceAll("junto a su madre", "junto a su padre")
+    .replaceAll("su madre marca el camino", "su padre marca el camino")
+    .replaceAll("contenido por su madre", "contenido por su padre")
+    .replaceAll("su madre le mira", "su padre le mira")
+    .replaceAll("vio a su madre cubrir", "vio a su padre cubrir")
+    .replaceAll("Mi madre nunca dice", "Mi padre nunca dice")
+    .replaceAll("Mi madre dice", "Mi padre dice")
+    .replaceAll("no eres mi madre", "no eres mi padre")
+    .replaceAll("No toques a mi madre", "No toques a mi padre")
+    .replaceAll("Ni a mi madre,", "Ni a mi padre,")
+    .replaceAll("la madre con labia", "el padre con labia")
+    .replaceAll("la madre reconoce", "el padre reconoce")
+    .replaceAll("la madre mira como", "el padre mira como");
+}
 
 /** Renderiza los tokens de género del guion según la elección chico/chica
  *  y el nombre del jugador. Nunca aparecen barras de género en pantalla:
@@ -202,7 +278,7 @@ export function renderStoryText(
   text: string, heroName: string | null, gender: "chico" | "chica",
 ): string {
   const chica = gender === "chica";
-  return text
+  return renderSpouseText(text, gender)
     .replaceAll("{art} {ultimo}", chica ? "la última" : "el último")
     .replaceAll("{hero}", heroName ?? "Protagonista")
     .replaceAll("{art}", chica ? "la" : "el")
@@ -213,7 +289,7 @@ export function renderStoryText(
     .replaceAll("{cansado}", chica ? "cansada" : "cansado")
     .replaceAll("{solo}", chica ? "sola" : "solo")
     .replaceAll("{saiyan}", chica ? "saiyana" : "saiyan")
-    .replaceAll("{padre}", chica ? "mami" : "papá")
+    .replaceAll("{padre}", chica ? "mamá" : "papá")
     .replaceAll("{distraido}", chica ? "distraída" : "distraído")
     .replaceAll("{furioso}", chica ? "furiosa" : "furioso")
     .replaceAll("{heroe}", chica ? "heroína" : "héroe")
@@ -230,9 +306,7 @@ export function renderStoryText(
     .replaceAll("{vivo}", chica ? "viva" : "vivo")
     .replaceAll("{elegido}", chica ? "elegida" : "elegido")
     .replaceAll("{seguro}", chica ? "segura" : "seguro")
-    // Cónyuge: nombre solo cuando el diseño existe (Yuna); sin diseño
-    // aprobado para la contraparte, fórmula genérica sin inventar nombre.
-    .replaceAll("{conyuge}", chica ? "tu marido" : "Yuna")
+    .replaceAll("{conyuge}", chica ? "Yuto" : "Yuna")
     .replaceAll("{conyugePron}", chica ? "él" : "ella")
     .replaceAll("{conyugeTitulo}", chica ? "marido" : "esposa");
 }

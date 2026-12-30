@@ -248,6 +248,7 @@ import a292 from "./assets/thumb/orig/pyraxis.webp";
 import a293 from "./assets/thumb/orig/gomahra-tercer-ojo.webp";
 import a294 from "./assets/thumb/orig/zakuro.webp";
 import a295 from "./assets/thumb/orig/naraka.webp";
+import a296 from "./assets/thumb/orig/yuto.webp";
 
 export const ART_THUMB: Record<string, string> = {
   "orig/protagonista-base": a0,
@@ -498,4 +499,5 @@ export const ART_THUMB: Record<string, string> = {
   "orig/gomahra-tercer-ojo": a293,
   "orig/zakuro": a294,
   "orig/naraka": a295,
+  "orig/yuto": a296,
 };

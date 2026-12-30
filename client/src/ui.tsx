@@ -131,7 +131,7 @@ export function cardCategory(card: CardDef): Category {
   if (["lapis", "rudo", "c18"].some((p) => id.startsWith(p))) return CATEGORIES.androide!;
   if (["gomahra", "gomah", "tamagami", "glorio", "panzy", "arinsu", "degesu", "janemba", "capitan-vorgath", "sylthara", "brukk", "umbrak", "pyraxis"].some((p) => id.startsWith(p))) return CATEGORIES.demonio!;
   if (["buu", "buu-flaco", "super-buu", "kid-buu", "bujin", "majuub", "majin-kuu", "majin-duu"].includes(id)) return CATEGORIES.majin!;
-  if (["aka", "kaito", "krilin", "tenshinhan", "pan", "uub", "kameshi", "yuna"].some((p) => id.startsWith(p))) return CATEGORIES.humano!;
+  if (["aka", "kaito", "krilin", "tenshinhan", "pan", "uub", "kameshi", "yuna", "yuto"].some((p) => id.startsWith(p))) return CATEGORIES.humano!;
   if (["hero-", "goku", "vegeta", "gohan", "goten", "trunks", "bardock", "cabba", "caulifla", "kale", "broly", "shallot", "giblet", "nino-saito", "joven-saito", "adulto-saito"]
         .some((p) => id.startsWith(p))) return CATEGORIES.saiyan!;
   return CATEGORIES.guerrero!;

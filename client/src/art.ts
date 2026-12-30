@@ -249,6 +249,7 @@ import a292 from "./assets/orig/pyraxis.webp";
 import a293 from "./assets/orig/gomahra-tercer-ojo.webp";
 import a294 from "./assets/orig/zakuro.webp";
 import a295 from "./assets/orig/naraka.webp";
+import a296 from "./assets/orig/yuto.webp";
 
 
 export const ART: Record<string, string> = {
@@ -500,4 +501,5 @@ export const ART: Record<string, string> = {
   "orig/gomahra-tercer-ojo": a293,
   "orig/zakuro": a294,
   "orig/naraka": a295,
+  "orig/yuto": a296,
 };

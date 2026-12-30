@@ -11,7 +11,7 @@ import {
   aiChoice, createBattle, resolveRound,
   type BattleState, type Choice, type Difficulty, type FighterInput,
 } from "./engine";
-import { CHAPTERS, STORY_BATTLE_EVENTS, chapterById, type StoryFighter } from "./story";
+import { CHAPTERS, STORY_BATTLE_EVENTS, chapterById, spouseFighters, swapSpouseCardId, type StoryFighter } from "./story";
 import {
   MISSIONS, allMissionStates, missionById, missionClaimId, missionProgressValue,
   missionReward, missionState, type MissionProgress,
@@ -407,8 +407,9 @@ async function grantPveRewards(
     if (!won) { zeni = 250; stones = 4; }
     else if (firstClear) {
       stones = chapter.rewardStones; zeni = chapter.rewardZeni;
-      grantedCards.push(...chapter.grantCards);
-      grantStmts.push(...chapter.grantCards.map(
+      const grantIds = chapter.grantCards.map((id) => swapSpouseCardId(id, profile.heroGender === "chica" ? "chica" as const : "chico" as const));
+      grantedCards.push(...grantIds);
+      grantStmts.push(...grantIds.map(
         (cardId) => grantCardStmt(db, claimId, profile.id, cardId, chapter.level)));
       progressStmts.push(db.update(schema.profiles).set({
         storyChapter: chapter.id,
@@ -1284,7 +1285,7 @@ export const Actions = {
       }
       const result = {
         ok: true, firstClear: true, zeni: chapter.rewardZeni, stones: chapter.rewardStones,
-        grantedCards: [...chapter.grantCards], storyChapter: chapter.id,
+        grantedCards: chapter.grantCards.map((id) => swapSpouseCardId(id, profile.heroGender === "chica" ? "chica" as const : "chico" as const)), storyChapter: chapter.id,
         bannerUnlocked: chapter.id === 60 || chapter.id >= CHAPTERS.length,
       };
       const payload = JSON.stringify(result);
@@ -1308,7 +1309,7 @@ export const Actions = {
           eq(schema.profiles.storyChapter, chapter.id - 1),
           claimGuard(claimId, "spent"),
         )),
-        ...chapter.grantCards.map(
+        ...chapter.grantCards.map((id) => swapSpouseCardId(id, profile.heroGender === "chica" ? "chica" as const : "chico" as const)).map(
           (cardId) => grantCardStmt(db, claimId, profile.id, cardId, chapter.level)),
         claimDone(db, claimId),
       ]);
@@ -1370,8 +1371,9 @@ export const Actions = {
             `Capítulo bloqueado: la historia se juega en orden. `
             + `Completa antes el capítulo ${profile.storyChapter + 1}.`);
         }
-        playerTeam = chapter.team.map((f) => storyFighterInput(f, profile.heroName));
-        enemyTeam = chapter.enemies.map((f) => storyFighterInput(f, profile.heroName));
+        const gender = profile.heroGender === "chica" ? "chica" as const : "chico" as const;
+        playerTeam = spouseFighters(chapter.team, gender).map((f) => storyFighterInput(f, profile.heroName));
+        enemyTeam = spouseFighters(chapter.enemies, gender).map((f) => storyFighterInput(f, profile.heroName));
         difficulty = "normal";
         chapterId = chapter.id;
       } else if (args.mode === "training") {
