@@ -291,6 +291,20 @@ const SAGA4: Tuple[] = [
 ];
 export const SAGA4_CARD_IDS: ReadonlySet<string> = new Set(SAGA4.map((t) => t[0]));
 
+// Black Glacier: Noa, Darko/Narak/Darkarak purificados y los guerreros
+// tsufurus Giran, Tsura y Tsuon, con diseños aprobados por Jesús uno a uno.
+// Banner propio bloqueado hasta completar el capítulo 248.
+const SAGA5: Tuple[] = [
+  ["noa", "Noa", "Estudiante", "SR", "TEQ", "orig/noa", 80, "apoyo", "Resumen de Colores", "Vida Normal", undefined, "gacha"],
+  ["darko-purificado", "Darko", "Purificado", "UR", "INT", "orig/darko-purificado", 190, "ki", "Makankosappo", "Granada Infernal", "darkarak-purificado", "gacha"],
+  ["narak-purificado", "Narak", "Purificado", "UR", "PHY", "orig/narak-purificado", 190, "tanque", "Brazo Elástico", "Makankosappo", "darkarak-purificado", "gacha"],
+  ["darkarak-purificado", "Darkarak", "Purificado", "LR", "TEQ", "orig/darkarak-purificado", 228, "equilibrado", "Makankosappo", "Guardián del Nuevo Reino", undefined, "gacha"],
+  ["giran", "Giran", "Guerrero Tsufuru", "UR", "INT", "orig/giran", 196, "ki", "Rayo Tsufuru", "Venganza de un Pueblo", undefined, "gacha"],
+  ["tsura", "Tsura", "Guerrera Tsufuru", "UR", "AGL", "orig/tsura", 196, "veloz", "Corte Tsufuru", "Laboratorio de Guerra", undefined, "gacha"],
+  ["tsuon", "Tsuon", "Guerrero Tsufuru", "LR", "STR", "orig/tsuon", 210, "fisico", "Puño Tsufuru", "Nombre que Recordarán", undefined, "gacha"],
+];
+export const SAGA5_CARD_IDS: ReadonlySet<string> = new Set(SAGA5.map((t) => t[0]));
+
 const REAL: Tuple[] = [
   ["goku", "Goku", "Base", "SSR", "AGL", "real/goku-base", 130, "equilibrado", "Kamehameha", "Genkidama"],
   ["goku-ssj", "Goku", "Super Saiyan", "UR", "STR", "real/goku-ssj", 158, "equilibrado", "Kamehameha Instantáneo", "Super Kamehameha"],
@@ -445,6 +459,7 @@ export const CARDS: CardDef[] = [
   ...SAGA2.map((t) => toCard(t, "original")),
   ...SAGA3.map((t) => toCard(t, "original")),
   ...SAGA4.map((t) => toCard(t, "original")),
+  ...SAGA5.map((t) => toCard(t, "original")),
   ...REAL.map((t) => toCard(t, "real")),
 ];
 export const CARD_MAP = new Map(CARDS.map((c) => [c.id, c]));
@@ -682,6 +697,13 @@ const FAMILIES: [string, string[]][] = [
   ["gomahra", ["Magia Demoníaca", "Garra Infernal", "Hechizo del Reino Demoníaco"]],
   ["bujin", ["Goma Viviente", "Rayo de Transfiguración", "Cañón de la Inocencia", "Explosión de Ira"]],
   ["darko", ["Makankosappo Oscuro", "Onda Demoníaca Explosiva", "Granada Infernal", "Masenko"]],
+  ["noa", ["Resumen de Colores", "Vida Normal", "Curación", "Barrera de Ki"]],
+  ["darko-purificado", ["Makankosappo", "Granada Infernal", "Masenko", "Brazo Elástico"]],
+  ["narak-purificado", ["Brazo Elástico", "Makankosappo", "Granada Infernal", "Masenko"]],
+  ["darkarak-purificado", ["Makankosappo", "Granada Infernal Máxima", "Guardián del Nuevo Reino", "Brazo Elástico"]],
+  ["giran", ["Rayo Tsufuru", "Venganza de un Pueblo", "Onda de Energía", "Barrera de Energía"]],
+  ["tsura", ["Corte Tsufuru", "Laboratorio de Guerra", "Ráfaga de Energía", "Zanzoken"]],
+  ["tsuon", ["Puño Tsufuru", "Nombre que Recordarán", "Onda de Choque", "Bola de Energía"]],
   ["narak", ["Makankosappo Oscuro", "Granada Infernal", "Brazo Elástico", "Masenko"]],
   ["darkarak", ["Makankosappo Oscuro", "Granada Infernal", "Onda Demoníaca Explosiva", "Masenko"]],
   ["hatchi", ["Control Tecnológico", "Posesión Tsufur", "Bola Mortal de la Venganza"]],
@@ -904,12 +926,13 @@ export interface Banner {
   lockedUntilStory?: number;
   /** Saga que hay que completar para desbloquearlo (1 = caps. 1-60,
    *  2 = caps. 61-120 cuando exista). */
-  lockedUntilSaga?: 1 | 2 | 3 | 4;
+  lockedUntilSaga?: 1 | 2 | 3 | 4 | 5;
 }
 export function isBannerLocked(banner: Banner, storyChapter: number): boolean {
   return !!banner.lockedUntilStory && storyChapter < banner.lockedUntilStory;
 }
 export function bannerLockProgress(banner: Banner, storyChapter: number): [number, number] {
+  if (banner.lockedUntilSaga === 5) return [Math.max(0, Math.min(38, storyChapter - 210)), 38];
   if (banner.lockedUntilSaga === 4) return [Math.max(0, Math.min(60, storyChapter - 150)), 60];
   if (banner.lockedUntilSaga === 3) return [Math.max(0, Math.min(30, storyChapter - 120)), 30];
   if (banner.lockedUntilSaga === 2) return [Math.max(0, Math.min(60, storyChapter - 60)), 60];
@@ -917,8 +940,10 @@ export function bannerLockProgress(banner: Banner, storyChapter: number): [numbe
 }
 export function bannerDescription(banner: Banner, storyChapter: number): string {
   if (banner.id !== "personajes-historia") return banner.desc;
-  const count = storyChapter >= 210 ? 125 : storyChapter >= 150 ? 113 : 106;
-  const saga3 = storyChapter >= 210
+  const count = storyChapter >= 248 ? 132 : storyChapter >= 210 ? 125 : storyChapter >= 150 ? 113 : 106;
+  const saga3 = storyChapter >= 248
+    ? "incluidas las 7 de la Saga 3, las 12 de la Saga 4 y las 7 de Black Glacier"
+    : storyChapter >= 210
     ? "incluidas las 7 de la Saga 3 y las 12 de la Saga 4"
     : storyChapter >= 150
       ? "incluidas las 7 de la Saga 3; las 12 de la Saga 4 se unen al completar la Saga 4"
@@ -992,6 +1017,13 @@ export const BANNERS: Banner[] = [
     // Tasas propias: el banner solo tiene UR, LR y DIVINA.
     rates: [["UR", 70], ["LR", 25], ["DIVINA", 5]], lockedUntilStory: 210, lockedUntilSaga: 4,
   },
+  {
+    id: "saga-5", name: "Black Glacier",
+    desc: "Solo personajes de Black Glacier: Noa, Darko, Narak y Darkarak purificados y los guerreros tsufurus Giran, Tsura y Tsuon (7 cartas). Se desbloquea al completar la historia de Black Glacier entera.",
+    cost1: 10, cost10: 100,
+    pool: (c) => SAGA5_CARD_IDS.has(c.id),
+    rates: [["SR", 40], ["UR", 45], ["LR", 15]], lockedUntilStory: 248, lockedUntilSaga: 5,
+  },
 ];
 
 /** Pool real de un banner en tu ruta: fuera la contraparte que ya eres. */
@@ -1003,7 +1035,8 @@ export function bannerPoolForGender(
     // Historia antes de completar el capítulo 150; en su banner propio
     // salen como destacadas aunque siga bloqueado.
     && (banner.id === "saga-3" || storyChapter >= 150 || !SAGA3_CARD_IDS.has(c.id))
-    && (banner.id === "saga-4" || storyChapter >= 210 || !SAGA4_CARD_IDS.has(c.id)));
+    && (banner.id === "saga-4" || storyChapter >= 210 || !SAGA4_CARD_IDS.has(c.id))
+    && (banner.id === "saga-5" || storyChapter >= 248 || !SAGA5_CARD_IDS.has(c.id)));
 }
 
 export function leagueFor(points: number, gender?: "chico" | "chica"): string {

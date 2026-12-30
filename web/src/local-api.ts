@@ -12,7 +12,7 @@ import {
   canonicalTeamForGender, isBannerLocked, isCardVisibleForGender, mergeChosenCounterpartOwned,
   RARITY_XP_PER_DUPE, defaultEquipped,
   getCard, heroNameFor, isArtPending, learnedMoves, learnset, maxRarityTier, rarityTierForXp,
-  leagueFor, seasonKey, xpForLevel, SAGA3_CARD_IDS, SAGA4_CARD_IDS, type Rarity,
+  leagueFor, seasonKey, xpForLevel, SAGA3_CARD_IDS, SAGA4_CARD_IDS, SAGA5_CARD_IDS, type Rarity,
 } from "./server/catalog";
 import {
   aiChoice, createBattle, resolveRound,
@@ -660,6 +660,7 @@ export const api = {
         && isCardVisibleForGender(c.id, p.heroGender)
         && (p.storyChapter >= 150 || !SAGA3_CARD_IDS.has(c.id))
         && (p.storyChapter >= 210 || !SAGA4_CARD_IDS.has(c.id))
+        && (p.storyChapter >= 248 || !SAGA5_CARD_IDS.has(c.id))
         && (c.rarity === "LR" || c.rarity === "DIVINA"));
       const divina = pool.filter((c) => c.rarity === "DIVINA");
       const lr = pool.filter((c) => c.rarity === "LR");

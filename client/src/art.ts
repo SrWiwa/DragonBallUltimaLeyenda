@@ -271,6 +271,13 @@ import a314 from "./assets/orig/kaitha.webp";
 import a315 from "./assets/orig/dorgath.webp";
 import a316 from "./assets/orig/naraka-potencial.webp";
 import a317 from "./assets/orig/nailaro.webp";
+import a318 from "./assets/orig/noa.webp";
+import a319 from "./assets/orig/darko-purificado.webp";
+import a320 from "./assets/orig/narak-purificado.webp";
+import a321 from "./assets/orig/darkarak-purificado.webp";
+import a322 from "./assets/orig/giran.webp";
+import a323 from "./assets/orig/tsura.webp";
+import a324 from "./assets/orig/tsuon.webp";
 
 
 export const ART: Record<string, string> = {
@@ -544,4 +551,11 @@ export const ART: Record<string, string> = {
   "orig/dorgath": a315,
   "orig/naraka-potencial": a316,
   "orig/nailaro": a317,
+  "orig/noa": a318,
+  "orig/darko-purificado": a319,
+  "orig/narak-purificado": a320,
+  "orig/darkarak-purificado": a321,
+  "orig/giran": a322,
+  "orig/tsura": a323,
+  "orig/tsuon": a324,
 };

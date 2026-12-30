@@ -2,6 +2,7 @@ import type { StoryBattleEvent } from "./engine";
 import { CHAPTERS_SAGA2 } from "./story-saga2";
 import { CHAPTERS_SAGA3 } from "./story-saga3";
 import { CHAPTERS_SAGA4 } from "./story-saga4";
+import { CHAPTERS_SAGA5 } from "./story-saga5";
 // Saga 1: Saga de Morgana (60 capítulos, 5 arcos de 12).
 // Títulos, tipos, niveles recomendados, combates, recompensas y sinopsis
 // salen del documento de la saga aprobado por Pkm; los diálogos completos
@@ -58,6 +59,11 @@ export const STORY_ARCS: { arc: number; title: string; from: number; to: number 
   { arc: 19, title: "Ki divino", from: 183, to: 192 },
   { arc: 20, title: "Glacier contra Kael", from: 193, to: 202 },
   { arc: 21, title: "Morgana divina", from: 203, to: 210 },
+  { arc: 22, title: "La estudiante y el reclutador", from: 211, to: 218 },
+  { arc: 23, title: "Sombras en la Tierra", from: 219, to: 226 },
+  { arc: 24, title: "El ejército de Glacier", from: 227, to: 234 },
+  { arc: 25, title: "Black Glacier", from: 235, to: 242 },
+  { arc: 26, title: "Después del exterminio", from: 243, to: 248 },
 ];
 
 const CHAPTERS_SAGA1: Chapter[] = [
@@ -123,7 +129,7 @@ const CHAPTERS_SAGA1: Chapter[] = [
   {"id": 60, "title": "La última leyenda", "arc": 5, "arcTitle": "Morgana", "kind": "Combate final", "level": 60, "scene": "vacio", "sceneName": "Cráter de la puerta", "team": [{"cardId": "hero-ssj4", "level": 60}, {"cardId": "daikon", "level": 60, "displayLabel": "Daikon purificado"}, {"cardId": "aka-kaioken", "level": 60}, {"cardId": "nasu-ssj", "level": 60}, {"cardId": "biru", "level": 60}, {"cardId": "glacier-negro", "level": 60, "displayLabel": "Glacier"}], "enemies": [{"cardId": "zuke-maligno", "level": 59, "displayLabel": "Réplica maligna de Morgana"}, {"cardId": "bujin", "level": 59, "displayLabel": "Réplica de Morgana"}, {"cardId": "darkarak", "level": 59, "displayLabel": "Réplica de Morgana"}, {"cardId": "cellion-perfecto", "level": 60, "displayLabel": "Réplica de Morgana"}, {"cardId": "gomahra-monstruo", "level": 60, "displayLabel": "Réplica de Morgana"}, {"cardId": "morgana", "level": 62, "boss": true, "displayLabel": "Morgana con el poder de la puerta"}], "rewardStones": 390, "rewardZeni": 26000, "grantCards": ["morgana"]},
 ];
 
-export const CHAPTERS: Chapter[] = [...CHAPTERS_SAGA1, ...CHAPTERS_SAGA2, ...CHAPTERS_SAGA3, ...CHAPTERS_SAGA4];
+export const CHAPTERS: Chapter[] = [...CHAPTERS_SAGA1, ...CHAPTERS_SAGA2, ...CHAPTERS_SAGA3, ...CHAPTERS_SAGA4, ...CHAPTERS_SAGA5];
 
 /** Eventos guionizados de batalla de historia: transformación/fusión
  *  narrativa SOLO cuando el guion lo permite (turno o umbral de Vida).
@@ -211,6 +217,22 @@ export const STORY_BATTLE_EVENTS: Record<number, StoryBattleEvent[]> = {
   208: [{ id: "ch208-hero-blue", side: "a", cardId: "hero-god", toCardId: "hero-blue",
     trigger: { type: "turn", turn: 2 }, label: "¡SUPER SAIYAN BLUE!",
     text: "★ Solo en la batalla final, el río bajo el hielo rompe la superficie: ¡SUPER SAIYAN BLUE!" }],
+  // Black Glacier: fusión, SSJ3, Blue Evolution, UI Señal y fusión purificada.
+  221: [{ id: "ch221-darkarak", side: "b", cardId: "darko", partnerCardId: "narak",
+    toCardId: "darkarak", trigger: { type: "turn", turn: 3 }, label: "¡ASIMILACIÓN!", boss: true,
+    text: "★ Darko y Narak se asimilan por elección propia… ¡DARKARAK!" }],
+  222: [{ id: "ch222-saito-ssj3", side: "a", cardId: "adulto-saito-ssj2", toCardId: "adulto-saito-ssj3",
+    trigger: { type: "turn", turn: 3 }, label: "¡SAITO SUPER SAIYAN 3!",
+    text: "★ Protegiendo, no presumiendo: la melena crece, los rayos estallan… ¡SUPER SAIYAN 3!" }],
+  231: [{ id: "ch231-blue-evo", side: "a", cardId: "hero-blue", toCardId: "hero-blue-evo",
+    trigger: { type: "turn", turn: 3 }, label: "¡BLUE EVOLUTION!",
+    text: "★ El río se vuelve océano: azul profundo, calma absoluta… ¡BLUE EVOLUTION!" }],
+  238: [{ id: "ch238-ui-sign", side: "a", cardId: "hero-blue-evo", toCardId: "hero-ui-sign",
+    trigger: { type: "turn", turn: 2 }, label: "¡ULTRA INSTINTO SEÑAL!",
+    text: "★ Cuando ya no queda pensamiento, el cuerpo se mueve solo: pelo plateado, ojos de plata… ¡ULTRA INSTINTO SEÑAL!" }],
+  245: [{ id: "ch245-darkarak-purificado", side: "a", cardId: "darko-purificado", partnerCardId: "narak-purificado",
+    toCardId: "darkarak-purificado", trigger: { type: "turn", turn: 2 }, label: "¡DARKARAK PURIFICADO!",
+    text: "★ Darko y Narak se fusionan por elección propia, para proteger: ¡DARKARAK PURIFICADO!" }],
 };
 
 export const STORY_TOTAL = CHAPTERS.length;

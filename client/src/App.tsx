@@ -21,6 +21,7 @@ import { SAGA1_DIALOGUE } from "../../server/src/story-saga1-dialogue";
 import { SAGA2_DIALOGUE } from "../../server/src/story-saga2";
 import { SAGA3_DIALOGUE } from "../../server/src/story-saga3";
 import { SAGA4_DIALOGUE } from "../../server/src/story-saga4";
+import { SAGA5_DIALOGUE } from "../../server/src/story-saga5";
 import { allMissionStates } from "../../server/src/missions";
 import type { BattleState, Choice, Difficulty, FighterInput } from "../../server/src/engine";
 import { Arena, PvEBattle, type PveRewards } from "./Battle";
@@ -659,7 +660,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
   });
 
   if (selected) {
-    const scenes = SAGA1_DIALOGUE[selected.id] ?? SAGA2_DIALOGUE[selected.id] ?? SAGA3_DIALOGUE[selected.id] ?? SAGA4_DIALOGUE[selected.id] ?? [];
+    const scenes = SAGA1_DIALOGUE[selected.id] ?? SAGA2_DIALOGUE[selected.id] ?? SAGA3_DIALOGUE[selected.id] ?? SAGA4_DIALOGUE[selected.id] ?? SAGA5_DIALOGUE[selected.id] ?? [];
     const done = selected.id <= progress;
     const isLastScene = reachedEnd;
     const render = (text: string) => renderStoryText(text, heroName, gender);

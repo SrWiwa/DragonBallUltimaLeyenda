@@ -270,6 +270,13 @@ import a314 from "./assets/thumb/orig/kaitha.webp";
 import a315 from "./assets/thumb/orig/dorgath.webp";
 import a316 from "./assets/thumb/orig/naraka-potencial.webp";
 import a317 from "./assets/thumb/orig/nailaro.webp";
+import a318 from "./assets/thumb/orig/noa.webp";
+import a319 from "./assets/thumb/orig/darko-purificado.webp";
+import a320 from "./assets/thumb/orig/narak-purificado.webp";
+import a321 from "./assets/thumb/orig/darkarak-purificado.webp";
+import a322 from "./assets/thumb/orig/giran.webp";
+import a323 from "./assets/thumb/orig/tsura.webp";
+import a324 from "./assets/thumb/orig/tsuon.webp";
 
 export const ART_THUMB: Record<string, string> = {
   "orig/protagonista-base": a0,
@@ -542,4 +549,11 @@ export const ART_THUMB: Record<string, string> = {
   "orig/dorgath": a315,
   "orig/naraka-potencial": a316,
   "orig/nailaro": a317,
+  "orig/noa": a318,
+  "orig/darko-purificado": a319,
+  "orig/narak-purificado": a320,
+  "orig/darkarak-purificado": a321,
+  "orig/giran": a322,
+  "orig/tsura": a323,
+  "orig/tsuon": a324,
 };
