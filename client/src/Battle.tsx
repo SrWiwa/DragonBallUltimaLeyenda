@@ -277,7 +277,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
   };
 
   return (
-    <div className="space-y-2.5">
+    <div className="relative h-[calc(100dvh-0.5rem)] overflow-hidden">
       {/* Escenario a pantalla: personajes grandes y enteros, HUD en esquinas */}
       <div className={`relative overflow-hidden rounded-3xl ring-2 ring-white/25 ${fx?.kind === "ultimate" ? "anim-screen-shake" : ""}`}
         style={{ boxShadow: "0 18px 40px rgba(0,0,0,.6)" }}>
@@ -286,7 +286,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
         {(fx?.kind === "storyEvent" || fx?.kind === "ultimate" || fx?.kind === "phase") && (
           <div aria-hidden className="anim-flash pointer-events-none absolute inset-0 z-30 bg-white" />
         )}
-        <div className="relative h-[min(48dvh,560px)] min-h-[340px] sm:min-h-[400px] lg:h-[min(46dvh,520px)] lg:min-h-[400px]">
+        <div className="relative h-[calc(100dvh-0.5rem)]">
           {/* Rival: sprite y HUD arriba a la derecha */}
           <div className="absolute right-2 top-2 z-20 w-full">
             <Plate fighter={shownFighter(foeFighter, foeSide)} team={foe} align="right" />
@@ -375,7 +375,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
         </div>
       </div>
 
-      <div className="space-y-0.5 rounded-2xl bg-black/55 px-3 py-2 ring-1 ring-white/10"
+      <div className="absolute bottom-2 left-2 z-40 max-w-[46%] space-y-0.5 rounded-2xl bg-black/55 px-3 py-2 ring-1 ring-white/10"
         aria-live="polite" aria-label="Registro de combate">
         {[...shownLog].slice(-1).map((line, i, arr) => (
           <p key={`${shownLog.length}-${i}`} className={`${i < arr.length - 2 ? "hidden sm:block " : ""}${i === arr.length - 1 ? "text-[15px] font-bold leading-snug text-white" : "text-[13px] font-semibold leading-snug text-white/50"}`}>{line}</p>
@@ -422,9 +422,9 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
           {state.winner === mySide ? "¡VICTORIA!" : "DERROTA"}
         </p>
       ) : waitingText ? (
-        <p className="rounded-2xl bg-white/10 p-3 text-center font-bold">{waitingText}</p>
+        <p className="absolute bottom-3 right-3 z-40 rounded-2xl bg-black/65 p-3 text-center font-bold text-white">{waitingText}</p>
       ) : canAct ? (
-        <div className="space-y-2">
+        <div className="absolute bottom-2 right-2 z-40 w-[min(430px,52%)] space-y-2">
           {mustSwitch && <p className="text-center font-bold text-yellow-200">Tu luchador ha caído. Elige quién entra:</p>}
           {!mustSwitch && menu === "main" && (
             <div className="ml-auto flex w-full max-w-sm flex-col gap-2" role="menu" aria-label="Menú de combate">
