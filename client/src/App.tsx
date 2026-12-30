@@ -712,7 +712,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
                   Equipo de historia de este capítulo ({selected.team.length}): luchan estos
                   personajes por guion. Tu equipo propio de Equipo va {data.team.length}/6 y no se toca.
                 </p>
-                <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+                <div className="grid grid-cols-6 gap-1.5 sm:gap-2">
                   {spouseFighters(selected.team, gender).map((f, i) => (
                     <CardTile key={`t-${i}`} card={getCard(f.cardId)} heroName={heroName}
                       level={f.level} small onClick={() => openZoom(getCard(f.cardId))} />
@@ -831,8 +831,8 @@ function Collection({ mode, data, invalidate, setNotice, openZoom, openInfo }: {
   return (
     <div className="flex h-full min-h-0 flex-col gap-2">
       <section className="shrink-0">
-        <h1 className="font-display text-2xl text-orange-300">Tu mazo ({team.length}/6) · Cartas ({data.owned.length}/{visibleCards.length})</h1>
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+        <h1 className="font-display text-xl text-orange-300 sm:text-2xl">Tu mazo ({team.length}/6) · Cartas ({data.owned.length}/{visibleCards.length})</h1>
+        <div className="grid grid-cols-6 gap-1.5 sm:gap-2">
           {team.map((id) => {
             const o = ownedMap.get(id);
             return (
@@ -851,7 +851,7 @@ function Collection({ mode, data, invalidate, setNotice, openZoom, openInfo }: {
         </div>
       </section>
       <section className="flex min-h-0 flex-1 flex-col gap-2">
-        <div className="flex flex-wrap gap-2">
+        <div className="flex gap-1.5 overflow-x-auto pb-1">
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar carta…" aria-label="Buscar carta"
             className="min-w-0 flex-1 basis-40 rounded-2xl bg-[var(--surface)] px-3 py-2 font-semibold ring-1 ring-white/15 outline-none" />
           <select value={rarity} onChange={(e) => setRarity(e.target.value as Rarity | "")} aria-label="Filtrar por rareza"
