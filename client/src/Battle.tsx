@@ -301,7 +301,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
             <div className="mx-auto -mt-2 h-3.5 w-3/5 rounded-[50%] bg-black/55 blur-[4px]" aria-hidden />
           </div>
           {/* Tu luchador: sprite y HUD abajo a la izquierda */}
-          <div className="absolute bottom-[17%] left-0 z-10 h-[58%] w-[58%] lg:w-[50%]">
+          <div className="absolute bottom-[20%] left-0 z-10 h-[48%] w-[48%] sm:h-[58%] sm:w-[58%] lg:w-[50%]">
             <div className="relative h-full">
               <CharacterArt key={shownFighter(myFighter, mySide).cardId + me.active} card={fighterCard(shownFighter(myFighter, mySide))}
                 displayName={fighterName(myFighter)} rarityTier={myFighter.rarityTier} showLabel={false}
@@ -310,7 +310,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
             </div>
             <div className="mx-auto -mt-2 h-4 w-3/5 rounded-[50%] bg-black/55 blur-[4px]" aria-hidden />
           </div>
-          <div className="absolute bottom-2 left-2 z-20 w-full">
+          <div className="absolute bottom-2 left-2 z-20 w-[46%] sm:w-72">
             <Plate fighter={shownFighter(myFighter, mySide)} team={me} align="left" />
           </div>
           {/* Proyectil de Ki */}
@@ -407,7 +407,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
       ) : waitingText ? (
         <p className="absolute bottom-3 right-3 z-40 rounded-2xl bg-black/65 p-3 text-center font-bold text-white">{waitingText}</p>
       ) : canAct ? (
-        <div className="absolute bottom-3 right-3 z-40 w-[min(430px,52%)] space-y-2">
+        <div className="absolute bottom-3 right-2 z-40 w-[42%] sm:right-3 sm:w-[min(430px,52%)] space-y-2">
           {mustSwitch && <p className="text-center font-bold text-yellow-200">Tu luchador ha caído. Elige quién entra:</p>}
           {!mustSwitch && menu === "main" && (
             <div className="ml-auto flex w-full max-w-sm flex-col gap-2" role="menu" aria-label="Menú de combate">
@@ -427,7 +427,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
                     else if (id === "ki") choose({ kind: "charge" });
                     else onAbandon?.();
                   }}
-                  className={`battle-pill px-6 py-2 font-display text-2xl text-white ${sel === id ? "battle-pill-selected" : ""}`}
+                  className={`battle-pill px-3 py-1.5 font-display text-lg sm:px-6 sm:py-2 sm:text-2xl text-white ${sel === id ? "battle-pill-selected" : ""}`}
                   style={{ background: bg }}>
                   {sel === id ? "▶ " : ""}{label}
                 </button>
