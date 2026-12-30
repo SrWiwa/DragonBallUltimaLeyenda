@@ -395,7 +395,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
         <div className="absolute bottom-3 right-2 z-40 w-[42%] sm:right-3 sm:w-[min(430px,52%)] space-y-2">
           {mustSwitch && <p className="text-center font-bold text-yellow-200">Tu luchador ha caído. Elige quién entra:</p>}
           {!mustSwitch && menu === "main" && (
-            <div className="ml-auto flex w-full max-w-sm flex-col gap-2" role="menu" aria-label="Menú de combate">
+            <div className="ml-auto flex w-full max-w-sm flex-col gap-2" role="menu" aria-label="Menú de combate"><p className="text-right font-display text-2xl text-sky-200">KI {Math.round((myFighter.ki/Math.max(1,myFighter.maxKi))*100)}%</p>
               {([
                 ["attack", "⚔ ATACAR", "linear-gradient(100deg,#ea580c,#f97316)"],
                 ["defense", "🛡 DEFENSA", "linear-gradient(100deg,#065f46,#059669)"],
