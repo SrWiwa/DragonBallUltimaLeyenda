@@ -905,7 +905,6 @@ function Collection({ mode, data, invalidate, setNotice, openZoom, openInfo }: {
           </button>
         )}
       </section>
-      )}
     </div>
   );
 }

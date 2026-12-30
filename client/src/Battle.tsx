@@ -277,7 +277,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
   };
 
   return (
-    <div className="relative h-[calc(100dvh-0.5rem)] overflow-hidden">
+    <div className="relative h-[calc(100dvh-4.5rem)] overflow-hidden">
       {/* Escenario a pantalla: personajes grandes y enteros, HUD en esquinas */}
       <div className={`relative overflow-hidden rounded-3xl ring-2 ring-white/25 ${fx?.kind === "ultimate" ? "anim-screen-shake" : ""}`}
         style={{ boxShadow: "0 18px 40px rgba(0,0,0,.6)" }}>
@@ -286,7 +286,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
         {(fx?.kind === "storyEvent" || fx?.kind === "ultimate" || fx?.kind === "phase") && (
           <div aria-hidden className="anim-flash pointer-events-none absolute inset-0 z-30 bg-white" />
         )}
-        <div className="relative h-[calc(100dvh-0.5rem)]">
+        <div className="relative h-full">
           {/* Rival: sprite y HUD arriba a la derecha */}
           <div className="absolute right-2 top-2 z-20 w-full">
             <Plate fighter={shownFighter(foeFighter, foeSide)} team={foe} align="right" />
@@ -424,7 +424,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
       ) : waitingText ? (
         <p className="absolute bottom-3 right-3 z-40 rounded-2xl bg-black/65 p-3 text-center font-bold text-white">{waitingText}</p>
       ) : canAct ? (
-        <div className="absolute bottom-2 right-2 z-40 w-[min(430px,52%)] space-y-2">
+        <div className="absolute bottom-3 right-3 z-40 w-[min(430px,52%)] space-y-2">
           {mustSwitch && <p className="text-center font-bold text-yellow-200">Tu luchador ha caído. Elige quién entra:</p>}
           {!mustSwitch && menu === "main" && (
             <div className="ml-auto flex w-full max-w-sm flex-col gap-2" role="menu" aria-label="Menú de combate">
