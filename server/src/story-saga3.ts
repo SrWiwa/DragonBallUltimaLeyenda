@@ -2371,7 +2371,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "FLASHBACK. Años atrás, en un valle terrícola de casas bajas y campos verdes, un Kael niño cargaba agua y miraba el cielo como si el cielo le debiera una respuesta."
+     "text": "FLASHBACK. Años atrás, en un valle terrícola de casas bajas y campos verdes, un joven Kael cargaba agua y miraba el cielo como si el cielo le debiera una respuesta."
     },
     {
      "speaker": "Kael",
@@ -2379,7 +2379,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "kael-nino"
     },
     {
-     "speaker": "Madre de Kael",
+     "speaker": "Lira",
      "text": "Entrenarás después de cenar. Y nada de mirar las estrellas como enemigas, Kael.",
      "art": "madre-de-kael"
     },
@@ -2389,7 +2389,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "kael-nino"
     },
     {
-     "speaker": "Padre de Kael",
+     "speaker": "Doran",
      "text": "Tienes buen oído para el peligro, hijo. Úsalo para estar pendiente de los tuyos, no para vivir con miedo.",
      "art": "padre-de-kael"
     },
@@ -2399,7 +2399,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "kael-nino"
     },
     {
-     "speaker": "Madre de Kael",
+     "speaker": "Lira",
      "text": "Primero cena, defensor del valle. Con el estómago vacío no se salva a nadie.",
      "art": "madre-de-kael"
     },
@@ -2409,7 +2409,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "kael-nino"
     },
     {
-     "speaker": "Madre de Kael",
+     "speaker": "Lira",
      "text": "Mañana, si ayudas con el huerto y no miras al cielo con cara de tormenta.",
      "art": "madre-de-kael"
     }
@@ -2444,7 +2444,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "kael-nino"
     },
     {
-     "speaker": "Padre de Kael",
+     "speaker": "Doran",
      "text": "¡Kael, corre a la cueva! ¡Protege a tu madre y no mires atrás!",
      "art": "padre-de-kael"
     },
@@ -2454,7 +2454,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "kael-nino"
     },
     {
-     "speaker": "Madre de Kael",
+     "speaker": "Lira",
      "text": "Vive, Kael. Si hoy caemos, que quede alguien que recuerde cómo éramos.",
      "art": "madre-de-kael"
     },

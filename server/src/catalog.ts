@@ -257,13 +257,13 @@ export const SAGA2_CARD_IDS: ReadonlySet<string> = new Set(SAGA2.map((t) => t[0]
 // (rollo Zarbon/Dodoria, importantes pero bajo los Exploradores de Hielo,
 // sin hielo: morado/dorado y rosa/rojo). Salen en banners generales e Historia y
 // en el banner «Saga 3», bloqueado hasta completar la Saga 3 (cap. 150).
-// Padres terrícolas sin rareza divina; Kael niño con potencial, sin acercarse
+// Padres terrícolas sin rareza divina; Joven Kael con potencial, sin acercarse
 // al Kael adulto; el raso es débil.
 const SAGA3: Tuple[] = [
   ["kael", "Kael", "Legado de Jiren", "DIVINA", "INT", "orig/kael", 240, "equilibrado", "Impacto de Poder", "Legado Terrícola", undefined, "gacha"],
-  ["madre-de-kael", "Madre de Kael", "Defensora del Valle", "SR", "TEQ", "orig/madre-de-kael", 90, "apoyo", "Voz del Valle", "Que Quede Alguien que Recuerde", undefined, "gacha"],
-  ["padre-de-kael", "Padre de Kael", "Defensor del Valle", "SR", "PHY", "orig/padre-de-kael", 94, "tanque", "Puño del Valle", "Que Nadie Toque el Valle", undefined, "gacha"],
-  ["kael-nino", "Kael Niño", "Defensor del Valle", "SSR", "INT", "orig/kael-nino", 96, "equilibrado", "Puño Cerrado", "Puño del Pueblo", "kael", "gacha"],
+  ["madre-de-kael", "Lira", "Defensora del Valle", "SR", "TEQ", "orig/madre-de-kael", 90, "apoyo", "Voz del Valle", "Que Quede Alguien que Recuerde", undefined, "gacha"],
+  ["padre-de-kael", "Doran", "Defensor del Valle", "SR", "PHY", "orig/padre-de-kael", 94, "tanque", "Puño del Valle", "Que Nadie Toque el Valle", undefined, "gacha"],
+  ["kael-nino", "Joven Kael", "Defensor del Valle", "SSR", "INT", "orig/kael-nino", 96, "equilibrado", "Puño Cerrado", "Puño del Pueblo", "kael", "gacha"],
   ["soldado-raso-glacier", "Soldado Raso de Glacier", "Ejército de Glacier", "SR", "AGL", "orig/soldado-raso-glacier", 72, "veloz", "Disparo de Bláster", "Fuego de Cobertura", undefined, "gacha"],
   ["vexal", "Vexal", "Oficial de Glacier", "SSR", "INT", "orig/vexal", 102, "ki", "Rayo Violeta", "Sentencia Violeta", undefined, "gacha"],
   ["bront", "Bront", "Oficial de Glacier", "SSR", "PHY", "orig/bront", 100, "tanque", "Puño de Bront", "Muro de Bront", undefined, "gacha"],
@@ -940,7 +940,7 @@ export const BANNERS: Banner[] = [
   },
   {
     id: "saga-3", name: "Saga 3",
-    desc: "Solo personajes de la Saga 3: Kael DIVINA INT, Kael Niño, su madre, su padre, el Soldado Raso de Glacier y los oficiales Vexal y Bront (7 cartas). Se desbloquea al completar la Saga 3 entera.",
+    desc: "Solo personajes de la Saga 3: Kael DIVINA INT, Joven Kael, Lira, Doran, el Soldado Raso de Glacier y los oficiales Vexal y Bront (7 cartas). Se desbloquea al completar la Saga 3 entera.",
     cost1: 10, cost10: 100,
     pool: (c) => SAGA3_CARD_IDS.has(c.id),
     // Tasas propias: el banner solo tiene SR, SSR y DIVINA, así que anuncia

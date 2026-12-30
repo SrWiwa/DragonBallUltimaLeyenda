@@ -188,7 +188,7 @@ const SPEAKER_ART: Record<string, string> = {
   Freezer: "freezer", "Eis Shenron": "eis-shenron",
   "Nuova Shenron": "nuova-shenron", Saito: "nino-saito",
   "Niño Saito": "nino-saito",
-  "Madre de Kael": "madre-de-kael", "Padre de Kael": "padre-de-kael",
+  Lira: "madre-de-kael", Doran: "padre-de-kael",
   "Soldado de Glacier": "soldado-raso-glacier",
   Vexal: "vexal", Bront: "bront", Kael: "kael", "C-17": "c17",
 };
@@ -235,7 +235,7 @@ function narrationOverride(chapterId: number, text: string):
   }
   // Saga 3: Saito ya es joven en la narración presente; en el flashback
   // del pueblo Kael sale niño con su diseño propio, nunca el adulto.
-  if (chapterId >= 121 && /Kael niño|Kael despertó|ruinas de su pueblo|valle terrícola de casas bajas/.test(text)) {
+  if (chapterId >= 121 && /joven Kael|Kael despertó|ruinas de su pueblo|valle terrícola de casas bajas/.test(text)) {
     return { art: "kael-nino" };
   }
   if (chapterId >= 121 && /\bSaito\b/.test(text) && !/aún era un niño/.test(text)) {
