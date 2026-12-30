@@ -222,7 +222,7 @@ function narrationOverride(chapterId: number, text: string):
 // dojo, templo, Reino Demoníaco, capital...), no el fondo genérico del
 // capítulo: así el desayuno no cae en el torneo ni la Sala en ruinas.
 const SAGA2_SCENE_BG: Record<number, SceneId[]> = {
-  61: ["casa", "casa", "torneo", "torneo"],
+  61: ["casa", "casa", "torneo-noche", "torneo", "torneo"],
   62: ["playa", "playa", "playa", "playa"],
   63: ["torneo", "torneo", "torneo"],
   64: ["torneo", "demonio", "torneo", "torneo"],

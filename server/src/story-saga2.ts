@@ -2569,7 +2569,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
   },
   {
    "title": "Escena 3 — Un eco en el estadio vacío",
-   "flashback": true,
+   "flashback": false,
    "lines": [
     {
      "speaker": "Narración",
@@ -2577,7 +2577,13 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "arts": [
       "hero-base"
      ]
-    },
+    }
+   ]
+  },
+  {
+   "title": "Escena 3 — Un eco en el estadio vacío",
+   "flashback": true,
+   "lines": [
     {
      "speaker": "Narración",
      "text": "Un estadio antiguo, un presentador más joven, un luchador de pelo imposible pidiendo la carta de un restaurante entero y otro, de frente orgullosa y brazos cruzados, fingiendo que no le importaba el sorteo."
@@ -2698,7 +2704,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Una casita rosa junto al mar, hace generaciones. Un anciano con gafas de sol y caparazón a la espalda mira a sus alumnos sudar bajo el sol, con una revista escondida tras la espalda y una seriedad repentina en la voz."
+     "text": "Una casita rosa junto al mar, hace generaciones. La arena guarda huellas de entrenamientos antiguos y, en el eco de la marea, aún se oye la voz del maestro, con una seriedad repentina."
     },
     {
      "speaker": "Narración",
@@ -7317,10 +7323,12 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "speaker": "Narración",
      "text": "La puerta se abre fuera, donde solo ha pasado un día. Yuna espera con Aka, Kai, Daikon y Escaro. Saito sale con 6 años, un año mayor por dentro, con las pecas intactas y la mochila vacía. Recuerda la norma y corre directo a su madre, en base, sin aura dorada.",
      "arts": [
+      "nino-saito",
       "yuna",
       "aka",
       "kaito",
-      "daikon-purificado"
+      "daikon-purificado",
+      "escaro"
      ]
     },
     {
@@ -10272,7 +10280,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Warp-sama los dejó en el Segundo Mundo y se alejó antes de que la patrulla de la aduana llegara a contarlos: ese fue el coste del viaje, quedar registrados y sin bajada discreta al Tercer Mundo. El templo Glind estaba partido en dos, como si dos mundos hubieran tirado de él. En las paredes había espirales namekianas, cuencos para agua y una estatua sin cabeza con las manos en posición de sanar. Escaro tocó la piedra y se le escapó el aire.",
+     "text": "Warp-sama los dejó en el Segundo Mundo y se alejó antes de que la patrulla de la aduana llegara a contarlos: ese fue el coste del viaje, quedar registrados y sin bajada discreta al Tercer Mundo. El templo Glind seguía en pie, pero torcido, como si dos mundos hubieran tirado de él. En las paredes había espirales namekianas, cuencos para agua y el relieve de una estatua sin cabeza con las manos en posición de sanar. Escaro tocó la piedra y se le escapó el aire.",
      "arts": [
       "escaro"
      ]
@@ -10326,7 +10334,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Dos jóvenes Glind, Nahare (al que fuera llamarán Shin) y Kibito, miran un árbol glind cargado de frutos dorados junto al templo del Segundo Mundo. Un anciano Glind les explica que algunos frutos dan Kaioshin y que los elegidos deberán marcharse al exterior para siempre, a vigilar universos que no son el suyo, perdiendo con ello su firma de Glind del Reino.",
+     "text": "Nahare, al que fuera llamarán Shin, mira un árbol glind cargado de frutos dorados junto al templo del Segundo Mundo. En el eco se oyen Kibito y un anciano Glind: algunos frutos dan Kaioshin y los elegidos deberán marcharse al exterior para siempre, a vigilar universos que no son el suyo, perdiendo con ello su firma de Glind del Reino.",
      "arts": [
       "shin-adulto"
      ]
@@ -11256,7 +11264,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Daikon",
-     "text": "Ahí está tu error, {hero}. Crees que lo que llevas dentro —sea lo que sea, venga de donde venga— es una culpa que se paga en solitario. Yo creí lo mismo y acabé siendo el Saiyan Maligno de Morgana.",
+     "text": "Ahí está tu error, {hero}. Crees que lo que llevas dentro —sea lo que sea, venga de donde venga— es una culpa que se paga a solas. Yo creí lo mismo y acabé siendo el Saiyan Maligno de Morgana.",
      "art": "daikon-purificado"
     }
    ]
@@ -11269,19 +11277,23 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "speaker": "Narración",
      "text": "Goku en Super Saiyan 4 rompe su límite con el aura roja y dorada del Limit Breaker, no porque esté solo, sino porque detrás de él están Vegeta, Gohan, Goten, Trunks y Pan, dándole su ki y su confianza. Vegeta, orgulloso hasta el final, se lo entrega refunfuñando.",
      "arts": [
-      "goku",
-      "vegeta"
+      "goku-gt-ssj4",
+      "vegeta-gt-ssj4",
+      "gohan-gt",
+      "goten-gt",
+      "trunks-gt",
+      "pan"
      ]
     },
     {
      "speaker": "Vegeta",
      "text": "¡Toma mi energía, Kakarotto! ¡Y no se te ocurra perder con ella, que es de un príncipe!",
-     "art": "vegeta"
+     "art": "vegeta-gt-ssj4"
     },
     {
      "speaker": "Goku",
      "text": "¡Gracias, Vegeta! ¡Con todos vosotros, no hay límite que valga!",
-     "art": "goku"
+     "art": "goku-gt-ssj4"
     }
    ]
   },
@@ -11291,7 +11303,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "{hero} subió de todos modos del Segundo Mundo al Primer Mundo por la aduana de Warp-sama, dejando a los demás atrás con una nota que Yuna rompió en cuanto la leyó. Coste del viaje en solitario: la aduana lo registró y Gomahra lo esperaba en los canales de palacio. En la plaza, en SSJ4, cargó su ki hasta que el aura cambió: rojo más profundo, filos dorados, la cola erizada. El Limit Breaker asomó sin una gota de ki divino y sin que ninguna sangre lo explicara: era el SSJ4 llevado más allá del límite por pura voluntad.",
+     "text": "{hero} subió de todos modos del Segundo Mundo al Primer Mundo por la aduana de Warp-sama, dejando a los demás atrás con una nota que Yuna rompió en cuanto la leyó. Coste del viaje a solas: la aduana lo registró y Gomahra lo esperaba en los canales de palacio. En la plaza, en SSJ4, cargó su ki hasta que el aura cambió: rojo más profundo, filos dorados, la cola erizada. El Limit Breaker asomó sin una gota de ki divino y sin que ninguna sangre lo explicara: era el SSJ4 llevado más allá del límite por pura voluntad.",
      "arts": [
       "hero-ssj4",
       "yuna",
@@ -11300,7 +11312,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Gomahra",
-     "text": "Impresionante. El Limit Breaker. Sin dioses, sin rituales. — *(el ojo se abre)* — Pero has venido en solitario, {hero}, separado de quienes te sostienen. Y lo que se carga en solitario se rompe en solitario.",
+     "text": "Impresionante. El Limit Breaker. Sin dioses, sin rituales. — *(el ojo se abre)* — Pero has venido a solas, {hero}, separado de quienes te sostienen. Y lo que se carga a solas se rompe a solas.",
      "art": "gomahra-tercer-ojo"
     },
     {
@@ -11331,7 +11343,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Daikon",
-     "text": "No aguanta porque lo has intentado en solitario y con miedo. Levántate. Tu familia ha venido a buscarte y a sacarte de aquí: hoy el objetivo era sobrevivir, no vencer. Aprende la diferencia.",
+     "text": "No aguanta porque lo has intentado a solas y con miedo. Levántate. Tu familia ha venido a buscarte y a sacarte de aquí: hoy el objetivo era sobrevivir, no vencer. Aprende la diferencia.",
      "note": "llegando con Yuna y Niño Saito a buscar a {hero}, tras subir por la ruta de canales que Panzy fuerza a costa de su mejor invento",
      "art": "daikon-purificado",
      "arts": [
