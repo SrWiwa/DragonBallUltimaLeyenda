@@ -305,6 +305,17 @@ const SAGA5: Tuple[] = [
 ];
 export const SAGA5_CARD_IDS: ReadonlySet<string> = new Set(SAGA5.map((t) => t[0]));
 
+// Saga 6: Dioses Destructores Desertados, diseños aprobados por Jesús.
+// Banner propio bloqueado hasta completar el capítulo 308.
+const SAGA6: Tuple[] = [
+  ["boro", "Boro", "Dios Destructor Desertado", "DIVINA", "PHY", "orig/boro", 248, "tanque", "Hakai", "Juicio del Toro que Guardaba Mundos", undefined, "gacha"],
+  ["zaru", "Zaru", "Dios Destructor Desertado", "DIVINA", "STR", "orig/zaru", 246, "fisico", "Hakai", "El Fuerte Guarda la Entrada", undefined, "gacha"],
+  ["kroko", "Kroko", "Dios Destructor Desertado", "DIVINA", "INT", "orig/kroko", 247, "ki", "Hakai", "El Círculo que Cuenta Latidos", undefined, "gacha"],
+  ["vael", "Vael", "Dios Destructor Desertado", "DIVINA", "INT", "orig/vael", 258, "ki", "Hakai", "Esfera de la Balanza Rota", undefined, "gacha"],
+  ["raion", "Raion", "Dios Destructor Desertado", "DIVINA", "STR", "orig/raion", 252, "fisico", "Hakai", "Rugido del León sin Correa", undefined, "gacha"],
+];
+export const SAGA6_CARD_IDS: ReadonlySet<string> = new Set(SAGA6.map((t) => t[0]));
+
 const REAL: Tuple[] = [
   ["goku", "Goku", "Base", "SSR", "AGL", "real/goku-base", 130, "equilibrado", "Kamehameha", "Genkidama"],
   ["goku-ssj", "Goku", "Super Saiyan", "UR", "STR", "real/goku-ssj", 158, "equilibrado", "Kamehameha Instantáneo", "Super Kamehameha"],
@@ -460,6 +471,7 @@ export const CARDS: CardDef[] = [
   ...SAGA3.map((t) => toCard(t, "original")),
   ...SAGA4.map((t) => toCard(t, "original")),
   ...SAGA5.map((t) => toCard(t, "original")),
+  ...SAGA6.map((t) => toCard(t, "original")),
   ...REAL.map((t) => toCard(t, "real")),
 ];
 export const CARD_MAP = new Map(CARDS.map((c) => [c.id, c]));
@@ -932,6 +944,7 @@ export function isBannerLocked(banner: Banner, storyChapter: number): boolean {
   return !!banner.lockedUntilStory && storyChapter < banner.lockedUntilStory;
 }
 export function bannerLockProgress(banner: Banner, storyChapter: number): [number, number] {
+  if (banner.lockedUntilSaga === 6) return [Math.max(0, Math.min(60, storyChapter - 248)), 60];
   if (banner.lockedUntilSaga === 5) return [Math.max(0, Math.min(38, storyChapter - 210)), 38];
   if (banner.lockedUntilSaga === 4) return [Math.max(0, Math.min(60, storyChapter - 150)), 60];
   if (banner.lockedUntilSaga === 3) return [Math.max(0, Math.min(30, storyChapter - 120)), 30];
@@ -940,8 +953,10 @@ export function bannerLockProgress(banner: Banner, storyChapter: number): [numbe
 }
 export function bannerDescription(banner: Banner, storyChapter: number): string {
   if (banner.id !== "personajes-historia") return banner.desc;
-  const count = storyChapter >= 248 ? 132 : storyChapter >= 210 ? 125 : storyChapter >= 150 ? 113 : 106;
-  const saga3 = storyChapter >= 248
+  const count = storyChapter >= 308 ? 137 : storyChapter >= 248 ? 132 : storyChapter >= 210 ? 125 : storyChapter >= 150 ? 113 : 106;
+  const saga3 = storyChapter >= 308
+    ? "incluidas las 7 de la Saga 3, las 12 de la Saga 4, las 7 de Black Glacier y los 5 Dioses Desertados"
+    : storyChapter >= 248
     ? "incluidas las 7 de la Saga 3, las 12 de la Saga 4 y las 7 de Black Glacier"
     : storyChapter >= 210
     ? "incluidas las 7 de la Saga 3 y las 12 de la Saga 4"
@@ -1024,6 +1039,13 @@ export const BANNERS: Banner[] = [
     pool: (c) => SAGA5_CARD_IDS.has(c.id),
     rates: [["SR", 40], ["UR", 45], ["LR", 15]], lockedUntilStory: 248, lockedUntilSaga: 5,
   },
+  {
+    id: "saga-6", name: "Dioses Desertados",
+    desc: "Solo los Dioses Destructores Desertados: Boro, Zaru, Kroko, Vael y Raion (5 cartas DIVINA). Se desbloquea al completar la historia de los Dioses Desertados entera.",
+    cost1: 10, cost10: 100,
+    pool: (c) => SAGA6_CARD_IDS.has(c.id),
+    rates: [["DIVINA", 100]], lockedUntilStory: 308, lockedUntilSaga: 6,
+  },
 ];
 
 /** Pool real de un banner en tu ruta: fuera la contraparte que ya eres. */
@@ -1036,7 +1058,8 @@ export function bannerPoolForGender(
     // salen como destacadas aunque siga bloqueado.
     && (banner.id === "saga-3" || storyChapter >= 150 || !SAGA3_CARD_IDS.has(c.id))
     && (banner.id === "saga-4" || storyChapter >= 210 || !SAGA4_CARD_IDS.has(c.id))
-    && (banner.id === "saga-5" || storyChapter >= 248 || !SAGA5_CARD_IDS.has(c.id)));
+    && (banner.id === "saga-5" || storyChapter >= 248 || !SAGA5_CARD_IDS.has(c.id))
+    && (banner.id === "saga-6" || storyChapter >= 308 || !SAGA6_CARD_IDS.has(c.id)));
 }
 
 export function leagueFor(points: number, gender?: "chico" | "chica"): string {

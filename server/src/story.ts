@@ -3,6 +3,7 @@ import { CHAPTERS_SAGA2 } from "./story-saga2";
 import { CHAPTERS_SAGA3 } from "./story-saga3";
 import { CHAPTERS_SAGA4 } from "./story-saga4";
 import { CHAPTERS_SAGA5 } from "./story-saga5";
+import { CHAPTERS_SAGA6 } from "./story-saga6";
 // Saga 1: Saga de Morgana (60 capítulos, 5 arcos de 12).
 // Títulos, tipos, niveles recomendados, combates, recompensas y sinopsis
 // salen del documento de la saga aprobado por Pkm; los diálogos completos
@@ -64,6 +65,12 @@ export const STORY_ARCS: { arc: number; title: string; from: number; to: number 
   { arc: 24, title: "El ejército de Glacier", from: 227, to: 234 },
   { arc: 25, title: "Black Glacier", from: 235, to: 242 },
   { arc: 26, title: "Después del exterminio", from: 243, to: 248 },
+  { arc: 27, title: "La paz y las señales", from: 249, to: 258 },
+  { arc: 28, title: "El juicio de los desertados", from: 259, to: 268 },
+  { arc: 29, title: "Orígenes y hakai", from: 269, to: 278 },
+  { arc: 30, title: "El león y el Kaioshin", from: 279, to: 288 },
+  { arc: 31, title: "La esfera de Vael", from: 289, to: 298 },
+  { arc: 32, title: "Decidir sin venganza", from: 299, to: 308 },
 ];
 
 const CHAPTERS_SAGA1: Chapter[] = [
@@ -129,7 +136,7 @@ const CHAPTERS_SAGA1: Chapter[] = [
   {"id": 60, "title": "La última leyenda", "arc": 5, "arcTitle": "Morgana", "kind": "Combate final", "level": 60, "scene": "vacio", "sceneName": "Cráter de la puerta", "team": [{"cardId": "hero-ssj4", "level": 60}, {"cardId": "daikon-purificado", "level": 59}, {"cardId": "aka-kaioken", "level": 60}, {"cardId": "nasu-ssj", "level": 60}, {"cardId": "biru", "level": 60}, {"cardId": "glacier-final", "level": 61}], "enemies": [{"cardId": "zuke-maligno", "level": 59, "displayLabel": "Réplica maligna de Morgana"}, {"cardId": "bujin", "level": 59, "displayLabel": "Réplica de Morgana"}, {"cardId": "darkarak", "level": 59, "displayLabel": "Réplica de Morgana"}, {"cardId": "cellion-perfecto", "level": 60, "displayLabel": "Réplica de Morgana"}, {"cardId": "gomahra-monstruo", "level": 60, "displayLabel": "Réplica de Morgana"}, {"cardId": "morgana", "level": 62, "boss": true, "displayLabel": "Morgana con el poder de la puerta"}], "rewardStones": 390, "rewardZeni": 26000, "grantCards": ["morgana"]},
 ];
 
-export const CHAPTERS: Chapter[] = [...CHAPTERS_SAGA1, ...CHAPTERS_SAGA2, ...CHAPTERS_SAGA3, ...CHAPTERS_SAGA4, ...CHAPTERS_SAGA5];
+export const CHAPTERS: Chapter[] = [...CHAPTERS_SAGA1, ...CHAPTERS_SAGA2, ...CHAPTERS_SAGA3, ...CHAPTERS_SAGA4, ...CHAPTERS_SAGA5, ...CHAPTERS_SAGA6];
 
 /** Eventos guionizados de batalla de historia: transformación/fusión
  *  narrativa SOLO cuando el guion lo permite (turno o umbral de Vida).

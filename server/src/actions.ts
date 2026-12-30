@@ -7,7 +7,7 @@ import {
   canonicalTeamForGender, isBannerLocked, isCardVisibleForGender, isChosenCounterpartCard,
   mergeChosenCounterpartOwned, RARITY_XP_PER_DUPE, defaultEquipped, getCard,
   heroNameFor, leagueFor, learnedMoves, learnset, maxRarityTier, rarityTierForXp, seasonKey, xpForLevel,
-  SAGA3_CARD_IDS, SAGA4_CARD_IDS, SAGA5_CARD_IDS,
+  SAGA3_CARD_IDS, SAGA4_CARD_IDS, SAGA5_CARD_IDS, SAGA6_CARD_IDS,
   type Rarity,
 } from "./catalog";
 import {
@@ -1239,6 +1239,7 @@ export const Actions = {
           && (profile.storyChapter >= 150 || !SAGA3_CARD_IDS.has(c.id))
           && (profile.storyChapter >= 210 || !SAGA4_CARD_IDS.has(c.id))
           && (profile.storyChapter >= 248 || !SAGA5_CARD_IDS.has(c.id))
+          && (profile.storyChapter >= 308 || !SAGA6_CARD_IDS.has(c.id))
           && (c.rarity === "LR" || c.rarity === "DIVINA"));
         const divina = pool.filter((c) => c.rarity === "DIVINA");
         const lr = pool.filter((c) => c.rarity === "LR");

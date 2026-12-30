@@ -35,7 +35,7 @@ function write(p, text) {
 }
 
 // Lógica pura compartida, tal cual.
-for (const f of ["catalog.ts", "story.ts", "story-saga1-dialogue.ts", "story-saga2.ts", "story-saga3.ts", "story-saga4.ts", "story-saga5.ts", "battle-cuts.ts", "missions.ts", "engine.ts"]) {
+for (const f of ["catalog.ts", "story.ts", "story-saga1-dialogue.ts", "story-saga2.ts", "story-saga3.ts", "story-saga4.ts", "story-saga5.ts", "story-saga6.ts", "battle-cuts.ts", "missions.ts", "engine.ts"]) {
   cpSync(join(root, "server/src", f), join(src, "server", f));
 }
 // API local (misma superficie que las acciones del Space).
@@ -51,8 +51,8 @@ function artMap(file, prefix, exportName, expected) {
   const entries = keys.map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(`${prefix}${k}.webp`)},`).join("\n");
   return `export const ${exportName}: Record<string, string> = {\n${entries}\n};\n`;
 }
-write("art.ts", artMap("client/src/art.ts", "art/", "ART", 298)); // 277 de carta + 21 solo diálogo
-write("art-thumb.ts", artMap("client/src/art-thumb.ts", "art/thumb/", "ART_THUMB", 298));
+write("art.ts", artMap("client/src/art.ts", "art/", "ART", 325)); // 282 de carta + 43 solo diálogo
+write("art-thumb.ts", artMap("client/src/art-thumb.ts", "art/thumb/", "ART_THUMB", 325));
 
 // ui.tsx: escenas como ficheros art/scenes/*.webp
 let ui = read("client/src/ui.tsx");
@@ -281,7 +281,7 @@ writeFileSync(join(docs, "index.html"), `<!doctype html>
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <meta name="description" content="Dragon Ball: La Última Leyenda — RPG de batallas por turnos jugable en el navegador. Sagas 1-5 con 248 capítulos leídos en viñetas manga con efectos de pelea, explosiones, técnicas y transformaciones narrativas, 290 cartas (cada forma y fusión es una carta aparte: en combate no hay transformarse ni fusionarse, salvo eventos guionizados de historia), misiones infinitas, summons con banners de historia bloqueados hasta completar su saga y torneo contra IA local. Tu partida se guarda en este navegador." />
+    <meta name="description" content="Dragon Ball: La Última Leyenda — RPG de batallas por turnos jugable en el navegador. Sagas 1-6 con 308 capítulos leídos en viñetas manga con efectos de pelea, explosiones, técnicas y transformaciones narrativas, 295 cartas (cada forma y fusión es una carta aparte: en combate no hay transformarse ni fusionarse, salvo eventos guionizados de historia), misiones infinitas, summons con banners de historia bloqueados hasta completar su saga y torneo contra IA local. Tu partida se guarda en este navegador." />
     <link rel="icon" type="image/webp" sizes="192x192" href="${icon192Uri}" />
     <link rel="apple-touch-icon" sizes="192x192" href="${icon192Uri}" />
     <link rel="manifest" href="./manifest.webmanifest" />
