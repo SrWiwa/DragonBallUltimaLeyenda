@@ -11007,7 +11007,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "eis-shenron"
     },
     {
-     "speaker": "Nouva Shenron",
+     "speaker": "Nuova Shenron",
      "text": "Habla por ti, Eis. Yo solo quiero que dejen de usarnos como castigo. Si Gomahra cumple, los dragones dejaremos de ser la deuda de nadie.",
      "note": "más sereno, incómodo",
      "art": "nuova-shenron"
@@ -11708,7 +11708,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "eis-shenron"
     },
     {
-     "speaker": "Nouva Shenron",
+     "speaker": "Nuova Shenron",
      "text": "Eis, no. Esto no es libertad para los dragones. Es otra deuda. — (se aparta de la puerta) — Yo no cruzo para conquistar. Que Gomahra lo apunte en su lista.",
      "note": "mirando a los niños namekianos evacuados",
      "art": "nuova-shenron"
