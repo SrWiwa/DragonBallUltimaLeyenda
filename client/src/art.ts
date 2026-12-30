@@ -280,6 +280,25 @@ import a323 from "./assets/orig/tsura.webp";
 import a324 from "./assets/orig/tsuon.webp";
 import a325 from "./assets/orig/bulma.webp";
 import a326 from "./assets/orig/madre-de-aka.webp";
+import a327 from "./assets/orig/presentadora.webp";
+import a328 from "./assets/orig/satan-jr.webp";
+import a329 from "./assets/orig/neva.webp";
+import a330 from "./assets/orig/giru.webp";
+import a331 from "./assets/orig/chichi.webp";
+import a332 from "./assets/orig/gohan-nino.webp";
+import a333 from "./assets/orig/kibito-joven.webp";
+import a334 from "./assets/orig/goku-nino-gt.webp";
+import a335 from "./assets/orig/dende.webp";
+import a336 from "./assets/orig/dabura.webp";
+import a337 from "./assets/orig/nailo-joven.webp";
+import a338 from "./assets/orig/anciano-gimnasio.webp";
+import a339 from "./assets/orig/anciano-glind.webp";
+import a340 from "./assets/orig/enfermera.webp";
+import a341 from "./assets/orig/soldados-parasitados.webp";
+import a342 from "./assets/orig/anciana-matriarca.webp";
+import a343 from "./assets/orig/anciana-del-gato.webp";
+import a344 from "./assets/orig/alma-anciana.webp";
+import a345 from "./assets/orig/madre-yuna-yuto.webp";
 
 
 export const ART: Record<string, string> = {
@@ -562,4 +581,23 @@ export const ART: Record<string, string> = {
   "orig/tsuon": a324,
   "orig/bulma": a325,
   "orig/madre-de-aka": a326,
+  "orig/presentadora": a327,
+  "orig/satan-jr": a328,
+  "orig/neva": a329,
+  "orig/giru": a330,
+  "orig/chichi": a331,
+  "orig/gohan-nino": a332,
+  "orig/kibito-joven": a333,
+  "orig/goku-nino-gt": a334,
+  "orig/dende": a335,
+  "orig/dabura": a336,
+  "orig/nailo-joven": a337,
+  "orig/anciano-gimnasio": a338,
+  "orig/anciano-glind": a339,
+  "orig/enfermera": a340,
+  "orig/soldados-parasitados": a341,
+  "orig/anciana-matriarca": a342,
+  "orig/anciana-del-gato": a343,
+  "orig/alma-anciana": a344,
+  "orig/madre-yuna-yuto": a345,
 };

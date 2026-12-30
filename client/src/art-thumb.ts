@@ -279,6 +279,25 @@ import a323 from "./assets/thumb/orig/tsura.webp";
 import a324 from "./assets/thumb/orig/tsuon.webp";
 import a325 from "./assets/thumb/orig/bulma.webp";
 import a326 from "./assets/thumb/orig/madre-de-aka.webp";
+import a327 from "./assets/thumb/orig/presentadora.webp";
+import a328 from "./assets/thumb/orig/satan-jr.webp";
+import a329 from "./assets/thumb/orig/neva.webp";
+import a330 from "./assets/thumb/orig/giru.webp";
+import a331 from "./assets/thumb/orig/chichi.webp";
+import a332 from "./assets/thumb/orig/gohan-nino.webp";
+import a333 from "./assets/thumb/orig/kibito-joven.webp";
+import a334 from "./assets/thumb/orig/goku-nino-gt.webp";
+import a335 from "./assets/thumb/orig/dende.webp";
+import a336 from "./assets/thumb/orig/dabura.webp";
+import a337 from "./assets/thumb/orig/nailo-joven.webp";
+import a338 from "./assets/thumb/orig/anciano-gimnasio.webp";
+import a339 from "./assets/thumb/orig/anciano-glind.webp";
+import a340 from "./assets/thumb/orig/enfermera.webp";
+import a341 from "./assets/thumb/orig/soldados-parasitados.webp";
+import a342 from "./assets/thumb/orig/anciana-matriarca.webp";
+import a343 from "./assets/thumb/orig/anciana-del-gato.webp";
+import a344 from "./assets/thumb/orig/alma-anciana.webp";
+import a345 from "./assets/thumb/orig/madre-yuna-yuto.webp";
 
 export const ART_THUMB: Record<string, string> = {
   "orig/protagonista-base": a0,
@@ -560,4 +579,23 @@ export const ART_THUMB: Record<string, string> = {
   "orig/tsuon": a324,
   "orig/bulma": a325,
   "orig/madre-de-aka": a326,
+  "orig/presentadora": a327,
+  "orig/satan-jr": a328,
+  "orig/neva": a329,
+  "orig/giru": a330,
+  "orig/chichi": a331,
+  "orig/gohan-nino": a332,
+  "orig/kibito-joven": a333,
+  "orig/goku-nino-gt": a334,
+  "orig/dende": a335,
+  "orig/dabura": a336,
+  "orig/nailo-joven": a337,
+  "orig/anciano-gimnasio": a338,
+  "orig/anciano-glind": a339,
+  "orig/enfermera": a340,
+  "orig/soldados-parasitados": a341,
+  "orig/anciana-matriarca": a342,
+  "orig/anciana-del-gato": a343,
+  "orig/alma-anciana": a344,
+  "orig/madre-yuna-yuto": a345,
 };
