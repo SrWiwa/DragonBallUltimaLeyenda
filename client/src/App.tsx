@@ -670,11 +670,33 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
     const scenes = SAGA1_DIALOGUE[selected.id] ?? SAGA2_DIALOGUE[selected.id] ?? SAGA3_DIALOGUE[selected.id] ?? SAGA4_DIALOGUE[selected.id] ?? SAGA5_DIALOGUE[selected.id] ?? [];
     const done = selected.id <= progress;
     // El combate jugable va antes de la narración que lo resuelve:
-    // primera escena (presentación), combate, y después el resto.
+    // presentación, combate, y después las viñetas pertinentes
+    // (huida, derrota o victoria, según la historia).
     const splitAt = selected.noBattle || scenes.length < 2 ? scenes.length
       : selected.id === 40 ? 2 : 1;
-    const shownScenes = phase === "pre" ? scenes.slice(0, splitAt) : scenes.slice(splitAt);
-    const isLastScene = reachedEnd;
+    // En estos capítulos la primera escena ya narra la pelea o su
+    // resultado, así que el corte va por línea, antes de esa narración:
+    // el resto de la escena 1 se lee después del combate.
+    const PRE_LINE_CUT: Record<number, number> = {
+      43: 15, // la esfera de Biru cae
+      60: 0, // Morgana ya ataca con universos en la primera línea
+      110: 5, // Sylthara pica y Yuna salta
+      111: 5, // Brukk golpea y la línea aguanta
+      115: 6, // «Y pelearon»
+    };
+    const lineCut = phase === "pre" && !selected.noBattle
+      ? PRE_LINE_CUT[selected.id] : undefined;
+    const shownScenes = phase === "pre"
+      ? (lineCut !== undefined
+        ? (lineCut > 0 && scenes[0]
+          ? [{ ...scenes[0], lines: scenes[0].lines.slice(0, lineCut) }]
+          : [])
+        : scenes.slice(0, splitAt))
+      : (PRE_LINE_CUT[selected.id] !== undefined && scenes[0]
+        ? [{ ...scenes[0], lines: scenes[0].lines.slice(PRE_LINE_CUT[selected.id]) },
+          ...scenes.slice(1)]
+        : scenes.slice(splitAt));
+    const isLastScene = reachedEnd || shownScenes.length === 0;
     const render = (text: string) => renderStoryText(text, heroName, gender);
     return (
       <div className="fixed inset-0 z-[60] flex flex-col overflow-hidden bg-[#070b1e] px-2 pb-safe pt-safe sm:px-3">
@@ -701,7 +723,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
         {scenes.length > 0 && (
           <div className="min-h-0 flex-1">
           <MangaReader key={`${selected.id}-${phase}`} chapterId={selected.id} scene={selected.scene}
-            scenes={shownScenes} sceneOffset={phase === "post" ? splitAt : 0}
+            scenes={shownScenes} sceneOffset={phase === "post" && PRE_LINE_CUT[selected.id] === undefined ? splitAt : 0}
             heroName={heroName} gender={gender}
             onReachEnd={setReachedEnd} />
           </div>
@@ -763,6 +785,13 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
                   <p className="text-sm font-semibold text-[var(--dim)]">
                     Al repetirlo ganas una parte de gemas, zeni y XP, sin cartas nuevas.
                   </p>
+                )}
+                {done && (
+                  <button type="button"
+                    onClick={() => { setReachedEnd(false); setPhase("post"); }}
+                    className="w-full rounded-2xl bg-white/10 py-3 font-bold text-white ring-1 ring-white/25">
+                    Leer el resto sin combatir
+                  </button>
                 )}
               </>
             )}
