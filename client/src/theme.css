@@ -237,3 +237,7 @@ body {
 .anim-bubble-pop{animation:bubble-pop .38s cubic-bezier(.2,1.4,.4,1) both}
 .card-modern{transition:transform .18s ease}
 .card-modern:hover{transform:translateY(-4px) scale(1.02)}
+@keyframes summon-beams { from { transform: rotate(0deg) scale(.6); opacity:0; } 40% { opacity:1; } to { transform: rotate(200deg) scale(1.6); opacity:0; } }
+.anim-summon-beams { animation: summon-beams 1.7s ease-out both; background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(250,204,21,.5) 0deg 4deg, transparent 4deg 18deg); }
+@keyframes card-burst { 0% { transform: scale(.4) rotateY(90deg); filter: brightness(3); } 55% { transform: scale(1.08) rotateY(0); filter: brightness(1.6); } 100% { transform: scale(1); filter: brightness(1); } }
+.anim-card-reveal { animation: card-burst .8s cubic-bezier(.2,1.4,.4,1) both; }

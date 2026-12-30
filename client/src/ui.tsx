@@ -368,8 +368,8 @@ export function CardTile({ card, heroName, level, owned = true, dupes = 0, rarit
           <span className="block font-bold leading-tight text-white/90" style={{ fontSize: small ? 9 : 11 }}>
             {card.form}{level ? ` · Nv ${level}` : ""}
           </span>
-          <span className="font-display block leading-none text-yellow-300" style={{ fontSize: small ? 13 : 20 }}>
-            {"★".repeat(RARITY_STYLE[eff].stars)} · {card.power}
+          <span className="font-display block leading-none text-yellow-300 drop-shadow-[0_2px_2px_rgba(0,0,0,.8)]" style={{ fontSize: small ? 18 : 30 }}>
+            {card.power}
           </span>
         </div>
         {onClick && (
