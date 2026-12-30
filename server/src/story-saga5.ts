@@ -1688,7 +1688,7 @@ export const SAGA5_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "tsura"
     },
     {
-     "speaker": "Kaito",
+     "speaker": "Kai",
      "text": "Se retiran demasiado contentos para haber perdido. Nos han usado de examen.",
      "art": "kaito-kaioken"
     },

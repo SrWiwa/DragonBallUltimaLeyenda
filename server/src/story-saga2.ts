@@ -717,7 +717,7 @@ export const CHAPTERS_SAGA2: Chapter[] = [
     "level": 80
    },
    {
-    "cardId": "aka",
+    "cardId": "aka-kaioken",
     "level": 80
    },
    {
@@ -725,7 +725,7 @@ export const CHAPTERS_SAGA2: Chapter[] = [
     "level": 80
    },
    {
-    "cardId": "nasu",
+    "cardId": "nasu-ssj",
     "level": 80
    }
   ],

@@ -151,13 +151,14 @@ for (const c of CHAPTERS) {
       lines += 1;
       if (line.art) check(CARD_MAP.has(line.art), `arte viñeta inexistente ${line.art} cap ${c.id}`);
       for (const a of line.arts ?? []) check(CARD_MAP.has(a), `arte grupo inexistente ${a} cap ${c.id}`);
-      // Consistencia de arte: Lapis y Rudo siempre con su arte base;
-      // Kaito (fusión de Kai y Kaio) con kaito-fusion hasta separarse en
-      // el capítulo 50, y Kai humano con kaito desde ahí (y en el
-      // flashback de su muerte, capítulo 4, antes de fusionarse).
-      const fixedArt = { Lapis: "lapis", Rudo: "rudo", Kaito: "kaito-fusion", Kai: "kaito", "Kaio del Norte": "kaio-del-norte", "Voz de Kaio del Norte": "kaio-del-norte" }[line.speaker];
-      if (fixedArt) check(line.art === fixedArt,
-        `arte inconsistente ${line.speaker}: ${line.art} != ${fixedArt} cap ${c.id}`);
+      // Consistencia de arte: cada uno con su arte propio, base o su
+      // transformación (Lapis/Rudo Súper, Kai Kaio-ken); Kaito (fusión
+      // de Kai y Kaio) solo con kaito-fusion hasta separarse en el
+      // capítulo 50, y Kai humano con kaito/kaito-kaioken desde ahí
+      // (y en el flashback de su muerte, capítulo 4).
+      const allowedArt = { Lapis: ["lapis", "lapis-super"], Rudo: ["rudo", "rudo-super"], Kaito: ["kaito-fusion"], Kai: ["kaito", "kaito-kaioken"], "Kaio del Norte": ["kaio-del-norte"], "Voz de Kaio del Norte": ["kaio-del-norte"] }[line.speaker];
+      if (allowedArt) check(allowedArt.includes(line.art),
+        `arte inconsistente ${line.speaker}: ${line.art} no es ${allowedArt.join("/")} cap ${c.id}`);
       // Tramos Kai/Kaito/Kaio: Kai humano solo en el flashback del cap. 4
       // (antes de fusionarse) y desde la escena 5 del cap. 50 (separados);
       // Kaito fusión en todo el tramo fusionado (caps. 1-50, hasta la
@@ -172,7 +173,7 @@ for (const c of CHAPTERS) {
         (c.id === 4 && sceneIdx >= 2 && sceneIdx <= 4) || c.id === 50 || c.id >= 151,
         `Kaio aparte fuera de tramo cap ${c.id} escena ${sceneIdx + 1}`);
       // Ninguna viñeta con arte de diseño equivocado, hable quien hable.
-      if (line.art === "kaito" && c.id < 151) check(line.speaker === "Kai",
+      if ((line.art === "kaito" || line.art === "kaito-kaioken") && c.id < 151) check(line.speaker === "Kai",
         `arte Kai humano sin Kai cap ${c.id}: ${line.speaker}`);
       if (line.art === "kaito-fusion") check(line.speaker === "Kaito",
         `arte Kaito fusión sin Kaito cap ${c.id}: ${line.speaker}`);

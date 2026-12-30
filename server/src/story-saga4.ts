@@ -622,6 +622,16 @@ export const CHAPTERS_SAGA4: Chapter[] = [
     "cardId": "zhalia",
     "level": 132,
     "boss": true
+   },
+   {
+    "cardId": "soldado-raso-glacier",
+    "level": 130,
+    "displayLabel": "Soldado de Zhalia"
+   },
+   {
+    "cardId": "soldado-raso-glacier",
+    "level": 130,
+    "displayLabel": "Soldado de Zhalia"
    }
   ],
   "rewardStones": 263,
@@ -805,7 +815,7 @@ export const CHAPTERS_SAGA4: Chapter[] = [
   "enemies": [
    {
     "cardId": "soldado-raso-glacier",
-    "level": 128,
+    "level": 133,
     "displayLabel": "Soldado de Vharos"
    },
    {
