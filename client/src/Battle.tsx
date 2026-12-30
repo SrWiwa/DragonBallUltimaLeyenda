@@ -286,7 +286,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
         {(fx?.kind === "storyEvent" || fx?.kind === "ultimate" || fx?.kind === "phase") && (
           <div aria-hidden className="anim-flash pointer-events-none absolute inset-0 z-30 bg-white" />
         )}
-        <div className="relative h-[min(56dvh,640px)] min-h-[360px] sm:min-h-[440px] lg:h-[min(58dvh,620px)] lg:min-h-[460px]">
+        <div className="relative h-[min(48dvh,560px)] min-h-[340px] sm:min-h-[400px] lg:h-[min(46dvh,520px)] lg:min-h-[400px]">
           {/* Rival: sprite y HUD arriba a la derecha */}
           <div className="absolute right-2 top-2 z-20 w-full">
             <Plate fighter={shownFighter(foeFighter, foeSide)} team={foe} align="right" />
@@ -444,7 +444,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
                     else if (id === "ki") choose({ kind: "charge" });
                     else onAbandon?.();
                   }}
-                  className={`battle-pill px-6 py-3 font-display text-3xl text-white ${sel === id ? "battle-pill-selected" : ""}`}
+                  className={`battle-pill px-6 py-2 font-display text-2xl text-white ${sel === id ? "battle-pill-selected" : ""}`}
                   style={{ background: bg }}>
                   {sel === id ? "▶ " : ""}{label}
                 </button>

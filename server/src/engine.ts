@@ -314,7 +314,7 @@ function doSwitch(s: BattleState, side: "a" | "b", index: number) {
   prev.combo = 0; prev.guard = false; prev.exposedTurns = 0;
   team.active = index;
   pushEvent(s, { side, kind: "switch" });
-  const statusNote = next.status ? ` Entra ${next.status === "quemadura" ? "quemado" : "paralizado"}: el estado no se cura en el banquillo.` : "";
+  const statusNote = next.status ? ` Entra ${next.status === "quemadura" ? "con quemadura" : "con parálisis"}: el estado no se cura en el banquillo.` : "";
   s.log.push(`${fighterName(prev)} se retira. ¡Entra ${fighterName(next)}!${statusNote}`);
 }
 
@@ -445,7 +445,7 @@ function applyStatus(s: BattleState, atk: Fighter, def: Fighter, defSide: "a" | 
   pushEvent(s, { side: defSide, kind: "status", note: sc.status === "quemadura" ? "🔥 ¡Quemadura!" : "⚡ ¡Parálisis!" });
   s.log.push(sc.status === "quemadura"
     ? `🔥 ¡${fighterName(def)} sufre QUEMADURA! Perderá Vida cada turno y su Ataque físico baja.`
-    : `⚡ ¡${fighterName(def)} queda PARALIZADO! Su Velocidad se desploma y a veces no podrá atacar.`);
+    : `⚡ ¡${fighterName(def)} queda con PARÁLISIS! Su Velocidad se desploma y a veces no podrá atacar.`);
   void atk;
 }
 
@@ -483,7 +483,7 @@ function doAttack(s: BattleState, atkTeam: TeamState, defTeam: TeamState, move: 
     return;
   }
   if (atk.status === "paralisis" && rand(s) < 0.25) {
-    pushEvent(s, { side, kind: "status", moveName: move.name, note: "⚡ ¡Paralizado!" });
+    pushEvent(s, { side, kind: "status", moveName: move.name, note: "⚡ ¡Parálisis!" });
     s.log.push(`⚡ La parálisis frena a ${fighterName(atk)}: no puede usar ${move.name}.`);
     return;
   }
@@ -741,7 +741,7 @@ export function resolveRound(s: BattleState, rawA: Choice, rawB: Choice): Battle
       // La parálisis puede frenarlo sin consumirlo (se comprueba en doAttack
       // para ataques normales; aquí se protege el ultimate).
       if (fighter.status === "paralisis" && rand(s) < 0.25) {
-        pushEvent(s, { side, kind: "status", note: "⚡ ¡Paralizado!" });
+        pushEvent(s, { side, kind: "status", note: "⚡ ¡Parálisis!" });
         s.log.push(`⚡ La parálisis frena a ${fighterName(fighter)}: guarda su ultimate para otro turno.`);
         continue;
       }

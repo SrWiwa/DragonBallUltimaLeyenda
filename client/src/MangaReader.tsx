@@ -497,7 +497,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
             </span>
           )}
           {!isLast && (
-            <span aria-hidden className="absolute bottom-16 right-3 z-[8] rounded-full bg-black/65 px-2.5 py-0.5 text-xs font-black text-white ring-1 ring-white/40">
+            <span aria-hidden className="absolute bottom-32 right-3 z-[8] rounded-full bg-black/65 px-2.5 py-0.5 text-xs font-black text-white ring-1 ring-white/40">
               Toca para seguir ▸
             </span>
           )}
