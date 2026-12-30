@@ -829,8 +829,8 @@ function Collection({ mode, data, invalidate, setNotice, openZoom, openInfo }: {
   [search, rarity, type, category, onlyOwned, data.owned, heroName, gender]);
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-2">
-      <section className="shrink-0">
+    <div className="h-full min-h-0 space-y-2 overflow-y-auto pb-4 pr-1">
+      <section>
         <h1 className="font-display text-xl text-orange-300 sm:text-2xl">Tu mazo ({team.length}/6) · Cartas ({data.owned.length}/{visibleCards.length})</h1>
         <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6 sm:gap-2">
           {team.map((id) => {
@@ -850,7 +850,7 @@ function Collection({ mode, data, invalidate, setNotice, openZoom, openInfo }: {
           ))}
         </div>
       </section>
-      <section className="flex min-h-0 flex-1 flex-col gap-2">
+      <section className="flex flex-col gap-2">
         <div className="grid grid-cols-2 gap-1.5 pb-1 sm:flex">
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar carta…" aria-label="Buscar carta"
             className="min-w-0 flex-1 basis-40 rounded-2xl bg-[var(--surface)] px-3 py-2 font-semibold ring-1 ring-white/15 outline-none" />
@@ -878,7 +878,7 @@ function Collection({ mode, data, invalidate, setNotice, openZoom, openInfo }: {
           </button>
         </div>
         {cards.length === 0 && <p className="rounded-2xl bg-[var(--surface)] p-3 font-semibold">Ninguna carta con esos filtros.</p>}
-        <div className="grid min-h-0 flex-1 auto-rows-min grid-cols-3 content-start gap-2 overflow-y-scroll pr-1 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
+        <div className="grid auto-rows-min grid-cols-3 content-start gap-2 pr-1 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
           {cards.slice(0, visible).map((c) => {
             const o = ownedMap.get(c.id);
             return (
