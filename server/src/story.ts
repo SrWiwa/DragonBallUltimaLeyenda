@@ -12,7 +12,7 @@ import { CHAPTERS_SAGA2 } from "./story-saga2";
 // Daikon purificado vive como mentor; {hero} no pasa del SSJ4 en esta saga.
 // Niveles parejos: enemigos normales a ±1-2 del nivel recomendado y jefes
 // como máximo +2-3 (validado por cálculo contra statsAt en scripts/).
-export type SceneId = "ciudad" | "paramo" | "namek" | "torneo" | "laboratorio" | "demonio" | "bills" | "vacio";
+export type SceneId = "ciudad" | "paramo" | "namek" | "torneo" | "laboratorio" | "demonio" | "bills" | "vacio" | "casa" | "playa" | "atalaya" | "sala" | "dojo" | "templo" | "capital";
 
 export interface StoryFighter {
   cardId: string; level: number; boss?: boolean;

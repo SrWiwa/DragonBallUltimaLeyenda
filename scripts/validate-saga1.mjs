@@ -8,7 +8,7 @@ import { CHAPTERS, STORY_ARCS, STORY_BATTLE_EVENTS, renderStoryText } from "../s
 import { SAGA1_DIALOGUE } from "../server/src/story-saga1-dialogue.ts";
 import { SAGA2_DIALOGUE } from "../server/src/story-saga2.ts";
 const DIALOGUE = { ...SAGA1_DIALOGUE, ...SAGA2_DIALOGUE };
-import { aiChoice, createBattle, estimateDamage, resolveRound } from "../server/src/engine.ts";
+import { aiChoice, canUltimate, createBattle, estimateDamage, resolveRound } from "../server/src/engine.ts";
 import { classifyStoryLine, isFlashbackScene, FLASHBACK_SCENES } from "../client/src/story-effects.ts";
 import {
   MISSIONS, allMissionStates, missionGoal, missionReward, missionState,
@@ -34,8 +34,8 @@ CHAPTERS.forEach((c, i) => {
     check(c.enemies.length === 0, `capítulo sin combate con enemigos ${c.id}`);
     check(!/combate/i.test(c.kind), `etiqueta contradictoria cap ${c.id}: "${c.kind}" + Solo historia`);
   } else {
-    check(c.team.length >= 2 && c.team.length <= 6, `equipo cap ${c.id}: ${c.team.length}`);
-    check(c.enemies.length >= 2 && c.enemies.length <= 6, `enemigos cap ${c.id}: ${c.enemies.length}`);
+    check(c.team.length >= 1 && c.team.length <= 6, `equipo cap ${c.id}: ${c.team.length}`);
+    check(c.enemies.length >= 1 && c.enemies.length <= 6, `enemigos cap ${c.id}: ${c.enemies.length}`);
     for (const f of c.team) {
       check(f.level - c.level >= -2 && f.level - c.level <= 1, `nivel aliado cap ${c.id}: ${f.cardId} ${f.level} vs ${c.level}`);
     }
@@ -294,6 +294,54 @@ for (const [chapterId, pattern] of [
   }
 }
 
+
+// Siete errores J.A.R.V.I.S. Saga 2 + auditoría similar.
+{
+  const byId = Object.fromEntries(CHAPTERS.map((c) => [c.id, c]));
+  check(byId[61].scene === "casa", "cap 61 fondo no es casa junto al río");
+  check(byId[62].scene === "playa", "cap 62 fondo no es playa");
+  check(byId[83].scene === "sala", "cap 83 fondo no es Sala");
+  check(byId[120].scene === "capital", "cap 120 fondo no es capital");
+  const lines = (id) => SAGA2_DIALOGUE[id].flatMap((sc) => sc.lines).filter((l) => l.speaker !== "Semilla");
+  check(lines(62)[0].arts?.includes("kameshi"), "cap 62 viñeta 1 sin Kameshi");
+  check(lines(62)[15].arts?.includes("kameshi"), "cap 62 viñeta 16 sin Kameshi");
+  check(lines(83).some((l) => l.art === "nino-saito-ssj" || l.arts?.includes("nino-saito-ssj")),
+    "cap 83 sin arte Niño Saito SSJ");
+  check(!lines(98).some((l) => l.text.startsWith(". ")), "cap 98 punto suelto");
+  check(!lines(98).some((l) => l.arts?.includes("kaito")), "cap 98 Kai haciendo de Kibito");
+  check(lines(98)[0].arts?.includes("escaro"), "cap 98 viñeta 1 sin Escaro");
+  const last104 = lines(104).at(-1);
+  check(last104.arts?.includes("yuna") && last104.arts?.includes("nino-saito"),
+    "cap 104 Yuna/Saito no visibles en la última viñeta");
+  check(SAGA2_DIALOGUE[120][0].flashback === false, "cap 120 presente marcado flashback");
+  check(lines(120)[0].arts?.includes("naraka"), "cap 120 Naraka no visible");
+  check(lines(120).at(-1).text.startsWith("SAGA 3"), "cap 120 viñeta final sin SAGA 3");
+  for (const [id, pattern] of [
+    [61, /pelear y divertirse/], [61, /eco del estadio/],
+    [62, /se entrena para vivir mejor/], [64, /comprar sin pelearse/],
+    [71, /el estadio explota/], [72, /pelear por sobrevivir/],
+    [85, /detrás de cada explosión/], [94, /se partió en dos ecos/],
+    [103, /Gohan, niño, llora/], [107, /mira a Goku pelear/],
+    [118, /Nadie donó ki/],
+  ]) {
+    for (const scene of SAGA2_DIALOGUE[id]) for (const line of scene.lines) {
+      if (pattern.test(line.text)) {
+        const fx = classifyStoryLine(line, { chapterId: id, sceneTitle: scene.title });
+        check(!["pelea", "impacto", "explosion"].includes(fx.kind),
+          `efecto tranquilo cap ${id}: ${line.text.slice(0, 60)}`);
+      }
+    }
+  }
+  // Combate 63: asalto contenido parejo y ultimate imposible de apertura.
+  check(byId[63].enemies[0].cardId === "yuna" && byId[63].team.length === byId[63].enemies.length,
+    "cap 63 no es el asalto contenido y parejo contra Yuna");
+  const st = createBattle(byId[63].team, byId[63].enemies, 1);
+  for (const f of [...st.a.fighters, ...st.b.fighters]) {
+    f.ki = f.maxKi;
+    check(!canUltimate(f), `ultimate de apertura disponible: ${f.cardId}`);
+  }
+  console.log("siete errores Saga 2: fondos, artes, presente, SAGA 3 y ultimate de apertura OK");
+}
 
 if (errors.length) {
   console.error(`\n${errors.length} errores:`);

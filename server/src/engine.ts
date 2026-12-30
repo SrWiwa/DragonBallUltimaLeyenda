@@ -70,6 +70,8 @@ export interface Fighter {
   // v15
   status: StatusKind | null; statusTurns: number;
   combo: number; guard: boolean; exposedTurns: number;
+  /** Turnos hasta poder soltar el primer ultimate: nada de apertura. */
+  ultimateDelay?: number;
   boss: boolean; phase: number;
   anonymous?: boolean;
 }
@@ -137,10 +139,10 @@ function makeFighter(input: FighterInput): Fighter {
   return {
     cardId: card.id, level: input.level, rarityTier: input.rarityTier ?? 0,
     displayName: input.displayName ?? card.name,
-    hp: stats.hp, maxHp: stats.hp, ki: Math.round(stats.kiMax * 0.45), maxKi: stats.kiMax,
+    hp: stats.hp, maxHp: stats.hp, ki: Math.round(stats.kiMax * 0.35), maxKi: stats.kiMax,
     equipped: equipped.slice(0, 4), ultimateUsed: false,
     atkStage: 0, defStage: 0, spdStage: 0, stunned: false, fainted: false,
-    status: null, statusTurns: 0, combo: 0, guard: false, exposedTurns: 0,
+    status: null, statusTurns: 0, combo: 0, guard: false, exposedTurns: 0, ultimateDelay: 2,
     boss: !!input.boss, phase: 1, anonymous: !!input.anonymous,
   };
 }
@@ -162,7 +164,7 @@ export function normalizeState(s: BattleState): BattleState {
       // El ultimate vuelve a ser repetible al llegar el Ki al 80%: un estado
       // guardado con ultimateUsed=true no debe seguir bloqueándolo.
       f.ultimateUsed = false;
-      f.status ??= null; f.statusTurns ??= 0; f.combo ??= 0;
+      f.status ??= null; f.statusTurns ??= 0; f.combo ??= 0; f.ultimateDelay ??= 0;
       f.guard ??= false; f.exposedTurns ??= 0; f.boss ??= false; f.phase ??= 1;
     }
   }
@@ -222,7 +224,7 @@ export function equippedMoves(f: Fighter): MoveDef[] {
  *  vez. Al usarlo consume todo el Ki y deja expuesto. */
 export const ULTIMATE_KI_RATIO = 0.8;
 export function canUltimate(f: Fighter): boolean {
-  return f.ki >= f.maxKi * ULTIMATE_KI_RATIO;
+  return (f.ultimateDelay ?? 0) <= 0 && f.ki >= f.maxKi * ULTIMATE_KI_RATIO;
 }
 
 const stageMult = (stage: number) => stage >= 0 ? 1 + stage * 0.22 : 1 / (1 - stage * 0.22);
@@ -655,6 +657,7 @@ function endOfRound(s: BattleState) {
       }
     }
     if (!f.fainted) gainKi(f, 0.12);
+    if ((f.ultimateDelay ?? 0) > 0) f.ultimateDelay = (f.ultimateDelay ?? 0) - 1;
     f.guard = false;
     if (f.exposedTurns > 0) f.exposedTurns -= 1;
   }

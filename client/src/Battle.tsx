@@ -13,7 +13,8 @@ import type { SceneId } from "../../server/src/story";
 import { music } from "./music";
 import { CharacterArt, RarityBadge, SceneBg, TypeEmblem, epicNameSize } from "./ui";
 
-// HUD compacto de esquina: nunca tapa al personaje (va en la esquina opuesta)
+// HUD compacto alineado con su sprite: rival arriba a la derecha y jugador
+// abajo a la izquierda, desplazados para no tapar cabeza ni cuerpo.
 function Plate({ fighter, team, align }: { fighter: Fighter; team: TeamState; align: "left" | "right" }) {
   const card = fighterCard(fighter);
   const name = fighterName(fighter);
@@ -281,12 +282,12 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
         {(fx?.kind === "storyEvent" || fx?.kind === "ultimate" || fx?.kind === "phase") && (
           <div aria-hidden className="anim-flash pointer-events-none absolute inset-0 z-30 bg-white" />
         )}
-        <div className="relative h-[min(42dvh,500px)] min-h-[300px] sm:min-h-[372px] lg:h-[min(58dvh,620px)]">
-          {/* Rival: grande arriba a la derecha; su HUD, esquina opuesta */}
-          <div className="absolute left-2 top-2 z-20 w-full">
-            <Plate fighter={shownFighter(foeFighter, foeSide)} team={foe} align="left" />
+        <div className="relative h-[min(42dvh,500px)] min-h-[300px] sm:min-h-[372px] lg:h-[min(42dvh,470px)] lg:min-h-[360px]">
+          {/* Rival: sprite y HUD arriba a la derecha */}
+          <div className="absolute right-2 top-2 z-20 w-full">
+            <Plate fighter={shownFighter(foeFighter, foeSide)} team={foe} align="right" />
           </div>
-          <div className="absolute right-0 top-[8%] z-10 h-[58%] w-[52%] lg:w-[46%]">
+          <div className="absolute right-0 top-[20%] z-10 h-[52%] w-[52%] lg:w-[46%]">
             <div className="relative h-full">
               <CharacterArt key={shownFighter(foeFighter, foeSide).cardId + foe.active} card={fighterCard(shownFighter(foeFighter, foeSide))}
                 displayName={fighterName(foeFighter)} rarityTier={foeFighter.rarityTier} showLabel={false}
@@ -295,8 +296,8 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
             </div>
             <div className="mx-auto -mt-2 h-3.5 w-3/5 rounded-[50%] bg-black/55 blur-[4px]" aria-hidden />
           </div>
-          {/* Tu luchador: grande abajo a la izquierda; su HUD, esquina opuesta */}
-          <div className="absolute bottom-[2%] left-0 z-10 h-[68%] w-[58%] lg:w-[50%]">
+          {/* Tu luchador: sprite y HUD abajo a la izquierda */}
+          <div className="absolute bottom-[17%] left-0 z-10 h-[58%] w-[58%] lg:w-[50%]">
             <div className="relative h-full">
               <CharacterArt key={shownFighter(myFighter, mySide).cardId + me.active} card={fighterCard(shownFighter(myFighter, mySide))}
                 displayName={fighterName(myFighter)} rarityTier={myFighter.rarityTier} showLabel={false}
@@ -305,8 +306,8 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
             </div>
             <div className="mx-auto -mt-2 h-4 w-3/5 rounded-[50%] bg-black/55 blur-[4px]" aria-hidden />
           </div>
-          <div className="absolute bottom-2 right-2 z-20 w-full">
-            <Plate fighter={shownFighter(myFighter, mySide)} team={me} align="right" />
+          <div className="absolute bottom-2 left-2 z-20 w-full">
+            <Plate fighter={shownFighter(myFighter, mySide)} team={me} align="left" />
           </div>
           {/* Proyectil de Ki */}
           {fx && (fx.kind === "ki" || fx.kind === "ultimate") && (
@@ -343,7 +344,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
           {(() => {
             const mult = typeMultiplier(fighterCard(myFighter).type, fighterCard(foeFighter).type);
             return (
-              <span className={`absolute right-2 top-9 z-20 max-w-[68%] truncate whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-black text-white ring-1 ${
+              <span className={`absolute left-2 top-9 z-20 max-w-[68%] truncate whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-black text-white ring-1 ${
                 mult > 1 ? "bg-emerald-700/90 ring-emerald-300/70"
                 : mult < 1 ? "bg-red-800/90 ring-red-300/70"
                 : "bg-black/60 ring-white/30"}`}>
@@ -360,7 +361,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
 
       <div className="space-y-0.5 rounded-2xl bg-black/55 px-3 py-2 ring-1 ring-white/10"
         aria-live="polite" aria-label="Registro de combate">
-        {[...shownLog].slice(-4).map((line, i, arr) => (
+        {[...shownLog].slice(-3).map((line, i, arr) => (
           <p key={`${shownLog.length}-${i}`} className={`${i < arr.length - 2 ? "hidden sm:block " : ""}${i === arr.length - 1 ? "text-[15px] font-bold leading-snug text-white" : "text-[13px] font-semibold leading-snug text-white/50"}`}>{line}</p>
         ))}
         <details className="pt-1">
@@ -433,7 +434,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
                   return (
                     <button key={m.id} type="button" disabled={disabled} onClick={() => choose({ kind: "attack", moveId: m.id })}
                       aria-label={`${m.name}, ${m.kind}, potencia ${m.power || "—"}, cuesta ${m.kiCost} de Ki${m.kind !== "apoyo" ? `, daño aproximado ${est.min} a ${est.max}` : ""}${mult > 1 && m.kind !== "apoyo" ? ", muy eficaz" : mult < 1 && m.kind !== "apoyo" ? ", poco eficaz" : ""}${sc ? `, puede causar ${sc.status}` : ""}${big ? ", te deja expuesto" : ""}${est.canKo ? ", puede rematar" : ""}`}
-                      className="min-h-[72px] sm:min-h-[86px] rounded-2xl p-2.5 text-left ring-1 ring-white/25 transition active:scale-[.97] disabled:opacity-40"
+                      className="min-h-[72px] sm:min-h-[86px] lg:min-h-[64px] rounded-2xl p-2.5 lg:p-2 text-left ring-1 ring-white/25 transition active:scale-[.97] disabled:opacity-40"
                       style={{ background: grad, boxShadow: "inset 0 2px 4px rgba(255,255,255,.18), 0 6px 14px rgba(0,0,0,.45)" }}>
                       <span className="flex items-start gap-1.5">
                         <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-black/45 ring-1 ring-white/35">
@@ -475,7 +476,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
               </div>
               <button type="button" disabled={!canUltimate(myFighter)} onClick={() => choose({ kind: "ultimate" })}
                 aria-label={`Ultimate: ${ult.name}${canUltimate(myFighter) ? " (Ki al 80% o más, listo, repetible al volver el Ki al 80%)" : ` (necesita el Ki al 80%: ${myFighter.ki} de ${myFighter.maxKi})`}`}
-                className="anim-aura relative w-full overflow-hidden rounded-2xl bg-gradient-to-r from-fuchsia-700 via-pink-600 to-orange-500 p-3 text-left font-bold text-white ring-2 ring-yellow-200/70 disabled:opacity-40">
+                className="anim-aura relative w-full overflow-hidden rounded-2xl bg-gradient-to-r from-fuchsia-700 via-pink-600 to-orange-500 p-3 lg:p-2 text-left font-bold text-white ring-2 ring-yellow-200/70 disabled:opacity-40">
                 <span aria-hidden className="anim-shine-loop pointer-events-none absolute inset-y-0 left-0 w-1/4"
                   style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent)" }} />
                 <span className="relative flex items-center gap-2">
@@ -484,7 +485,9 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
                 </span>
                 <span className="relative block text-xs font-bold text-white/90">
                   {!canUltimate(myFighter)
-                    ? `★ ULTIMATE · necesita el Ki al 80% (${myFighter.ki}/${myFighter.maxKi}) · repetible`
+                    ? (myFighter.ultimateDelay ?? 0) > 0
+                      ? `★ ULTIMATE · se carga durante los primeros turnos · necesita el Ki al 80% (${myFighter.ki}/${myFighter.maxKi})`
+                      : `★ ULTIMATE · necesita el Ki al 80% (${myFighter.ki}/${myFighter.maxKi}) · repetible`
                     : (() => {
                         const est = estimateDamage(myFighter, foeFighter, ult);
                         return `★ ULTIMATE · Ki ≥80% · repetible · ≈${est.min}–${est.max} daño${est.canKo ? " · ¡REMATA!" : ""} · te deja sin Ki y expuesto`;
@@ -494,7 +497,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
               <div className="grid grid-cols-3 gap-2">
                 <button type="button" onClick={() => choose({ kind: "charge" })}
                   aria-label="Cargar Ki: recuperas mucho Ki pero quedas expuesto"
-                  className="min-h-[68px] rounded-2xl p-2.5 text-left font-bold ring-1 ring-sky-300/50"
+                  className="min-h-[68px] lg:min-h-[56px] rounded-2xl p-2.5 lg:p-2 text-left font-bold ring-1 ring-sky-300/50"
                   style={{ background: "linear-gradient(160deg,#075985,#082f49)" }}>
                   <span className="font-display flex items-center gap-1 text-base leading-none text-white">
                     <Zap size={17} className="shrink-0 text-sky-300" /> Cargar Ki
@@ -503,7 +506,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
                 </button>
                 <button type="button" onClick={() => choose({ kind: "guard" })}
                   aria-label="Defender: reduces el daño, puedes esquivar y contraatacar, y recuperas Ki"
-                  className="min-h-[68px] rounded-2xl p-2.5 text-left font-bold ring-1 ring-emerald-300/50"
+                  className="min-h-[68px] lg:min-h-[56px] rounded-2xl p-2.5 lg:p-2 text-left font-bold ring-1 ring-emerald-300/50"
                   style={{ background: "linear-gradient(160deg,#065f46,#022c22)" }}>
                   <span className="font-display flex items-center gap-1 text-base leading-none text-white">
                     <Shield size={17} className="shrink-0 text-emerald-300" /> Defender
@@ -511,7 +514,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, busy, waiting
                   <span className="mt-1 block text-[11px] font-semibold leading-tight text-emerald-200">Guardia, esquiva, contraataque y +Ki</span>
                 </button>
                 <button type="button" onClick={() => setShowSwitch(true)} aria-label="Cambiar de luchador"
-                  className="min-h-[68px] rounded-2xl bg-white/10 p-2.5 text-left font-bold ring-1 ring-white/25">
+                  className="min-h-[68px] lg:min-h-[56px] rounded-2xl bg-white/10 p-2.5 lg:p-2 text-left font-bold ring-1 ring-white/25">
                   <span className="font-display flex items-center gap-1 text-base leading-none text-white">
                     <Repeat size={17} className="shrink-0" /> Cambiar
                   </span>

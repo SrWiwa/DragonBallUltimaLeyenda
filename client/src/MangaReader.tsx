@@ -147,10 +147,25 @@ const NARRATION_ART: [RegExp, string][] = [
   [/\bDarkarak\b/, "darkarak"], [/\bDarko\b/, "darko"],
   [/\bNarak\b/, "narak"], [/\bBujin\b/, "bujin"],
   [/\bCellion\b/, "cellion"], [/\bGomahra\b/, "gomahra"],
+  [/Goku Daima/, "goku-daima-ssj4"], [/Vegeta Daima/, "vegeta-daima-ssj3"],
   [/\bGoku\b/, "goku"], [/\bVegeta\b/, "vegeta"],
   [/\bPiccolo\b/, "piccolo"], [/\bGohan\b/, "gohan"],
   [/\bFreezer\b/, "freezer"], [/\bCell\b/, "cell"],
   [/\bBroly\b/, "broly-super-base"],
+  // Saga 2: nombrados visibles también cuando la línea no trae arte.
+  [/\bKameshi\b/, "kameshi"], [/\bYuna\b/, "yuna"],
+  [/Niño Saito|\bSaito\b/, "nino-saito"], [/\bEscaro\b/, "escaro"],
+  [/General Luno|\bLuno\b/, "general-luno"], [/\bMerus\b/, "merus"],
+  [/Capitán Vorgath|\bVorgath\b/, "capitan-vorgath"],
+  [/\bSylthara\b/, "sylthara"], [/\bBrukk\b/, "brukk"],
+  [/\bUmbrak\b/, "umbrak"], [/\bPyraxis\b/, "pyraxis"],
+  [/\bZakuro\b/, "zakuro"], [/\bNaraka\b/, "naraka"],
+  [/\bGlorio\b/, "glorio"], [/\bPanzy\b/, "panzy"],
+  [/\bShin\b|\bNahare\b/, "shin-adulto"], [/\bArinsu\b/, "arinsu"],
+  [/\bDegesu\b/, "degesu"], [/\bTamagami\b/, "tamagami-1"],
+  [/Super C-17|Super 17/, "super-c17-gt"], [/Eis Shenron/, "eis-shenron"],
+  [/Nouva Shenron/, "nouva-shenron"], [/\bBaby\b/, "baby"],
+  [/\bWhis\b/, "whis"], [/\bPan\b/, "pan"],
 ];
 function narrationArt(text: string): string | undefined {
   let best: { at: number; art: string } | undefined;
@@ -159,6 +174,30 @@ function narrationArt(text: string): string | undefined {
     if (m && (!best || m.index < best.at)) best = { at: m.index, art };
   }
   return best?.art;
+}
+
+// Arte por hablante cuando la línea no lo trae (formas jóvenes con la carta
+// existente de ese personaje; quien no tiene carta no se inventa).
+const SPEAKER_ART: Record<string, string> = {
+  "Shin joven": "shin-adulto", "Arinsu joven": "arinsu",
+  "Degesu joven": "degesu", Whis: "whis", Bills: "bills",
+  "Goku Daima": "goku-daima-ssj4", "Vegeta Daima": "vegeta-daima-ssj3",
+  "Super C-17": "super-c17-gt", "Super 17": "super-c17-gt",
+  Freezer: "freezer", "Eis Shenron": "eis-shenron",
+  "Nouva Shenron": "nouva-shenron", Saito: "nino-saito",
+  "Niño Saito": "nino-saito",
+};
+
+// Solo viñetas: notas de guion, tokens y resúmenes de arco que el documento
+// trae al final de algunos capítulos no son viñetas y no se muestran.
+function isMetaLine(speaker: string, text: string): boolean {
+  return /^- /.test(text) || /^## /.test(text)
+    || /^Narración final( del arco)?:/.test(text)
+    || /^Saga 2: Saga del Reino/.test(text)
+    || /^(Calendario del plazo|Regla de las grietas|Escala de Yuna|Niveles recomendados|Tokens de género|Geografía fija|Marca de Neva|Centro Daima|Daima y GT)$/.test(speaker);
+}
+function displaySpeaker(speaker: string): string {
+  return /^Flashback marcado/.test(speaker) ? "Narración" : speaker;
 }
 
 // Correcciones arte/texto capítulos 1-4 (diagnóstico): nombrados visibles,
@@ -178,15 +217,42 @@ function narrationOverride(chapterId: number, text: string):
   return undefined;
 }
 
-// Fondo por escena en capítulos mixtos 1-4: el planeta de Kaio no es la
-// ciudad en ruinas y el presente del refugio no es Namek.
+// Fondo por escena: el capítulo trae un fondo base, pero una escena en casa,
+// playa, Atalaya, Sala, dojo, templo o capital no debe caer sobre la plaza
+// del torneo ni sobre ruinas cósmicas.
 function panelScene(chapterId: number, sceneIdx: number, title: string, fallback: SceneId): SceneId {
-  if (/planeta de Kaio|planeta de Bills/i.test(title)) return "bills";
+  const t = title.toLowerCase();
+  if (/planeta de kaio|planeta de bills/.test(t)) return "bills";
   if (chapterId === 4 && [3, 4, 5].includes(sceneIdx)) return "bills";
   if (chapterId === 4 && [0, 6].includes(sceneIdx)) return "paramo";
   if (chapterId === 2 && [0, 1].includes(sceneIdx)) return "ciudad";
   if (chapterId === 2) return "paramo";
   if (chapterId === 1 || chapterId === 3) return "paramo";
+  if (chapterId === 61) return sceneIdx >= 2 ? "torneo" : "casa";
+  if (chapterId === 62) return "playa";
+  if (chapterId === 65) return "atalaya";
+  if (chapterId === 72) return sceneIdx === 0 ? "dojo" : "casa";
+  if (chapterId === 73) return sceneIdx === 1 ? "dojo" : "casa";
+  if (chapterId === 74) return sceneIdx === 2 ? "dojo" : "ciudad";
+  if (chapterId === 75 || chapterId === 76) return "casa";
+  if (chapterId === 77) return sceneIdx === 0 || sceneIdx === 4 ? "casa" : "demonio";
+  if (chapterId === 78) return sceneIdx <= 2 ? "paramo" : "casa";
+  if (chapterId === 79 || chapterId === 80) return "casa";
+  if (chapterId === 81) return "playa";
+  if (chapterId === 82) return "atalaya";
+  if (chapterId === 83) return sceneIdx >= 2 ? "atalaya" : "sala";
+  if (chapterId === 84) return sceneIdx === 0 ? "casa" : "ciudad";
+  if (chapterId === 87) return sceneIdx === 0 ? "templo" : fallback;
+  if (chapterId === 98) return sceneIdx <= 2 ? "templo" : "demonio";
+  if (chapterId === 118 || chapterId === 119) return "capital";
+  if (chapterId === 120) return sceneIdx === 3 ? "paramo" : sceneIdx === 2 ? "bills" : "capital";
+  if (/sala del espacio/.test(t)) return "sala";
+  if (/atalaya/.test(t)) return "atalaya";
+  if (/playa|orilla|marea|puerto|bahía|costa/.test(t)) return "playa";
+  if (/dojo|gimnasio|escuela de kameshi|fiesta de la tortuga/.test(t)) return "dojo";
+  if (/templo/.test(t)) return chapterId >= 97 ? "templo" : fallback;
+  if (/casa|desayuno|boda|infancia|patio|hogar/.test(t)) return "casa";
+  if (/capital|reconstruir/.test(t)) return "capital";
   return fallback;
 }
 
@@ -200,23 +266,25 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
     const out: Panel[] = [];
     scenes.forEach((sc, sceneIdx) => {
       const sides = new Map<string, "left" | "right">();
-      sc.lines.filter((line) => line.speaker !== "Semilla").forEach((line, lineIdx) => {
-        if (!sides.has(line.speaker)) {
-          sides.set(line.speaker, sides.size % 2 === 0 ? "left" : "right");
+      sc.lines.filter((line) => line.speaker !== "Semilla" && !isMetaLine(line.speaker, line.text)).forEach((line, lineIdx) => {
+        const sideKey = displaySpeaker(line.speaker);
+        if (!sides.has(sideKey)) {
+          sides.set(sideKey, sides.size % 2 === 0 ? "left" : "right");
         }
         const override = line.speaker === "Narración"
           ? narrationOverride(chapterId, line.text) : undefined;
         out.push({
           sceneIdx, sceneTitle: sc.title, lineIdx,
-          speaker: line.speaker, text: line.text, note: line.note,
+          speaker: sideKey, text: line.text.replace(/^\. /, ""), note: line.note,
           arts: override?.arts ?? line.arts,
           art: override?.none ? undefined
-            : override?.art ?? line.art
-              ?? (line.speaker === "Narración" && !override?.arts ? narrationArt(line.text) : undefined),
+            : override?.art ?? line.art ?? line.arts?.[0]
+              ?? SPEAKER_ART[line.speaker]
+              ?? (sideKey === "Narración" ? narrationArt(line.text) : undefined),
           flashback: isFlashbackScene(chapterId, sceneIdx, sc.title, sc.flashback),
           sceneBg: panelScene(chapterId, sceneIdx, sc.title, scene),
           effect: classifyStoryLine(line, { chapterId, sceneTitle: sc.title }),
-          side: sides.get(line.speaker) ?? "left",
+          side: sides.get(sideKey) ?? "left",
           firstOfScene: lineIdx === 0,
         });
       });
@@ -281,7 +349,8 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
                 let card = null;
                 try { card = getCard(id); } catch { card = null; }
                 return card ? (
-                  <div key={id} className="h-full w-[36%] max-w-[260px] shrink">
+                  <div key={id} className="h-full max-w-[260px] shrink"
+                    style={{ width: `${Math.min(36, 100 / panel.arts!.length)}%` }}>
                     <CharacterArt card={card} heroName={heroName}
                       displayName={id.startsWith("hero-") ? (heroName ?? card.name) : card.name}
                       showLabel={true} className="h-full w-full" />
@@ -323,7 +392,10 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
             <div className={`absolute inset-x-3 z-[8] border-[3px] p-3 text-zinc-900 shadow-[5px_5px_0_rgba(0,0,0,.55)] ${
               panel.flashback ? "border-[#4a3418] bg-[#f3e2b8]" : "border-black bg-[#fff8e1]"} ${
               "top-3"}`}>
-              <p lang="es" className="break-words text-[clamp(13px,2.1dvh,17px)] font-semibold italic leading-[1.35] [hyphens:auto]">
+              <p lang="es" className={`break-words font-semibold italic leading-[1.35] [hyphens:auto] ${
+                /^SAGA \d+/.test(panel.text)
+                  ? "whitespace-pre-line text-center font-display text-4xl not-italic tracking-wide"
+                  : "text-[clamp(13px,2.1dvh,17px)]"}`}>
                 {render(panel.text)}
               </p>
             </div>

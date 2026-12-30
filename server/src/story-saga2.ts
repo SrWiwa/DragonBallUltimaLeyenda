@@ -13,7 +13,7 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "arcTitle": "La paz tiene ring",
   "kind": "Historia",
   "level": 60,
-  "scene": "ciudad",
+  "scene": "casa",
   "sceneName": "La paz tiene ring",
   "team": [],
   "enemies": [],
@@ -29,7 +29,7 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "arcTitle": "La paz tiene ring",
   "kind": "Historia",
   "level": 60,
-  "scene": "paramo",
+  "scene": "playa",
   "sceneName": "La paz tiene ring",
   "team": [],
   "enemies": [],
@@ -51,25 +51,21 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "sceneName": "La paz tiene ring",
   "team": [
    {
-    "cardId": "yuna",
-    "level": 61
+    "cardId": "hero-base",
+    "level": 62
    },
    {
     "cardId": "aka",
-    "level": 61
-   },
-   {
-    "cardId": "hero-base",
     "level": 61
    }
   ],
   "enemies": [
    {
-    "cardId": "lapis",
+    "cardId": "yuna",
     "level": 61
    },
    {
-    "cardId": "rudo",
+    "cardId": "lapis",
     "level": 61
    }
   ],
@@ -147,6 +143,10 @@ export const CHAPTERS_SAGA2: Chapter[] = [
    },
    {
     "cardId": "yuna",
+    "level": 63
+   },
+   {
+    "cardId": "lapis",
     "level": 63
    }
   ],
@@ -566,7 +566,7 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "arcTitle": "La familia que vuelve",
   "kind": "Combate de entrenamiento",
   "level": 76,
-  "scene": "vacio",
+  "scene": "sala",
   "sceneName": "La familia que vuelve",
   "team": [
    {
@@ -2269,7 +2269,7 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "arcTitle": "La guerra del mundo exterior",
   "kind": "Historia y epílogo",
   "level": 115,
-  "scene": "vacio",
+  "scene": "capital",
   "sceneName": "La guerra del mundo exterior",
   "team": [],
   "enemies": [],
@@ -2632,7 +2632,10 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Amanecer. La playa está vacía salvo por un hombre que carga un caparazón de entrenamiento enorme, corre sobre la arena mojada y luego se pone a hacer flexiones con dos dedos, canturreando. Su gi es de un azul verdoso de mar en calma, con ribetes blancos como espuma, y en el pecho lleva bordada una tortuga nadando sobre tres olas."
+     "text": "Amanecer. La playa está vacía salvo por un hombre que carga un caparazón de entrenamiento enorme, corre sobre la arena mojada y luego se pone a hacer flexiones con dos dedos, canturreando. Su gi es de un azul verdoso de mar en calma, con ribetes blancos como espuma, y en el pecho lleva bordada una tortuga nadando sobre tres olas.",
+     "arts": [
+      "kameshi"
+     ]
     },
     {
      "speaker": "Kameshi",
@@ -7258,7 +7261,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "¡{padre}, mírame! ¡Estoy dorado y no me caigo!",
-     "art": "nino-saito"
+     "art": "nino-saito-ssj"
     },
     {
      "speaker": "{hero}",
@@ -7269,7 +7272,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Saito",
      "text": "Dentro… fuera… ¡Me pesa todo! ¡No sé bajarlo, {padre}!",
-     "art": "nino-saito"
+     "art": "nino-saito-ssj"
     },
     {
      "speaker": "{hero}",
@@ -10323,10 +10326,9 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": ". Dos jóvenes Glind, Nahare (al que fuera llamarán Shin) y Kibito, miran un árbol glind cargado de frutos dorados junto al templo del Segundo Mundo. Un anciano Glind les explica que algunos frutos dan Kaioshin y que los elegidos deberán marcharse al exterior para siempre, a vigilar universos que no son el suyo, perdiendo con ello su firma de Glind del Reino.",
+     "text": "Dos jóvenes Glind, Nahare (al que fuera llamarán Shin) y Kibito, miran un árbol glind cargado de frutos dorados junto al templo del Segundo Mundo. Un anciano Glind les explica que algunos frutos dan Kaioshin y que los elegidos deberán marcharse al exterior para siempre, a vigilar universos que no son el suyo, perdiendo con ello su firma de Glind del Reino.",
      "arts": [
-      "shin-adulto",
-      "kaito"
+      "shin-adulto"
      ]
     },
     {
@@ -10834,7 +10836,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": ". Sobre la plaza de la capital, el aire proyecta una batalla antigua: Goku, adulto y en Super Saiyan 4 de la era Daima, con el pelaje rojo y la cola, peleando contra un Gomah gigantesco con el Tercer Ojo; Vegeta, en Super Saiyan 3, furioso y orgulloso, negándose a quedarse atrás.",
+     "text": "Sobre la plaza de la capital, el aire proyecta una batalla antigua: Goku, adulto y en Super Saiyan 4 de la era Daima, con el pelaje rojo y la cola, peleando contra un Gomah gigantesco con el Tercer Ojo; Vegeta, en Super Saiyan 3, furioso y orgulloso, negándose a quedarse atrás.",
      "arts": [
       "goku",
       "gomah",
@@ -11124,7 +11126,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": ". Gohan, niño, llora y se enfada a la vez, no por ser el más fuerte, sino porque no quiere que nadie más muera delante de él. Es un espejo de intención, no una forma que Saito vaya a repetir: Saito es más pequeño, está en otro mundo y no va a cargar esta pelea.",
+     "text": "Gohan, niño, llora y se enfada a la vez, no por ser el más fuerte, sino porque no quiere que nadie más muera delante de él. Es un espejo de intención, no una forma que Saito vaya a repetir: Saito es más pequeño, está en otro mundo y no va a cargar esta pelea.",
      "arts": [
       "nino-saito"
      ]
@@ -11265,7 +11267,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": ". Goku en Super Saiyan 4 rompe su límite con el aura roja y dorada del Limit Breaker, no porque esté solo, sino porque detrás de él están Vegeta, Gohan, Goten, Trunks y Pan, dándole su ki y su confianza. Vegeta, orgulloso hasta el final, se lo entrega refunfuñando.",
+     "text": "Goku en Super Saiyan 4 rompe su límite con el aura roja y dorada del Limit Breaker, no porque esté solo, sino porque detrás de él están Vegeta, Gohan, Goten, Trunks y Pan, dándole su ki y su confianza. Vegeta, orgulloso hasta el final, se lo entrega refunfuñando.",
      "arts": [
       "goku",
       "vegeta"
@@ -11330,8 +11332,14 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Daikon",
      "text": "No aguanta porque lo has intentado en solitario y con miedo. Levántate. Tu familia ha venido a buscarte y a sacarte de aquí: hoy el objetivo era sobrevivir, no vencer. Aprende la diferencia.",
-     "note": "llegando con Yuna y los demás —Saito queda a salvo en el refugio del Segundo Mundo con Escaro—, tras subir por la ruta de canales que Panzy fuerza a costa de su mejor invento",
-     "art": "daikon-purificado"
+     "note": "llegando con Yuna y Niño Saito a buscar a {hero}, tras subir por la ruta de canales que Panzy fuerza a costa de su mejor invento",
+     "art": "daikon-purificado",
+     "arts": [
+      "hero-ssj4",
+      "yuna",
+      "nino-saito",
+      "daikon-purificado"
+     ]
     }
    ]
   }
@@ -11343,7 +11351,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": ". Shallot y Giblet jóvenes entrenan y se pican como hermanos; Daikon los mira sin intervenir hasta que Shallot cae y Giblet, en vez de reírse, le tiende la mano.",
+     "text": "Shallot y Giblet jóvenes entrenan y se pican como hermanos; Daikon los mira sin intervenir hasta que Shallot cae y Giblet, en vez de reírse, le tiende la mano.",
      "arts": [
       "daikon-purificado"
      ]
@@ -11565,7 +11573,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": ". Vegeta mira a Goku pelear y aprieta los puños, no por envidia simple, sino por el orgullo de quien tardó años en entender que proteger a los suyos no le hacía menos príncipe.",
+     "text": "Vegeta mira a Goku pelear y aprieta los puños, no por envidia simple, sino por el orgullo de quien tardó años en entender que proteger a los suyos no le hacía menos príncipe.",
      "arts": [
       "vegeta",
       "goku"
@@ -13548,7 +13556,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
  "120": [
   {
    "title": "Escena 1 — Reconstruir también es pelear",
-   "flashback": true,
+   "flashback": false,
    "lines": [
     {
      "speaker": "Narración",
@@ -13557,7 +13565,8 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
       "kameshi",
       "general-luno",
       "escaro",
-      "nailo"
+      "nailo",
+      "naraka"
      ]
     },
     {
@@ -13723,11 +13732,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "## Saga 3"
-    },
-    {
-     "speaker": "Narración",
-     "text": "Continuará..."
+     "text": "SAGA 3\nContinuará..."
     }
    ]
   }

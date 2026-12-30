@@ -138,7 +138,7 @@ const SAGA2: Tuple[] = [
   ["escaro", "Escaro", "Dios de la Tierra", "UR", "TEQ", "orig/escaro", 168, "apoyo", "Curación", "Bendición del Guardián", undefined, "gacha"],
   ["kameshi", "Kameshi", "Escuela Tortuga", "SR", "PHY", "orig/kameshi-base", 104, "equilibrado", "Corriente Serena", "Kamehameha", "kameshi-100", "gacha"],
   ["kameshi-100", "Kameshi", "100% de Poder", "UR", "STR", "orig/kameshi-100", 152, "fisico", "Caparazón de Ki", "Kamehameha Máximo", undefined, "gacha"],
-  ["yuna", "Yuna", "Luchadora Profesional", "SSR", "AGL", "orig/yuna", 128, "veloz", "Patada Giratoria de Yuna", "Combo de la Campeona", undefined, "gacha"],
+  ["yuna", "Yuna", "Luchadora Profesional", "SSR", "AGL", "orig/yuna", 116, "veloz", "Patada Giratoria de Yuna", "Combo de la Campeona", undefined, "gacha"],
   ["nino-saito", "Niño Saito", "Base", "SR", "STR", "orig/nino-saito-base", 102, "equilibrado", "Puño del Híbrido", "Masenko", "nino-saito-ssj", "gacha"],
   ["nino-saito-ssj", "Niño Saito", "Super Saiyan", "SSR", "STR", "orig/nino-saito-ssj", 136, "fisico", "Kamehameha", "Masenko Dorado", undefined, "gacha"],
   ["joven-saito", "Joven Saito", "Base", "SSR", "AGL", "orig/joven-saito-base", 140, "equilibrado", "Masenko", "Kamehameha", "joven-saito-ssj", "gacha"],

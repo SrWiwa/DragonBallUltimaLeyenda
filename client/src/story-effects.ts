@@ -114,6 +114,12 @@ const OVERRIDES: Override[] = [
     effect: { kind: "serio", serioTone: "purificacion", art: "daikon" } },
   { chapter: 58, pattern: /daikon cayo de rodillas, puro por primera vez/,
     effect: { kind: "serio", serioTone: "purificacion", art: "daikon" } },
+  // Cap. 83: Niño Saito SSJ1 solo dentro de la Sala, arte dorado.
+  { chapter: 83, pattern: /el pelo se le levanta dorado/,
+    effect: { kind: "transformacion", label: "¡NIÑO SAITO SSJ!", color: "#facc15", art: "nino-saito-ssj" } },
+  // Cap. 118: SSJ4 Limit Breaker sin ki divino.
+  { chapter: 118, pattern: /limit breaker/,
+    effect: { kind: "transformacion", label: "¡SSJ4 LIMIT BREAKER!", color: "#f97316", art: "hero-ssj4-lb" } },
   // Cap. 60: sellado de Morgana y cierre de la saga.
   { chapter: 60, pattern: /empujo con el, ki contra ki/,
     effect: { kind: "tecnica", label: "¡SELLO ENTRE TODOS!", color: "#facc15", art: "hero-ssj4" } },
@@ -219,25 +225,27 @@ export function classifyStoryLine(
   }
 
   // Explosión (sin negaciones: "no hubo explosión", "sin explosiones").
-  if (!/(no hubo explosion|sin grandes explosiones|sin explosiones|no es una explosion|explosivo\?|no explotan|no arraso|no hubo una explosion)/.test(text)
-      && (/(explosion|explota|exploto|detonacion|detono|onda expansiva|hongo de|estallo el|estallo la|estallaron|planeta estallo)/.test(text)
+  if (!/(no hubo explosion|sin grandes explosiones|sin explosiones|no es una explosion|explosivo\?|no explotan|no arraso|no hubo una explosion|el estadio explota|detras de cada explosion)/.test(text)
+      && ((isNarration && /(explosion|explota|exploto|detonacion|detono|onda expansiva|hongo de|estallo el|estallo la|estallaron|planeta estallo)/.test(text))
         || (isNarration && /(arraso|arrasando|se derrumbo|derrumbe|suelo desaparecio|quemo el aire|polvo se asento)/.test(text)))) {
     return { kind: "explosion", onomatopoeia: "¡BOOM!", art: line.art };
   }
 
   // Impacto: un golpe grande y concreto.
-  if (/(partio en dos|partio un|rompio la armadura|rompio el|atraveso|estrello contra|lanzo contra la montana|golpe final|derribo|agrieto|deshizo en colores|rompio el eco|salio despedid|lo lanzo contra|partiria montanas|habrian partido montanas)/.test(text)) {
+  if (!/(se partio en dos ecos|sombra de cellion se partio)/.test(text)
+      && /(partio en dos|partio un|rompio la armadura|rompio el|atraveso|estrello contra|lanzo contra la montana|golpe final|derribo|agrieto|deshizo en colores|rompio el eco|salio despedid|lo lanzo contra|partiria montanas|habrian partido montanas)/.test(text)) {
     return { kind: "impacto", onomatopoeia: "¡KRAK!", art: line.art };
   }
 
   // Metáforas e hipótesis no son pelea: corazón golpeando costillas,
   // escuchar antes de golpear, entrenar en silencio, cerrar un flashback.
-  if (/(corazon golpeandole|corazon golpeando|antes de golpear|entrena en silencio|puno\. patada\. respiracion|el flashback se cierra|volvemos al presente)/.test(text)) {
+  if (/(corazon golpeandole|corazon golpeando|antes de golpear|entrena en silencio|puno\. patada\. respiracion|el flashback se cierra|volvemos al presente|pelear y divertirse|comprar sin pelearse|se entrena para vivir mejor|no de pelear por sobrevivir|el eco se apaga|estadio antiguo|mira a goku pelear|observado la pelea|nadie dono ki|gohan, nino, llora|sin que me comparen|peleas mejor cuando|no ha estado mal pelear|entrenan con .* una tecnica nueva: proteger|se va sobre el mar helado|bajan soldados demon| cerraron las tres grietas|habia cruzado de nuevo marcado|calculo el precio)/.test(text)) {
     return { kind: "ninguno", art: line.art };
   }
 
-  // Pelea: acción física narrada o órdenes de combate.
-  const fightWords = /(golpe|puno|patada|pelea|peleo|combate|lucha|lucho|ataca|ataco|atacaron|esquiva|esquivo|bloquea|bloqueo|embiste|embistio|zarpazo|disparaba|disparo contra|rugio|contraataca|aguanto el golpe|aguanto el borde|interpus|se interpuso|retrocedio herido|herido por una onda)/.test(text);
+  // Pelea: acción física concreta narrada, no la palabra «pelea» en una
+  // reflexión, un eco tranquilo o una metáfora.
+  const fightWords = /(ataca primero|ataca rapido|ataca igual|ataco|atacaron|golpea|golpeo|golpean|golpearon|intercambian golpes|intercambio final|ultimo intercambio|asalto es|combate es|combate estalla|pelean|pelea con|pelea en|pelea contra|peleo para|peleo como|peleo a su lado|pelea pareja|lucha se mueve|esquiva|esquivo|bloquea|bloqueo|bloqueos|embiste|embistio|zarpazo|patada giratoria|barrido|contraataca|contraataque|se interpuso|se interpone|retrocedio herido|herido por una onda|presion de ki hacia|presiona con golpes|multiplicaba su imagen|dejaba golpear aire|se deslizo entre sombras|no golpeo a|golpeo el suelo|ataco con|atacaron con|cayo de rodillas, derrotado|golpe directo|golpe fue directo|rompio la barrera con un golpe|se lanzo contra|corto el paso|deslizo hacia|rompian los absorbedores|golpes fisicos|cayeron sobre la capital|aguanto su frente)/.test(text);
   if (fightWords && (isNarration || /(combate|duelo|pelea|batalla)/.test(scene))) {
     const idx = Math.abs(text.length) % PELEA_ONOMATOPEYAS.length;
     return { kind: "pelea", onomatopoeia: PELEA_ONOMATOPEYAS[idx], art: line.art };

@@ -66,6 +66,7 @@ const artPending = new Map<string, Promise<string>>();
 export function useArtSrc(src: string): string {
   const [url, setUrl] = useState(() => artCache.get(src) ?? "");
   useEffect(() => {
+    if (!src) return;
     if (artCache.has(src)) { setUrl(artCache.get(src)!); return; }
     let alive = true;
     let pending = artPending.get(src);
@@ -92,7 +93,7 @@ ui = mustReplace(ui, `export function SceneBg({ scene, blur = true }: { scene: S
   const s = SCENES[scene];`,
   `export function SceneBg({ scene, blur = true }: { scene: SceneId; blur?: boolean }) {
   const s = SCENES[scene];
-  const imgSrc = useArtSrc(s.img);`, "ui scene hook");
+  const imgSrc = useArtSrc(s.img ?? "");`, "ui scene hook");
 ui = mustReplace(ui, '<img src={s.img} alt=""', '<img src={imgSrc} alt=""', "ui scene img");
 ui = mustReplace(ui, `  const name = displayName ?? cardName(card, heroName ?? null);`,
   `  const name = displayName ?? cardName(card, heroName ?? null);
