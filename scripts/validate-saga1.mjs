@@ -4,7 +4,7 @@
 // dificultad por cálculo contra statsAt, género sin barras, pool del banner
 // y fórmula/migración de misiones. Falla con código 1 si algo no cuadra.
 import {
-  BANNERS, CARDS, CARD_MAP, bannerPoolForGender, canonicalTeamForGender, getCard,
+  BANNERS, CARDS, CARD_MAP, bannerDescription, bannerLockMessage, bannerLockProgress, bannerPoolForGender, canonicalTeamForGender, getCard,
   isCardVisibleForGender, learnset, mergeChosenCounterpartOwned, statsAt, ultimateMove,
 } from "../server/src/catalog.ts";
 import { existsSync, readFileSync } from "node:fs";
@@ -209,6 +209,15 @@ const pool = bannerPoolForGender(historia, "chica", 150);
 check(pool.length === 113, `pool Personajes Historia chica tras Saga 3: ${pool.length} != 113`);
 check(bannerPoolForGender(historia, "chico", 150).length === 113, "pool Personajes Historia chico tras Saga 3 != 113");
 check(bannerPoolForGender(historia, "chica", 149).length === 106, "Saga 3 filtrada a Personajes Historia antes del 150");
+check(bannerDescription(historia, 149).includes("106 cartas"), "desc Personajes Historia antes del 150 != 106");
+check(bannerDescription(historia, 150).includes("113 cartas"), "desc Personajes Historia tras el 150 != 113");
+const saga3Banner = BANNERS.find((b) => b.id === "saga-3");
+check(JSON.stringify(bannerLockProgress(saga3Banner, 120)) === "[0,30]", "progreso Saga 3 en 120 != 0/30");
+check(JSON.stringify(bannerLockProgress(saga3Banner, 121)) === "[1,30]", "progreso Saga 3 en 121 != 1/30");
+check(JSON.stringify(bannerLockProgress(saga3Banner, 149)) === "[29,30]", "progreso Saga 3 en 149 != 29/30");
+check(bannerLockMessage(saga3Banner, 121).includes("1/30 capítulos de la Saga 3"), "mensaje bloqueo Saga 3 no cuenta 0-30");
+check(CHAPTERS[82].team.some((f) => f.cardId === "nino-saito"), "cap 83 equipo sin Niño Saito base");
+check(!CHAPTERS[82].team.some((f) => f.cardId === "nino-saito-ssj"), "cap 83 equipo ya SSJ: evento muerto");
 check(CARDS.length === 271, `catálogo: ${CARDS.length} != 271`);
 check(pool.every((c) => c.origin === "original" && !c.id.startsWith("hero-")),
   "pool Personajes Historia con cartas no creadas o protagonista");
@@ -352,8 +361,9 @@ for (const [chapterId, pattern] of [
   check(lines(62)[15].arts?.includes("kameshi"), "cap 62 viñeta 16 sin Kameshi");
   check(lines(83).some((l) => l.art === "nino-saito-ssj" || l.arts?.includes("nino-saito-ssj")),
     "cap 83 sin arte Niño Saito SSJ");
-  check(byId[83].team[0].cardId === "nino-saito-ssj",
-    "cap 83 combate sin carta Niño Saito SSJ (sprite base)");
+  check(byId[83].team[0].cardId === "nino-saito"
+    && STORY_BATTLE_EVENTS[83]?.some((e) => e.id === "ch83-saito-ssj" && e.cardId === "nino-saito" && e.toCardId === "nino-saito-ssj"),
+    "cap 83 sin base + evento a Niño Saito SSJ");
   // Fondos ilustrados, no bandas CSS: imagen por lugar narrado y tabla de
   // escena a escena para toda la Saga 2.
   for (const scene of ["casa", "playa", "atalaya", "sala", "dojo", "templo", "capital"]) {

@@ -570,7 +570,7 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "sceneName": "La familia que vuelve",
   "team": [
    {
-    "cardId": "nino-saito-ssj",
+    "cardId": "nino-saito",
     "level": 76
    },
    {

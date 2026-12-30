@@ -9,7 +9,7 @@ import { api, type ApiResponse } from "./api";
 import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
 import type { Actions } from "../../server/src/actions";
 import {
-  BANNERS, bannerPoolForGender as bannerPool, CARDS, RARITY_ORDER, bannerLockProgress, isBannerLocked, isCardVisibleForGender,
+  BANNERS, bannerDescription, bannerPoolForGender as bannerPool, CARDS, RARITY_ORDER, bannerLockProgress, isBannerLocked, isCardVisibleForGender,
   RARITY_TIER_XP, RARITY_XP_PER_DUPE, effectiveRarity,
   getCard, learnset, leagueFor, maxRarityTier, statsAt, ultimateMove, xpForLevel,
   type CardDef, type Rarity,
@@ -1281,7 +1281,7 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
         <SceneBg scene="vacio" blur={false} />
         <div className="relative flex h-full flex-col p-4">
           <h1 className="font-display text-3xl text-white drop-shadow sm:text-5xl drop-shadow-[0_3px_3px_rgba(0,0,0,.9)]">{b.name}</h1>
-          <p className="max-w-2xl font-semibold text-white/90 drop-shadow">{b.desc}</p>
+          <p className="max-w-2xl font-semibold text-white/90 drop-shadow">{bannerDescription(b, data.profile.storyChapter)}</p>
           <p className="text-sm font-bold text-orange-200">{b.rates.map(([r, w]) => `${r} ${w}%`).join(" · ")} · Pity SSR+ cada 30</p>
           <div className="flex min-h-0 flex-1 items-end justify-center gap-2">
             {featured.map((c, i) => (
@@ -1294,7 +1294,7 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
           </div>
           {locked ? (
             <p className="shrink-0 rounded-2xl bg-black/55 p-3 text-center font-bold text-yellow-200">
-              🔒 Completa la Saga {b.lockedUntilSaga ?? 1} entera · {lockDone}/{lockTotal}
+              🔒 Completa la Saga {b.lockedUntilSaga ?? 1} entera · {lockDone}/{lockTotal} capítulos de la Saga {b.lockedUntilSaga ?? 1}
             </p>
           ) : (
             <div className="grid shrink-0 grid-cols-2 gap-2">

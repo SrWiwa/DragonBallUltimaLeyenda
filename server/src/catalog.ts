@@ -880,6 +880,17 @@ export function bannerLockProgress(banner: Banner, storyChapter: number): [numbe
   if (banner.lockedUntilSaga === 2) return [Math.max(0, Math.min(60, storyChapter - 60)), 60];
   return [Math.min(storyChapter, banner.lockedUntilStory ?? 60), banner.lockedUntilStory ?? 60];
 }
+export function bannerDescription(banner: Banner, storyChapter: number): string {
+  if (banner.id !== "personajes-historia") return banner.desc;
+  const count = storyChapter >= 150 ? 113 : 106;
+  const saga3 = storyChapter >= 150
+    ? "incluidas las 7 de la Saga 3"
+    : "las 7 de la Saga 3 se unen al completar la Saga 3";
+  return "Solo personajes creados de la historia: Aka, Kai, Kaito, Kaio del Norte, Nailo, Glacier, "
+    + "los Exploradores de Hielo, Morgana, Daikon, Shallot, Giblet, Shallet, la contraparte opuesta "
+    + `de tu protagonista, los de la Saga 2 y todos los demás (${count} cartas en tu ruta; ${saga3}). `
+    + "Se desbloquea al completar la Saga 1 entera.";
+}
 export function bannerLockMessage(banner: Banner, storyChapter: number): string {
   const [done, total] = bannerLockProgress(banner, storyChapter);
   const saga = banner.lockedUntilSaga ?? 1;
