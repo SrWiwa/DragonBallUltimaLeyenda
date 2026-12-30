@@ -2417,7 +2417,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Daikon",
-     "text": "Nadie aquí es menos por no tener un origen claro. Tú, {hero}, tampoco. Nadie sabe de dónde vienes, y yo no soy tu abuelo de sangre: soy tu abuelo de elección, porque te elegí y me elegiste. Eso basta. Lo demás es ruido de archivo.",
+     "text": "Nadie aquí es menos por no tener un origen claro. Tú, {hero}, tampoco. Yo no sé de dónde vienes, y no soy tu abuelo de sangre: soy tu abuelo de elección, porque te elegí y me elegiste. Eso basta. Lo demás es ruido de archivo.",
      "art": "daikon-purificado"
     }
    ]
@@ -5277,7 +5277,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Aka",
-     "text": "Lo sé. Por eso estoy así. — (respira) — {hero}, cuando te conocí eras {ultimo} {saiyan} que se escondía en una montaña. Nadie sabía de dónde venías, y seguimos sin saberlo. Hoy te casas con una mujer que te ha elegido sabiendo quién eres. No sé si estoy orgullosa o aterrada.",
+     "text": "Lo sé. Por eso estoy así. — (respira) — {hero}, cuando te conocí eras {ultimo} {saiyan} que se escondía en una montaña. Yo no sabía de dónde venías, y sigo sin saberlo. Hoy te casas con una mujer que te ha elegido sabiendo quién eres. No sé si estoy orgullosa o aterrada.",
      "art": "aka"
     },
     {
@@ -5474,7 +5474,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{hero}",
-     "text": "¿Y si hereda mi sangre y todo lo que trae? Ni siquiera sé de quién la heredé yo. Nadie sabe de dónde vengo, Yuna. No quiero pasarle un misterio como si fuera una sentencia.",
+     "text": "¿Y si hereda mi sangre y todo lo que trae? Ni siquiera sé de quién la heredé yo, Yuna. No sé de dónde vengo. No quiero pasarle un misterio como si fuera una sentencia.",
      "art": "hero-base"
     },
     {
@@ -6023,7 +6023,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{hero}",
-     "text": "Saito, Daikon no es tu abuelo de sangre. Nadie sabe de dónde vengo yo, ni siquiera él. Es tu abuelo porque os habéis elegido, y eso vale porque se gana cada día.",
+     "text": "Saito, Daikon no es tu abuelo de sangre. Yo no sé de dónde vengo, y él tampoco. Es tu abuelo porque os habéis elegido, y eso vale porque se gana cada día.",
      "art": "hero-base"
     },
     {
@@ -11391,7 +11391,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Daikon",
-     "text": "Escúchame bien, {hero}, porque no voy a mentirte para consolarte: no sé de dónde vienes. Nadie en esta guerra lo sabe. Tu ki me resulta familiar, sí, como les resulta familiar a Morgana y a Gomahra, pero un ki familiar no es un apellido y no voy a afirmar que seas hijo de Shallot ni nieto mío. Si un día se sabe, se sabrá; hoy no es eso lo que te sostiene. Esto es lo que te sostiene. — (señala a Yuna de guardia con Aka, a Saito dormido a salvo, a Escaro sanando a un evacuado, a Panzy reparando su invento) — Una familia que elegiste y que te eligió. Yo soy tu familia porque te elijo y me eliges, no porque una sangre lo ordene. El Limit Breaker no se carga con culpa ni con linaje. Se carga con manos.",
+     "text": "Escúchame bien, {hero}, porque no voy a mentirte para consolarte: no sé de dónde vienes. Y no voy a inventármelo. Tu ki me resulta familiar, sí, como les resulta familiar a Morgana y a Gomahra, pero un ki familiar no es un apellido y no voy a afirmar que seas hijo de Shallot ni nieto mío. Si un día se sabe, se sabrá; hoy no es eso lo que te sostiene. Esto es lo que te sostiene. — (señala a Yuna de guardia con Aka, a Saito dormido a salvo, a Escaro sanando a un evacuado, a Panzy reparando su invento) — Una familia que elegiste y que te eligió. Yo soy tu familia porque te elijo y me eliges, no porque una sangre lo ordene. El Limit Breaker no se carga con culpa ni con linaje. Se carga con manos.",
      "art": "daikon-purificado"
     },
     {
@@ -13239,7 +13239,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "{hero}",
-     "text": "No. Escúchame bien, Gomahra, porque tu Ojo miente o tú mientes con él: nadie sabe de dónde vengo. Mi origen es desconocido. No soy {hijo} demostrado de Shallot ni {nieto} de sangre de Daikon, y aunque lo fuera, la sangre no me manda. Mi familia es la que elegí y la que me eligió: Yuna, Saito, Daikon como mentor, Aka, Kai, Nasu. Ya peleé con ira; la ira me dio el SSJ, me rompió con el SSJ3 y casi me pierde con el SSJ4. Si hoy solo traigo ira o un linaje inventado, pierdo. Por eso hoy traigo otra cosa.",
+     "text": "No. Escúchame bien, Gomahra, porque tu Ojo miente o tú mientes con él: ni yo sé de dónde vengo. Mi origen es desconocido. No soy {hijo} demostrado de Shallot ni {nieto} de sangre de Daikon, y aunque lo fuera, la sangre no me manda. Mi familia es la que elegí y la que me eligió: Yuna, Saito, Daikon como mentor, Aka, Kai, Nasu. Ya peleé con ira; la ira me dio el SSJ, me rompió con el SSJ3 y casi me pierde con el SSJ4. Si hoy solo traigo ira o un linaje inventado, pierdo. Por eso hoy traigo otra cosa.",
      "note": "en SSJ4, {cansado} pero en pie",
      "art": "hero-ssj4"
     },
