@@ -325,6 +325,7 @@ import a369 from "./assets/thumb/orig/dialogo-padre-raion.webp";
 import a370 from "./assets/thumb/orig/dialogo-raion-cachorro.webp";
 import a371 from "./assets/thumb/orig/dialogo-vael-kaioshin-joven.webp";
 import a372 from "./assets/thumb/orig/dialogo-zaru-cria.webp";
+import a373 from "./assets/thumb/orig/zahha.webp";
 
 export const ART_THUMB: Record<string, string> = {
   "orig/protagonista-base": a0,
@@ -652,4 +653,5 @@ export const ART_THUMB: Record<string, string> = {
   "orig/dialogo-raion-cachorro": a370,
   "orig/dialogo-vael-kaioshin-joven": a371,
   "orig/dialogo-zaru-cria": a372,
+  "orig/zahha": a373,
 };

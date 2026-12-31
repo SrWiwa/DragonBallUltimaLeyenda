@@ -469,6 +469,7 @@ export const SPEAKER_ART: Record<string, string> = {
   "Vael Kaioshin joven": "dialogo-vael-kaioshin-joven",
   "Hermano mayor de Kroko": "dialogo-hermano-mayor-kroko",
   "Hermano de Kroko": "dialogo-hermano-kroko-2",
+  Zahha: "dialogo-zahha", "Super Zahha": "dialogo-zahha",
   // Con carta en el juego: se usa el diseño de su carta, nunca uno nuevo.
   "Goku Black": "goku-black", Zamasu: "zamasu", "Omega Shenron": "omega-shenron",
   "Lapis y Rudo fusionados": "lapis-rudo",
@@ -479,7 +480,7 @@ export const SPEAKER_ART: Record<string, string> = {
 // su diseño con Jesús. Nunca se les inventa uno ni se les pone el de otro.
 export const MISSING_ART_SPEAKERS = new Set([
   "General Sleet", "Sleet", "Comandante", "Compañero saiyan",
-  "Oficial", "Oficial de Glacier", "Voz de soldado", "Zahha",
+  "Oficial", "Oficial de Glacier", "Voz de soldado",
   "Shenron", "Dragón de Namek", "Porunga", "Maestra de Morgana",
 ]);
 export const DIALOGUE_ART: Record<string, string> = {
@@ -526,6 +527,7 @@ export const DIALOGUE_ART: Record<string, string> = {
   "dialogo-vael-kaioshin-joven": "orig/dialogo-vael-kaioshin-joven",
   "dialogo-hermano-mayor-kroko": "orig/dialogo-hermano-mayor-kroko",
   "dialogo-hermano-kroko-2": "orig/dialogo-hermano-kroko-2",
+  "dialogo-zahha": "orig/zahha",
 };
 
 // Solo viñetas: notas de guion, tokens y resúmenes de arco que el documento

@@ -326,6 +326,7 @@ import a369 from "./assets/orig/dialogo-padre-raion.webp";
 import a370 from "./assets/orig/dialogo-raion-cachorro.webp";
 import a371 from "./assets/orig/dialogo-vael-kaioshin-joven.webp";
 import a372 from "./assets/orig/dialogo-zaru-cria.webp";
+import a373 from "./assets/orig/zahha.webp";
 
 
 export const ART: Record<string, string> = {
@@ -654,4 +655,5 @@ export const ART: Record<string, string> = {
   "orig/dialogo-raion-cachorro": a370,
   "orig/dialogo-vael-kaioshin-joven": a371,
   "orig/dialogo-zaru-cria": a372,
+  "orig/zahha": a373,
 };
