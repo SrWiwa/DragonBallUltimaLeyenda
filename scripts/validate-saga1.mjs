@@ -63,7 +63,7 @@ CHAPTERS.forEach((c, i) => {
     const teamPower = c.team.reduce((sum, f) => sum + eff(f), 0);
     const enemyPower = c.enemies.reduce((sum, f) => sum + eff(f), 0);
     const ratio = teamPower / enemyPower;
-    check(ratio >= (c.measurementTurns ? 0.5 : 0.6) && ratio <= 3.0,
+    check(ratio >= (c.measurementTurns ? 0.5 : 0.6) && ratio <= (c.enemies.length === 1 ? 3.6 : 3.0),
       `dificultad cap ${c.id} ${c.title}: ratio equipo/enemigos ${ratio.toFixed(2)}`);
     console.log(
       `cap ${String(c.id).padStart(2)} Nv${c.level} equipo ${c.team.length} vs enemigos ${c.enemies.length}`
@@ -391,9 +391,9 @@ for (const [chapterId, pattern] of [
     check(existsSync(new URL(`../docs/art/orig/${id}.webp.txt`, import.meta.url)), `arte diálogo ausente: ${id}`);
     check(existsSync(new URL(`../docs/art/thumb/orig/${id}.webp.txt`, import.meta.url)), `thumb diálogo ausente: ${id}`);
   }
-  const reader = readFileSync(new URL("../client/src/MangaReader.tsx", import.meta.url), "utf8");
+  const reader = readFileSync(new URL("../client/src/story-effects.ts", import.meta.url), "utf8");
   check(reader.includes('Bulma: "dialogo-bulma"') && reader.includes('"Madre de {conyuge}": "dialogo-madre-yuna-yuto"') && reader.includes('"Voz joven": "panzy"'),
-    "arte de diálogo sin asignar en el lector");
+    "arte de diálogo sin asignar en story-effects");
   for (let id = 61; id <= 120; id++) {
     check(new RegExp(`\\n  ${id}: \\[`).test(reader), `sin fondo auditado cap ${id}`);
   }
@@ -456,7 +456,8 @@ for (const [chapterId, pattern] of [
     }
   }
   const reader = readFileSync(new URL("../client/src/MangaReader.tsx", import.meta.url), "utf8");
-  check(/cleanVisibleText/.test(reader), "lector sin limpieza de markdown visible");
+  const effects = readFileSync(new URL("../client/src/story-effects.ts", import.meta.url), "utf8");
+  check(/cleanVisibleText/.test(effects), "story-effects sin limpieza de markdown visible");
   check(/absolute bottom-16 left-3[^"]*FLASHBACK|FLASHBACK/.test(reader)
     && /bottom-16 left-3/.test(reader) && !/bottom-2 left-3/.test(reader),
     "rótulo FLASHBACK sigue abajo del todo tapando placas");

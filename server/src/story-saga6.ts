@@ -339,7 +339,7 @@ export const CHAPTERS_SAGA6: Chapter[] = [
   "enemies": [
    {
     "cardId": "zaru",
-    "level": 202,
+    "level": 198,
     "boss": true
    }
   ],

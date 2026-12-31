@@ -12,7 +12,7 @@ import { effectiveRarity, typeMultiplier, ultimateMove } from "../../server/src/
 import type { SceneId } from "../../server/src/story";
 import { music } from "./music";
 import { CharacterArt, RarityBadge, SceneBg, TypeEmblem, epicNameSize } from "./ui";
-const DISPLAY_ART: Record<string, string> = { "General Sleet": "orig/general-sleet", "Soldado de Glacier": "orig/soldado-raso-glacier", "Réplica de soldado": "orig/soldado-raso-glacier", "Soldados parasitados": "orig/soldados-parasitados" };
+const DISPLAY_ART: Record<string, string> = { "Soldado de Glacier": "orig/soldado-raso-glacier", "Réplica de soldado": "orig/soldado-raso-glacier", "Soldados parasitados": "orig/soldados-parasitados" };
 
 // HUD compacto alineado con su sprite: rival arriba a la derecha y jugador
 // abajo a la izquierda, desplazados para no tapar cabeza ni cuerpo.

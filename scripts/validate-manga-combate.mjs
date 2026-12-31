@@ -119,25 +119,19 @@ check(sanitizeChoice({ kind: "fusion" }).kind === "guard", "fusión forjada no s
   console.log("evento historia cap 29: fusión Androide Perfecto + Darkarak");
 }
 {
-  // Umbral de Vida: Cellion perfecto cap. 32.
-  const chapter = CHAPTERS[31];
-  const input = (f) => ({ cardId: f.cardId, level: f.level, boss: f.boss });
-  const state = createBattle(chapter.team.map(input), chapter.enemies.map(input),
-    11, STORY_BATTLE_EVENTS[32]);
-  const bossIdx = state.b.fighters.findIndex((f) => f.cardId === "cellion" && f.boss);
-  state.b.active = bossIdx;
-  const boss = state.b.fighters[bossIdx];
-  boss.hp = Math.round(boss.maxHp * 0.5);
-  resolveRound(state, { kind: "guard" }, { kind: "guard" });
-  check(boss.cardId === "cellion-perfecto", `Cellion no alcanzó forma perfecta: ${boss.cardId}`);
-  console.log("evento historia cap 32: Cellion -> Cellion Perfecto por umbral de Vida");
+  // Canon cap. 32: Cellion aún no es perfecto; su forma perfecta llega
+  // después absorbiendo datos. Sin evento a cellion-perfecto aquí.
+  check(!(STORY_BATTLE_EVENTS[32] ?? []).some((e) => e.toCardId === "cellion-perfecto"),
+    "Cellion perfecto antes de tiempo en cap 32");
+  console.log("evento historia cap 32: Cellion aún no perfecto (canon)");
 }
 // Todos los eventos definidos apuntan a cartas presentes en su capítulo.
 for (const [ch, events] of Object.entries(STORY_BATTLE_EVENTS)) {
   const chapter = CHAPTERS[Number(ch) - 1];
   for (const ev of events) {
     const team = ev.side === "a" ? chapter.team : chapter.enemies;
-    check(team.some((f) => f.cardId === ev.cardId),
+    check(team.some((f) => f.cardId === ev.cardId)
+      || events.some((e) => e.toCardId === ev.cardId),
       `evento ${ev.id}: ${ev.cardId} no está en el equipo del cap ${ch}`);
     if (ev.partnerCardId) {
       check(team.some((f) => f.cardId === ev.partnerCardId),

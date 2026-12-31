@@ -43,9 +43,9 @@ interface Override {
 const OVERRIDES: Override[] = [
   // Cap. 8: primer Super Saiyan y Super Saiyan Maligno (Daikon).
   { chapter: 8, pattern: /pelo dorado, los ojos verdes/,
-    effect: { kind: "transformacion", label: "¡SUPER SAIYAN!", color: "#facc15", art: "dialogo-daikon-ssj" } },
+    effect: { kind: "transformacion", label: "¡SUPER SAIYAN!", color: "#facc15", art: "daikon" } },
   { chapter: 8, pattern: /super saiyan maligno arraso/,
-    effect: { kind: "transformacion", label: "¡SUPER SAIYAN MALIGNO!", color: "#a855f7", art: "dialogo-daikon-ssj-maligno" } },
+    effect: { kind: "transformacion", label: "¡SUPER SAIYAN MALIGNO!", color: "#a855f7", art: "daikon-ssj-maligno-purificado" } },
   // Cap. 11: muerte de Aka (serio, sin espectáculo).
   { chapter: 11, pattern: /aka murio contando/,
     effect: { kind: "serio", serioTone: "muerte", art: "aka" } },
@@ -125,7 +125,7 @@ const OVERRIDES: Override[] = [
     effect: { kind: "tecnica", label: "¡SELLO ENTRE TODOS!", color: "#facc15", art: "hero-ssj4" } },
   { chapter: 60, pattern: /la puerta se cerro\. shallet/,
     effect: { kind: "serio", serioTone: "final", art: "shallet" } },
-  { chapter: 60, pattern: /y asi termino la saga de morgana/,
+  { chapter: 60, pattern: /y asi termino la (saga|amenaza) de morgana/,
     effect: { kind: "serio", serioTone: "final" } },
 ];
 
@@ -225,7 +225,7 @@ export function classifyStoryLine(
       : /ssj2|super saiyan 2/.test(text) ? (saitoAge === "nino-saito" ? "nino-saito-ssj" : `${saitoAge}-ssj2`)
       : `${saitoAge}-ssj`;
     const subjectArt =
-      /daikon/.test(text) ? (maligno ? "dialogo-daikon-ssj-maligno" : "dialogo-daikon-ssj")
+      /daikon/.test(text) ? (maligno ? "daikon-ssj-maligno-purificado" : "daikon")
       : /saito/.test(text) || line.speaker === "Saito" ? saitoArt
       : /glacier/.test(text) ? (/black|negro/.test(text) ? "glacier-black" : /golden|dorado/.test(text) ? "glacier-dorado" : /forma final|cooler/.test(text) ? "glacier-negro" : "glacier-final")
       : /morgana/.test(text) ? "morgana-divina"
@@ -469,18 +469,19 @@ export const SPEAKER_ART: Record<string, string> = {
   "Vael Kaioshin joven": "dialogo-vael-kaioshin-joven",
   "Hermano mayor de Kroko": "dialogo-hermano-mayor-kroko",
   "Hermano de Kroko": "dialogo-hermano-kroko-2",
-  "General Sleet": "dialogo-general-sleet", Sleet: "dialogo-general-sleet",
-  Comandante: "dialogo-comandante",
-  "Compañero saiyan": "dialogo-companero-saiyan",
-  Oficial: "dialogo-oficial-glacier", "Oficial de Glacier": "dialogo-oficial-glacier",
-  "Voz de soldado": "dialogo-voz-soldado",
-  Zahha: "dialogo-zahha", "Goku Black": "dialogo-goku-black",
-  Zamasu: "dialogo-zamasu", "Omega Shenron": "dialogo-omega-shenron",
-  "Dragón de Namek": "dialogo-porunga", Porunga: "dialogo-porunga",
+  // Con carta en el juego: se usa el diseño de su carta, nunca uno nuevo.
+  "Goku Black": "goku-black", Zamasu: "zamasu", "Omega Shenron": "omega-shenron",
   "Lapis y Rudo fusionados": "lapis-rudo",
   "Réplica de Baby Vegeta": "baby-vegeta",
   "Fusión de Lapis y Rudo": "lapis-rudo",
 };
+// Sin carta ni diseño solo-diálogo aprobado: salen sin arte hasta crear
+// su diseño con Jesús. Nunca se les inventa uno ni se les pone el de otro.
+export const MISSING_ART_SPEAKERS = new Set([
+  "General Sleet", "Sleet", "Comandante", "Compañero saiyan",
+  "Oficial", "Oficial de Glacier", "Voz de soldado", "Zahha",
+  "Shenron", "Dragón de Namek", "Porunga", "Maestra de Morgana",
+]);
 export const DIALOGUE_ART: Record<string, string> = {
   "dialogo-bulma": "orig/bulma",
   "dialogo-madre-de-aka": "orig/madre-de-aka",
@@ -525,18 +526,6 @@ export const DIALOGUE_ART: Record<string, string> = {
   "dialogo-vael-kaioshin-joven": "orig/dialogo-vael-kaioshin-joven",
   "dialogo-hermano-mayor-kroko": "orig/dialogo-hermano-mayor-kroko",
   "dialogo-hermano-kroko-2": "orig/dialogo-hermano-kroko-2",
-  "dialogo-general-sleet": "orig/general-sleet",
-  "dialogo-comandante": "orig/comandante",
-  "dialogo-companero-saiyan": "orig/companero-saiyan",
-  "dialogo-oficial-glacier": "orig/oficial-glacier",
-  "dialogo-voz-soldado": "orig/voz-soldado",
-  "dialogo-zahha": "orig/zahha",
-  "dialogo-goku-black": "orig/goku-black",
-  "dialogo-zamasu": "orig/zamasu",
-  "dialogo-omega-shenron": "orig/omega-shenron",
-  "dialogo-daikon-ssj": "orig/daikon-ssj",
-  "dialogo-daikon-ssj-maligno": "orig/daikon-ssj-maligno",
-  "dialogo-porunga": "orig/porunga",
 };
 
 // Solo viñetas: notas de guion, tokens y resúmenes de arco que el documento
@@ -820,7 +809,7 @@ const ART_FAMILIES: [RegExp, string, string][] = [
   [/^darkarak/, "darkarak", "darkarak"], [/^darko/, "darko", "darko"],
   [/^narak(?!a)/, "narak", "narak"],
   [/^zuke/, "zuke", "zuke"], [/^korn/, "korn", "korn"], [/^nasu/, "nasu", "nasu"],
-  [/^(daikon|dialogo-daikon)/, "daikon", "daikon-purificado"],
+  [/^daikon/, "daikon", "daikon-purificado"],
   [/^aka/, "aka", "aka"], [/^kaito/, "kai", "kaito"],
   [/^lapis-rudo/, "lapis-rudo", "lapis-rudo"],
   [/^lapis/, "lapis", "lapis"], [/^rudo/, "rudo", "rudo"],
@@ -936,6 +925,7 @@ export function buildStoryPanels(
         art = heroForm;
       }
       if (override?.none) art = undefined;
+      if (MISSING_ART_SPEAKERS.has(line.speaker)) { art = undefined; effect.art = undefined; }
       if (effect.art && line.speaker !== "Narración" && speakerArt
           && artFamily(effect.art)?.family !== artFamily(speakerArt)?.family
           && !effect.art.startsWith("dialogo-")) {

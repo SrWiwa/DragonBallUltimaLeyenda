@@ -941,6 +941,10 @@ export const CHAPTERS_SAGA2: Chapter[] = [
    {
     "cardId": "escaro",
     "level": 87
+   },
+   {
+    "cardId": "panzy",
+    "level": 86
    }
   ],
   "enemies": [
