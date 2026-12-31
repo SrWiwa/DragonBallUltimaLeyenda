@@ -51,8 +51,8 @@ function artMap(file, prefix, exportName, expected) {
   const entries = keys.map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(`${prefix}${k}.webp`)},`).join("\n");
   return `export const ${exportName}: Record<string, string> = {\n${entries}\n};\n`;
 }
-write("art.ts", artMap("client/src/art.ts", "art/", "ART", 336)); // 282 de carta + 54 solo diálogo
-write("art-thumb.ts", artMap("client/src/art-thumb.ts", "art/thumb/", "ART_THUMB", 336));
+write("art.ts", artMap("client/src/art.ts", "art/", "ART", 337)); // 282 de carta + 55 solo diálogo
+write("art-thumb.ts", artMap("client/src/art-thumb.ts", "art/thumb/", "ART_THUMB", 337));
 
 // ui.tsx: escenas como ficheros art/scenes/*.webp
 let ui = read("client/src/ui.tsx");

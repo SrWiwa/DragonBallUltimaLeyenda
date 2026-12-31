@@ -337,6 +337,7 @@ import a380 from "./assets/thumb/orig/zamasu.webp";
 import a381 from "./assets/thumb/orig/omega-shenron.webp";
 import a382 from "./assets/thumb/orig/daikon-ssj.webp";
 import a383 from "./assets/thumb/orig/daikon-ssj-maligno.webp";
+import a384 from "./assets/thumb/orig/porunga.webp";
 export const ART_THUMB: Record<string, string> = {
   "orig/protagonista-base": a0,
   "orig/protagonista-ssj": a1,
@@ -674,4 +675,5 @@ export const ART_THUMB: Record<string, string> = {
   "orig/omega-shenron": a381,
   "orig/daikon-ssj": a382,
   "orig/daikon-ssj-maligno": a383,
+  "orig/porunga": a384,
 };

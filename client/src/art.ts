@@ -339,6 +339,7 @@ import a380 from "./assets/orig/zamasu.webp";
 import a381 from "./assets/orig/omega-shenron.webp";
 import a382 from "./assets/orig/daikon-ssj.webp";
 import a383 from "./assets/orig/daikon-ssj-maligno.webp";
+import a384 from "./assets/orig/porunga.webp";
 export const ART: Record<string, string> = {
   "orig/protagonista-base": a0,
   "orig/protagonista-ssj": a1,
@@ -676,4 +677,5 @@ export const ART: Record<string, string> = {
   "orig/omega-shenron": a381,
   "orig/daikon-ssj": a382,
   "orig/daikon-ssj-maligno": a383,
+  "orig/porunga": a384,
 };
