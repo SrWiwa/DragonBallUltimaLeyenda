@@ -19,9 +19,9 @@ const PARTICLES: [number, number, number, number][] = [
 ];
 
 function EffectLayers({ effect, side, hasArt }: { effect: StoryEffect; side: "left" | "right"; hasArt: boolean }) {
-  // Sin personaje en la viñeta no hay efecto de ki flotando en el fondo:
-  // solo el tono serio (oscurecer/aclarar) puede ir sin personaje.
-  if (!hasArt && effect.kind !== "serio") return null;
+  // Sin personaje en la viñeta no hay aura de ki flotando en el fondo:
+  // solo el tono serio y una explosión del entorno pueden ir sin él.
+  if (!hasArt && effect.kind !== "serio" && effect.kind !== "explosion") return null;
   const color = effect.color ?? "#facc15";
   const charSide = side === "left" ? "left-0" : "right-0";
   switch (effect.kind) {
@@ -123,15 +123,17 @@ function EffectLayers({ effect, side, hasArt }: { effect: StoryEffect; side: "le
 }
 
 
-export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReachEnd, sceneOffset = 0 }: {
+export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReachEnd, sceneOffset = 0, initialHeroForm, battleHeroForm }: {
   chapterId: number; scene: SceneId; scenes: StoryScene[]; sceneOffset?: number;
   heroName: string | null; gender: "chico" | "chica";
+  initialHeroForm?: string; battleHeroForm?: string;
   /** Se llama cuando la lectura llega a la última viñeta (o se salta a ella). */
   onReachEnd: (reached: boolean) => void;
 }) {
   const panels = useMemo(
-    () => buildStoryPanels(chapterId, scene, scenes, gender, sceneOffset, swapSpouseCardId),
-    [chapterId, scene, scenes, gender, sceneOffset],
+    () => buildStoryPanels(chapterId, scene, scenes, gender, sceneOffset, swapSpouseCardId,
+      { initialHeroForm, battleHeroForm }),
+    [chapterId, scene, scenes, gender, sceneOffset, initialHeroForm, battleHeroForm],
   );
   const [idx, setIdx] = useState(0);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -191,14 +193,20 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
               {panel.arts.map((id) => {
                 let card = null;
                 try { card = getCard(id); } catch { card = null; }
-                return card ? (
+                const dlg = DIALOGUE_ART[id];
+                if (!card && !dlg) return null;
+                return (
                   <div key={id} className="anim-manga-enter-r h-full max-w-[260px] shrink"
                     style={{ width: `${Math.min(36, 100 / panel.arts!.length)}%` }}>
-                    <CharacterArt card={card} heroName={heroName}
-                      displayName={id.startsWith("hero-") ? (gender === "chica" ? "Shara" : "Shion") : card.name}
-                      showLabel={true} className="h-full w-full" />
+                    {card ? (
+                      <CharacterArt card={card} heroName={heroName}
+                        displayName={id.startsWith("hero-") ? (gender === "chica" ? "Shara" : "Shion") : card.name}
+                        showLabel={true} className="h-full w-full" />
+                    ) : (
+                      <DialogueArt artKey={dlg!} name={speaker} className="h-full w-full" />
+                    )}
                   </div>
-                ) : null;
+                );
               })}
             </div>
           ) : hasArt && (
@@ -225,7 +233,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
           )}
 
           {/* Onomatopeya anclada al personaje que actúa */}
-          {panel.effect.onomatopoeia && !panel.effect.label && hasArt && (
+          {panel.effect.onomatopoeia && !panel.effect.label && (hasArt || panel.effect.kind === "explosion") && (
             <p aria-hidden className={`anim-manga-ono font-display absolute z-[6] -rotate-6 text-5xl leading-none text-yellow-300 sm:text-6xl ${
               panel.flashback ? "bottom-[24%]" : "bottom-[6%]"} ${
               panel.side === "left" ? "left-[5%]" : "right-[5%]"}`}

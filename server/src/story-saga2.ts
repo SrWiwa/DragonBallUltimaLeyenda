@@ -1939,28 +1939,28 @@ export const CHAPTERS_SAGA2: Chapter[] = [
   "sceneName": "La guerra del mundo exterior",
   "team": [
    {
-    "cardId": "glacier",
-    "level": 111
+    "cardId": "glacier-final",
+    "level": 110
    },
    {
     "cardId": "lapis-super",
-    "level": 111
+    "level": 110
    },
    {
     "cardId": "rudo-super",
-    "level": 111
+    "level": 110
    },
    {
     "cardId": "hero-ssj4",
-    "level": 111
+    "level": 110
    },
    {
     "cardId": "aka-kaioken",
-    "level": 111
+    "level": 110
    },
    {
     "cardId": "panzy",
-    "level": 111
+    "level": 110
    }
   ],
   "enemies": [
@@ -7505,7 +7505,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Umbrak",
-     "text": "La puerta pesa. El guardián namekiano y el heredero la están cosiendo.",
+     "text": "La puerta pesa. El guardián namekiano y Nailo la están cosiendo.",
      "note": "desde la sombra de la grieta, encapuchado, en voz baja",
      "art": "umbrak"
     },

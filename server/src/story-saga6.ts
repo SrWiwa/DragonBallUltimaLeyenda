@@ -590,6 +590,10 @@ export const CHAPTERS_SAGA6: Chapter[] = [
    {
     "cardId": "adulto-saito-ssj3",
     "level": 205
+   },
+   {
+    "cardId": "noa",
+    "level": 205
    }
   ],
   "enemies": [
@@ -5807,7 +5811,7 @@ export const SAGA6_DIALOGUE: Record<string, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Había escapado de la Saga 5 con ADN saiyan y una obsesión: exterminar a los saiyans con lo que los saiyans eran. Esa hebra seguía abierta y sin resolver: nadie sabía todavía qué contenía exactamente la muestra que Hatchi guardaba, cuánto se había degradado ni qué pensaba construir con ella. Lo que sí quedó claro aquella tarde es lo que Hatchi no podía hacer.",
+     "text": "Había escapado de la guerra contra Black Glacier con ADN saiyan y una obsesión: exterminar a los saiyans con lo que los saiyans eran. Esa hebra seguía abierta y sin resolver: nadie sabía todavía qué contenía exactamente la muestra que Hatchi guardaba, cuánto se había degradado ni qué pensaba construir con ella. Lo que sí quedó claro aquella tarde es lo que Hatchi no podía hacer.",
      "art": "hatchi"
     },
     {

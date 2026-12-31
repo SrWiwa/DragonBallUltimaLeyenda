@@ -42,8 +42,11 @@ interface Override {
 }
 const OVERRIDES: Override[] = [
   // Cap. 8: primer Super Saiyan y Super Saiyan Maligno (Daikon).
+  // El SSJ normal de Daikon aún no tiene diseño aprobado (pendiente de
+  // enseñar a Jesús): la viñeta va sin arte y sin aura/rótulo flotando,
+  // nunca con el arte maligno/base haciéndolo pasar por SSJ normal.
   { chapter: 8, pattern: /pelo dorado, los ojos verdes/,
-    effect: { kind: "transformacion", label: "¡SUPER SAIYAN!", color: "#facc15", art: "daikon" } },
+    effect: { kind: "ninguno" } },
   { chapter: 8, pattern: /super saiyan maligno arraso/,
     effect: { kind: "transformacion", label: "¡SUPER SAIYAN MALIGNO!", color: "#a855f7", art: "daikon-ssj-maligno-purificado" } },
   // Cap. 11: muerte de Aka (serio, sin espectáculo).
@@ -111,14 +114,15 @@ const OVERRIDES: Override[] = [
     effect: { kind: "serio", serioTone: "resurreccion", art: "hero-base" } },
   // Cap. 58: Daikon purificado.
   { chapter: 58, pattern: /la purificacion no fue un rayo de luz/,
-    effect: { kind: "serio", serioTone: "purificacion", art: "daikon" } },
+    effect: { kind: "serio", serioTone: "purificacion", art: "daikon-purificado" } },
   { chapter: 58, pattern: /daikon cayo de rodillas, puro por primera vez/,
-    effect: { kind: "serio", serioTone: "purificacion", art: "daikon" } },
+    effect: { kind: "serio", serioTone: "purificacion", art: "daikon-purificado" } },
   // Cap. 83: Niño Saito SSJ1 solo dentro de la Sala, arte dorado.
   { chapter: 83, pattern: /el pelo se le levanta dorado/,
     effect: { kind: "transformacion", label: "¡SAITO SSJ!", color: "#facc15", art: "nino-saito-ssj" } },
-  // Cap. 118: SSJ4 Limit Breaker sin ki divino.
-  { chapter: 118, pattern: /limit breaker/,
+  // Cap. 118: SSJ4 Limit Breaker sin ki divino. Solo la viñeta en que
+  // cambia: mencionar «Limit Breaker» después no repite la transformación.
+  { chapter: 118, pattern: /el ssj4 de \{hero\} cambio sin dejar de ser ssj4/,
     effect: { kind: "transformacion", label: "¡SSJ4 LIMIT BREAKER!", color: "#f97316", art: "hero-ssj4-lb" } },
   // Cap. 60: sellado de Morgana y cierre de la saga.
   { chapter: 60, pattern: /empujo con el, ki contra ki/,
@@ -138,20 +142,30 @@ const TECHNIQUES: { pattern: RegExp; label: string; color: string }[] = [
   { pattern: /genkidama|bola de energia vital/, label: "¡GENKIDAMA!", color: "#7dd3fc" },
   { pattern: /masenko/, label: "¡MASENKO!", color: "#facc15" },
   { pattern: /taiyoken|destello solar/, label: "¡TAIYOKEN!", color: "#fef08a" },
-  { pattern: /hakai/, label: "¡HAKAI!", color: "#a855f7" },
-  { pattern: /esfera de destruccion/, label: "¡ESFERA DE DESTRUCCIÓN!", color: "#a855f7" },
+  // Hakai solo cuando alguien lo usa/borra en la viñeta: mencionarlo,
+  // recordarlo, negarlo o hablar del residual no pone aura a nadie.
+  { pattern: /(lanza|lanzo|lanzando|usa|uso|usando|activa|activo|dispara|disparo|prepara|preparo|forma|formo|crea|creo|invoca|invoco|desata|desato|concentra|concentro|extiende|extendio|borra|borro|borrando|destruye|destruyo|aniquila|aniquilo|interpuso)[^.]{0,48}hakai|hakai (borro|borra|destruyo|destruye|aniquilo|deshizo|consumio|devoro)|esfera de hakai (cayo|crecio|nacio|avanzo|descendio|descendia)|hakai (directo|completo|total) contra/, label: "¡HAKAI!", color: "#a855f7" },
+  { pattern: /esfera de destruccion (nacio|crecio|cayo|descendio|avanzo|se formo)|lanza una esfera de destruccion|lanzo una esfera de destruccion/, label: "¡ESFERA DE DESTRUCCIÓN!", color: "#a855f7" },
   { pattern: /ataque big bang|big bang/, label: "¡ATAQUE BIG BANG!", color: "#60a5fa" },
   { pattern: /puno del dragon/, label: "¡PUÑO DEL DRAGÓN!", color: "#fbbf24" },
-  { pattern: /sello namekiano|golpea el sello|clava en el sello|el sello se/, label: "¡SELLO NAMEKIANO!", color: "#4ade80" },
-  { pattern: /contencion criogenica al maximo|hielo en las mutaciones/, label: "¡CONTENCIÓN CRIOGÉNICA!", color: "#67e8f9" },
-  { pattern: /cortina de ki|barrera de ki|barrera sobre|levanto una barrera|reforzo la barrera/, label: "¡BARRERA DE KI!", color: "#7dd3fc" },
-  { pattern: /(lanza|lanzo) (un ataque|una onda|un rayo)|rayo de \w+ (partio|quemo|atraveso)|onda de ki|onda de energia|onda demoniaca|rafaga de ki|chorro de ki|absorbe cada onda/, label: "¡ONDA DE KI!", color: "#38bdf8" },
+  { pattern: /golpea el sello|clava en el sello|activa el sello|sello namekiano (cayo|se cerro|atrapo)/, label: "¡SELLO NAMEKIANO!", color: "#4ade80" },
+  { pattern: /contencion criogenica|hielo de glacier (contuvo|cubrio|cerro|atrapo|congelo)|glacier (activo|lanzo|levanto)[^.]{0,30}hielo/, label: "¡CONTENCIÓN CRIOGÉNICA!", color: "#67e8f9" },
+  { pattern: /(levanto|reforzo|activo|creo|mantiene|mantuvo|interpuso)[^.]{0,30}(barrera|cortina de ki)|barrera (sobre|de ki) (aguanto|contuvo|protegio|detuvo)/, label: "¡BARRERA DE KI!", color: "#7dd3fc" },
+  { pattern: /(lanza|lanzo|dispara|disparo|descarga|descargo) (un ataque|una onda|un rayo|una rafaga|un chorro)|rayo de \w+ (partio|quemo|atraveso|golpeo)|(onda|rafaga|chorro) de (ki|energia) (golpeo|atraveso|partio|quemo|derribo|salio|estallo)/, label: "¡ONDA DE KI!", color: "#38bdf8" },
 ];
 
 // Arte de la forma nueva cuando la transformación es del protagonista y la
 // réplica no trae arte de esa forma (la narrativa sí transforma; el combate
 // jugable no: allí cada forma es su propia carta).
 const HERO_FORM_ART: { pattern: RegExp; label: string; color: string; art: string }[] = [
+  { pattern: /ultra ego del instinto/, label: "¡ULTRA EGO DEL INSTINTO!", color: "#c084fc", art: "hero-final" },
+  { pattern: /ultra ego/, label: "¡ULTRA EGO!", color: "#a855f7", art: "hero-ultra-ego" },
+  { pattern: /ultra instinto senal|ui senal/, label: "¡ULTRA INSTINTO SEÑAL!", color: "#e2e8f0", art: "hero-ui-sign" },
+  { pattern: /ultra instinto/, label: "¡ULTRA INSTINTO!", color: "#e2e8f0", art: "hero-ui" },
+  { pattern: /blue evolution/, label: "¡BLUE EVOLUTION!", color: "#2563eb", art: "hero-blue-evo" },
+  { pattern: /super saiyan blue|ssj blue|\bblue\b/, label: "¡SUPER SAIYAN BLUE!", color: "#38bdf8", art: "hero-blue" },
+  { pattern: /dios super saiyan|super saiyan dios|ssj dios/, label: "¡DIOS SUPER SAIYAN!", color: "#f87171", art: "hero-god" },
+  { pattern: /ssj4 limit breaker|limit breaker/, label: "¡SSJ4 LIMIT BREAKER!", color: "#f97316", art: "hero-ssj4-lb" },
   { pattern: /ssj4|super saiyan 4/, label: "¡SUPER SAIYAN 4!", color: "#f97316", art: "hero-ssj4" },
   { pattern: /ssj3|super saiyan 3/, label: "¡SUPER SAIYAN 3!", color: "#fbbf24", art: "hero-ssj3" },
   { pattern: /ssj2|super saiyan 2/, label: "¡SUPER SAIYAN 2!", color: "#fde047", art: "hero-ssj2" },
@@ -173,14 +187,16 @@ export function classifyStoryLine(
 
   // Serio: resurrecciones y muertes contadas, no amenazas ("¡vas a morir!"
   // es pelea, no duelo). Negaciones fuera ("no murió", "casi muero").
-  if (/(volvio a la vida|vuelve a la vida|ha resucitado|resucito|bienvenida de vuelta|bienvenido de vuelta)/.test(text)
-      && !/(podriamos|si algun dia|para resucitar|necesitamos resucitar|quiero resucitar)/.test(text)) {
+  if (/(volvio a la vida|vuelve a la vida|resucito|bienvenida de vuelta|bienvenido de vuelta)/.test(text)
+      && !/(podriamos|si algun dia|para resucitar|necesitamos resucitar|quiero resucitar|desde que|habia|hace (dos|tres|un) dias|cuando volvio|despues de que volvio|ha resucitado y piensa)/.test(text)) {
     return { kind: "serio", serioTone: "resurreccion" };
   }
-  if (!/(no murio|casi muero|casi murio|no te murieras|no pienso quedarme|como aka cuando murio|habia muerto protegiendo|muertes que son|si no esta muerto|si no esta muerta|no esta muerto|no esta muerta)/.test(text)
+  // Muerte en escena, no tumba/piedra/recuerdo ni «como una tumba».
+  if (!/(no murio|casi muero|casi murio|no te murieras|no pienso quedarme|como aka cuando murio|habia muerto protegiendo|muertes que son|si no esta muerto|si no esta muerta|no esta muerto|no esta muerta|no era una tumba|como una tumba|piedra con|nombre grabado|recuerdo de|piensa en)/.test(text)
       && (isNarration
-        ? /(murio|ha muerto|muerte de|funeral|entierro|tumba|sin vida|ya no respira|dejo de respirar|cuerpo sin vida)/.test(text)
-        : /(ha muerto|esta muerto|esta muerta|murio protegiendo)/.test(text))) {
+        ? /(\bmurio\b|ha muerto|muerte de \w+ (fue|dejo|cerro)|sin vida|ya no respira|dejo de respirar|cuerpo sin vida|hoy, solo silencio)/.test(text)
+        : /(ha muerto|esta muerto|esta muerta)/.test(text)
+          && !/(mi padre esta muerto|muere de verdad|kael murio)/.test(text))) {
     return { kind: "serio", serioTone: "muerte" };
   }
   if (/(purificarse|quedo purificado|ya purificado|sin mutaciones|sin venas negras)/.test(text) && isNarration) {
@@ -194,100 +210,203 @@ export function classifyStoryLine(
   // en pasado de transformaciones ya ocurridas).
   // Fusión solo si hay sujetos nombrados y resultado conocido: un resumen
   // de batalla que menciona «fusionados» no es una viñeta de fusión.
-  const fusionArt =
-    /lapis/.test(text) && /rudo/.test(text) ? "lapis-rudo"
-    : /caulifla/.test(text) && /kale/.test(text) ? (/ssj2|super saiyan 2/.test(text) ? "kefla-ssj2" : "kefla")
-    : /darko/.test(text) && /narak/.test(text) ? (/purific/.test(text) ? "darkarak-purificado" : "darkarak")
-    : /kai\b/.test(text) && /kaio/.test(text) ? "kaito-fusion"
-    : /shallot/.test(text) && /giblet/.test(text) ? "shallet"
-    : /nailo/.test(text) && /escaro/.test(text) ? "nailaro"
-    : /goku/.test(text) && /vegeta/.test(text) ? "gogeta"
-    : undefined;
+  // Fusión solo si el verbo de fusión está junto a los dos sujetos:
+  // un resumen de batalla que menciona a Lapis/Rudo o a Super 17 como
+  // «fusión de androides» no es una viñeta de fusión de ellos.
+  const fusionPairs: [RegExp, RegExp, string][] = [
+    [/\blapis\b/, /\brudo\b/, "lapis-rudo"],
+    [/\bcaulifla\b/, /\bkale\b/, /ssj2|super saiyan 2/.test(text) ? "kefla-ssj2" : "kefla"],
+    [/\bdarko\b/, /\bnarak\b/, /purific/.test(text) ? "darkarak-purificado" : "darkarak"],
+    [/\bkai\b/, /\bkaio\b/, "kaito-fusion"],
+    [/\bshallot\b/, /\bgiblet\b/, "shallet"],
+    [/\bnailo\b/, /\bescaro\b/, "nailaro"],
+    [/\bgoku\b/, /\bvegeta\b/, "gogeta"],
+  ];
+  const fusionMatch = /\b(se fusionan|se fusionaron|se han fusionado|se fusiona|la fusion de|fusion de)\b/.exec(text);
+  const fusionArt = fusionMatch ? fusionPairs.find(([a, b]) => {
+    const near = (re: RegExp) => {
+      const m = re.exec(text);
+      return !!m && Math.abs(m.index - fusionMatch.index) <= 90;
+    };
+    return near(a) && near(b);
+  })?.[2] : undefined;
   const fusion = isNarration && !!fusionArt
-    && /\b(se fusionan|se fusionaron|se han fusionado|la fusion de|fusion de .+ y|se fusiona)\b/.test(text)
-    && !/(insinuada|posibilidad|broma|promesa|asusta|nunca|si se fusionan|podriamos|no se fusionan)/.test(text);
-  const transformVerb = (isNarration
-    && /(se transforma|se transformo|transformarse en|enciende el|entra en (super saiyan|ssj|blue|ultra)|despierta el (super saiyan|ssj|blue|ultra|potencial)|activa el (super saiyan|ssj|blue|ultra)|se convierte en|el pelaje cubrio|pelo dorado crecio|pelo se le (vuelve|volvio|levanta|levanto) dorado|aura dorada estalla|el ki estalla|cambio a (super saiyan|ssj|blue)|paso a (super saiyan|ssj|blue)|sube a (super saiyan|ssj)|se tiñó del|envolvió su cuerpo|dejó que su propio ki subiera)/.test(text)
-    && !/(^| )si (se transforma|{hero} se transforma)|no se transforma|sin transformarse|si se transformara/.test(text))
-    || (!isNarration && /^¡(super saiyan|ssj|blue|ultra|golden|black|fusion)/.test(norm(line.text.trim())));
+    && !/(insinuada|posibilidad|broma|promesa|asusta|nunca|si se fusionan|podriamos|no se fusionan|porque se quieren|fusion de androides|fusion de otros)/.test(text);
   if (fusion) {
     return { kind: "transformacion", label: "¡FUSIÓN!", color: "#5eead4", onomatopoeia: "¡FLASH!", art: fusionArt };
   }
+
+  // Transformación: acción presente o anuncio de quien la ve («¡{hero}
+  // está despertando el Dios!», «¡Super Saiyan controlado!» de Aka sobre
+  // Saito). Fuera hipotéticos («podía transformarse», «si se transforma»),
+  // recuerdos y formas ya activas que solo se mencionan.
+  const transformHypothetical = /(casi se convierte|podia transformarse|podria transformarse|si se transforma|si \{hero\} se transforma|si se transformara|no se transforma|sin transformarse|sin transformarse|cuando me transforme|antes de transformarse\.|no es una transformacion|ni un despertar|destello no es)/.test(text);
+  const transformVerbRe = /(se transforma|se transformo|transformarse en|enciende el|enciende su|entra en (super saiyan|ssj|blue|ultra|dios)|esta despertando|despertando el (dios|blue|ultra|super saiyan)|lo ha despertado|ha despertado el (dios|blue|ultra)|despierta el (super saiyan|ssj|blue|ultra|dios|potencial)|activa el (super saiyan|ssj|blue|ultra)|se convierte en|el pelaje cubrio|pelo dorado crecio|pelo se le (vuelve|volvio|levanta|levanto) dorado|pelo se eriza plateado|pelo se tino del|aura dorada estalla|aura se vuelve azul profundo|azul se oscurece|el ki estalla|cambio a (super saiyan|ssj|blue)|paso a (super saiyan|ssj|blue)|sube a (super saiyan|ssj)|envolvio su cuerpo|dejo que su propio ki subiera|ultra ego (incompleto )?(aparecio|desperto)|algo desperto en \{hero\}|desciende dorado|potencial desatado[^.]{0,40}ha despertado|ha despertado[^.]{0,40}potencial|domina por fin la forma|se le levanta dorado)/;
+  const transformMatch = transformVerbRe.exec(text);
+  const dialogueFormShout = !isNarration
+    && /^¡(super saiyan|ssj|blue|ultra|golden|black|fusion)/.test(norm(line.text.trim()));
+  const transformVerb = !transformHypothetical
+    && ((isNarration && !!transformMatch) || dialogueFormShout
+      || (!isNarration && /(esta despertando el|lo ha despertado)/.test(text)));
   if (transformVerb) {
-    const form = HERO_FORM_ART.find((f) => f.pattern.test(text));
+    const verbAt0 = transformVerbRe.exec(text)?.index ?? 0;
+    const formWindow = text.slice(verbAt0, verbAt0 + 160);
+    const form = HERO_FORM_ART
+      .map((f) => ({ f, at: f.pattern.exec(formWindow)?.index ?? -1 }))
+      .filter((x) => x.at >= 0 && !new RegExp(`sin (?:${x.f.pattern.source})`).test(text))
+      .sort((a, b) => a.at - b.at)[0]?.f
+      ?? HERO_FORM_ART.find((f) => f.pattern.test(text)
+        && !new RegExp(`sin (?:${f.pattern.source})`).test(text));
     const maligno = /super saiyan maligno|ssj maligno/.test(text);
-    // El arte de la forma es de quien se transforma, nunca la forma base
-    // de la línea: Daikon, Saito (por edad), Glacier, Morgana, Nailo,
-    // Zuke/Korn/Nasu, Aka/Kai, Cellion, Gomahra, Shallot/Giblet…
-    const saitoAge = line.art?.startsWith("nino-saito") || ctx.chapterId < 61 ? "nino-saito"
-      : line.art?.startsWith("joven-saito") || ctx.chapterId < 211 ? "joven-saito" : "adulto-saito";
+    const saitoAge = ctx.chapterId < 121 ? "nino-saito"
+      : ctx.chapterId < 211 ? "joven-saito" : "adulto-saito";
     const saitoArt = /ssj3|super saiyan 3/.test(text) ? (saitoAge === "adulto-saito" ? "adulto-saito-ssj3" : `${saitoAge}-ssj2`)
       : /ssj2|super saiyan 2/.test(text) ? (saitoAge === "nino-saito" ? "nino-saito-ssj" : `${saitoAge}-ssj2`)
       : `${saitoAge}-ssj`;
-    const subjectArt =
-      /daikon/.test(text) ? (maligno ? "daikon-ssj-maligno-purificado" : "daikon")
-      : /saito/.test(text) || line.speaker === "Saito" ? saitoArt
-      : /glacier/.test(text) ? (/black|negro/.test(text) ? "glacier-black" : /golden|dorado/.test(text) ? "glacier-dorado" : /forma final|cooler/.test(text) ? "glacier-negro" : "glacier-final")
-      : /morgana/.test(text) ? "morgana-divina"
-      : /nailo/.test(text) ? (/orange|naranja/.test(text) ? "nailo-orange" : /divina|dios/.test(text) ? "nailo-dios" : "nailo-potencial")
-      : /zuke/.test(text) ? (maligno ? "zuke-maligno" : "zuke-ssj")
-      : /korn/.test(text) ? (maligno ? "korn-maligno" : "korn-ssj")
-      : /nasu/.test(text) ? (maligno ? "nasu-maligno" : "nasu-ssj")
-      : /\baka\b/.test(text) ? (/kaio-ken|kaioken/.test(text) ? "aka-kaioken" : "aka-potencial")
-      : /\bkai\b|kaito/.test(text) ? (/kaio-ken|kaioken/.test(text) ? "kaito-kaioken" : "kaito-potencial")
-      : /cellion/.test(text) ? "cellion-perfecto"
-      : /gomahra/.test(text) ? (/tercer ojo/.test(text) ? "gomahra-tercer-ojo" : "gomahra-monstruo")
-      : /shallot/.test(text) ? (/blue/.test(text) ? "shallot-blue" : /dios|god/.test(text) ? "shallot-god" : /ssj3|super saiyan 3/.test(text) ? "shallot-ssj3" : /ssj2|super saiyan 2/.test(text) ? "shallot-ssj2" : "shallot-ssj")
-      : /giblet/.test(text) ? (/dios|god/.test(text) ? "giblet-god" : "giblet-ssj")
-      : /darkarak/.test(text) ? (/purific/.test(text) ? "darkarak-purificado" : "darkarak")
-      : /naraka/.test(text) ? "naraka-potencial"
-      : /\{hero\}|shion|shara/.test(text) || line.speaker === "{hero}" ? form?.art
+    // Sujeto = nombrado más cercano ANTES del verbo en su frase («Daikon
+    // pide… {hero} se transforma» es del héroe, no de Daikon; «{hero}
+    // entra en SSJ2… Arranca el control de Nasu» tampoco es de Nasu).
+    const verbAt = transformMatch?.index ?? 0;
+    const candidates: [RegExp, string | undefined][] = [
+      [/\{hero\}|\bshion\b|\bshara\b/, form?.art],
+      [/\bsaito\b/, saitoArt],
+      [/\bzahha\b/, "dialogo-zahha"],
+      // Daikon SSJ normal: sin diseño aprobado, sin arte (ver cap. 8).
+      [/\bdaikon\b/, maligno ? "daikon-ssj-maligno-purificado" : undefined],
+      [/\bglacier\b/, /black|negro/.test(text) ? "glacier-black" : /golden|dorado/.test(text) ? "glacier-dorado" : "glacier-final"],
+      [/\bmorgana\b/, ctx.chapterId >= 207 && ctx.chapterId <= 209 ? "morgana-divina" : "morgana"],
+      [/\bnailo\b/, /orange|naranja/.test(text) ? "nailo-orange" : /divina|dios/.test(text) ? "nailo-dios" : "nailo-potencial"],
+      [/\bzuke\b/, maligno ? "zuke-maligno" : "zuke-ssj"],
+      [/\bkorn\b/, maligno ? "korn-maligno" : "korn-ssj"],
+      [/\bnasu\b/, maligno ? "nasu-maligno" : "nasu-ssj"],
+      [/\baka\b/, /kaio-ken|kaioken/.test(text) ? "aka-kaioken" : "aka-potencial"],
+      [/\bkaito\b|\bkai\b/, /kaio-ken|kaioken/.test(text) ? "kaito-kaioken" : "kaito-potencial"],
+      [/\bcellion\b/, "cellion-perfecto"],
+      [/\bgomahra\b/, /tercer ojo|se transformo/.test(text) ? "gomahra-tercer-ojo" : "gomahra-monstruo"],
+      [/\bshallot\b/, /blue/.test(text) ? "shallot-blue" : /dios|god/.test(text) ? "shallot-god" : /ssj3|super saiyan 3/.test(text) ? "shallot-ssj3" : /ssj2|super saiyan 2/.test(text) ? "shallot-ssj2" : "shallot-ssj"],
+      [/\bgiblet\b/, /dios|god/.test(text) ? "giblet-god" : "giblet-ssj"],
+      [/\bdarkarak\b/, /purific/.test(text) || ctx.chapterId >= 245 ? "darkarak-purificado" : "darkarak"],
+      [/\bnaraka\b/, "naraka-potencial"],
+      [/\bgoku\b/, /blue/.test(text) ? "goku-blue" : /ultra instinto/.test(text) ? "goku-ui" : /ssj4|super saiyan 4|pelaje rojo/.test(text) ? "goku-gt-ssj4" : /ssj|super saiyan/.test(text) ? "goku-ssj" : "goku"],
+      [/\bvegeta\b/, /blue/.test(text) ? "vegeta-blue" : /ultra ego/.test(text) ? "vegeta-ultra-ego" : /ssj4|super saiyan 4/.test(text) ? "vegeta-gt-ssj4" : /ssj|super saiyan/.test(text) ? "vegeta-ssj" : "vegeta"],
+      [/\bgohan\b/, "gohan"],
+      [/\bbroly\b/, "broly-super-base"],
+    ];
+    let subject: { at: number; art: string | undefined } | undefined;
+    for (const [re, art] of candidates) {
+      const g = new RegExp(re.source, "g");
+      let m: RegExpExecArray | null;
+      while ((m = g.exec(text))) {
+        if (m.index <= verbAt && (!subject || m.index > subject.at)) {
+          subject = { at: m.index, art };
+        }
+      }
+    }
+    // Sin sujeto antes del verbo: hablante que grita su forma, anuncio
+    // sobre el héroe, o forma solo del héroe (Dios/Blue/UI/Ultra Ego).
+    const speakerSubject = line.speaker === "{hero}" ? form?.art
+      : line.speaker === "Saito" || line.speaker === "Niño Saito" ? saitoArt
+      : line.speaker === "Zuke" ? "zuke-ssj" : line.speaker === "Korn" ? "korn-ssj"
+      : line.speaker === "Nasu" ? "nasu-ssj"
+      : line.speaker === "Glacier" || line.speaker === "Glacier Golden" ? "glacier-dorado"
       : undefined;
+    const heroOnlyForm = form && ["hero-god", "hero-blue", "hero-blue-evo", "hero-ui", "hero-ui-sign", "hero-ultra-ego", "hero-final"].includes(form.art);
+    const subjectArt = subject?.art
+      ?? (dialogueFormShout ? speakerSubject : undefined)
+      ?? (/\{hero\}/.test(text) || heroOnlyForm ? form?.art : undefined)
+      ?? speakerSubject;
+    // Aka anunciando el SSJ de Saito: el arte es de Saito (contexto de la
+    // escena), nunca aura de transformación sobre Aka.
+    const announcedSaito = line.speaker === "Aka" && dialogueFormShout ? saitoArt : undefined;
     return {
       kind: "transformacion",
-      label: maligno ? "¡SUPER SAIYAN MALIGNO!" : form?.label ?? "¡TRANSFORMACIÓN!",
+      label: maligno ? "¡SUPER SAIYAN MALIGNO!"
+        : subjectArt === "dialogo-zahha" ? "¡SUPER ZAHHA!"
+        : subjectArt === "glacier-dorado" ? "¡GOLDEN GLACIER!"
+        : subjectArt === "naraka-potencial" ? "¡POTENCIAL DESATADO!"
+        : form?.label ?? "¡TRANSFORMACIÓN!",
       color: maligno ? "#a855f7" : form?.color ?? "#facc15",
-      art: subjectArt,
+      art: announcedSaito ?? subjectArt,
     };
   }
 
   // Técnica nombrada o descrita (rayo, onda, esfera, barrera, sello…).
   // Fuera planes y metáforas: "sin disparar", "no fue un rayo", semillas.
-  const tecnicaNegada = /(sin disparar|no disparar|no fue un rayo|dispararle|si disparamos|aprendiera a dispararnos)/.test(text);
+  const tecnicaNegada = /(no lanzo|no lanza|no usar un hakai|todavia no habia manifestado|habia borrado|habia entrado, habia borrado|no era un hakai|borraria|sin disparar|no disparar|no fue un rayo|dispararle|si disparamos|aprendiera a dispararnos|en vez de una onda|sin hakai|no hubo hakai|no era hakai|hakai residual|no almaceno hakai|sin tocarla|si el hakai|orden|¡[^!]{0,30}, (cortina|barrera|hielo))/.test(text);
+  // Diálogo: solo quien grita SU técnica («¡KAMEHAMEHA!»), no quien ordena
+  // a otro («¡Nailo, cortina de ki! ¡Kaito, barrera!») ni quien la nombra.
   const tecnicaActuada = isNarration
-    || (line.text.trim().startsWith("¡") && line.text.trim().endsWith("!"));
+    || /¡[^!]{0,40}(kamehameha|canon galick|destello final|makankosappo|genkidama|masenko|taiyoken|hakai|ataque big bang|puno del dragon)[^!]{0,20}!/.test(norm(line.text.trim()));
   for (const t of TECHNIQUES) {
     if (line.speaker === "Semilla" || tecnicaNegada || !tecnicaActuada) break;
-    if (t.pattern.test(text)) {
+    const tm = t.pattern.exec(text);
+    if (tm) {
       // "un cañón de roca" es paisaje, no técnica.
       if (/canon de (roca|piedra)/.test(text) && !/galick|makanko/.test(text)) continue;
-      return { kind: "tecnica", label: t.label, color: t.color };
+      // Actor = nombrado más cercano antes del verbo de la técnica
+      // («rayo de Gomahra… Nailo levantó una barrera» → Nailo).
+      const saitoAge = ctx.chapterId < 121 ? "nino-saito"
+        : ctx.chapterId < 211 ? "joven-saito" : "adulto-saito";
+      const actors: [RegExp, string][] = [
+        [/\{hero\}/, "hero-base"], [/\bsaito\b/, saitoAge],
+        [/\bglacier\b/, "glacier-final"], [/\bnailo\b/, "nailo"],
+        [/\baka\b/, "aka"], [/\bkaito\b|\bkai\b/, "kaito"],
+        [/\blapis\b/, "lapis"], [/\brudo\b/, "rudo"],
+        [/\bbiru\b/, ctx.chapterId < 44 ? "biru-corrupto" : "biru"],
+        [/\bbills\b/, "bills"], [/\bmorgana\b/, "morgana"],
+        [/\bhatchi\b/, "hatchi"], [/\bcellion\b/, "cellion"],
+        [/\bgomahra\b/, "gomahra"], [/\bdarkarak\b/, "darkarak-purificado"],
+        [/\bvael\b/, "vael"], [/\braion\b/, "raion"], [/\bzaru\b/, "zaru"],
+        [/\bboro\b/, "boro"], [/\bkroko\b/, "kroko"], [/\bmerus\b/, "merus"],
+        [/\bshallot\b/, "shallot-blue"], [/\bgiblet\b/, "giblet-god"],
+        [/\bgoku\b/, "goku-blue"], [/\bvegeta\b/, "vegeta-blue"],
+        [/\bzuke\b/, "zuke-ssj"], [/\bkorn\b/, "korn-ssj"], [/\bnasu\b/, "nasu-ssj"],
+        [/\bdaikon\b/, "daikon-purificado"], [/\bnaraka\b/, "naraka-potencial"],
+        [/\bwhis\b/, "whis"], [/\bjiren\b/, "jiren"], [/figura esbelta/, "kroko"],
+      ];
+      const sentStart = Math.max(text.lastIndexOf(".", tm.index), text.lastIndexOf(":", tm.index)) + 1;
+      let actor: { at: number; art: string } | undefined;
+      for (const [re, art] of actors) {
+        const g = new RegExp(re.source, "g");
+        let m: RegExpExecArray | null;
+        while ((m = g.exec(text))) {
+          if (m.index >= sentStart && m.index <= tm.index + tm[0].length
+              && (!actor || m.index > actor.at)) actor = { at: m.index, art };
+        }
+      }
+      // Sin actor conocido no hay aura sobre el receptor: se sigue
+      // clasificando (impacto/pelea) sin técnica flotante.
+      if (!actor && isNarration) continue;
+      return { kind: "tecnica", label: t.label, color: t.color, art: actor?.art };
     }
   }
 
-  // Explosión (sin negaciones: "no hubo explosión", "sin explosiones").
-  if (!/(no hubo explosion|sin grandes explosiones|sin explosiones|no es una explosion|explosivo\?|no explotan|no arraso|no hubo una explosion|el estadio explota|detras de cada explosion)/.test(text)
-      && ((isNarration && /(explosion|explota|exploto|detonacion|detono|onda expansiva|hongo de|estallo el|estallo la|estallaron|planeta estallo)/.test(text))
-        || (isNarration && /(arraso|arrasando|se derrumbo|derrumbe|suelo desaparecio|quemo el aire|polvo se asento)/.test(text)))) {
+  // Explosión real en la viñeta (sin negaciones ni metáforas: «no era
+  // una explosión», «no llegó con explosiones», «el estadio explota»).
+  if (!/(no hubo (una )?explosion|sin grandes explosiones|sin explosiones|no es una explosion|no era una explosion|no llego con explosiones|sin explosion|explosivo\?|no explotan|el estadio explota|detras de cada explosion|explosion que arrasara)/.test(text)
+      && isNarration
+      && /(\bexplosion\b|explota|exploto|detonacion|detono|onda expansiva|hongo de|estallo el|estallo la|estallaron|planeta estallo)/.test(text)) {
     return { kind: "explosion", onomatopoeia: "¡BOOM!" };
   }
 
-  // Impacto: un golpe grande y concreto.
-  if (!/(se partio en dos ecos|sombra de cellion se partio)/.test(text)
-      && /(partio en dos|partio un|rompio la armadura|rompio el|atraveso|estrello contra|lanzo contra la montana|golpe final|derribo|agrieto|deshizo en colores|rompio el eco|salio despedid|lo lanzo contra|partiria montanas|habrian partido montanas)/.test(text)) {
+  // Impacto: un golpe grande y concreto, no «rompió el ritmo/silencio»
+  // ni «la calma se agrietó» ni hipotéticos («partiría montañas»).
+  if (!/(se partio en dos ecos|sombra de cellion se partio|rompio el ritmo|rompio el silencio|se agrieto|calma perfecta|partiria|habrian partido|golpe final, sin prisa|levanta una mano para el golpe final)/.test(text)
+      && isNarration
+      && /(partio en dos|partio un|rompio la armadura|rompio la replica|rompio la guardia|atraveso a|atraveso el hombro|estrello contra|lanzo contra la montana|derribo|deshizo en colores|rompio el eco|salio despedid|lo lanzo contra|golpe (lo|la|le) (mando|derribo|partio)|recibe el ataque de lleno)/.test(text)) {
     return { kind: "impacto", onomatopoeia: "¡KRAK!" };
   }
 
   // Metáforas e hipótesis no son pelea: corazón golpeando costillas,
   // escuchar antes de golpear, entrenar en silencio, cerrar un flashback.
-  if (/(corazon golpeandole|corazon golpeando|antes de golpear|entrena en silencio|puno\. patada\. respiracion|el flashback se cierra|volvemos al presente|pelear y divertirse|comprar sin pelearse|se entrena para vivir mejor|no de pelear por sobrevivir|el eco se apaga|estadio antiguo|mira a goku pelear|observado la pelea|nadie dono ki|gohan, nino, llora|sin que me comparen|peleas mejor cuando|no ha estado mal pelear|entrenan con .* una tecnica nueva: proteger|se va sobre el mar helado|bajan soldados demon| cerraron las tres grietas|habia cruzado de nuevo marcado|calculo el precio)/.test(text)) {
+  if (/(corazon golpeandole|corazon golpeando|antes de golpear|entrena en silencio|puno\. patada\. respiracion|el flashback se cierra|volvemos al presente|pelear y divertirse|comprar sin pelearse|se entrena para vivir mejor|no de pelear por sobrevivir|el eco se apaga|estadio antiguo|mira a goku pelear|observado la pelea|nadie dono ki|gohan, nino, llora|sin que me comparen|peleas mejor cuando|no ha estado mal pelear|entrenan con .* una tecnica nueva: proteger|se va sobre el mar helado|bajan soldados demon| cerraron las tres grietas|habia cruzado de nuevo marcado|calculo el precio|no ataco|ni ataco|no atacó|tormenta golpea|silencio le golpeo|golpea suavemente|golpea una campana|golpeo una campana|detectaria|yo elijo a quien protejo|se fusionan porque se quieren|sabia que \{hero\} no pensaria|caian? de rodillas\. su conexion|cuenta la historia|junto al fuego|abrir la boca|no decir la verdad|flota de glacier, por fin, rompe|puerto humea|fortaleza de morgana no tenia)/.test(text)) {
     return { kind: "ninguno" };
   }
 
   // Pelea: acción física concreta narrada, no la palabra «pelea» en una
-  // reflexión, un eco tranquilo o una metáfora.
-  const fightWords = /(ataca primero|ataca rapido|ataca igual|ataco|atacaron|golpea|golpeo|golpean|golpearon|intercambian golpes|intercambio final|ultimo intercambio|asalto es|combate es|combate estalla|pelean|pelea con|pelea en|pelea contra|peleo para|peleo como|peleo a su lado|pelea pareja|lucha se mueve|esquiva|esquivo|bloquea|bloqueo|bloqueos|embiste|embistio|zarpazo|patada giratoria|barrido|contraataca|contraataque|se interpuso|se interpone|retrocedio herido|herido por una onda|presion de ki hacia|presiona con golpes|multiplicaba su imagen|dejaba golpear aire|se deslizo entre sombras|no golpeo a|golpeo el suelo|ataco con|atacaron con|cayo de rodillas, derrotado|golpe directo|golpe fue directo|rompio la barrera con un golpe|se lanzo contra|corto el paso|deslizo hacia|rompian los absorbedores|golpes fisicos|cayeron sobre la capital|aguanto su frente)/.test(text);
-  if (fightWords && (isNarration || /(combate|duelo|pelea|batalla)/.test(scene))) {
+  // reflexión, un eco tranquilo, una metáfora o un diálogo de planes.
+  const fightWords = /(ataca primero|ataca rapido|ataca igual|\bataco\b|atacaron|golpeo a|golpeo al|golpeo contra|golpeo el suelo|golpearon a|golpean a|intercambian golpes|intercambio final|ultimo intercambio|combate estalla|\bpelean\b|peleo para|peleo como|peleo a su lado|lucha se mueve|\besquiva\b|\besquivo\b|\bbloquea\b|\bbloqueo\b|embiste|embistio|zarpazo|patada giratoria|\bbarrido\b|contraataca|contraataque|retrocedio herido|herido por una onda|presiona con golpes|multiplicaba su imagen|dejaba golpear aire|se deslizo entre sombras|ataco con|atacaron con|cayo de rodillas, derrotado|golpe directo|golpe fue directo|rompio la barrera con un golpe|se lanzo contra|corto el paso|rompian los absorbedores|golpes fisicos|cayeron sobre la capital|aguanto su frente|chocaron en el cielo|disparan en formacion|disparaba a los|abren fuego contra)/.test(text);
+  if (fightWords && isNarration) {
     const idx = Math.abs(text.length) % PELEA_ONOMATOPEYAS.length;
     return { kind: "pelea", onomatopoeia: PELEA_ONOMATOPEYAS[idx] };
   }
@@ -384,14 +503,49 @@ const NARRATION_ART: [RegExp, string][] = [
   [/Shallot Blue/, "shallot-blue"], [/Giblet God/, "giblet-god"],
   [/\bKael\b/, "kael"], [/\bVexal\b/, "vexal"], [/\bBront\b/, "bront"],
   [/C-17/, "c17"],
+  // Diseños existentes que la narración nombra como sujeto: Zahha con su
+  // arte propio, solo-diálogo aprobados y cartas que faltaban.
+  [/\bZahha\b/, "dialogo-zahha"], [/\{conyuge\}/, "yuna"],
+  [/\bBulma\b/, "dialogo-bulma"], [/\bChichi\b/, "dialogo-chichi"],
+  [/\bDende\b/, "dialogo-dende"], [/\bDabura\b/, "dialogo-dabura"],
+  [/\bNeva\b/, "dialogo-neva"], [/\bPresentadora\b/, "dialogo-presentadora"],
+  [/Satán Jr\./, "dialogo-satan-jr"], [/\bGiru\b/, "dialogo-giru"],
+  [/C-18/, "c18"], [/Majin Kuu/, "majin-kuu"], [/Majin Duu/, "majin-duu"],
+  [/\bGranolah\b/, "granolah"], [/\bHit\b/, "hit"], [/\bToppo\b/, "toppo"],
+  [/Omega Shenron/, "omega-shenron"], [/\bJanemba\b/, "janemba"],
+  [/\bNoa\b/, "noa"], [/\bBoro\b/, "boro"], [/\bZaru\b/, "zaru"],
+  [/\bKroko\b/, "kroko"], [/\bVael\b/, "vael"], [/\bRaion\b/, "raion"],
+  [/figura esbelta[^.]{0,80}dientes afilados/, "kroko"], [/\bVados\b/, "vados"], [/\bGomah\b/, "gomah"],
+  [/Darkarak purificado/, "darkarak-purificado"],
+  [/Morgana divina/, "morgana-divina"],
+  [/Golden Glacier|Glacier Golden/, "glacier-dorado"],
+  [/Black Glacier|Glacier Black/, "glacier-black"],
+  [/Biru corrupto/, "biru-corrupto"],
+  [/Daikon Maligno/, "daikon-ssj-maligno-purificado"],
+  [/Daikon purificado/, "daikon-purificado"],
+  [/Super Zahha/, "dialogo-zahha"],
 ];
 export function narrationArt(text: string): string | undefined {
-  let best: { at: number; art: string } | undefined;
+  // Sujeto/actor, no posesivo ni lugar ni mención histórica: «en casa de
+  // Saito, Kael cena» es Kael; «antes de Freezer, el pueblo…» no es
+  // Freezer; «la madre de {conyuge}» no es el cónyuge.
+  const candidates: { at: number; art: string }[] = [];
   for (const [re, art] of NARRATION_ART) {
-    const m = re.exec(text);
-    if (m && (!best || m.index < best.at)) best = { at: m.index, art };
+    const g = new RegExp(re.source, "g");
+    let m: RegExpExecArray | null;
+    while ((m = g.exec(text))) {
+      const before = text.slice(Math.max(0, m.index - 34), m.index);
+      if (/(casa de|hogar de|madre de|padre de|hermano de|hermana de|hijo de|hija de|nombre de|recuerdo de|historia de|leyenda de|profecía de|profecia de|antes de que|antes de|desde que)\s+(la\s+|el\s+)?$/i.test(before)) {
+        // Solo se descarta si hay otro candidato después; si es el único
+        // nombrado, mejor él que paisaje vacío.
+        candidates.push({ at: m.index + 100000, art });
+      } else {
+        candidates.push({ at: m.index, art });
+      }
+    }
   }
-  return best?.art;
+  candidates.sort((a, b) => a.at - b.at);
+  return candidates[0]?.art;
 }
 
 // Arte por hablante cuando la línea no lo trae (formas jóvenes con la carta
@@ -414,8 +568,14 @@ export const SPEAKER_ART: Record<string, string> = {
   "Naraka Potencial Desatado": "naraka-potencial",
   "Goku Blue": "goku-blue", "Vegeta Blue": "vegeta-blue",
   "Shallot Blue": "shallot-blue", "Giblet God": "giblet-god",
-  "Glacier Golden": "glacier-dorado", "Kaio del Norte": "kaio-del-norte",
+  "Glacier Golden": "glacier-dorado", "Golden Glacier": "glacier-dorado",
+  "Black Glacier": "glacier-black", "Glacier Black": "glacier-black",
+  "Kaio del Norte": "kaio-del-norte",
   "Voz de Kaio del Norte": "kaio-del-norte", Biru: "biru",
+  "Biru corrupto": "biru-corrupto", "Daikon Maligno": "daikon",
+  "Daikon corrompido": "daikon", "Daikon purificado": "daikon-purificado",
+  "Morgana joven": "morgana", "Cellion perfecto": "cellion-perfecto",
+  "Gomahra Tercer Ojo": "gomahra-tercer-ojo",
   Daikon: "daikon-purificado", Zuke: "zuke-ssj", Korn: "korn-ssj", Nasu: "nasu-ssj",
   // Solo diálogo, no jugables: diseño propio sin carta en el catálogo.
   Bulma: "dialogo-bulma", "Madre de Aka": "dialogo-madre-de-aka",
@@ -443,10 +603,10 @@ export const SPEAKER_ART: Record<string, string> = {
   Boro: "boro", Zaru: "zaru", Kroko: "kroko", Vael: "vael", Raion: "raion",
   Aka: "aka", Kai: "kaito", Kaito: "kaito-fusion", Nailo: "nailo",
   Lapis: "lapis", Rudo: "rudo", Darko: "darko", Narak: "narak",
-  Glacier: "glacier", Morgana: "morgana", Daikon: "daikon-purificado",
+  Glacier: "glacier", Morgana: "morgana",
   Hatchi: "hatchi", Cellion: "cellion", Gomahra: "gomahra",
   Shallot: "shallot", Giblet: "giblet", Shallet: "shallet",
-  Noa: "noa", Darkarak: "darkarak-purificado", Merus: "merus", Hatchi: "hatchi",
+  Noa: "noa", Darkarak: "darkarak-purificado", Merus: "merus",
   "Niña del reino": "dialogo-nina-reino",
   "Niño del reino": "dialogo-nino-reino",
   "Anciana de la cosecha": "dialogo-anciana-cosecha",
@@ -576,13 +736,9 @@ function narrationOverride(chapterId: number, text: string):
   if (chapterId >= 121 && chapterId <= 150 && /joven Kael|Kael despertó|ruinas de su pueblo|valle terrícola de casas bajas/.test(text)) {
     return { art: "kael-nino" };
   }
-  if (chapterId >= 211 && /\bSaito\b/.test(text)) {
-    return { art: /Super Saiyan 3|SSJ3/.test(text) ? "adulto-saito-ssj3"
-      : /Super Saiyan 2|SSJ2/.test(text) ? "adulto-saito-ssj2" : "adulto-saito" };
-  }
-  if (chapterId >= 121 && /\bSaito\b/.test(text) && !/aún era un niño/.test(text)) {
-    return { art: /Super Saiyan 2|SSJ2/.test(text) ? "joven-saito-ssj2" : "joven-saito" };
-  }
+  // Sin override de Saito: mencionarlo no lo convierte en sujeto de la
+  // viñeta (era la mayor fuente de arte ajeno en sagas 5-6). Su edad se
+  // normaliza por capítulo cuando sí es el sujeto/hablante.
   return undefined;
 }
 
@@ -767,12 +923,12 @@ export interface StoryPanel {
 // transformación). La forma vigente sale del estado narrativo.
 const HERO_FORM_BY_TEXT: [RegExp, string][] = [
   [/ultra ego del instinto/i, "hero-final"],
-  [/ultra ego/i, "hero-ultra-ego"],
-  [/ultra instinto señal|ui señal/i, "hero-ui-sign"],
+  [/ultra ego|energía violeta|energia violeta|aura violeta/i, "hero-ultra-ego"],
+  [/ultra instinto señal|ui señal|ojos (se vuelven )?de plata|pelo se eriza plateado|aura plateada/i, "hero-ui-sign"],
   [/ultra instinto/i, "hero-ui"],
-  [/blue evolution/i, "hero-blue-evo"],
-  [/super saiyan blue|ssj blue/i, "hero-blue"],
-  [/super saiyan dios|ssj dios/i, "hero-god"],
+  [/blue evolution|azul profundo|azul más profundo/i, "hero-blue-evo"],
+  [/super saiyan blue|ssj blue|aura azul|pelo azul|mi blue|el blue\b/i, "hero-blue"],
+  [/dios super saiyan|super saiyan dios|super saiyan god|ssj dios|aura roja|pelo rojo|mi dios\b|el dios ha despertado|golpe del dios|soy un dios super saiyan/i, "hero-god"],
   [/ssj4 limit breaker|limit breaker/i, "hero-ssj4-lb"],
   [/super saiyan 4|ssj4/i, "hero-ssj4"],
   [/super saiyan 3|ssj3/i, "hero-ssj3"],
@@ -780,22 +936,39 @@ const HERO_FORM_BY_TEXT: [RegExp, string][] = [
   [/super saiyan|ssj(?!\d)/i, "hero-ssj"],
 ];
 const HERO_TOKEN = /\{hero\}|\bShion\b|\bShara\b/;
-const DETRANSFORM = /se destransforma|vuelve a (su )?forma base|vuelve a base|el aura se apaga|pelo vuelve a ser negro|deja de brillar|aura se deshace|forma se deshace|bajar el (blue|super saiyan|ssj|ultra)|bajó el (blue|super saiyan|ssj|ultra)|soltó (por completo )?el (blue|super saiyan|ssj|ultra)|dejó caer el (blue|super saiyan|ssj|ultra)|apagó el aura (dorada|azul|violeta)|pelo negro y sin/i;
-const TRANSFORM_VERB = /transform(?!aci)|enciende|entra en|despierta|activa|se convierte|pelo|aura estalla|brilla|dorado crece|se le levanta|sube a|cambia a|pasa a|se tiñó|envolvió su cuerpo|ki subiera|ki subió|dejó que su propio ki/i;
+const DETRANSFORM = /se destransforma|vuelve a (su )?forma base|vuelve a base|de vuelta en base|el aura se apaga|se apago en cuanto|pelo vuelve a ser negro|pelo volvió a ser negro|deja de brillar|aura se deshace|forma se deshace|bajar el (blue|super saiyan|ssj|ultra)|bajó el (blue|super saiyan|ssj|ultra)|soltó (por completo )?el (blue|super saiyan|ssj|ultra)|dejó caer el (blue|super saiyan|ssj|ultra)|dejando caer el (blue|super saiyan|ssj|ultra)|apagó el aura (dorada|azul|violeta)|pelo negro y (sin|las manos)|lo deja caer|la deja caer|se rompió como un cristal|la señal se rompió|señal apareció y desapareció/i;
 const OTHER_SAIYAN = /\b(Saito|Zuke|Korn|Nasu|Daikon|Shallot|Giblet|Goku|Vegeta|Gohan|Broly|Caulifla|Kale)\b/;
+const FORM_NEGATED = /(sin (blue evolution|super saiyan|ssj|blue|ultra|limit breaker)|no en (ssj|blue|ultra)|todavía sin|aún sin|no vuelvo|no quiero|nunca|si hubiera|hubiera sido|como en las leyendas|si \{hero\} se transforma|si se transforma|tampoco activ|no activ|sin activar|no llamaste|podría|podia|quizá|quiza|si consigo|si logra|cuando era|desde el (ssj|blue)|recuerdo del|antes de transformarse|no es una transformación|sin ki divino|antes el ssj|antes me consumía|me consumía|despierta o caigo|eso es de dioses|\?)/i;
+const FORM_CURRENT = /(transform|enciende|entra en|despierta|despertando|activa|se convierte|pelo|aura|brilla|dorado crece|se le levanta|sube a|cambia a|pasa a|se tiñó|envolvió|ki subiera|ki subió|dejó que su propio ki|en (super saiyan|ssj|blue|ultra|dios)|sigue en|mantiene|con su aura|atacó en|golpeó en|se interpuso en|avanzó en|pelea en|peleando en|entrena en|está en|estaba en|mi (blue|dios|ssj)|el (blue|dios) (ha|es|envuelve|cubre)|ojos (plateados|de plata|azules|rojos|verdes)|pelaje|cola erizada|azul se oscurece|ultra ego (incompleto )?(apareció|despertó|se apagó)|algo despertó)/i;
 
-/** Forma del héroe nombrada en una frase que habla de él (no de otro). */
+/** Forma vigente del héroe nombrada como estado actual en una frase que
+ *  habla de él (no de otro saiyan, no hipotética ni negada). */
 function heroFormInText(text: string, speaker: string): string | undefined {
+  // «en Super Saiyan 4 contenido, sin Limit Breaker»: manda el SSJ4.
+  if (/sin limit breaker/i.test(text) && /super saiyan 4|ssj4/i.test(text)) return "hero-ssj4";
+  if (/sin blue evolution/i.test(text) && /ultra instinto señal|señal/i.test(text)) return "hero-ui-sign";
+  if (/sin señal/i.test(text) && /blue evolution|azul profundo/i.test(text)) return "hero-blue-evo";
   for (const sentence of text.split(/(?<=[.!?…])\s+/)) {
     const aboutHero = HERO_TOKEN.test(sentence) || speaker === "{hero}";
     if (!aboutHero) continue;
+    if (FORM_NEGATED.test(sentence)) continue;
     // «Saito se transformó en SSJ3 y {hero} lo miró»: la forma es de Saito.
-    if (OTHER_SAIYAN.test(sentence) && !new RegExp(`(?:${HERO_TOKEN.source})[^.]{0,40}(transform|enciende|entra|despierta|activa|se convierte)`, "i").test(sentence)) {
+    if (OTHER_SAIYAN.test(sentence)
+        && !new RegExp(`(?:${HERO_TOKEN.source})[^.]{0,50}(transform|enciende|entra|despierta|activa|se convierte|en ssj|en super|en blue|en ultra)`, "i").test(sentence)) {
       const heroAt = sentence.search(HERO_TOKEN);
       const otherAt = sentence.search(OTHER_SAIYAN);
       if (otherAt >= 0 && (heroAt < 0 || otherAt < heroAt)) continue;
     }
-    for (const [re, art] of HERO_FORM_BY_TEXT) if (re.test(sentence)) return art;
+    if (!FORM_CURRENT.test(sentence)) continue;
+    for (const [re, art] of HERO_FORM_BY_TEXT) {
+      const fm = re.exec(sentence);
+      if (!fm) continue;
+      if (new RegExp(`sin (?:${re.source})`, "i").test(sentence)) continue;
+      const otherAt = sentence.search(OTHER_SAIYAN);
+      const heroAt = sentence.search(HERO_TOKEN);
+      if (otherAt >= 0 && Math.abs(fm.index - otherAt) < Math.abs(fm.index - (heroAt >= 0 ? heroAt : fm.index))) continue;
+      return art;
+    }
   }
   return undefined;
 }
@@ -833,21 +1006,77 @@ const PERMANENT_FORMS = new Set([
   "gomahra-tercer-ojo", "lapis-super", "rudo-super", "naraka-potencial",
 ]);
 
-const CALM_SCENE = /casa|hogar|campamento|hoguera|cocina|desayuno|cena|funeral|hospital|escuela|boda|refugio|dormir|descanso|de vuelta|al día siguiente|mañana siguiente|después de la batalla|tras la batalla|calma|paz|familia|entierro|duelo tranquilo/i;
+/** Forma/edad que toca por época: Saito niño/joven/adulto, Morgana divina
+ *  solo 207-209, Darkarak purificado desde 245, Biru corrupto hasta 43,
+ *  Daikon purificado desde 58, Golden/Black Glacier en su arco. */
+function normalizeEraArt(
+  art: string | undefined, chapterId: number, text: string, speaker: string,
+): string | undefined {
+  if (!art) return art;
+  const t = norm(text);
+  if (/^(nino|joven|adulto)-saito/.test(art)) {
+    const child = /nino saito|saito nino|aun era un nino|de nino|cuando era nino/.test(t);
+    const age = child || chapterId < 121 ? "nino-saito"
+      : chapterId < 211 ? "joven-saito" : "adulto-saito";
+    if (/ssj3/.test(art)) return age === "adulto-saito" ? "adulto-saito-ssj3" : `${age}-ssj2`.replace("nino-saito-ssj2", "nino-saito-ssj");
+    if (/ssj2/.test(art)) return age === "nino-saito" ? "nino-saito-ssj" : `${age}-ssj2`;
+    if (/-ssj$/.test(art)) return `${age}-ssj`;
+    return age;
+  }
+  if (art === "morgana-divina" && !(chapterId >= 207 && chapterId <= 209)) return "morgana";
+  if (art.startsWith("darkarak")) {
+    return chapterId >= 245 ? "darkarak-purificado" : "darkarak";
+  }
+  if (art.startsWith("biru")) {
+    if (speaker === "Biru corrupto") return "biru-corrupto";
+    if (chapterId >= 44 && !/biru corrupto|corrupcion de biru/.test(t)) return "biru";
+    return art;
+  }
+  if (art.startsWith("daikon")) {
+    if (speaker === "Daikon Maligno" || speaker === "Daikon corrompido") {
+      return art === "daikon-final" ? art : "daikon";
+    }
+    if (speaker === "Daikon purificado") return "daikon-purificado";
+    if (chapterId >= 58 && !/daikon maligno|maligno poseido/.test(t)
+        && art !== "daikon-ssj-maligno-purificado") return "daikon-purificado";
+    if (chapterId < 58 && art === "daikon-purificado"
+        && !/purificad/.test(t)) return "daikon";
+    return art;
+  }
+  if (art === "glacier-dorado"
+      && !((chapterId >= 194 && chapterId <= 210) || (chapterId >= 229 && chapterId <= 234))) {
+    return chapterId >= 235 && chapterId <= 240 ? "glacier-black" : "glacier-final";
+  }
+  if (art === "glacier-black" && !(chapterId >= 235 && chapterId <= 240)) {
+    return "glacier-final";
+  }
+  return art;
+}
+
+const CALM_SCENE = /\b(casa|hogar|campamento|hoguera|cocina|desayuno|cena|funeral|hospital|escuela|boda|refugio|dormir|descanso|calma|paz|entierro)\b|de vuelta|al día siguiente|mañana siguiente|después de la batalla|tras la batalla|duelo tranquilo/i;
 const BATTLE_SCENE = /combate|batalla|pelea|duelo|ataca|golpe|enemigo|guerra|asalto|transformación|defensa|contra/i;
 
 /** Construye las viñetas de un capítulo: arte por hablante/narración,
  *  forma vigente por personaje y efecto de cada réplica. Pura y testeable:
  *  el lector la pinta y los scripts la auditan viñeta a viñeta. */
+export interface BuildPanelsOptions {
+  /** Forma con la que sale del combate jugable (fase post): sin esto la
+   *  fase post reiniciaba a base en plena batalla divina. */
+  initialHeroForm?: string;
+  /** Forma de su carta en el equipo de historia: en escena de batalla
+   *  entra con ella si el texto no dice otra cosa. */
+  battleHeroForm?: string;
+}
 export function buildStoryPanels(
   chapterId: number, scene: string, scenes: { title: string; flashback?: boolean; lines: (StoryLineLike & { arts?: string[] })[] }[],
   gender: "chico" | "chica", sceneOffset: number,
   swapSpouseCardId: (id: string, gender: "chico" | "chica") => string,
+  opts: BuildPanelsOptions = {},
 ): StoryPanel[] {
   const out: StoryPanel[] = [];
   // Forma vigente del protagonista durante todo el capítulo (no por
   // escena: eso hacía alternar SSJ/base al cambiar de escena).
-  let heroForm = "hero-base";
+  let heroForm = opts.initialHeroForm ?? "hero-base";
   let savedHeroForm: string | undefined;
 
   scenes.forEach((sc, sceneIdx0) => {
@@ -855,9 +1084,10 @@ export function buildStoryPanels(
     const sides = new Map<string, "left" | "right">();
     const lines = sc.lines.filter((line) => line.speaker !== "Semilla" && !isMetaLine(line.speaker, line.text));
     const flashback = isFlashbackScene(chapterId, sceneIdx, sc.title, sc.flashback);
-    const sceneText = `${sc.title} ${lines.slice(0, 3).map((l) => l.text).join(" ")}`;
-    const calm = CALM_SCENE.test(sceneText) && !/combate|batalla|ataca/.test(sc.title);
     const battle = BATTLE_SCENE.test(`${sc.title} ${lines.slice(0, 2).map((l) => l.text).join(" ")}`);
+    // Calma solo si el título/lugar es doméstico y no hay batalla: que se
+    // nombre a la familia en plena pelea no destransforma a nadie.
+    const calm = !battle && CALM_SCENE.test(`${sc.title} ${lines[0]?.text ?? ""}`);
 
     if (flashback && savedHeroForm === undefined) {
       savedHeroForm = heroForm; heroForm = "hero-base";
@@ -876,11 +1106,12 @@ export function buildStoryPanels(
       return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0];
     })();
     if (calm) heroForm = "hero-base";
-    else if (battle && heroForm === "hero-base" && majorityForm && majorityForm !== "hero-base"
-        && dataHeroArts.filter((a) => a === majorityForm).length >= Math.max(1, dataHeroArts.length / 2)) {
-      heroForm = majorityForm;
+    else if (battle && heroForm === "hero-base"
+        && opts.battleHeroForm && opts.battleHeroForm !== "hero-base") {
+      heroForm = opts.battleHeroForm;
     }
 
+    let lastSceneArt: string | undefined;
     lines.forEach((rawLine, lineIdx) => {
       const attributed = rawLine.speaker !== "Narración"
         ? attributedSpeaker(rawLine.text) : undefined;
@@ -900,16 +1131,12 @@ export function buildStoryPanels(
         heroForm = effect.art;
       } else {
         const mentioned = heroFormInText(line.text, line.speaker);
-        const negated = /no vuelvo|no quiero|nunca|si hubiera|hubiera sido|como en las leyendas|no en ssj|sin transformarse|si \{hero\} se transforma|si se transforma|tampoco activ|no activ|sin activar|sin (blue evolution|super saiyan|ssj)|no llamaste|todavía sin/i.test(line.text);
-        if (mentioned && !negated && (TRANSFORM_VERB.test(line.text)
-            || /\ben (super saiyan|ssj|blue|ultra)|sigue en|mantiene|con su aura|aura (dorada|azul|violeta)|atacó en|golpeó en|se interpuso en/i.test(line.text))) {
-          heroForm = mentioned;
-        }
+        if (mentioned) heroForm = mentioned;
       }
 
       const speakerArt = SPEAKER_ART[line.speaker];
       const fixedSpeaker = speakerArt && !/^(Saito|Nasu|Korn|Zuke|Daikon|Darkarak|Nailo|Glacier|Morgana|Aka|Kai|Kaito|Lapis|Rudo|Darko|Narak|Cellion|Gomahra|Shallot|Giblet|Shallet|Hatchi)$/.test(line.speaker);
-      let art = override?.art
+      let art: string | undefined = override?.art
         ?? (fixedSpeaker ? speakerArt : line.art)
         ?? line.arts?.[0] ?? speakerArt;
       // Hablante con arte de otro personaje en los datos: manda el suyo.
@@ -922,16 +1149,36 @@ export function buildStoryPanels(
         if (!override?.art && art && named && art !== named
             && !HERO_TOKEN.test(line.text)) art = named;
         if (!art) art = named;
+        // El sujeto del efecto manda: quien se transforma/lanza la
+        // técnica es quien se ve con el aura, no el primer nombrado.
+        if (effect.art) art = effect.art;
         if (art?.startsWith("hero-") || (HERO_TOKEN.test(line.text) && !art)) art = heroForm;
+        else if (named?.startsWith("hero-") && HERO_TOKEN.test(line.text)
+            && /^(\{hero\}|El pelo de \{hero\}|La respuesta de|Cada respuesta de \{hero\})/.test(line.text)) art = heroForm;
       } else if (line.speaker === "{hero}") {
         art = heroForm;
+      }
+      if (art === "glacier" && battle && chapterId >= 26 && chapterId < 193) {
+        art = "glacier-final";
+      }
+      art = normalizeEraArt(art, chapterId, line.text, line.speaker);
+      effect.art = normalizeEraArt(effect.art, chapterId, line.text, line.speaker);
+      if (!art && lastSceneArt && (effect.kind === "tecnica" || effect.kind === "transformacion")) {
+        art = lastSceneArt; effect.art ??= lastSceneArt;
       }
       if (override?.none) art = undefined;
       if (MISSING_ART_SPEAKERS.has(line.speaker)) { art = undefined; effect.art = undefined; }
       if (effect.art && line.speaker !== "Narración" && speakerArt
+          && effect.kind !== "transformacion"
           && artFamily(effect.art)?.family !== artFamily(speakerArt)?.family
           && !effect.art.startsWith("dialogo-")) {
         effect.art = undefined;
+      }
+      // Anuncio de transformación ajena: se ve quien se transforma.
+      if (effect.kind === "transformacion" && effect.art
+          && line.speaker !== "Narración" && speakerArt
+          && artFamily(effect.art)?.family !== artFamily(speakerArt)?.family) {
+        art = effect.art;
       }
       // El efecto nunca pisa con una forma vieja: si es del héroe, es la vigente.
       if (effect.art?.startsWith("hero-")) effect.art = heroForm;
@@ -939,13 +1186,20 @@ export function buildStoryPanels(
         effect.art = heroForm;
       }
 
+      if (art) lastSceneArt = art;
       out.push({
         sceneIdx, sceneTitle: sc.title, lineIdx,
         speaker: cleanVisibleText(sideKey),
         text: cleanVisibleText(line.text.replace(/^\. /, "")),
         note: line.note ? cleanVisibleText(line.note) : line.note,
-        arts: (override?.arts ?? line.arts)?.map((id) =>
-          swapSpouseCardId(id.startsWith("hero-") ? heroForm : id, gender)),
+        arts: (() => {
+          let ids = (override?.arts ?? line.arts)?.map((id) =>
+            swapSpouseCardId(normalizeEraArt(id.startsWith("hero-") ? heroForm : id, chapterId, line.text, line.speaker) ?? id, gender));
+          if (ids && ids.length > 1 && effect.art && !ids.includes(effect.art)) {
+            ids = [effect.art, ...ids.filter((id) => artFamily(id)?.family !== artFamily(effect.art!)?.family)].slice(0, 6);
+          }
+          return ids ? [...new Set(ids)] : ids;
+        })(),
         art: swapSpouseCardId(art ?? "", gender) || undefined,
         flashback,
         sceneBg: panelScene(chapterId, sceneIdx, sc.title, scene),
@@ -1015,6 +1269,23 @@ export function buildStoryPanels(
         && panels.indexOf(segment[0]) > panels.indexOf(lastTransform!) ? tailForm : undefined;
       flush(tail);
       for (const p of panels) delete (p as StoryPanel & { _formAfter?: string })._formAfter;
+    }
+    // La unificación no puede resucitar formas de otra época ni edades
+    // que no tocan; y en grupo el aura va al lado de su sujeto.
+    for (const p of scenePanels) {
+      p.art = normalizeEraArt(p.art, chapterId, p.text, p.speaker);
+      p.effect.art = normalizeEraArt(p.effect.art, chapterId, p.text, p.speaker);
+      if (p.arts) {
+        p.arts = [...new Set(p.arts.map((id) =>
+          normalizeEraArt(id, chapterId, p.text, p.speaker) ?? id))];
+        if (p.effect.art && p.arts.length > 1 && !p.arts.includes(p.effect.art)) {
+          p.arts = [p.effect.art, ...p.arts].slice(0, 6);
+        }
+        if (p.effect.art && p.arts.length > 1) {
+          p.side = p.arts.indexOf(p.effect.art) < p.arts.length / 2 ? "left" : "right";
+        }
+      }
+      if (MISSING_ART_SPEAKERS.has(p.speaker)) { p.art = undefined; p.effect.art = undefined; }
     }
   });
   return out;

@@ -721,6 +721,10 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
           <MangaReader key={`${selected.id}-${phase}`} chapterId={selected.id} scene={selected.scene}
             scenes={shownScenes} sceneOffset={phase === "post" ? cutScene : 0}
             heroName={heroName} gender={gender}
+            battleHeroForm={selected.team.find((f) => f.cardId.startsWith("hero-"))?.cardId}
+            initialHeroForm={phase === "post"
+              ? selected.team.find((f) => f.cardId.startsWith("hero-"))?.cardId
+              : undefined}
             onReachEnd={setReachedEnd} />
           </div>
         )}
