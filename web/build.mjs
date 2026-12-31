@@ -51,8 +51,8 @@ function artMap(file, prefix, exportName, expected) {
   const entries = keys.map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(`${prefix}${k}.webp`)},`).join("\n");
   return `export const ${exportName}: Record<string, string> = {\n${entries}\n};\n`;
 }
-write("art.ts", artMap("client/src/art.ts", "art/", "ART", 325)); // 282 de carta + 43 solo diálogo
-write("art-thumb.ts", artMap("client/src/art-thumb.ts", "art/thumb/", "ART_THUMB", 325));
+write("art.ts", artMap("client/src/art.ts", "art/", "ART", 336)); // 282 de carta + 54 solo diálogo
+write("art-thumb.ts", artMap("client/src/art-thumb.ts", "art/thumb/", "ART_THUMB", 336));
 
 // ui.tsx: escenas como ficheros art/scenes/*.webp
 let ui = read("client/src/ui.tsx");
@@ -72,7 +72,7 @@ export function useArtSrc(src: string): string {
     let pending = artPending.get(src);
     if (!pending) {
       const load = (retry: boolean): Promise<string> =>
-        fetch(src + ".txt?v=dioses-v4" + (retry ? "&retry=1" : ""), retry ? { cache: "reload" } : undefined)
+        fetch(src + ".txt?v=pulido308" + (retry ? "&retry=1" : ""), retry ? { cache: "reload" } : undefined)
           .then((r) => {
             if (!r.ok) throw new Error("arte " + r.status);
             return r.text();

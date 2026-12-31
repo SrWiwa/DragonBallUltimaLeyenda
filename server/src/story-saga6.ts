@@ -6555,18 +6555,18 @@ export const SAGA6_DIALOGUE: Record<string, StoryScene[]> = {
      "art": "vael"
     },
     {
-     "speaker": "Kael",
+     "speaker": "Vael",
      "text": "—¡Golpéame para matarme! —rugía—. ¡Sé honesto una vez! ¡Kael estaría vivo si no fuera por mí! —Era una provocación con una verdad torcida: Black Glacier había matado a Kael; Vael solo intentaba cargar a {hero} con una culpa indirecta para que respondiera con odio.",
-     "art": "kael"
+     "art": "vael"
     },
     {
      "speaker": "Narración",
      "text": "{hero} encajó un golpe en el estómago, se dobló y al incorporarse tenía los ojos llenos de lágrimas que no eran solo de dolor físico."
     },
     {
-     "speaker": "Kael",
+     "speaker": "{hero}",
      "text": "—Sí —dijo—. Parte de mí quiere hacerlo. Cada día. Y cada día elijo el blanco en vez de la venganza. A Black Glacier lo maté protegiendo, no vengándome, y esa diferencia es lo único que me separa de ti.",
-     "art": "kael"
+     "art": "hero-ultra-ego"
     },
     {
      "speaker": "Narración",
@@ -6579,14 +6579,14 @@ export const SAGA6_DIALOGUE: Record<string, StoryScene[]> = {
      "art": "vael"
     },
     {
-     "speaker": "Kael",
+     "speaker": "Vael",
      "text": "—¿Qué estás haciendo?",
-     "art": "kael"
+     "art": "vael"
     },
     {
      "speaker": "{hero}",
      "text": "—Dejar de pelear contra mi rabia —respondió {hero}—. Y empezar a pelear con ella a mi lado, sin dejar que conduzca.",
-     "art": "hero-blue-evo"
+     "art": "hero-ultra-ego"
     },
     {
      "speaker": "Narración",

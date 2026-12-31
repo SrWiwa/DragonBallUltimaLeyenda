@@ -3186,7 +3186,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Escaro",
-     "text": "El honor es mío, heredero. Y llámame Escaro. Los títulos pesan, y yo ya cargo con un planeta.",
+     "text": "El honor es mío, Nailo. Y llámame Escaro. Los títulos pesan, y yo ya cargo con un planeta.",
      "art": "escaro"
     },
     {
@@ -3754,7 +3754,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Presentadora",
-     "text": "¡{conyuge} gana! ¡{conyuge} a la final! ¡{conyuge} contra {ultimo} {saiyan}! ¡Mañana, señoras y señores, mañana se escribe historia!"
+     "text": "¡{conyuge} gana! ¡{conyuge} a la final! ¡{conyuge} contra {hero}! ¡Mañana, señoras y señores, mañana se escribe historia!"
     },
     {
      "speaker": "Lapis",
@@ -7786,7 +7786,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Años atrás, en el templo, Escaro acababa de recibir la guarda de las bolas de dragón terrestres. Nailo estaba a su lado, guerrero y heredero, mirando las siete esferas como quien mira una responsabilidad que no se puede empuñar.",
+     "text": "Años atrás, en el templo, Escaro acababa de recibir la guarda de las bolas de dragón terrestres. Nailo estaba a su lado, mirando las siete esferas como quien mira una responsabilidad que no se puede empuñar.",
      "arts": [
       "escaro",
       "nailo"
@@ -8135,7 +8135,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Sylthara",
-     "text": "Pobrecito heredero namekiano. Tan formal, tan seguro… ¿Seguro también de tu hermano? ¿De que te dejaron a ti el templo porque eras el mejor, y no porque el otro se fue?",
+     "text": "Pobrecito Nailo. Tan formal, tan seguro… ¿Seguro también de tu hermano? ¿De que te dejaron a ti el templo porque eras el mejor, y no porque el otro se fue?",
      "art": "sylthara"
     },
     {
@@ -8200,7 +8200,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Sylthara",
-     "text": "Sube, {ultimo} {saiyan}. Pero dime: si te multiplico a los tuyos, ¿a quién proteges primero? ¿Al de verdad o al que grita más fuerte?",
+     "text": "Zakuro me habló de ti, {hero}. Sube. Pero dime: si te multiplico a los tuyos, ¿a quién proteges primero? ¿Al de verdad o al que grita más fuerte?",
      "art": "sylthara"
     }
    ]
@@ -10460,7 +10460,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Naraka",
-     "text": "Qué bonito. El heredero del Dios Namekiano viene a darme lecciones. — (su ki se despliega, enorme y contenido) — Demuéstrame que el exterior te ha hecho algo más que un título, hermanito.",
+     "text": "Qué bonito. Nailo viene a darme lecciones. — (su ki se despliega, enorme y contenido) — Demuéstrame que el exterior te ha hecho algo más que un título, hermanito.",
      "art": "naraka"
     },
     {
@@ -11841,7 +11841,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "El portal se cerró con un trueno seco. En el hospital de campaña, Escaro curaba heridos con las manos luminosas de un Dios de la Tierra mientras Nailo, guerrero y heredero, guardaba la puerta. Sanador y luchador: dos namekianos, dos caminos, sin que nadie obligara a nadie a ser el otro.",
+     "text": "El portal se cerró con un trueno seco. En el hospital de campaña, Escaro curaba heridos con las manos luminosas de un Dios de la Tierra mientras Nailo guardaba la puerta. Sanador y luchador: dos namekianos, dos caminos, sin que nadie obligara a nadie a ser el otro.",
      "arts": [
       "escaro",
       "nailo"
@@ -12336,7 +12336,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Naraka",
-     "text": "Hermano menor. Heredero del Dios Namekiano. Título bonito para una mitad de algo. Yo soy la otra mitad, Nailo. Asimílate conmigo y seremos el namekiano perfecto: sabio, guerrero y demonio a la vez. Gomahra lo ha visto con el Ojo.",
+     "text": "Hermano menor. El favorito del templo. Título bonito para una mitad de algo. Yo soy la otra mitad, Nailo. Asimílate conmigo y seremos el namekiano perfecto: sabio, guerrero y demonio a la vez. Gomahra lo ha visto con el Ojo.",
      "art": "naraka"
     },
     {
@@ -13221,7 +13221,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "speaker": "{hero}",
      "text": "Gomahra. Tu Ojo domina reyes. Mi familia me sostiene libre. Por eso hoy no te voy a matar ni te voy a sellar como a Morgana. Te voy a arrancar el Ojo, destronarte y exiliarte a tu reino, vivo, para que aprendas a ser alguien sin corona. Como Naraka aprendió a ser alguien sin asimilar. Como Zakuro tendrá que aprender a gobernar sin ser dios.",
      "note": "en SSJ4 Limit Breaker, tranquilo por primera vez en la guerra",
-     "art": "hero-ssj4"
+     "art": "hero-ssj4-lb"
     },
     {
      "speaker": "Gomahra",

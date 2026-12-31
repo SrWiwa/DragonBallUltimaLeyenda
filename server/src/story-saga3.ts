@@ -2729,7 +2729,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Naraka",
-     "text": "Y tú llegaste con tu calma de heredero namekiano. Casi me duermo.",
+     "text": "Y tú llegaste con tu calma de templo. Casi me duermo.",
      "art": "naraka"
     },
     {
