@@ -199,11 +199,11 @@ const PARTICLES: [number, number, number][] = [[14, 72, 0], [26, 82, 0.7], [48, 
 
 // Personaje entero con su diseño cerrado (combate, viñetas, inicio).
 // La imagen se agranda a todo el alto disponible: sin recortes visibles.
-export function CharacterArt({ card, heroName, displayName, rarityTier = 0, className = "", showLabel = true, heroGender }: {
-  card: CardDef; heroName?: string | null; displayName?: string; rarityTier?: number;
+export function CharacterArt({ card, heroName, displayName, rarityTier = 0, className = "", showLabel = true, heroGender, artOverride }: {
+  card: CardDef; heroName?: string | null; displayName?: string; rarityTier?: number; artOverride?: string;
   className?: string; showLabel?: boolean; heroGender?: HeroGender;
 }) {
-  const artKey = heroArtKey(card, heroGender);
+  const artKey = artOverride ?? heroArtKey(card, heroGender);
   const eff = effectiveRarity(card, rarityTier);
   const cat = cardCategory(card);
   const name = displayName ?? cardName(card, heroName ?? null);

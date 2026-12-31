@@ -30,7 +30,7 @@ function EffectLayers({ effect, side, hasArt }: { effect: StoryEffect; side: "le
   // solo el tono serio (oscurecer/aclarar) puede ir sin personaje.
   if (!hasArt && effect.kind !== "serio") return null;
   const color = effect.color ?? "#facc15";
-  const charSide = side === "left" ? "left-[4%]" : "right-[4%]";
+  const charSide = side === "left" ? "left-0" : "right-0";
   switch (effect.kind) {
     case "pelea":
       return (
@@ -73,7 +73,7 @@ function EffectLayers({ effect, side, hasArt }: { effect: StoryEffect; side: "le
     case "tecnica":
       return (
         <>
-          <span aria-hidden className={`anim-manga-aura absolute bottom-0 z-[1] h-[86%] w-[46%] ${charSide}`}
+          <span aria-hidden className={`anim-manga-aura absolute bottom-0 z-[1] h-[86%] w-[52%] max-w-[320px] ${charSide}`}
             style={{ background: `radial-gradient(52% 68% at 50% 78%, rgba(255,255,255,.9), ${color}cc 48%, transparent 74%)`,
               filter: "blur(8px)", borderRadius: "50% 50% 46% 46% / 62% 62% 34% 34%" }} />
           <span aria-hidden className="anim-manga-beam absolute top-[46%] z-[2] h-5 w-[72%] rounded-full"
@@ -95,7 +95,7 @@ function EffectLayers({ effect, side, hasArt }: { effect: StoryEffect; side: "le
       return (
         <>
           <span aria-hidden className="anim-manga-flash absolute inset-0 z-[2] bg-white" />
-          <span aria-hidden className={`anim-manga-aura absolute bottom-0 z-[1] h-[96%] w-[54%] ${charSide}`}
+          <span aria-hidden className={`anim-manga-aura absolute bottom-0 z-[1] h-[96%] w-[52%] max-w-[320px] ${charSide}`}
             style={{ background: `radial-gradient(52% 68% at 50% 78%, rgba(255,255,255,.95), ${color}dd 46%, transparent 74%)`,
               filter: "blur(7px)", borderRadius: "50% 50% 46% 46% / 62% 62% 34% 34%" }} />
           <span aria-hidden className={`anim-manga-ring-side absolute bottom-[8%] z-[2] h-44 w-44 rounded-full border-[5px] ${charSide}`}
@@ -257,6 +257,15 @@ const SPEAKER_ART: Record<string, string> = {
   "Vael Kaioshin joven": "dialogo-vael-kaioshin-joven",
   "Hermano mayor de Kroko": "dialogo-hermano-mayor-kroko",
   "Hermano de Kroko": "dialogo-hermano-kroko-2",
+  "General Sleet": "dialogo-general-sleet", Sleet: "dialogo-general-sleet",
+  Comandante: "dialogo-comandante",
+  "Compañero saiyan": "dialogo-companero-saiyan",
+  Oficial: "dialogo-oficial-glacier", "Oficial de Glacier": "dialogo-oficial-glacier",
+  "Voz de soldado": "dialogo-voz-soldado",
+  Zahha: "dialogo-zahha", "Goku Black": "dialogo-goku-black",
+  Zamasu: "dialogo-zamasu", "Omega Shenron": "dialogo-omega-shenron",
+  "Réplica de Baby Vegeta": "baby-vegeta",
+  "Fusión de Lapis y Rudo": "lapis-rudo",
 };
 const DIALOGUE_ART: Record<string, string> = {
   "dialogo-bulma": "orig/bulma",
@@ -302,6 +311,17 @@ const DIALOGUE_ART: Record<string, string> = {
   "dialogo-vael-kaioshin-joven": "orig/dialogo-vael-kaioshin-joven",
   "dialogo-hermano-mayor-kroko": "orig/dialogo-hermano-mayor-kroko",
   "dialogo-hermano-kroko-2": "orig/dialogo-hermano-kroko-2",
+  "dialogo-general-sleet": "orig/general-sleet",
+  "dialogo-comandante": "orig/comandante",
+  "dialogo-companero-saiyan": "orig/companero-saiyan",
+  "dialogo-oficial-glacier": "orig/oficial-glacier",
+  "dialogo-voz-soldado": "orig/voz-soldado",
+  "dialogo-zahha": "orig/zahha",
+  "dialogo-goku-black": "orig/goku-black",
+  "dialogo-zamasu": "orig/zamasu",
+  "dialogo-omega-shenron": "orig/omega-shenron",
+  "dialogo-daikon-ssj": "orig/daikon-ssj",
+  "dialogo-daikon-ssj-maligno": "orig/daikon-ssj-maligno",
 };
 
 // Solo viñetas: notas de guion, tokens y resúmenes de arco que el documento
@@ -312,7 +332,8 @@ function isMetaLine(speaker: string, text: string): boolean {
     || /^Saga 2: Saga del Reino/.test(text)
     || /^Tokens de género/.test(text) || /^Tokens de género/.test(speaker)
     || /`\{hero\}`/.test(text)
-    || /^(Calendario del plazo|Regla de las grietas|Escala de Yuna|Niveles recomendados|Tokens de género|Geografía fija|Marca de Neva|Centro Daima|Daima y GT)$/.test(speaker);
+    || /^(Calendario del plazo|Regla de las grietas|Escala de|Niveles recomendados|Tokens de género|Geografía fija|Marca de Neva|Centro Daima|Daima y GT)/.test(speaker)
+    || /^(Narración final|Resumen|Nota de|Canon:|Reglas?:)/.test(speaker);
 }
 // Texto visible limpio: el guion puede traer markdown de autor (asteriscos
 // de acotación/énfasis, almohadillas, comillas de código) y en la viñeta
@@ -510,6 +531,32 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
     const out: Panel[] = [];
     scenes.forEach((sc, sceneIdx0) => { const sceneIdx = sceneIdx0 + sceneOffset;
       const sides = new Map<string, "left" | "right">();
+      // Forma vigente por personaje dentro de la escena: quien se
+      // transforma sigue transformado en las viñetas siguientes (también
+      // en narración) hasta que el texto lo destransforma. Sin esto el
+      // protagonista alternaba SSJ/base viñeta sí, viñeta no.
+      const formState = new Map<string, string>();
+      const FORM_BY_TEXT: [RegExp, string][] = [
+        [/ultra ego del instinto/i, "hero-ultra-ego-instinto"],
+        [/ultra ego/i, "hero-ultra-ego"],
+        [/ultra instinto señal|ui señal/i, "hero-ui-sign"],
+        [/blue evolution/i, "hero-blue-evo"],
+        [/super saiyan blue|ssj blue|\bblue\b/i, "hero-blue"],
+        [/super saiyan dios|ssj dios|\bgod\b/i, "hero-god"],
+        [/ssj4 limit breaker|limit breaker/i, "hero-ssj4-lb"],
+        [/super saiyan 4|ssj4/i, "hero-ssj4"],
+        [/super saiyan 3|ssj3/i, "hero-ssj3"],
+        [/super saiyan 2|ssj2/i, "hero-ssj2"],
+        [/super saiyan|ssj(?!\d)/i, "hero-ssj"],
+      ];
+      const updateHeroForm = (text: string) => {
+        if (/se destransforma|vuelve a (su )?forma base|vuelve a base|el aura se apaga|pelo vuelve a ser negro|deja de brillar/i.test(text)) {
+          formState.set("{hero}", "hero-base"); return;
+        }
+        if (!/\{hero\}|Shion|Shara/.test(text)) return;
+        if (!/transform|enciende|entra en|despierta|activa|se convierte|aura|pelo|brilla|dorado|azul|violeta/i.test(text)) return;
+        for (const [re, art] of FORM_BY_TEXT) if (re.test(text)) { formState.set("{hero}", art); return; }
+      };
       sc.lines.filter((line) => line.speaker !== "Semilla" && !isMetaLine(line.speaker, line.text)).forEach((line, lineIdx) => {
         const sideKey = displaySpeaker(line.speaker);
         if (!sides.has(sideKey)) {
@@ -525,12 +572,38 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
           // Cónyuge según género: Yuna con chico, Yuto con chica, sin
           // duplicar al personaje en la ruta contraria.
           arts: (override?.arts ?? line.arts)?.map((id) => swapSpouseCardId(id, gender)),
-          art: override?.none ? undefined
-            : swapSpouseCardId(
-              override?.art ?? line.art ?? line.arts?.[0]
-                ?? SPEAKER_ART[line.speaker]
-                ?? (sideKey === "Narración" ? narrationArt(line.text) : undefined)
-                ?? "", gender) || undefined,
+          art: (() => {
+            if (override?.none) return undefined;
+            updateHeroForm(line.text);
+            const speakerArt = SPEAKER_ART[line.speaker];
+            // Hablante con diseño propio fijo: su arte manda sobre un
+            // `art` de línea equivocado (p. ej. secundarios con arte del
+            // protagonista). Las formas variables quedan fuera.
+            const fixedSpeaker = speakerArt && !/^(Saito|Nasu|Korn|Zuke|Daikon|Darkarak)$/.test(line.speaker);
+            let art = override?.art
+              ?? (fixedSpeaker ? speakerArt : line.art)
+              ?? line.arts?.[0] ?? speakerArt;
+            if (sideKey === "Narración") {
+              const named = narrationArt(line.text);
+              // Arte de narración que no es de nadie nombrado en el texto:
+              // fuera; se usa el primer nombrado o ninguno.
+              if (!override?.art && art && named && art !== named
+                  && !/\{hero\}|Shion|Shara/.test(line.text)) art = named;
+              if (!art) art = named;
+              // El protagonista en narración va en su forma vigente.
+              if ((art === "hero-base" || !art) && /\{hero\}|Shion|Shara/.test(line.text)) {
+                art = formState.get("{hero}") ?? art ?? "hero-base";
+              }
+              if (/Daikon/.test(line.text) && formState.get("Daikon")) art = formState.get("Daikon");
+            } else if (line.speaker === "{hero}") {
+              if (art && art !== "hero-base") formState.set("{hero}", art);
+              else if (formState.get("{hero}") && formState.get("{hero}") !== "hero-base"
+                  && !/se destransforma|vuelve a base/i.test(line.text)) art = formState.get("{hero}");
+            } else if (art) {
+              formState.set(line.speaker, art);
+            }
+            return swapSpouseCardId(art ?? "", gender) || undefined;
+          })(),
           flashback: isFlashbackScene(chapterId, sceneIdx, sc.title, sc.flashback),
           sceneBg: panelScene(chapterId, sceneIdx, sc.title, scene),
           effect: classifyStoryLine(line, { chapterId, sceneTitle: sc.title }),

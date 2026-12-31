@@ -43,9 +43,9 @@ interface Override {
 const OVERRIDES: Override[] = [
   // Cap. 8: primer Super Saiyan y Super Saiyan Maligno (Daikon).
   { chapter: 8, pattern: /pelo dorado, los ojos verdes/,
-    effect: { kind: "transformacion", label: "¡SUPER SAIYAN!", color: "#facc15", art: "daikon" } },
+    effect: { kind: "transformacion", label: "¡SUPER SAIYAN!", color: "#facc15", art: "dialogo-daikon-ssj" } },
   { chapter: 8, pattern: /super saiyan maligno arraso/,
-    effect: { kind: "transformacion", label: "¡SUPER SAIYAN MALIGNO!", color: "#a855f7", art: "daikon" } },
+    effect: { kind: "transformacion", label: "¡SUPER SAIYAN MALIGNO!", color: "#a855f7", art: "dialogo-daikon-ssj-maligno" } },
   // Cap. 11: muerte de Aka (serio, sin espectáculo).
   { chapter: 11, pattern: /aka murio contando/,
     effect: { kind: "serio", serioTone: "muerte", art: "aka" } },
@@ -204,19 +204,32 @@ export function classifyStoryLine(
   }
   if (transformVerb) {
     const form = HERO_FORM_ART.find((f) => f.pattern.test(text));
+    // El arte de la forma es de quien se transforma, no siempre del
+    // protagonista: Daikon, Saito, Glacier, Morgana, Nailo, Darkarak…
+    const subjectArt =
+      /daikon/.test(text) ? (/maligno/.test(text) ? "dialogo-daikon-ssj-maligno" : "dialogo-daikon-ssj")
+      : /saito/.test(text) ? line.art
+      : /glacier/.test(text) ? (/black|negro/.test(text) ? "glacier-black" : /golden|dorado/.test(text) ? "glacier-dorado" : line.art)
+      : /morgana/.test(text) ? "morgana-divina"
+      : /nailo/.test(text) ? (/orange|naranja/.test(text) ? "nailo-orange" : line.art)
+      : /darkarak/.test(text) ? line.art
+      : /\{hero\}|shion|shara/.test(text) ? form?.art
+      : line.art;
     return {
       kind: "transformacion",
       label: form?.label ?? "¡TRANSFORMACIÓN!",
       color: form?.color ?? "#facc15",
-      art: line.art ?? form?.art,
+      art: subjectArt ?? line.art,
     };
   }
 
   // Técnica nombrada o descrita (rayo, onda, esfera, barrera, sello…).
   // Fuera planes y metáforas: "sin disparar", "no fue un rayo", semillas.
   const tecnicaNegada = /(sin disparar|no disparar|no fue un rayo|dispararle|si disparamos|aprendiera a dispararnos)/.test(text);
+  const tecnicaActuada = isNarration
+    || (line.text.trim().startsWith("¡") && line.text.trim().endsWith("!"));
   for (const t of TECHNIQUES) {
-    if (line.speaker === "Semilla" || tecnicaNegada) break;
+    if (line.speaker === "Semilla" || tecnicaNegada || !tecnicaActuada) break;
     if (t.pattern.test(text)) {
       // "un cañón de roca" es paisaje, no técnica.
       if (/canon de (roca|piedra)/.test(text) && !/galick|makanko/.test(text)) continue;

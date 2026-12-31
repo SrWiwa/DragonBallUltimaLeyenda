@@ -12,6 +12,7 @@ import { effectiveRarity, typeMultiplier, ultimateMove } from "../../server/src/
 import type { SceneId } from "../../server/src/story";
 import { music } from "./music";
 import { CharacterArt, RarityBadge, SceneBg, TypeEmblem, epicNameSize } from "./ui";
+const DISPLAY_ART: Record<string, string> = { "General Sleet": "orig/general-sleet", "Soldado de Glacier": "orig/soldado-raso-glacier", "Réplica de soldado": "orig/soldado-raso-glacier", "Soldados parasitados": "orig/soldados-parasitados" };
 
 // HUD compacto alineado con su sprite: rival arriba a la derecha y jugador
 // abajo a la izquierda, desplazados para no tapar cabeza ni cuerpo.
@@ -284,7 +285,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
           <div className="absolute right-[2%] top-[18%] z-10 h-[36%] w-[40%] lg:w-[46%]">
             <div className="relative h-full">
               <CharacterArt key={shownFighter(foeFighter, foeSide).cardId + foe.active} card={fighterCard(shownFighter(foeFighter, foeSide))}
-                displayName={fighterName(foeFighter)} rarityTier={foeFighter.rarityTier} showLabel={false}
+                displayName={fighterName(foeFighter)} artOverride={DISPLAY_ART[fighterName(foeFighter)]} rarityTier={foeFighter.rarityTier} showLabel={false}
                 className={`h-full w-full ${fighterAnim(foeSide, true)}`} />
               {fxOverlay(foeSide)}
             </div>
@@ -294,7 +295,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
           <div className="absolute bottom-[20%] left-0 z-10 h-[48%] w-[48%] sm:h-[58%] sm:w-[58%] lg:w-[50%]">
             <div className="relative h-full">
               <CharacterArt key={shownFighter(myFighter, mySide).cardId + me.active} card={fighterCard(shownFighter(myFighter, mySide))}
-                displayName={fighterName(myFighter)} rarityTier={myFighter.rarityTier} showLabel={false}
+                displayName={fighterName(myFighter)} artOverride={DISPLAY_ART[fighterName(myFighter)]} rarityTier={myFighter.rarityTier} showLabel={false}
                 className={`h-full w-full ${fighterAnim(mySide, false)}`} />
               {fxOverlay(mySide)}
             </div>

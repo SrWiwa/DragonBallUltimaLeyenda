@@ -328,6 +328,17 @@ import a371 from "./assets/orig/dialogo-vael-kaioshin-joven.webp";
 import a372 from "./assets/orig/dialogo-zaru-cria.webp";
 
 
+import a373 from "./assets/orig/general-sleet.webp";
+import a374 from "./assets/orig/comandante.webp";
+import a375 from "./assets/orig/companero-saiyan.webp";
+import a376 from "./assets/orig/oficial-glacier.webp";
+import a377 from "./assets/orig/voz-soldado.webp";
+import a378 from "./assets/orig/zahha.webp";
+import a379 from "./assets/orig/goku-black.webp";
+import a380 from "./assets/orig/zamasu.webp";
+import a381 from "./assets/orig/omega-shenron.webp";
+import a382 from "./assets/orig/daikon-ssj.webp";
+import a383 from "./assets/orig/daikon-ssj-maligno.webp";
 export const ART: Record<string, string> = {
   "orig/protagonista-base": a0,
   "orig/protagonista-ssj": a1,
@@ -654,4 +665,15 @@ export const ART: Record<string, string> = {
   "orig/dialogo-raion-cachorro": a370,
   "orig/dialogo-vael-kaioshin-joven": a371,
   "orig/dialogo-zaru-cria": a372,
+  "orig/general-sleet": a373,
+  "orig/comandante": a374,
+  "orig/companero-saiyan": a375,
+  "orig/oficial-glacier": a376,
+  "orig/voz-soldado": a377,
+  "orig/zahha": a378,
+  "orig/goku-black": a379,
+  "orig/zamasu": a380,
+  "orig/omega-shenron": a381,
+  "orig/daikon-ssj": a382,
+  "orig/daikon-ssj-maligno": a383,
 };
