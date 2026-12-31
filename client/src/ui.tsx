@@ -315,7 +315,6 @@ export function CardTile({ card, heroName, level, owned = true, dupes = 0, rarit
   const cat = cardCategory(card);
   const name = cardName(card, heroName);
   const corner = "pointer-events-none absolute z-20 h-5 w-5 border-white/80";
-  const isDesertedGod = ["orig/boro", "orig/zaru", "orig/kroko", "orig/vael", "orig/raion"].includes(artKey);
   return (
     <div className={`card-modern relative aspect-[3/4.2] select-none rounded-[20px] ${owned ? "" : "opacity-60 grayscale"}`}
       style={{ background: epic.frame, padding: small ? 2.5 : 3.5, boxShadow: `0 12px 26px rgba(0,0,0,.6), 0 0 22px ${epic.glow}` }}>
@@ -333,7 +332,7 @@ export function CardTile({ card, heroName, level, owned = true, dupes = 0, rarit
         {/* Personaje entero con aire arriba: alto + margen inferior nunca
             pasa del 96% de la carta, así cabeza y aura no se cortan. */}
         <img src={full ? ART[artKey] : ART_THUMB[artKey]} alt="" draggable={false} loading="lazy" decoding="async"
-          className={`absolute left-1/2 w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_10px_14px_rgba(0,0,0,.6)] ${isDesertedGod ? (small ? "bottom-[17%] h-[68%]" : "bottom-[14%] h-[72%]") : small ? "bottom-[16%] h-[80%]" : "bottom-[12%] h-[84%]"}`} />
+          className={`absolute left-1/2 w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_10px_14px_rgba(0,0,0,.6)] ${small ? "bottom-[16%] h-[80%]" : "bottom-[12%] h-[84%]"}`} />
         {/* Efectos animados solo en la carta grande: en miniatura decenas de
             holográficos/brillos/partículas a la vez se veían bugueados */}
         {!small && epic.holo > 0 && <div aria-hidden className="card-holo pointer-events-none absolute inset-0 z-10" style={{ opacity: epic.holo * 0.75 }} />}
