@@ -97,7 +97,6 @@ export function App() {
       }
       if (r.bannerUnlocked && (r.storyChapter ?? 0) >= CHAPTERS.length) {
         lines.push("¡Has completado la Saga 4 entera! Banner «Saga 4» desbloqueado en Invocar.");
-        lines.push("SAGA 5 — Black Glacier. Continuará...");
       } else if (r.bannerUnlocked && (r.storyChapter ?? 0) >= 150) {
         lines.push("¡Has completado la Saga 3 entera! Banner «Saga 3» desbloqueado en Invocar.");
         lines.push("La Saga 4, la venganza de Morgana, ya te espera en Historia.");
@@ -651,7 +650,6 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
       ];
       if (r.bannerUnlocked && (r.storyChapter ?? 0) >= CHAPTERS.length) {
         lines.push("¡Has completado la Saga 4 entera! Banner «Saga 4» desbloqueado en Invocar.");
-        lines.push("SAGA 5 — Black Glacier. Continuará...");
       } else if (r.bannerUnlocked && (r.storyChapter ?? 0) >= 150) {
         lines.push("¡Has completado la Saga 3 entera! Banner «Saga 3» desbloqueado en Invocar.");
         lines.push("La Saga 4, la venganza de Morgana, ya te espera en Historia.");
@@ -845,7 +843,6 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
           );
         })}
       </div>
-      {progress >= CHAPTERS.length && <p className="shrink-0 text-center font-display text-2xl text-yellow-200">SAGA 5 — Black Glacier. Continuará...</p>}
     </div>
   );
 }
