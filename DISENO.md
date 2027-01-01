@@ -1,7 +1,7 @@
-# Diseño — de 0
+# Diseño
 
-Sin personajes, sin banners, sin historias y sin elección de protagonista chico/chica.
+Diseño del juego anterior al borrado (interfaz, lector manga y combate literal), aplicado a la Saga 1 nueva. Sin personajes, banners ni historias antiguos; sin elección chico/chica.
 
-## Estilo futuro cerrado por Jesus (2027-01-01)
-- Carta: marco dorado, paisaje de fondo, personaje de cuerpo entero y nombre abajo, como la referencia de Merged Zamasu.
-- Historia: foto de perfil redonda con la cara del personaje.
+- Carta: marco dorado, paisaje de fondo, personaje de cuerpo entero y nombre abajo.
+- Historia y combate: icono redondo con borde dorado.
+- Summons para conseguir cartas, PvP Ranked, entrenamiento y torre para subir niveles.

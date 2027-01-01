@@ -51,8 +51,8 @@ function artMap(file, prefix, exportName, expected) {
   const entries = keys.map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(`${prefix}${k}.webp`)},`).join("\n");
   return `export const ${exportName}: Record<string, string> = {\n${entries}\n};\n`;
 }
-write("art.ts", artMap("client/src/art.ts", "art/", "ART", 326)); // 282 de carta + 44 solo diálogo aprobados
-write("art-thumb.ts", artMap("client/src/art-thumb.ts", "art/thumb/", "ART_THUMB", 326));
+write("art.ts", artMap("client/src/art.ts", "art/", "ART", 36)); // 282 de carta + 44 solo diálogo aprobados
+write("art-thumb.ts", artMap("client/src/art-thumb.ts", "art/thumb/", "ART_THUMB", 36));
 
 // ui.tsx: escenas como ficheros art/scenes/*.webp
 let ui = read("client/src/ui.tsx");
@@ -72,7 +72,7 @@ export function useArtSrc(src: string): string {
     let pending = artPending.get(src);
     if (!pending) {
       const load = (retry: boolean): Promise<string> =>
-        fetch(src + ".txt?v=vinetas308" + (retry ? "&retry=1" : ""), retry ? { cache: "reload" } : undefined)
+        fetch(src + ".txt?v=saga1viejo" + (retry ? "&retry=1" : ""), retry ? { cache: "reload" } : undefined)
           .then((r) => {
             if (!r.ok) throw new Error("arte " + r.status);
             return r.text();
@@ -120,18 +120,12 @@ ui = mustReplace(ui, '<img src={ART[artKey]} alt={name}', '<img src={artSrc} alt
 ui = mustReplace(ui, `  const corner = "pointer-events-none absolute z-20 h-5 w-5 border-white/80";`,
   `  const corner = "pointer-events-none absolute z-20 h-5 w-5 border-white/80";
   const thumbSrc = useArtSrc(ART_THUMB[artKey]!);
-  const mainSrc = useArtSrc(full ? ART[artKey]! : ART_THUMB[artKey]!);`, "ui tile hooks");
+`, "ui tile hooks");
 ui = mustReplace(ui, '<img src={ART_THUMB[artKey]} alt=""', '<img src={thumbSrc} alt=""', "ui tile thumb");
-ui = mustReplace(ui, '<img src={full ? ART[artKey] : ART_THUMB[artKey]} alt=""', '<img src={mainSrc} alt=""', "ui tile main");
 ui = mustReplace(ui, 'from "../../server/src/catalog"', 'from "./server/catalog"', "ui catalog");
 ui = mustReplace(ui, 'from "../../server/src/story"', 'from "./server/story"', "ui story");
-for (const scene of ["torneo", "namek", "demonio", "vacio", "casa", "playa", "atalaya", "sala", "dojo", "templo", "capital"]) {
-  ui = mustReplace(
-    ui,
-    `import ${scene}Img from "./assets/scenes/${scene}.webp";`,
-    `const ${scene}Img = "art/scenes/${scene}.webp";`,
-    `ui scene ${scene}`,
-  );
+for (const [scene, file] of [["torneo","torneo"],["namek","namek"],["demonio","demonio"],["vacio","vacio"],["casa","torneo"],["playa","namek"],["atalaya","torneo"],["sala","vacio"],["dojo","torneo"],["templo","namek"],["capital","torneo"]]) {
+  ui = mustReplace(ui, `import ${scene}Img from "./assets/scenes/${file}.webp";`, `const ${scene}Img = "art/scenes/${scene}.webp";`, `ui scene ${scene}`);
 }
 write("ui.tsx", ui);
 
@@ -164,30 +158,7 @@ function SafeAreaTopScrim({ backgroundColor }: { backgroundColor?: string }) {
 app = mustReplace(app, "  useSpaceViewer();\n", "", "app viewer");
 app = mustReplace(app, "  TYPE_LABEL, TypeEmblem, cardCategory, cardName",
   "  TYPE_LABEL, TypeEmblem, cardCategory, cardName, useArtSrc", "app art hook import");
-app = mustReplace(app, "Empiezas con tu carta, 0 gemas y 0 zeni.",
-  "Empiezas con tu carta, 0 gemas y 0 zeni. Tu partida se guarda en este navegador.", "onboarding moneda");
-app = mustReplace(app, '<h1 className="font-display text-3xl text-orange-300">Ranked Online</h1>',
-  '<h1 className="font-display text-3xl text-orange-300">Ranked Online</h1>', "online titulo");
-app = mustReplace(app,
-  `        PvP por turnos contra otras personas con acceso a este espacio, en el Torneo de Artes Marciales.
-        Ambos eligen movimiento y el servidor resuelve el turno. Puedes salir y volver: el combate sigue guardado.
-        Si el rival no mueve en 24 h, puedes reclamar la victoria. Todo combate da zeni y gemas, y rara vez una Bola de Dragón.
-        Rangos: {data.profile.heroGender === "chica" ? "Novata" : "Novato"} → Bronce → Plata → Oro → Platino → Diamante → Leyenda. Cada mes, nueva temporada.`,
-  `        Ranked Online en esta web: rivales generados de nivel parejo a tu equipo y a tu rango, con nombre y rango propios.
-        Eliges movimiento y el rival responde al momento. Puedes salir y volver: el combate y tus puntos quedan guardados en este navegador.
-        Rangos: {data.profile.heroGender === "chica" ? "Novata" : "Novato"} → Bronce → Plata → Oro → Platino → Diamante → Leyenda. Cada mes, nueva temporada.`,
-  "online descripcion");
-app = mustReplace(app, "Buscar otro rival ranked", "Buscar otro rival ranked", "online otro");
-app = mustReplace(app, "Buscando rival…", "Buscando rival ranked…", "online buscando");
-app = mustReplace(app,
-  "En cuanto otra persona entre en la cola, empezará vuestro combate. Puedes cerrar y volver luego.",
-  "Tu rival ranked aparece al momento. Puedes cerrar y volver luego: tu partida sigue en este navegador.", "online cola");
-app = mustReplace(app, '"Buscar rival ranked"', '"Buscar rival ranked"', "online buscar");
-app = mustReplace(app, "Reclamar victoria (rival inactivo 24 h)", "Reclamar victoria (rival inactivo)", "online reclamar");
-app = mustReplace(app, "Clasificación · temporada {data.profile.season}",
-  "Clasificación ranked · temporada {data.profile.season}", "online clasificacion");
-app = mustReplace(app, "Aún no hay jugadores en la clasificación.",
-  "Aún no hay clasificación: crea tu protagonista y juega tu primer combate ranked.", "online sin jugadores");
+app = app.replaceAll("PvP Ranked", "PvP Ranked");
 write("App.tsx", app);
 
 // theme.css: fuentes por <link> en index.html, no por @import.
@@ -281,7 +252,7 @@ writeFileSync(join(docs, "index.html"), `<!doctype html>
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <meta name="description" content="Dragon Ball: La Última Leyenda — RPG de batallas por turnos jugable en el navegador. Sagas 1-6 con 308 capítulos leídos en viñetas manga con efectos de pelea, explosiones, técnicas y transformaciones narrativas, 295 cartas (cada forma y fusión es una carta aparte: en combate no hay transformarse ni fusionarse, salvo eventos guionizados de historia), misiones infinitas, summons con banners de historia bloqueados hasta completar su saga y torneo contra IA local. Tu partida se guarda en este navegador." />
+    <meta name="description" content="Dragon Ball: La Última Leyenda — Saga 1 nueva con Shion: 22 capítulos en viñetas, 36 cartas, summons, PvP ranked, entrenamiento y torre. Combate con icono y diseño clásico del juego." />
     <link rel="icon" type="image/webp" sizes="192x192" href="${icon192Uri}" />
     <link rel="apple-touch-icon" sizes="192x192" href="${icon192Uri}" />
     <link rel="manifest" href="./manifest.webmanifest" />

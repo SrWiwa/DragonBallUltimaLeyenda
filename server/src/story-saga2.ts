@@ -1,3 +1,2 @@
-// Vacío: de 0. Sin historias.
-export const CHAPTERS=[] as const;
-export default [];
+export const CHAPTERS_SAGA2: never[] = [];
+export const SAGA2_DIALOGUE: Record<number, never[]> = {};

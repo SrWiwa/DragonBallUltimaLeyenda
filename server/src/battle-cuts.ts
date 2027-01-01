@@ -1,3 +1,1 @@
-// Vacío: de 0. Sin historias.
-export const CHAPTERS=[] as const;
-export default [];
+export const BATTLE_CUT: Record<number, [number, number]> = {};
