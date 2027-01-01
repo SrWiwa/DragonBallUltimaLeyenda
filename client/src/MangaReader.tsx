@@ -9,7 +9,35 @@ import { CharacterArt, DialogueArt, SceneBg } from "./ui";
 // Lector de historia en viñetas: SIN ningún efecto visual (orden de
 // Jesus): nada de ki, luz, aura, líneas de impacto, humo, tono serio,
 // onomatopeyas (¡ZAS!), rótulos de técnica, temblores ni animaciones.
-// Solo fondo fijo, icono del personaje y bocadillo/cartela.
+// Solo fondo fijo, icono del personaje y bocadillo/cartela. En la
+// narración se ven los iconos de TODOS los personajes nombrados.
+// Nombre corto bajo cada icono del grupo: legible en móvil sin truncar.
+const SHORT_NAME: Record<string, string> = {
+  "ren": "Ren", "genbu": "Genbu", "daikon-vagabundo": "Daikon",
+  "legendario": "Legendario", "explorador1": "Explorador 1", "explorador2": "Explorador 2",
+  "soldado-imperial-1": "Soldado 1", "soldado-imperial-2": "Soldado 2", "soldado-imperial-3": "Soldado 3",
+  "guardia-glacier-1": "Guardia 1", "guardia-glacier-2": "Guardia 2",
+  "monstruo-herido": "Monstruo", "luchador-tramposo": "Tramposo", "aldeano-pueblo": "Aldeano",
+  "luchador-local-1": "Local 1", "luchador-local-2": "Local 2",
+  "anciana-carta": "Anciana", "hijo-anciana": "Hijo Anciana",
+  "humano-ciudad-1": "Humano 1", "humano-ciudad-2": "Humana 2",
+  "luchador-torneo-1": "Torneo 1", "luchador-torneo-2": "Torneo 2", "luchador-torneo-3": "Torneo 3",
+  "publico-torneo": "Público",
+};
+
+// Rejilla del grupo según cuántos iconos haya: en móvil 3-4 por fila
+// (iconos grandes, sin apretar) y en PC una fila ancha o dos si son
+// muchos. Todos visibles siempre, ninguno tapado por la cartela.
+function groupGridClass(count: number): string {
+  if (count <= 2) return "grid-cols-2 max-w-[430px]";
+  if (count === 3) return "grid-cols-3 max-w-[580px]";
+  if (count === 4) return "grid-cols-4 max-w-[700px]";
+  if (count === 5) return "grid-cols-3 sm:grid-cols-5 max-w-[780px]";
+  if (count === 6) return "grid-cols-3 sm:grid-cols-6 max-w-[860px]";
+  if (count <= 8) return "grid-cols-4 sm:grid-cols-8 max-w-[980px]";
+  return "grid-cols-4 sm:grid-cols-6 max-w-[860px]";
+}
+
 export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReachEnd, sceneOffset = 0, initialHeroForm, battleHeroForm }: {
   chapterId: number; scene: SceneId; scenes: StoryScene[]; sceneOffset?: number;
   heroName: string | null; gender: "chico" | "chica";
@@ -63,27 +91,36 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
         </div>
         <div key={idx} className="absolute inset-0">
 
-          {/* Grupo de personajes nombrados en la narración, todos visibles */}
+          {/* Grupo de personajes nombrados en la narración, todos visibles:
+              rejilla de iconos redondos con nombre corto, abajo y centrada,
+              sin tapar la cartela ni salirse en móvil o PC. */}
           {panel.arts && panel.arts.length > 1 ? (
-            <div className="absolute inset-x-0 bottom-0 z-[3] flex h-[56%] items-end justify-center gap-3 px-4 pb-10">
-              {panel.arts.map((id) => {
-                let card = null;
-                try { card = getCard(id); } catch { card = null; }
-                const dlg = DIALOGUE_ART[id];
-                if (!card && !dlg) return null;
-                return (
-                  <div key={id} className="h-full max-w-[260px] shrink"
-                    style={{ width: `${Math.min(36, 100 / panel.arts!.length)}%` }}>
-                    {card ? (
-                      <CharacterArt card={card} heroName={heroName}
-                        displayName={id.startsWith("hero-") ? (gender === "chica" ? "Shara" : "Shion") : card.name}
-                        showLabel={true} plain className="h-full w-full" />
-                    ) : (
-                      <DialogueArt artKey={dlg!} name={speaker} plain className="h-full w-full" />
-                    )}
-                  </div>
-                );
-              })}
+            <div className="absolute inset-x-0 bottom-0 z-[3] flex max-h-[62%] justify-center px-3 pb-4 pt-2 sm:px-6 sm:pb-6">
+              <div className={`grid w-full items-end justify-items-center gap-x-2 gap-y-2.5 sm:gap-x-3 sm:gap-y-3 ${groupGridClass(panel.arts.length)}`}>
+                {panel.arts.map((id) => {
+                  let card = null;
+                  try { card = getCard(id); } catch { card = null; }
+                  const dlg = DIALOGUE_ART[id];
+                  if (!card && !dlg) return null;
+                  const label = SHORT_NAME[id] ?? card?.name ?? speaker;
+                  return (
+                    <figure key={id} className="flex w-full min-w-0 max-w-[92px] flex-col items-center gap-1 sm:max-w-[150px]">
+                      <div className="aspect-square w-full">
+                        {card ? (
+                          <CharacterArt card={card} heroName={heroName}
+                            displayName={id.startsWith("hero-") ? (gender === "chica" ? "Shara" : "Shion") : card.name}
+                            showLabel={false} plain className="h-full w-full" />
+                        ) : (
+                          <DialogueArt artKey={dlg!} name={label} plain className="h-full w-full" />
+                        )}
+                      </div>
+                      <figcaption className="max-w-full truncate rounded-full bg-black/75 px-2 py-0.5 text-center text-[10px] font-bold leading-tight text-amber-100 ring-1 ring-amber-200/50 sm:text-xs">
+                        {label}
+                      </figcaption>
+                    </figure>
+                  );
+                })}
+              </div>
             </div>
           ) : hasArt && (
             <div className={`absolute bottom-[3%] z-[3] h-[54%] w-[46%] max-w-[300px] ${
