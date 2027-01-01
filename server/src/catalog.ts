@@ -522,7 +522,7 @@ export const CARDS: CardDef[] = [
   },
   {
     "id": "humano-ciudad-2",
-    "name": "Humano Ciudad 2",
+    "name": "Humana Ciudad 2",
     "form": "Ciudad",
     "rarity": "R",
     "type": "AGL",
@@ -564,7 +564,7 @@ export const CARDS: CardDef[] = [
   },
   {
     "id": "luchador-torneo-3",
-    "name": "Luchador Torneo 3",
+    "name": "Luchadora Torneo 3",
     "form": "Torneo grande",
     "rarity": "R",
     "type": "PHY",
