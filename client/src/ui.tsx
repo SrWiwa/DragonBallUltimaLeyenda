@@ -212,12 +212,12 @@ export function CharacterArt({ card, heroName, displayName, rarityTier = 0, clas
   return (
     <div role="img" aria-label={`${name}, ${card.form}, tipo ${card.type}, raza ${cat.label}, rareza ${eff}`}
       className={`flex flex-col items-center justify-end ${className}`}>
-      <div className="relative flex min-h-0 w-full flex-1 items-end justify-center">
+      <div className="relative flex min-h-0 w-full flex-1 items-center justify-center [container-type:size]">
         <span aria-hidden className="anim-ki-aura absolute bottom-[4%] left-1/2 h-[72%] w-[86%] -translate-x-1/2 rounded-[50%]"
           style={{ background: `radial-gradient(50% 50% at 50% 62%, ${RARITY_EPIC[eff].glow}, transparent 72%)` }} />
         <img src={ART[artKey]} alt="" draggable={false} decoding="async"
           onLoad={(e) => setLoadedSrc(e.currentTarget.src)}
-          className={`relative h-full max-h-full w-full object-contain object-bottom drop-shadow-[0_12px_16px_rgba(0,0,0,.6)] transition-opacity duration-200 ${loadedSrc ? "opacity-100" : "opacity-0"}`} />
+          className={`relative aspect-square h-[min(100cqw,100cqh)] w-[min(100cqw,100cqh)] rounded-full object-cover ring-4 ring-amber-300 drop-shadow-[0_12px_16px_rgba(0,0,0,.6)] transition-opacity duration-200 ${loadedSrc ? "opacity-100" : "opacity-0"}`} />
       </div>
       {showLabel && (
         <div className="mt-1 rounded-xl px-3 py-1.5 text-center ring-1 ring-white/35 backdrop-blur-sm"
@@ -240,11 +240,11 @@ export function DialogueArt({ artKey, name, className = "" }: {
 }) {
   return (
     <div role="img" aria-label={name} className={`flex flex-col items-center justify-end ${className}`}>
-      <div className="relative flex min-h-0 w-full flex-1 items-end justify-center">
+      <div className="relative flex min-h-0 w-full flex-1 items-center justify-center [container-type:size]">
         <span aria-hidden className="anim-ki-aura absolute bottom-[4%] left-1/2 h-[72%] w-[86%] -translate-x-1/2 rounded-[50%]"
           style={{ background: "radial-gradient(50% 50% at 50% 62%, rgba(251,191,36,.45), transparent 72%)" }} />
         <img src={ART[artKey]} alt={name} draggable={false} decoding="async"
-          className="relative h-full max-h-full w-full object-contain object-bottom drop-shadow-[0_12px_16px_rgba(0,0,0,.6)]" />
+          className="relative aspect-square h-[min(100cqw,100cqh)] w-[min(100cqw,100cqh)] rounded-full object-cover ring-4 ring-amber-300 drop-shadow-[0_12px_16px_rgba(0,0,0,.6)]" />
       </div>
     </div>
   );

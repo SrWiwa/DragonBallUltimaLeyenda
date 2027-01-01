@@ -23,7 +23,7 @@ function EffectLayers({ effect, side, hasArt }: { effect: StoryEffect; side: "le
   // solo el tono serio y una explosión del entorno pueden ir sin él.
   if (!hasArt && effect.kind !== "serio" && effect.kind !== "explosion") return null;
   const color = effect.color ?? "#facc15";
-  const charSide = side === "left" ? "left-0" : "right-0";
+  const charSide = side === "left" ? "left-[3%]" : "right-[3%]";
   switch (effect.kind) {
     case "pelea":
       return (
@@ -160,7 +160,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
     || panel.effect.kind === "explosion";
 
   return (
-    <section className="flex h-full min-h-0 flex-col gap-2" aria-label="Lector manga">
+    <section className="flex h-full min-h-0 flex-col gap-3" aria-label="Lector manga">
       {/* Viñeta: marco manga grueso, fondo fijo, tocar para avanzar */}
       <div ref={panelRef} role="button" tabIndex={0}
         aria-label={`${panel.flashback ? "Flashback. " : ""}${isLast
@@ -188,7 +188,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
 
           {/* Grupo de personajes nombrados en la narración, todos visibles */}
           {panel.arts && panel.arts.length > 1 ? (
-            <div className="absolute inset-x-0 bottom-0 z-[3] flex h-[62%] items-end justify-center pb-8"
+            <div className="absolute inset-x-0 bottom-0 z-[3] flex h-[56%] items-end justify-center gap-3 px-4 pb-10"
               style={panel.flashback ? { filter: "sepia(.55) grayscale(.35) contrast(1.04)" } : undefined}>
               {panel.arts.map((id) => {
                 let card = null;
@@ -210,7 +210,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
               })}
             </div>
           ) : hasArt && (
-            <div className={`absolute bottom-0 z-[3] h-[66%] w-[52%] max-w-[320px] ${
+            <div className={`absolute bottom-[3%] z-[3] h-[54%] w-[46%] max-w-[300px] ${
               panel.side === "left" ? "left-0" : "right-0"} ${shake ? "anim-manga-shake" : ""} ${
               panel.effect.kind === "transformacion" ? "anim-manga-pop" : panel.side === "left" ? "anim-manga-enter-l" : "anim-manga-enter-r"}`}
               style={panel.flashback ? { filter: "sepia(.55) grayscale(.35) contrast(1.04)" } : undefined}>
@@ -244,19 +244,19 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
 
           {/* Bocadillo / cartela de narración: siempre por encima de efectos */}
           {isNarration ? (
-            <div className={`anim-bubble-pop absolute inset-x-3 z-[8] border-[3px] p-3 text-zinc-900 shadow-[5px_5px_0_rgba(0,0,0,.55)] ${
+            <div className={`anim-bubble-pop absolute inset-x-4 z-[8] border-[3px] p-4 sm:inset-x-6 sm:p-5 text-zinc-900 shadow-[5px_5px_0_rgba(0,0,0,.55)] ${
               panel.flashback ? "border-[#4a3418] bg-[#f3e2b8]" : "border-black bg-[#fff8e1]"} ${
-              "top-3"}`}>
-              <p lang="es" className={`break-words font-semibold italic leading-[1.35] [hyphens:auto] ${
+              "top-4"}`}>
+              <p lang="es" className={`break-words font-semibold italic leading-[1.55] [hyphens:auto] ${
                 /^SAGA \d+/.test(panel.text)
                   ? "whitespace-pre-line text-center font-display text-4xl not-italic tracking-wide"
-                  : "text-[clamp(13px,2.1dvh,17px)]"}`}>
+                  : "text-[clamp(14px,2.2dvh,18px)]"}`}>
                 {render(panel.text)}
               </p>
             </div>
           ) : (
-            <div className={`anim-bubble-pop absolute top-3 z-[8] w-fit max-w-[92%] sm:max-w-[72%] ${
-              panel.side === "left" ? "left-3" : "right-3"}`}>
+            <div className={`anim-bubble-pop absolute top-4 z-[8] w-fit max-w-[88%] sm:max-w-[68%] ${
+              panel.side === "left" ? "left-4" : "right-4"}`}>
               <div className={`relative p-3 text-zinc-900 shadow-[5px_5px_0_rgba(0,0,0,.55)] ${
                 panel.flashback ? "bg-[#fff3d6]" : "bg-white"} ${
                 thought ? "rounded-[2rem] border-[3px] border-dashed border-black px-5 py-4"
@@ -268,7 +268,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
                     ({render(panel.note)})
                   </p>
                 )}
-                <p className={`break-words text-[clamp(13px,2.1dvh,17px)] leading-[1.35] [hyphens:auto] ${
+                <p className={`break-words text-[clamp(14px,2.2dvh,18px)] leading-[1.55] [hyphens:auto] ${
                   shout ? "font-black" : "font-semibold"}`}>
                   {render(panel.text)}
                 </p>
@@ -294,7 +294,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
       </div>
 
       {/* Controles: anterior/siguiente, saltar escena/capítulo, releer */}
-      <div className="flex shrink-0 flex-nowrap gap-1.5 sm:gap-2">
+      <div className="flex shrink-0 flex-wrap gap-2 pb-1 sm:flex-nowrap">
         <button type="button" disabled={idx === 0} onClick={() => go(idx - 1)}
           className="flex items-center gap-1 rounded-2xl bg-white/10 px-2.5 py-2.5 text-sm font-bold ring-1 ring-white/20 disabled:opacity-40 sm:px-4 sm:py-3 sm:text-base">
           <ChevronLeft size={18} /> Anterior

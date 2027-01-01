@@ -631,7 +631,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
     const render = (text: string) => renderStoryText(text, heroName, gender);
     return (
       <div className="fixed inset-0 z-[60] flex flex-col overflow-hidden bg-[#070b1e] px-2 pb-safe pt-safe sm:px-3">
-        <div className="mx-auto flex h-full min-h-0 w-full max-w-4xl flex-col gap-2 py-2 lg:max-w-6xl lg:px-3 xl:max-w-7xl">
+        <div className="mx-auto flex h-full min-h-0 w-full max-w-4xl flex-col gap-3 px-1 py-3 lg:max-w-6xl lg:px-3 xl:max-w-7xl">
         <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1">
           <button type="button" onClick={() => { setSelectedId(null); setReachedEnd(false); setPhase("pre"); }}
             className="flex items-center gap-1 font-bold text-sky-300">
@@ -739,8 +739,8 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
 
   const arc = STORY_ARCS.find((a) => a.arc === arcSel) ?? STORY_ARCS[0];
   return (
-    <div className="flex h-full min-h-0 flex-col gap-2">
-      <div className="flex shrink-0 items-end justify-between gap-2">
+    <div className="flex h-full min-h-0 flex-col gap-3 px-1 pb-3 sm:px-2">
+      <div className="flex shrink-0 items-end justify-between gap-3 pt-1">
         <h1 className="font-display text-4xl text-orange-300">Historia</h1>
         <p className="font-bold text-yellow-200">{progress}/{CHAPTERS.length} · Siguiente: {Math.min(CHAPTERS.length, progress + 1)}</p>
       </div>
@@ -756,7 +756,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
         {arc.title}
         <span className="ml-2 text-base text-[var(--dim)]">Capítulos {arc.from}-{arc.to}</span>
       </h2>
-      <div className="grid min-h-0 flex-1 grid-cols-2 content-start gap-1.5 lg:grid-cols-3">
+      <div className="grid min-h-0 flex-1 grid-cols-1 content-start gap-3 overflow-y-auto pb-4 pr-1 sm:grid-cols-2 lg:grid-cols-3">
         {CHAPTERS.filter((c) => c.arc === arc.arc).map((chapter) => {
           const done = chapter.id <= progress;
           const unlocked = chapter.id <= progress + 1;
@@ -770,13 +770,13 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
             <button key={chapter.id} type="button" disabled={!unlocked}
               onClick={() => { setSelectedId(chapter.id); setReachedEnd(false); setPhase("pre"); }}
               aria-label={unlocked ? `Capítulo ${chapter.id}: ${renderStoryText(chapter.title, heroName, gender)}` : `Capítulo ${chapter.id} bloqueado: completa el ${chapter.id - 1}`}
-              className={`flex items-center gap-2 rounded-2xl p-2 text-left ring-1 ${done ? "bg-emerald-950/55 ring-emerald-400/35" : unlocked ? "bg-[var(--surface)] ring-orange-300/45" : "bg-[var(--surface)] opacity-55 ring-white/10"}`}>
+              className={`flex min-h-[76px] items-center gap-3 rounded-2xl p-3.5 text-left ring-1 ${done ? "bg-emerald-950/55 ring-emerald-400/35" : unlocked ? "bg-[var(--surface)] ring-orange-300/45" : "bg-[var(--surface)] opacity-55 ring-white/10"}`}>
               <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-display ${done ? "bg-emerald-600 text-white" : unlocked ? "bg-orange-600 text-white" : "bg-white/10"}`}>
                 {unlocked ? chapter.id : <Lock size={15} aria-hidden />}
               </span>
               <span className="min-w-0">
-                <span className="block truncate font-display text-lg leading-5 text-white">{renderStoryText(chapter.title, heroName, gender)}</span>
-                <span className="block text-xs font-semibold text-[var(--dim)]">{rivalLabel}{done ? " · ✓" : unlocked ? " · Disponible" : ` · Completa el ${chapter.id - 1}`}</span>
+                <span className="block font-display text-xl leading-6 text-white">{renderStoryText(chapter.title, heroName, gender)}</span>
+                <span className="mt-1 block text-sm font-semibold leading-5 text-[var(--dim)]">{rivalLabel}{done ? " · ✓" : unlocked ? " · Disponible" : ` · Completa el ${chapter.id - 1}`}</span>
               </span>
             </button>
           );
