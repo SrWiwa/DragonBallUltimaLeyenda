@@ -99,7 +99,7 @@ export function App() {
       lines.push(`${cardName(c, heroName)} aprende ${moveName(c, a.moveId)} y lo equipa automáticamente.`);
     }
     for (const id of r.grantedCards) {
-      lines.push(`Nueva carta desbloqueada: ${cardName(getCard(id), heroName)} · ${getCard(id).form}`);
+      lines.push(`Nueva figura desbloqueada: ${cardName(getCard(id), heroName)} · ${getCard(id).form}`);
     }
     if (r.dupeCard) lines.push(`Duplicado de ${cardName(getCard(r.dupeCard), heroName)}: +${RARITY_XP_PER_DUPE} XP de rareza.`);
     if (r.chapterId !== undefined) {
@@ -107,7 +107,7 @@ export function App() {
       if (r.firstClear && chapter) {
         lines.push(`¡Capítulo ${chapter.id} completado: ${chapter.title}! Progreso de historia: ${r.storyChapter ?? chapter.id}/${CHAPTERS.length}.`);
       } else if (chapter) {
-        lines.push(`Capítulo ${chapter.id} repetido: recompensa reducida, sin cartas nuevas.`);
+        lines.push(`Capítulo ${chapter.id} repetido: recompensa reducida, sin figuras nuevas.`);
       }
       if (r.bannerUnlocked) lines.push("¡Has completado la Saga 1 entera!");
       if (r.won) sessionStorage.setItem("db-post-chapter", String(r.chapterId));
@@ -254,7 +254,7 @@ export function App() {
         <Modal title="Resultado" onClose={() => setResultMsg(null)}>
           <div className="space-y-2.5">
             {resultMsg.map((line, i) => (
-              <p key={i} className={line.startsWith("Nueva carta")
+              <p key={i} className={line.startsWith("Nueva figura")
                 ? "rounded-2xl bg-amber-500/25 px-3 py-2 font-black leading-6 text-amber-100 ring-1 ring-amber-300/60"
                 : "font-semibold leading-6"}>{line}</p>
             ))}
@@ -416,7 +416,7 @@ function MasHub({ data, invalidate, setNotice, startBattle, openZoom, openInfo, 
   }
   const opts = [
     ["pvp", "PvP · Ranked", Trophy], ["entrenar", "Entrenamiento", Dumbbell],
-    ["mazo", "Mazo y cartas", Layers], ["misiones", "Misiones", ListTodo],
+    ["mazo", "Equipo y figuras", Layers], ["misiones", "Misiones", ListTodo],
     ["partida", "Partida", Menu],
   ] as const;
   return (
@@ -660,7 +660,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
         `¡Capítulo ${chapterId} completado${chapter ? `: ${renderStoryText(chapter.title, heroName, gender)}` : ""}!`,
         `+${r.stones} gemas`, `+${r.zeni.toLocaleString("es")} zeni`,
         ...r.grantedCards.map((id) =>
-          `Nueva carta desbloqueada: ${cardName(getCard(id), heroName)} · ${getCard(id).form}`),
+          `Nueva figura desbloqueada: ${cardName(getCard(id), heroName)} · ${getCard(id).form}`),
         `Progreso de historia: ${r.storyChapter}/${CHAPTERS.length}.`,
       ];
       if (r.bannerUnlocked) lines.push("¡Has completado la Saga 1 entera!");
@@ -739,7 +739,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
               <p className="rounded-2xl bg-amber-500/20 px-3 py-2 font-bold text-amber-100 ring-1 ring-amber-300/40">
                 Recompensa al completar: +{selected.rewardStones} gemas · +{selected.rewardZeni.toLocaleString("es")} zeni
                 {selected.grantCards.length > 0 && (
-                  <> · Nueva carta: {selected.grantCards.map((id) => swapSpouseCardId(id, gender)).map((id) =>
+                  <> · Nueva figura: {selected.grantCards.map((id) => swapSpouseCardId(id, gender)).map((id) =>
                     `${cardName(getCard(id), heroName)} · ${getCard(id).form}`).join(", ")}</>
                 )}
               </p>
@@ -787,7 +787,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
                 </button>
                 {done && (
                   <p className="text-sm font-semibold text-[var(--dim)]">
-                    Al repetirlo ganas una parte de gemas, zeni y XP, sin cartas nuevas.
+                    Al repetirlo ganas una parte de gemas, zeni y XP, sin figuras nuevas.
                   </p>
                 )}
                 {done && (
@@ -877,7 +877,7 @@ function Collection({ mode, data, invalidate, setNotice, openZoom, openInfo }: {
   const team = [...new Set(data.team)].filter((id) => ownedMap.has(id) && isCardVisibleForGender(id, gender));
   const toggleTeam = (cardId: string) => {
     if (team.includes(cardId)) setTeam.mutate(team.filter((id) => id !== cardId));
-    else if (team.length >= 6) setNotice("El equipo ya tiene 6 cartas. Quita una antes de añadir otra.");
+    else if (team.length >= 6) setNotice("El equipo ya tiene 6 figuras. Quita una antes de añadir otra.");
     else setTeam.mutate([...team, cardId]);
   };
   const cards = useMemo(() => visibleCards.filter((c) => {
@@ -897,28 +897,40 @@ function Collection({ mode, data, invalidate, setNotice, openZoom, openInfo }: {
   return (
     <div className="h-full min-h-0 space-y-2 overflow-y-auto pb-4 pr-1">
       <section>
-        <h1 className="font-display text-xl text-orange-300 sm:text-2xl">Tu mazo ({team.length}/6) · Cartas ({data.owned.length}/{visibleCards.length})</h1>
+        <h1 className="font-display text-xl text-orange-300 sm:text-2xl">Tu equipo ({team.length}/6) · Figuras ({data.owned.length}/{visibleCards.length})</h1>
         <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6 sm:gap-2">
           {team.map((id) => {
             const o = ownedMap.get(id);
             return (
-              <div key={id} className="relative">
-                <CardTile card={getCard(id)} heroName={heroName} level={o?.level} rarityTier={o?.rarityTier}
-                  dupes={o?.dupes} pending={(o?.pendingLearn.length ?? 0) > 0} small
-                  onClick={() => openZoom(getCard(id))} onInfo={() => openInfo(getCard(id))} />
+              <div key={id} className="relative rounded-2xl bg-[var(--surface)] p-1.5 ring-1 ring-white/10">
+                <button type="button" onClick={() => openZoom(getCard(id))}
+                  aria-label={`Ver figura de ${cardName(getCard(id), heroName)}`}
+                  className="block w-full transition-transform active:scale-[.97]">
+                  <CharacterArt card={getCard(id)} heroName={heroName} rarityTier={o?.rarityTier}
+                    showLabel={false} plain className="aspect-square w-full" />
+                  <span className="mt-1 block truncate text-center text-xs font-bold leading-tight">
+                    {cardName(getCard(id), heroName)}
+                  </span>
+                  <span className="block text-center text-[10px] font-semibold leading-tight text-[var(--dim)]">
+                    Nv {o?.level ?? 1}
+                  </span>
+                </button>
+                <button type="button" onClick={() => openInfo(getCard(id))}
+                  aria-label={`Info de ${cardName(getCard(id), heroName)}: ataques y estadísticas`}
+                  className="absolute left-1 top-1 z-30 flex h-6 w-6 items-center justify-center rounded-full bg-[#123a7a] text-xs font-bold text-white shadow ring-2 ring-yellow-300">i</button>
                 <button type="button" onClick={() => toggleTeam(id)} aria-label={`Quitar a ${cardName(getCard(id), heroName)} del equipo`}
                   className="absolute right-1 top-1 z-30 flex h-6 w-6 text-xs items-center justify-center rounded-full bg-red-600 font-bold text-white shadow">✕</button>
               </div>
             );
           })}
           {Array.from({ length: 6 - team.length }).map((_, i) => (
-            <div key={i} className="flex aspect-[3/4.15] items-center justify-center rounded-2xl border-2 border-dashed border-white/20 text-sm font-bold text-[var(--dim)]">Vacío</div>
+            <div key={i} className="flex aspect-square items-center justify-center rounded-2xl border-2 border-dashed border-white/20 text-sm font-bold text-[var(--dim)]">Vacío</div>
           ))}
         </div>
       </section>
       <section className="flex flex-col gap-2">
         <div className="grid grid-cols-2 gap-1.5 pb-1 sm:flex">
-          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar carta…" aria-label="Buscar carta"
+          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar figura…" aria-label="Buscar figura"
             className="min-w-0 flex-1 basis-40 rounded-2xl bg-[var(--surface)] px-3 py-2 font-semibold ring-1 ring-white/15 outline-none" />
           <select value={rarity} onChange={(e) => setRarity(e.target.value as Rarity | "")} aria-label="Filtrar por rareza"
             className="rounded-2xl bg-[var(--surface)] px-3 py-2 font-bold ring-1 ring-white/15">
@@ -943,7 +955,7 @@ function Collection({ mode, data, invalidate, setNotice, openZoom, openInfo }: {
             {onlyOwned ? "Solo mías" : "Todas"}
           </button>
         </div>
-        {cards.length === 0 && <p className="rounded-2xl bg-[var(--surface)] p-3 font-semibold">Ninguna carta con esos filtros.</p>}
+        {cards.length === 0 && <p className="rounded-2xl bg-[var(--surface)] p-3 font-semibold">Ninguna figura con esos filtros.</p>}
         <div className="grid auto-rows-min grid-cols-3 content-start gap-2 pr-1 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
           {cards.slice(0, visible).map((c) => {
             const o = ownedMap.get(c.id);
@@ -965,9 +977,9 @@ function Collection({ mode, data, invalidate, setNotice, openZoom, openInfo }: {
         </div>
         {cards.length > visible && (
           <button type="button" onClick={() => setVisible(visible + 36)}
-            aria-label={`Mostrar más cartas, quedan ${cards.length - visible}`}
+            aria-label={`Mostrar más figuras, quedan ${cards.length - visible}`}
             className="w-full rounded-2xl bg-white/10 py-3 font-bold ring-1 ring-white/20">
-            Mostrar más cartas ({visible} de {cards.length})
+            Mostrar más figuras ({visible} de {cards.length})
           </button>
         )}
       </section>
@@ -1040,7 +1052,7 @@ function CardDetail({ card, owned, data, invalidate, setNotice, onClose, openZoo
                 role="img" aria-label={`${RARITY_STYLE[eff].stars} estrellas`}>
                 <span aria-hidden>{"★".repeat(RARITY_STYLE[eff].stars)}</span>
               </span>
-              {card.transformTo && <span className="rounded bg-yellow-600 px-2 py-0.5 text-xs font-bold text-white">Forma siguiente: carta aparte</span>}
+              {card.transformTo && <span className="rounded bg-yellow-600 px-2 py-0.5 text-xs font-bold text-white">Forma siguiente: figura aparte</span>}
             </p>
             {owned ? (
               <>
@@ -1335,9 +1347,10 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
           <p className="text-sm font-bold text-orange-200">{b.rates.map(([r, w]) => `${r} ${w}%`).join(" · ")} · Pity SSR+ cada 30</p>
           <div className="flex min-h-0 flex-1 items-end justify-center gap-2">
             {featured.map((c, i) => (
-              <div key={c.id} className="flex h-full flex-col items-center justify-end">
-                <CharacterArt card={c} heroName={heroName} showLabel={false}
-                  className={`anim-floaty w-auto ${i === 0 ? "h-[92%]" : "h-[76%]"}`} />
+              <div key={c.id} className={`anim-floaty flex min-w-0 flex-1 items-end justify-center ${i === 0 ? "max-w-[240px]" : "max-w-[200px]"}`}>
+                <div className="w-full">
+                  <CardTile card={c} heroName={heroName} onClick={() => openZoom(c)} />
+                </div>
               </div>
             ))}
           </div>
@@ -1388,9 +1401,9 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
           {phase === "reveal" && current && currentCard && (
             <div className="perspective-card modal-scroll relative flex h-full flex-col items-center justify-center gap-3 p-4 pb-safe pt-safe">
               <p className="font-display text-2xl text-white drop-shadow-[0_2px_3px_rgba(0,0,0,.9)]">
-                Carta {idx + 1} de {results.length}
+                Figura {idx + 1} de {results.length}
               </p>
-              <div key={idx} className="anim-card-reveal w-[min(78vw,340px,calc((100dvh-13rem)*0.714))] shrink-0">
+              <div key={idx} className="anim-card-reveal w-[min(78vw,340px,calc((100dvh-13rem)*0.736))] shrink-0">
                 <CardTile card={currentCard} heroName={heroName} level={1} full
                   rarityTier={current.rarityTier} dupes={current.isNew ? 0 : current.dupes}
                   onClick={() => openZoom(currentCard)} />
@@ -1401,7 +1414,7 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
                 : "bg-black/65 text-yellow-200 ring-yellow-300/60"}`}>
                 {current.rarityTierUp
                   ? `¡Rareza subida a ${effectiveRarity(currentCard, current.rarityTier)}!`
-                  : current.isNew ? "¡Carta nueva!"
+                  : current.isNew ? "¡Figura nueva!"
                   : `Duplicado convertido en +${RARITY_XP_PER_DUPE} XP de rareza`}
               </p>
               <div className="flex w-full max-w-sm gap-2">
@@ -1411,13 +1424,13 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
                     Saltar
                   </button>
                 )}
-                <button type="button" aria-label={idx + 1 < results.length ? "Siguiente carta" : "Ver resumen de la invocación"}
+                <button type="button" aria-label={idx + 1 < results.length ? "Siguiente figura" : "Ver resumen de la invocación"}
                   onClick={() => {
                     if (idx + 1 < results.length) { setIdx(idx + 1); music.sfx("reveal"); }
                     else setPhase("summary");
                   }}
                   className="flex-1 rounded-2xl bg-[var(--accent)] py-3 text-lg font-bold text-white">
-                  {idx + 1 < results.length ? "Siguiente carta" : "Ver todas"}
+                  {idx + 1 < results.length ? "Siguiente figura" : "Ver todas"}
                 </button>
               </div>
             </div>

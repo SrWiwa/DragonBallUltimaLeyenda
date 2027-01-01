@@ -300,8 +300,8 @@ export function DragonRadar({ balls, size = 132 }: { balls: number; size?: numbe
   );
 }
 
-// Carta aprobada limpia: marco dorado, paisaje y placa con nombre ya van
-// en el propio diseño. Sin nombre, números, rareza ni marco antiguos encima.
+// Figura aprobada de summons/colección: escultura sobre plataforma con el
+// nombre grabado en la propia plataforma. Sin carta ni placa antigua encima.
 export function CardTile({ card, heroName, owned = true, onClick, onInfo, heroGender }: {
   card: CardDef; heroName: string | null; level?: number; owned?: boolean; dupes?: number;
   rarityTier?: number; onClick?: () => void; onInfo?: () => void; small?: boolean; pending?: boolean; full?: boolean;
@@ -310,12 +310,12 @@ export function CardTile({ card, heroName, owned = true, onClick, onInfo, heroGe
   const artKey = heroArtKey(card, heroGender);
   const name = cardName(card, heroName);
   return (
-    <div className={`relative aspect-[520/706] select-none overflow-hidden rounded-[14px] bg-transparent ${owned ? "" : "opacity-60 grayscale"}`}
+    <div className={`relative aspect-[640/869] select-none overflow-hidden rounded-[14px] bg-transparent ${owned ? "" : "opacity-60 grayscale"}`}
       role="img" aria-label={name}>
       <img src={ART_THUMB[artKey]} alt="" draggable={false} loading="lazy" decoding="async"
         className="absolute inset-0 h-full w-full object-cover object-center" />
       {onClick && (
-        <button type="button" onClick={onClick} aria-label={`Ver ampliada: ${name}`}
+        <button type="button" onClick={onClick} aria-label={`Ver figura ampliada: ${name}`}
           className="absolute inset-0 z-30 transition-transform active:scale-[.97]" />
       )}
       {onInfo && (
@@ -349,11 +349,11 @@ export function CardZoom({ card, heroName, level, rarityTier = 0, onClose }: {
   useBodyScrollLock();
   return (
     <div className="perspective-card overlay-contain fixed inset-0 z-[70] flex items-center justify-center overflow-hidden bg-black/95 p-4 pb-safe pt-safe" role="dialog"
-      aria-label={`${cardName(card, heroName)} ${card.form} ampliada`} onClick={onClose}>
-      <div className="anim-card-reveal w-[min(94vw,440px,calc((100dvh-7rem)*0.714))]" onClick={(e) => e.stopPropagation()}>
+      aria-label={`Figura de ${cardName(card, heroName)} ampliada`} onClick={onClose}>
+      <div className="anim-card-reveal w-[min(94vw,440px,calc((100dvh-7rem)*0.736))]" onClick={(e) => e.stopPropagation()}>
         <CardTile card={card} heroName={heroName} level={level} rarityTier={rarityTier} onClick={onClose} full />
       </div>
-      <button type="button" onClick={onClose} aria-label="Cerrar ficha ampliada"
+      <button type="button" onClick={onClose} aria-label="Cerrar figura ampliada"
         className="absolute right-4 top-safe-offset-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur">
         <X size={22} />
       </button>
