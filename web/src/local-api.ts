@@ -1,9 +1,12 @@
 // API local de la web estática (GitHub Pages): misma superficie que las
 // acciones del Space, pero resuelta en el navegador reutilizando el
 // catálogo y el motor puros de server/src. La partida vive en
-// localStorage de este navegador. El "PvP ranked" no puede ser real sin
-// servidor: aquí es PvP Ranked contra rivales generados de nivel parejo,
-// con puntos/liga guardados en la misma partida. Nada finge ser online.
+// localStorage de este navegador. El PvP Ranked es online real entre
+// navegadores (WebRTC P2P vía Trystero, sin cuenta ni servidor propio):
+// matchmaking en sala pública y combate por turnos igual que el de
+// historia, con un jugador como anfitrión que resuelve los turnos.
+// La batalla PvP NO se guarda: vive solo en memoria mientras ambos están
+// conectados; al terminar/abandonar se limpia y solo quedan puntos/liga.
 //
 // Este fichero se copia a web/.build-src/api.ts al compilar (web/build.mjs),
 // por eso importa de "./server/..." (copia de server/src/catalog|story|engine).
@@ -19,6 +22,7 @@ import {
   type BattleState, type Choice, type Difficulty, type FighterInput,
 } from "./server/engine";
 import { CHAPTERS, STORY_BATTLE_EVENTS, chapterById, spouseFighters, swapSpouseCardId, type StoryFighter } from "./server/story";
+import { joinRoom } from "trystero";
 import {
   MISSIONS, allMissionStates, missionById, missionClaimId, missionProgressValue,
   missionReward, missionState, type MissionProgress,
@@ -134,6 +138,16 @@ function load(): Save {
     save.owned = Object.fromEntries(
       mergeChosenCounterpartOwned(Object.values(save.owned), save.profile.heroGender)
         .map((o) => [o.cardId, o]));
+    // Ataques guardados: solo ids reales de cada carta (fuera hero-m1 y
+    // demás ids internos antiguos); si no queda ninguno, los de serie.
+    for (const o of Object.values(save.owned)) {
+      const card = getCard(o.cardId);
+      const valid = new Set(learnset(card).map((m) => m.id));
+      o.equipped = [...new Set((o.equipped ?? []).filter((id) => valid.has(id)))].slice(0, 4);
+      if (o.equipped.length === 0) o.equipped = defaultEquipped(card, o.level);
+      o.forgotten = [...new Set((o.forgotten ?? []).filter((id) => valid.has(id) && !o.equipped.includes(id)))];
+      o.pendingLearn = [...new Set((o.pendingLearn ?? []).filter((id) => valid.has(id) && !o.equipped.includes(id)))];
+    }
     save.team = canonicalTeamForGender(save.team, save.profile.heroGender)
       .filter((id) => save.owned[id]);
     const canonicalBattle = (state: BattleState | undefined) => {
@@ -493,49 +507,205 @@ function publicProfile(p: Profile) {
   };
 }
 
-const RANKED_NAMES = ["SaiyanDeBarrio","GuerreroDelDojo","CazadorDeKi","TortugaVeloz","EscuadronFan","RivalDelTorneo","PuñoLegendario","KiDesatado"];
-function finishPvp(save: Save, pvp: PvpSave) {
-  const won = pvp.state.winner === "a";
-  pvp.status = "finished"; pvp.won = won;
+// ---- PvP online real (P2P WebRTC, sin servidor ni cuenta) ----
+// Sala pública de matchmaking; al emparejar, el userId menor es anfitrión
+// (lado "a") y resuelve los turnos con el mismo motor que la historia.
+// Cada dispositivo/navegador tiene su propio userId de sesión: el mismo
+// usuario puede probar móvil contra PC aunque ambos se llamen Shion.
+// La sesión vive solo en memoria: nada de batalla guardada en la partida.
+interface PvpSession {
+  room: ReturnType<typeof joinRoom>;
+  selfId: string;
+  peerId: string | null;
+  side: "a" | "b";
+  battleId: number;
+  opponentName: string;
+  opponentPoints: number;
+  state: BattleState | null;
+  status: "queue" | "active" | "finished";
+  won: boolean | null;
+  myChoice: Choice | null;
+  oppChoice: Choice | null;
+  rewarded: boolean;
+  lastOppAt: number;
+  send: (msg: Record<string, unknown>) => void;
+}
+let pvpSession: PvpSession | null = null;
+
+function sanitizeTeam(raw: unknown): FighterInput[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.slice(0, 6).flatMap((f) => {
+    if (!f || typeof f !== "object") return [];
+    const o = f as Record<string, unknown>;
+    const cardId = typeof o.cardId === "string" ? o.cardId : "";
+    if (!inCatalog(cardId) || isArtPending(cardId)) return [];
+    const level = Math.max(1, Math.min(200, Math.round(Number(o.level) || 1)));
+    const equipped = Array.isArray(o.equipped)
+      ? o.equipped.filter((m): m is string => typeof m === "string").slice(0, 4) : undefined;
+    return [{ cardId, level, equipped,
+      displayName: typeof o.displayName === "string" ? o.displayName.slice(0, 24) : undefined }];
+  });
+}
+
+function finishPvpSession(sess: PvpSession) {
+  if (sess.rewarded || !sess.state?.winner) return;
+  sess.rewarded = true;
+  sess.status = "finished";
+  sess.won = sess.state.winner === sess.side;
+  const save = load();
+  save.pvp = null; // la batalla no se guarda, solo puntos/liga/recompensas
   const p = save.profile;
-  const expected = 1 / (1 + Math.pow(10, (pvp.opponentPoints - p.rankedPoints) / 400));
-  const delta = Math.round(32 * ((won ? 1 : 0) - expected));
+  const expected = 1 / (1 + Math.pow(10, (sess.opponentPoints - p.rankedPoints) / 400));
+  const delta = Math.round(32 * ((sess.won ? 1 : 0) - expected));
   const leagueBefore = leagueFor(p.rankedPoints);
   p.rankedPoints = Math.max(0, p.rankedPoints + delta);
-  if (won) p.wins += 1; else p.losses += 1;
-  p.stones += won ? 25 : 10;
-  p.zeni += won ? 2500 : 800;
-  pvp.state.log.push(won
-    ? `¡Victoria ranked! +${delta} puntos, +25 gemas y +2.500 zeni.`
-    : `Derrota ranked. ${delta} puntos, +10 gemas y +800 zeni.`);
+  if (sess.won) p.wins += 1; else p.losses += 1;
+  p.stones += sess.won ? 25 : 10;
+  p.zeni += sess.won ? 2500 : 800;
+  sess.state.log.push(sess.won
+    ? `¡Victoria PvP! +${delta} puntos, +25 gemas y +2.500 zeni.`
+    : `Derrota PvP. ${delta} puntos, +10 gemas y +800 zeni.`);
   const leagueAfter = leagueFor(p.rankedPoints);
-  if (won && leagueAfter !== leagueBefore) {
+  if (sess.won && leagueAfter !== leagueBefore) {
     p.stones += 50; p.zeni += 5000;
-    pvp.state.log.push(`¡Subes a rango ${leagueAfter}! Bonus: +50 gemas y +5.000 zeni.`);
+    sess.state.log.push(`¡Subes a rango ${leagueAfter}! Bonus: +50 gemas y +5.000 zeni.`);
     if (["Oro", "Platino", "Diamante", "Leyenda"].includes(leagueAfter) && p.dragonBalls < 7) {
       p.dragonBalls += 1;
-      pvp.state.log.push(`¡Bola de Dragón por hito de rango! Ahora tienes ${p.dragonBalls}/7.`);
+      sess.state.log.push(`¡Bola de Dragón por hito de rango! Ahora tienes ${p.dragonBalls}/7.`);
     }
-  } else if (Math.random() < (won ? 0.10 : 0.03) && p.dragonBalls < 7) {
+  } else if (Math.random() < (sess.won ? 0.10 : 0.03) && p.dragonBalls < 7) {
     p.dragonBalls += 1;
-    pvp.state.log.push(`¡Bola de Dragón! Ahora tienes ${p.dragonBalls}/7.`);
+    sess.state.log.push(`¡Bola de Dragón! Ahora tienes ${p.dragonBalls}/7.`);
   }
+  store(save);
+  void sess.room.leave().catch(() => {});
+}
+
+function clearPvpSession() {
+  const sess = pvpSession;
+  pvpSession = null;
+  if (sess) void sess.room.leave().catch(() => {});
+  const save = load();
+  if (save.pvp) { save.pvp = null; store(save); }
+}
+
+// Anfitrión: resuelve cuando tiene las elecciones que tocan y difunde estado.
+function hostResolve(sess: PvpSession) {
+  const state = sess.state;
+  if (!state || state.winner || sess.side !== "a") return;
+  if (state.pendingSwitch) {
+    const need = state.pendingSwitch === "a" ? sess.myChoice : sess.oppChoice;
+    if (!need) return;
+    resolveRound(state, need, need);
+  } else {
+    if (!sess.myChoice || !sess.oppChoice) return;
+    resolveRound(state, sess.myChoice, sess.oppChoice);
+  }
+  sess.myChoice = null; sess.oppChoice = null;
+  sess.send({ t: "state", state });
+  if (state.winner) finishPvpSession(sess);
+}
+
+async function startPvpQueue(save: Save): Promise<PvpSession> {
+  const myTeam = teamInputs(save);
+  const myName = save.profile.heroName ?? "Shion";
+  const myPoints = save.profile.rankedPoints;
+  const room = joinRoom(
+    { appId: "srwiwa/dragon-ball-ultima-leyenda" },
+    "ranked-lobby-v1",
+  );
+  const action = room.makeAction<Record<string, unknown>>("pvp");
+  const sess: PvpSession = {
+    room, selfId: "", peerId: null, side: "a",
+    battleId: Date.now() % 1_000_000_000,
+    opponentName: "", opponentPoints: myPoints,
+    state: null, status: "queue", won: null,
+    myChoice: null, oppChoice: null, rewarded: false,
+    lastOppAt: Date.now(),
+    send: (msg) => { void action.send({ ...msg, to: sess.peerId ?? "" }).catch(() => {}); },
+  };
+  const hello = () => sess.send({ t: "hello", name: myName, points: myPoints, team: myTeam });
+  room.onUserJoin(() => { if (sess.status === "queue") hello(); });
+  room.onUserLeave(({ userId }) => {
+    if (sess.peerId !== userId || sess.status !== "active" || !sess.state) return;
+    sess.state.winner = sess.side;
+    sess.state.log.push(`${sess.opponentName} se ha desconectado. ¡Victoria PvP!`);
+    finishPvpSession(sess);
+  });
+  action.onMessage((msg, { userId }) => {
+    if (pvpSession !== sess || !msg || typeof msg !== "object") return;
+    if (msg.to && msg.to !== sess.selfId) return;
+    if (sess.peerId && userId !== sess.peerId) return;
+    sess.lastOppAt = Date.now();
+    if (msg.t === "hello" && sess.status === "queue") {
+      const oppTeam = sanitizeTeam(msg.team);
+      if (oppTeam.length === 0) return;
+      sess.peerId = userId;
+      sess.opponentName = typeof msg.name === "string" ? msg.name.slice(0, 24) : "Rival PvP";
+      sess.opponentPoints = Math.max(0, Math.round(Number(msg.points) || 1000));
+      sess.side = sess.selfId < userId ? "a" : "b";
+      sess.status = "active";
+      if (sess.side === "a") {
+        sess.state = createBattle(myTeam, oppTeam);
+        // Hello también como anfitrión: si el rival aún está en cola
+        // (entró antes y no ha recibido nuestro hello), así se empareja
+        // en su lado antes de que le llegue el start.
+        hello();
+        sess.send({ t: "start", battleId: sess.battleId, name: myName, points: myPoints, state: sess.state });
+      } else {
+        hello(); // el anfitrión crea la batalla y manda el estado inicial
+      }
+    } else if (msg.t === "start" && !sess.state && sess.status !== "finished") {
+      // Aceptar el start también desde cola: el anfitrión puede ser el
+      // segundo en entrar y mandar el start antes de que procesemos su
+      // hello. Sin esto, móvil/PC se quedaban sin emparejar según el
+      // orden de userId.
+      const state = msg.state as BattleState;
+      if (!state?.a?.fighters?.length || !state?.b?.fighters?.length) return;
+      if (![...state.a.fighters, ...state.b.fighters].every((f) => inCatalog(f.cardId))) return;
+      sess.peerId = userId;
+      sess.side = "b";
+      sess.status = "active";
+      sess.state = state;
+      sess.battleId = Number(msg.battleId) || sess.battleId;
+      sess.opponentName = typeof msg.name === "string" ? msg.name.slice(0, 24) : sess.opponentName;
+      sess.opponentPoints = Math.max(0, Math.round(Number(msg.points) || sess.opponentPoints));
+    } else if (msg.t === "move" && sess.side === "a" && sess.status === "active") {
+      sess.oppChoice = msg.choice as Choice;
+      hostResolve(sess);
+    } else if (msg.t === "state" && sess.side === "b" && sess.status === "active") {
+      const state = msg.state as BattleState;
+      if (!state?.a?.fighters?.length) return;
+      sess.state = state;
+      sess.myChoice = null;
+      if (state.winner) finishPvpSession(sess);
+    } else if (msg.t === "resign" && sess.status === "active" && sess.state) {
+      sess.state.winner = sess.side;
+      sess.state.log.push(`${sess.opponentName} abandona el combate PvP.`);
+      finishPvpSession(sess);
+    }
+  });
+  const self = await room.getSelf();
+  sess.selfId = self.userId;
+  hello();
+  return sess;
 }
 
 export const api = {
   async getState(_args: Record<string, never>) {
     const save = load();
     const p = save.profile;
-    const pvp = save.pvp && [...save.pvp.state.a.fighters, ...save.pvp.state.b.fighters]
-        .every((f) => inCatalog(f.cardId))
-      && (save.pvp.status === "active"
-      || Date.now() - new Date(save.pvp.updatedAt).getTime() < 1000 * 60 * 60 * 24)
+    if (save.pvp) { save.pvp = null; store(save); } // batallas PvP no se guardan
+    const sess = pvpSession;
+    const pvp = sess && sess.state && sess.status !== "queue"
       ? {
-          battleId: save.pvp.id, side: "a" as const,
-          opponentName: save.pvp.opponentName,
-          stateJson: JSON.stringify(save.pvp.state),
-          waitingOpponent: false, status: save.pvp.status,
-          won: save.pvp.won, updatedAt: save.pvp.updatedAt,
+          battleId: sess.battleId, side: sess.side,
+          opponentName: sess.opponentName,
+          stateJson: JSON.stringify(sess.state),
+          waitingOpponent: sess.status === "active" && !!sess.myChoice
+            && sess.state.pendingSwitch !== sess.side,
+          status: sess.status === "finished" ? "finished" as const : "active" as const,
+          won: sess.won, updatedAt: new Date(sess.lastOppAt).toISOString(),
         }
       : null;
     return {
@@ -543,7 +713,11 @@ export const api = {
       owned: Object.values(save.owned).filter((o) => inCatalog(o.cardId))
         .map((o) => ({ ...o, equipped: [...o.equipped], forgotten: [...o.forgotten], pendingLearn: [...o.pendingLearn] })),
       team: save.team.filter(playableCard),
-      inQueue: false,
+      // En cola o emparejado esperando el estado inicial del anfitrión:
+      // la UI sigue en "buscando/conectando" y sondeando, no vuelve al
+      // botón de buscar rival.
+      inQueue: pvpSession?.status === "queue"
+        || (pvpSession?.status === "active" && !pvpSession.state),
       pvp,
       leaderboard: p.heroName
         ? [{ name: p.heroName, heroName: p.heroName, points: p.rankedPoints, wins: p.wins, losses: p.losses, isYou: true, heroGender: p.heroGender }]
@@ -881,81 +1055,67 @@ export const api = {
     return { ok: true };
   },
 
-  // PvP Ranked en web local (sin servidor no hay PvP real): rival
-  // generado de nivel parejo con nombre y rango, puntos en tu partida.
+  // PvP online real P2P: cola en sala pública, rival humano conectado.
+  // Sin rival en cola no hay combate: nada de IA disfrazada.
   async pvpJoin(_args: Record<string, never>) {
     const save = load();
     if (!save.profile.heroName) throw new Error("Primero crea tu protagonista.");
-    if (save.pvp && save.pvp.status === "active") {
-      return { matched: true, battleId: save.pvp.id };
+    if (pvpSession?.status === "active") {
+      return { matched: true, battleId: pvpSession.battleId };
     }
-    const playerTeam = teamInputs(save);
-    if (playerTeam.length === 0) throw new Error("Necesitas al menos una carta en tu equipo.");
-    const avg = Math.round(playerTeam.reduce((s, f) => s + f.level, 0) / playerTeam.length);
-    const count = Math.min(6, Math.max(3, playerTeam.length));
-    const avgPower = Math.round(playerTeam.reduce((s, f) => s + getCard(f.cardId).power, 0) / playerTeam.length);
-    let pool = shuffledReal(avgPower + 45);
-    if (pool.length < count) {
-      pool = shuffledReal(999).sort((a, b) => Math.abs(a.power - avgPower) - Math.abs(b.power - avgPower));
-    }
-    const enemyTeam: FighterInput[] = pool.slice(0, count).map((c, i) => ({
-      cardId: c.id,
-      level: Math.max(1, Math.min(200, avg - 1 + (i % 3) + (i === count - 1 ? 1 : 0))),
-      boss: i === count - 1,
-    }));
-    const state = createBattle(playerTeam, enemyTeam);
-    const id = save.nextBattleId++;
-    save.pvp = {
-      id, opponentName: `${RANKED_NAMES[Math.floor(Math.random() * RANKED_NAMES.length)]} · ${leagueFor(save.profile.rankedPoints, save.profile.heroGender)}`,
-      opponentPoints: Math.max(0, save.profile.rankedPoints + Math.round((Math.random() - 0.5) * 200)),
-      state, status: "active", won: null, updatedAt: new Date().toISOString(),
-    };
-    store(save);
-    return { matched: true, battleId: id };
+    if (pvpSession?.status === "queue") return { matched: false, battleId: 0 };
+    clearPvpSession(); // limpia resultado anterior antes de buscar rival
+    if (teamInputs(save).length === 0) throw new Error("Necesitas al menos una carta en tu equipo.");
+    pvpSession = await startPvpQueue(save);
+    return { matched: false, battleId: 0 };
   },
 
+  // Salir de la cola o limpiar el resultado: la batalla no queda guardada.
   async pvpCancel(_args: Record<string, never>) {
+    clearPvpSession();
     return { ok: true };
   },
 
   async pvpMove(args: { battleId: number; choice: Choice }) {
-    const save = load();
-    const pvp = save.pvp;
-    if (!pvp || pvp.id !== args.battleId || pvp.status !== "active") {
-      throw new Error("Combate no activo.");
+    const sess = pvpSession;
+    if (!sess || sess.status !== "active" || !sess.state || sess.battleId !== args.battleId) {
+      throw new Error("Combate PvP no activo. Busca rival otra vez.");
     }
-    const state = pvp.state;
-    if (state.pendingSwitch === "a") {
-      resolveRound(state, args.choice, args.choice);
-    } else if (!state.pendingSwitch) {
-      resolveRound(state, args.choice, aiChoice(state, "b", "dificil"));
+    if (sess.state.pendingSwitch && sess.state.pendingSwitch !== sess.side) {
+      throw new Error("Espera: tu rival está cambiando de luchador.");
     }
-    let guard = 0;
-    while (state.pendingSwitch === "b" && !state.winner && guard++ < 4) {
-      const c = aiChoice(state, "b", "dificil");
-      resolveRound(state, c, c);
-    }
-    pvp.updatedAt = new Date().toISOString();
-    let finished = false;
-    if (state.winner) { finishPvp(save, pvp); finished = true; }
-    store(save);
-    return { resolved: true, finished };
+    sess.myChoice = args.choice;
+    if (sess.side === "a") hostResolve(sess);
+    else sess.send({ t: "move", choice: args.choice });
+    return { resolved: true, finished: sess.status === "finished" };
   },
 
   async pvpResign(args: { battleId: number }) {
-    const save = load();
-    const pvp = save.pvp;
-    if (!pvp || pvp.id !== args.battleId || pvp.status !== "active") return { ok: true };
-    pvp.state.winner = "b";
-    pvp.state.log.push("Abandonas el combate PvP Ranked.");
-    pvp.updatedAt = new Date().toISOString();
-    finishPvp(save, pvp);
-    store(save);
+    const sess = pvpSession;
+    if (!sess || sess.battleId !== args.battleId) { clearPvpSession(); return { ok: true }; }
+    if (sess.status === "active" && sess.state) {
+      sess.send({ t: "resign" });
+      sess.state.winner = sess.side === "a" ? "b" : "a";
+      sess.state.log.push("Abandonas el combate PvP.");
+      finishPvpSession(sess); // resultado en pantalla hasta salir/limpiar
+    } else {
+      clearPvpSession();
+    }
     return { ok: true };
   },
 
-  async pvpClaim(_args: { battleId: number }) {
-    throw new Error("En la web local el rival PvP es generado: no hay inactividad que reclamar. Juega tu turno o abandona el combate.");
+  async pvpClaim(args: { battleId: number }) {
+    const sess = pvpSession;
+    if (!sess || sess.status !== "active" || !sess.state || sess.battleId !== args.battleId) {
+      throw new Error("Combate PvP no activo.");
+    }
+    if (Date.now() - sess.lastOppAt < 60_000) {
+      throw new Error("Tu rival sigue conectado: espera 60 s sin su movimiento para reclamar.");
+    }
+    sess.state.winner = sess.side;
+    sess.state.log.push(`${sess.opponentName} no mueve. ¡Victoria PvP reclamada!`);
+    finishPvpSession(sess);
+    return { ok: true };
   },
 
   async claimDaily(_args: Record<string, never>) {

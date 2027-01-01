@@ -48,9 +48,11 @@ export function mergeChosenCounterpartOwned<T extends OwnedCardProgress>(
   rows: T[], gender: HeroGender,
 ): T[] {
   const byId = new Map<string, T>();
-  const chosenPrefix = `${chosenCounterpartPrefix(gender)}-`;
-  const mapMove = (id: string) => id.startsWith(chosenPrefix)
-    ? `hero-${id.slice(chosenPrefix.length)}` : id;
+  // Shion es la carta canónica: ids antiguos hero-m<nivel> se normalizan a
+  // shion-m<nivel>. Nunca al revés: hero-* no existe en el catálogo y esos
+  // ids se veían tal cual como nombre de ataque (hero-M1, hero-M5).
+  const mapMove = (id: string) => id.startsWith("hero-")
+    ? `shion-${id.slice("hero-".length)}` : id;
   for (const row of rows) {
     const cardId = canonicalCardIdForGender(row.cardId, gender);
     const next = {

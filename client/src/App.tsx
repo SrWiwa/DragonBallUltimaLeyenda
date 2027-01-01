@@ -47,7 +47,13 @@ interface BattleSession {
 interface ZoomState { card: CardDef; level?: number; rarityTier?: number }
 
 function moveName(card: CardDef, moveId: string): string {
-  return learnset(card).find((m) => m.id === moveId)?.name ?? moveId;
+  const moves = learnset(card);
+  const exact = moves.find((m) => m.id === moveId);
+  if (exact) return exact.name;
+  // Ids antiguos (hero-m1, hero-m5): mismo nivel de aprendizaje en la carta
+  // actual. Nunca mostrar un id interno como nombre de técnica.
+  const level = Number(moveId.match(/-m(\d+)$/i)?.[1]);
+  return moves.find((m) => m.learnLevel === level)?.name ?? "Técnica";
 }
 
 export function App() {
@@ -281,9 +287,9 @@ function LearnModal({ owned, data, invalidate, setNotice }: {
             const m = learnset(card).find((x) => x.id === id);
             return (
               <button key={id} type="button" disabled={resolve.isPending} onClick={() => resolve.mutate(id)}
-                aria-label={`Sustituir ${m?.name ?? id} por ${move.name}`}
+                aria-label={`Sustituir ${moveName(card, id)} por ${move.name}`}
                 className="flex w-full items-center justify-between rounded-xl bg-[var(--surface2)] px-3 py-2.5 text-left font-bold ring-1 ring-white/15 disabled:opacity-50">
-                <span>Sustituir: {m?.name ?? id}</span>
+                <span>Sustituir: {moveName(card, id)}</span>
                 <span className="text-xs text-[var(--dim)]">{m ? `${m.power ? `Pot ${m.power} · ` : ""}${m.kiCost} Ki` : ""}</span>
               </button>
             );
@@ -1502,6 +1508,11 @@ function Online({ data, invalidate, setNotice }: { data: State; invalidate: () =
   });
   const battleState = pvp ? (JSON.parse(pvp.stateJson) as BattleState) : null;
   const active = pvp?.status === "active";
+  useEffect(() => {
+    if (!data.inQueue && !active) return;
+    const t = setInterval(invalidate, 1000);
+    return () => clearInterval(t);
+  }, [data.inQueue, active, invalidate]);
 
   return (
     <div className="h-full space-y-4 overflow-y-auto pb-4 pr-1">
@@ -1512,9 +1523,10 @@ function Online({ data, invalidate, setNotice }: { data: State; invalidate: () =
         <div className="rounded-2xl bg-[var(--surface)] p-3 ring-1 ring-white/10"><p className="font-display text-2xl text-orange-300">{data.profile.wins}V · {data.profile.losses}D</p><p className="text-xs font-bold text-[var(--dim)]">Historial</p></div>
       </section>
       <p className="font-semibold text-[var(--dim)]">
-        PvP por turnos en el Torneo de Artes Marciales contra rivales de tu liga. En esta web el rival lo genera el juego con equipo y nivel parejos; tus puntos y liga se guardan en tu partida.
-        Ambos eligen movimiento y el servidor resuelve el turno. Puedes salir y volver: el combate sigue guardado.
-        Si el rival no mueve en 24 h, puedes reclamar la victoria. Todo combate da zeni y gemas, y rara vez una Bola de Dragón.
+        PvP online real por turnos contra otra persona conectada, igual que las batallas de historia.
+        También puedes probar móvil contra PC siendo el mismo usuario: cada dispositivo entra como jugador distinto, aunque ambos se llamen igual.
+        Ambos tenéis que estar en línea: la batalla no se guarda. Si tu rival no mueve en 60 s, puedes reclamar la victoria.
+        Todo combate da zeni y gemas, y rara vez una Bola de Dragón.
         Rangos: Novato → Bronce → Plata → Oro → Platino → Diamante → Leyenda. Cada mes, nueva temporada.
       </p>
 
@@ -1529,7 +1541,7 @@ function Online({ data, invalidate, setNotice }: { data: State; invalidate: () =
       </section>
 
       {pvp && battleState ? (
-        <section className="space-y-3 rounded-3xl bg-[var(--surface)] p-3 ring-1 ring-white/10">
+        <section className="fixed inset-0 z-[60] space-y-3 overflow-y-auto bg-[var(--bg)] p-3 pb-8">
           <h2 className="font-display text-2xl text-white">
             {active ? `Combate contra ${pvp.opponentName}` : pvp.won ? `¡Ganaste a ${pvp.opponentName}!` : `Perdiste contra ${pvp.opponentName}`}
           </h2>
@@ -1543,7 +1555,7 @@ function Online({ data, invalidate, setNotice }: { data: State; invalidate: () =
           {active && (
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={() => claim.mutate()} className="rounded-2xl bg-sky-700 px-4 py-2.5 font-bold text-white">
-                Reclamar victoria (rival inactivo 24 h)
+                Reclamar victoria (rival sin mover 60 s)
               </button>
               <button type="button" onClick={() => resign.mutate()} className="rounded-2xl bg-red-800 px-4 py-2.5 font-bold text-white">
                 Abandonar combate
@@ -1551,16 +1563,22 @@ function Online({ data, invalidate, setNotice }: { data: State; invalidate: () =
             </div>
           )}
           {!active && (
-            <button type="button" onClick={() => join.mutate()} disabled={join.isPending}
-              className="w-full rounded-2xl bg-[var(--accent)] py-3 font-bold text-white disabled:opacity-50">
-              Buscar otro rival PvP
-            </button>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={() => cancel.mutate()} disabled={cancel.isPending}
+                className="flex-1 rounded-2xl bg-white/10 px-4 py-3 font-bold text-white ring-1 ring-white/25 disabled:opacity-50">
+                Salir y limpiar resultado
+              </button>
+              <button type="button" onClick={() => join.mutate()} disabled={join.isPending}
+                className="flex-1 rounded-2xl bg-[var(--accent)] px-4 py-3 font-bold text-white disabled:opacity-50">
+                Buscar otro rival PvP
+              </button>
+            </div>
           )}
         </section>
       ) : data.inQueue ? (
         <section className="rounded-3xl bg-[var(--surface)] p-4 text-center ring-1 ring-white/10">
           <p className="font-display text-2xl text-white">Buscando rival…</p>
-          <p className="font-semibold text-[var(--dim)]">En cuanto otra persona entre en la cola, empezará vuestro combate. Puedes cerrar y volver luego.</p>
+          <p className="font-semibold text-[var(--dim)]">En cuanto otra persona entre en la cola, empezará vuestro combate a pantalla completa. Mantén el juego abierto.</p>
           <button type="button" onClick={() => cancel.mutate()} className="mt-3 rounded-2xl bg-red-800 px-5 py-2.5 font-bold text-white">
             Salir de la cola
           </button>
