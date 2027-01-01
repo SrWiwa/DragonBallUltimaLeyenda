@@ -146,8 +146,8 @@ export const CARDS: CardDef[] = [
   },
   {
     "id": "daikon-vagabundo",
-    "name": "Daikon vagabundo",
-    "form": "Prisionero",
+    "name": "Daikon Prisionero",
+    "form": "Prisionero de Glacier",
     "rarity": "SR",
     "type": "PHY",
     "art": "saga1/daikon-vagabundo",

@@ -2,7 +2,7 @@ export type StoryEffectKind = "ninguno" | "pelea" | "impacto" | "explosion" | "t
 export interface StoryEffect { kind: StoryEffectKind; color?: string; label?: string; onomatopoeia?: string; art?: string; serioTone?: string }
 export interface StoryLineLike { speaker: string; text: string; note?: string; art?: string }
 export interface StoryEffectContext { chapterId: number; sceneTitle: string }
-export const SPEAKER_ART: Record<string,string> = {"Shion": "shion", "Shara": "shara", "Glacier": "glacier", "Daikon": "daikon", "Daikon vagabundo": "daikon-vagabundo", "Maestro Ren": "ren", "Ryo": "ryo", "Akira": "akira", "Maestro Genbu": "genbu", "Zargon": "zargon", "Bruk": "bruk", "Vex": "vex", "Mira": "mira", "Soldado Explorador 1": "explorador1", "Soldado Explorador 2": "explorador2", "Shion Super Saiyan Legendario": "legendario", "Soldado Imperial 1": "soldado-imperial-1", "Guardia Glacier 1": "guardia-glacier-1", "Monstruo Herido": "monstruo-herido", "Luchador Tramposo": "luchador-tramposo", "Anciana": "anciana-carta", "Ren": "ren", "Genbu": "genbu", "Soldado imperial": "soldado-imperial-1"};
+export const SPEAKER_ART: Record<string,string> = {"Shion": "shion", "Shara": "shara", "Glacier": "glacier", "Daikon": "daikon", "Daikon Prisionero": "daikon-vagabundo", "Daikon vagabundo": "daikon-vagabundo", "Maestro Ren": "ren", "Ryo": "ryo", "Akira": "akira", "Maestro Genbu": "genbu", "Zargon": "zargon", "Bruk": "bruk", "Vex": "vex", "Mira": "mira", "Soldado Explorador 1": "explorador1", "Soldado Explorador 2": "explorador2", "Shion Super Saiyan Legendario": "legendario", "Soldado Imperial 1": "soldado-imperial-1", "Guardia Glacier 1": "guardia-glacier-1", "Monstruo Herido": "monstruo-herido", "Luchador Tramposo": "luchador-tramposo", "Anciana": "anciana-carta", "Ren": "ren", "Genbu": "genbu", "Soldado imperial": "soldado-imperial-1"};
 export const DIALOGUE_ART: Record<string,string> = {};
 export const MISSING_ART_SPEAKERS: ReadonlySet<string> = new Set();
 export const FLASHBACK_SCENES: ReadonlySet<string> = new Set();
@@ -21,14 +21,14 @@ const FOUR_KIDS = ["shion", "shara", "ryo", "akira"];
 interface MentionRule { pattern: string; ids: string[]; flags?: string }
 
 function mentionRules(chapterId: number): MentionRule[] {
-  // Daikon prisionero/vagabundo desde el capítulo 18: su icono es el de
+  // Daikon Prisionero desde el capítulo 18: su icono es el de
   // esa forma, igual que en sus diálogos de esos capítulos.
   const daikon = chapterId >= 18 ? "daikon-vagabundo" : "daikon";
   return [
     // Formas y nombres largos primero: al solaparse gana la mención larga
     // (Maestro Ren sobre Ren, Hijo de la Anciana sobre Anciana…).
     { pattern: "Shion Super Saiyan Legendario|Super Saiyan Legendario", ids: ["legendario"] },
-    { pattern: "Daikon vagabundo", ids: ["daikon-vagabundo"] },
+    { pattern: "Daikon Prisionero|Daikon vagabundo", ids: ["daikon-vagabundo"] },
     { pattern: "Hijo de la Anciana", ids: ["hijo-anciana"] },
     { pattern: "Soldado Explorador 1|Explorador 1", ids: ["explorador1"] },
     { pattern: "Soldado Explorador 2|Explorador 2", ids: ["explorador2"] },
