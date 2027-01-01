@@ -744,10 +744,10 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
         <h1 className="font-display text-4xl text-orange-300">Historia</h1>
         <p className="font-bold text-yellow-200">{progress}/{CHAPTERS.length} · Siguiente: {Math.min(CHAPTERS.length, progress + 1)}</p>
       </div>
-      <div className="grid shrink-0 grid-cols-7 gap-1 lg:grid-cols-[repeat(21,minmax(0,1fr))]">
+      <div className="grid shrink-0 grid-cols-1 gap-1 sm:grid-cols-7 lg:grid-cols-[repeat(21,minmax(0,1fr))]">
         {STORY_ARCS.map((a) => (
           <button key={a.arc} type="button" onClick={() => setArcSel(a.arc)}
-            className={`rounded-xl px-1 py-2 font-display text-lg ${a.arc === arcSel ? "bg-orange-600 text-white" : "bg-white/10 text-[var(--dim)]"}`}>
+            className={`rounded-xl px-3 py-2.5 font-display text-lg leading-tight ${a.arc === arcSel ? "bg-orange-600 text-white" : "bg-white/10 text-[var(--dim)]"}`}>
             Arco {a.arc}
           </button>
         ))}
@@ -756,7 +756,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
         {arc.title}
         <span className="ml-2 text-base text-[var(--dim)]">Capítulos {arc.from}-{arc.to}</span>
       </h2>
-      <div className="grid min-h-0 flex-1 grid-cols-1 content-start gap-3 overflow-y-auto pb-4 pr-1 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid min-h-0 flex-1 grid-cols-1 content-start gap-3 overflow-y-auto pb-4 pr-1 lg:grid-cols-2 xl:grid-cols-3">
         {CHAPTERS.filter((c) => c.arc === arc.arc).map((chapter) => {
           const done = chapter.id <= progress;
           const unlocked = chapter.id <= progress + 1;
@@ -770,13 +770,13 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
             <button key={chapter.id} type="button" disabled={!unlocked}
               onClick={() => { setSelectedId(chapter.id); setReachedEnd(false); setPhase("pre"); }}
               aria-label={unlocked ? `Capítulo ${chapter.id}: ${renderStoryText(chapter.title, heroName, gender)}` : `Capítulo ${chapter.id} bloqueado: completa el ${chapter.id - 1}`}
-              className={`flex min-h-[76px] items-center gap-3 rounded-2xl p-3.5 text-left ring-1 ${done ? "bg-emerald-950/55 ring-emerald-400/35" : unlocked ? "bg-[var(--surface)] ring-orange-300/45" : "bg-[var(--surface)] opacity-55 ring-white/10"}`}>
+              className={`flex min-h-[84px] items-center gap-3 rounded-2xl p-4 text-left ring-1 ${done ? "bg-emerald-950/55 ring-emerald-400/35" : unlocked ? "bg-[var(--surface)] ring-orange-300/45" : "bg-[var(--surface)] opacity-55 ring-white/10"}`}>
               <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-display ${done ? "bg-emerald-600 text-white" : unlocked ? "bg-orange-600 text-white" : "bg-white/10"}`}>
                 {unlocked ? chapter.id : <Lock size={15} aria-hidden />}
               </span>
-              <span className="min-w-0">
-                <span className="block font-display text-xl leading-6 text-white">{renderStoryText(chapter.title, heroName, gender)}</span>
-                <span className="mt-1 block text-sm font-semibold leading-5 text-[var(--dim)]">{rivalLabel}{done ? " · ✓" : unlocked ? " · Disponible" : ` · Completa el ${chapter.id - 1}`}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block break-words font-display text-lg leading-tight text-white sm:text-xl">{renderStoryText(chapter.title, heroName, gender)}</span>
+                <span className="mt-1 block break-words text-sm font-semibold leading-snug text-[var(--dim)]">{rivalLabel}{done ? " · ✓" : unlocked ? " · Disponible" : ` · Completa el ${chapter.id - 1}`}</span>
               </span>
             </button>
           );
@@ -1278,7 +1278,6 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
               <div key={c.id} className="flex h-full flex-col items-center justify-end">
                 <CharacterArt card={c} heroName={heroName} showLabel={false}
                   className={`anim-floaty w-auto ${i === 0 ? "h-[92%]" : "h-[76%]"}`} />
-                <p className="db-plate px-3 py-0.5 font-display text-lg text-white">{cardName(c, heroName)} · {c.power}</p>
               </div>
             ))}
           </div>

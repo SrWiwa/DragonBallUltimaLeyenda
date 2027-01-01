@@ -217,7 +217,7 @@ export function CharacterArt({ card, heroName, displayName, rarityTier = 0, clas
           style={{ background: `radial-gradient(50% 50% at 50% 62%, ${RARITY_EPIC[eff].glow}, transparent 72%)` }} />
         <img src={ART[artKey]} alt="" draggable={false} decoding="async"
           onLoad={(e) => setLoadedSrc(e.currentTarget.src)}
-          className={`relative aspect-square h-[min(100cqw,100cqh)] w-[min(100cqw,100cqh)] rounded-full object-cover ring-4 ring-amber-300 drop-shadow-[0_12px_16px_rgba(0,0,0,.6)] transition-opacity duration-200 ${loadedSrc ? "opacity-100" : "opacity-0"}`} />
+          className={`relative aspect-square h-[min(100cqw,100cqh)] w-[min(100cqw,100cqh)] rounded-full bg-transparent object-cover ring-4 ring-amber-300 [clip-path:circle(50%)] drop-shadow-[0_12px_16px_rgba(0,0,0,.6)] transition-opacity duration-200 ${loadedSrc ? "opacity-100" : "opacity-0"}`} />
       </div>
       {showLabel && (
         <div className="mt-1 rounded-xl px-3 py-1.5 text-center ring-1 ring-white/35 backdrop-blur-sm"
@@ -244,7 +244,7 @@ export function DialogueArt({ artKey, name, className = "" }: {
         <span aria-hidden className="anim-ki-aura absolute bottom-[4%] left-1/2 h-[72%] w-[86%] -translate-x-1/2 rounded-[50%]"
           style={{ background: "radial-gradient(50% 50% at 50% 62%, rgba(251,191,36,.45), transparent 72%)" }} />
         <img src={ART[artKey]} alt={name} draggable={false} decoding="async"
-          className="relative aspect-square h-[min(100cqw,100cqh)] w-[min(100cqw,100cqh)] rounded-full object-cover ring-4 ring-amber-300 drop-shadow-[0_12px_16px_rgba(0,0,0,.6)]" />
+          className="relative aspect-square h-[min(100cqw,100cqh)] w-[min(100cqw,100cqh)] rounded-full bg-transparent object-cover ring-4 ring-amber-300 [clip-path:circle(50%)] drop-shadow-[0_12px_16px_rgba(0,0,0,.6)]" />
       </div>
     </div>
   );
@@ -300,109 +300,31 @@ export function DragonRadar({ balls, size = 132 }: { balls: number; size?: numbe
   );
 }
 
-// Carta épica: arte a sangre completa agrandado (los recortes de la imagen
-// quedan fuera de la carta), marco por rareza con holográfico y brillos en
-// la carta grande, emblema de tipo y rareza en las esquinas y placa con
-// nombre autoajustable que nunca se trunca. Raza y estrellas: solo en info.
-export function CardTile({ card, heroName, level, owned = true, dupes = 0, rarityTier = 0, onClick, onInfo, small = false, pending = false, full = false, heroGender }: {
+// Carta aprobada limpia: marco dorado, paisaje y placa con nombre ya van
+// en el propio diseño. Sin nombre, números, rareza ni marco antiguos encima.
+export function CardTile({ card, heroName, owned = true, onClick, onInfo, heroGender }: {
   card: CardDef; heroName: string | null; level?: number; owned?: boolean; dupes?: number;
   rarityTier?: number; onClick?: () => void; onInfo?: () => void; small?: boolean; pending?: boolean; full?: boolean;
   heroGender?: HeroGender;
 }) {
   const artKey = heroArtKey(card, heroGender);
-  const eff = effectiveRarity(card, rarityTier);
-  const epic = RARITY_EPIC[eff];
-  const cat = cardCategory(card);
   const name = cardName(card, heroName);
-  const corner = "pointer-events-none absolute z-20 h-5 w-5 border-white/80";
   return (
-    <div className={`card-modern relative aspect-[3/4.2] select-none rounded-[20px] ${owned ? "" : "opacity-60 grayscale"}`}
-      style={{ background: epic.frame, padding: small ? 2.5 : 3.5, boxShadow: `0 12px 26px rgba(0,0,0,.6), 0 0 22px ${epic.glow}` }}>
-      <div className="relative h-full w-full overflow-hidden rounded-[16px]" style={{ background: TYPE_BG[card.type] }}>
-        {/* Fondo: el propio arte agrandado y difuminado llena toda la carta */}
-        <img src={ART_THUMB[artKey]} alt="" aria-hidden draggable={false} loading="lazy" decoding="async"
-          className="absolute inset-0 h-full w-full scale-[1.35] object-cover object-[50%_22%] opacity-80"
-          style={{ filter: "blur(14px) saturate(1.5) brightness(.72)" }} />
-        <div aria-hidden className="absolute inset-0" style={{
-          background:
-            
-            "radial-gradient(85% 52% at 50% 6%, rgba(255,255,255,.34), transparent 62%)," +
-            "linear-gradient(180deg, transparent 46%, rgba(0,0,0,.42) 78%, rgba(0,0,0,.72))",
-        }} />
-        {/* Personaje entero con aire arriba: alto + margen inferior nunca
-            pasa del 96% de la carta, así cabeza y aura no se cortan. */}
-        <img src={ART_THUMB[artKey]} alt="" draggable={false} loading="lazy" decoding="async"
-          className="absolute inset-0 h-full w-full object-cover object-center" />
-        {/* Efectos animados solo en la carta grande: en miniatura decenas de
-            holográficos/brillos/partículas a la vez se veían bugueados */}
-        {!small && epic.holo > 0 && <div aria-hidden className="card-holo pointer-events-none absolute inset-0 z-10" style={{ opacity: epic.holo * 0.75 }} />}
-        {!small && epic.shine && (
-          <span aria-hidden className="anim-shine-loop pointer-events-none absolute inset-y-0 left-0 z-10 w-1/3"
-            style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent)" }} />
-        )}
-        {!small && epic.particles && PARTICLES.map(([x, y, d], i) => (
-          <span key={i} aria-hidden className="anim-particle pointer-events-none absolute z-10 rounded-full"
-            style={{ left: `${x}%`, top: `${y}%`, width: 5, height: 5, animationDelay: `${-d}s`,
-              background: "radial-gradient(circle, #fffbe6, #fbbf24 70%, transparent)", boxShadow: "0 0 9px 2px rgba(251,191,36,.85)" }} />
-        ))}
-        {/* Esquinas ornamentales del marco */}
-        <span aria-hidden className={`${corner} left-1 top-1 rounded-tl-[13px] border-l-[3px] border-t-[3px]`} />
-        <span aria-hidden className={`${corner} right-1 top-1 rounded-tr-[13px] border-r-[3px] border-t-[3px]`} />
-        <span aria-hidden className={`${corner} bottom-1 left-1 rounded-bl-[13px] border-b-[3px] border-l-[3px]`} />
-        <span aria-hidden className={`${corner} bottom-1 right-1 rounded-br-[13px] border-b-[3px] border-r-[3px]`} />
-
-        {/* Esquinas: emblema de tipo y rareza. La raza y las estrellas van
-            solo en la info, para no tapar el diseño */}
-        <div className="absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-1 p-1.5">
-          <TypeEmblem type={card.type} size={small ? 22 : 36} />
-          <RarityBadge rarity={eff} tier={rarityTier} size={small ? 9 : 15} />
-        </div>
-        {(dupes > 0 || pending) && (
-          <div className="absolute left-1.5 top-[24%] z-20 flex flex-col items-start gap-1">
-            {dupes > 0 && (
-              <span className="rounded-md bg-black/65 px-1.5 py-0.5 text-[10px] font-bold text-yellow-200 ring-1 ring-yellow-200/50"
-                title="Duplicados convertidos en XP de rareza">
-                XP rareza
-              </span>
-            )}
-            {pending && (
-              <span className="animate-pulse rounded-md bg-fuchsia-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                ¡Nuevo ataque!
-              </span>
-            )}
-          </div>
-        )}
-        {/* Placa del nombre: ancho ajustado al texto, centrada, sin hueco sobrante */}
-        <div className="absolute bottom-1.5 left-1/2 z-20 w-max max-w-[calc(100%-0.75rem)] -translate-x-1/2 px-3 pb-1.5 pt-1.5 text-center ring-1 ring-white/40"
-          style={{
-            background: epic.plate,
-            clipPath: "polygon(4% 0, 96% 0, 100% 22%, 100% 100%, 0 100%, 0 22%)",
-            boxShadow: `0 -4px 18px rgba(0,0,0,.5), 0 0 14px ${epic.glow}`,
-          }}>
-          <span className="font-display epic-name block whitespace-nowrap leading-[1.0] text-white [overflow-wrap:normal] [word-break:keep-all]"
-            style={{ fontSize: epicNameSize(name, small ? 16 : 27) }}>
-            {name}
-          </span>
-          <span className="block font-bold leading-tight text-white/90" style={{ fontSize: small ? 9 : 11 }}>
-            {card.form}{level ? ` · Nv ${level}` : ""}
-          </span>
-          <span className="font-display block leading-none text-yellow-300 drop-shadow-[0_2px_2px_rgba(0,0,0,.8)]" style={{ fontSize: small ? 18 : 30 }}>
-            {card.power}
-          </span>
-        </div>
-        {onClick && (
-          <button type="button" onClick={onClick}
-            aria-label={`Ver ampliada: ${name} ${card.form}, tipo ${card.type} ${TYPE_LABEL[card.type]}, raza ${cat.label}, rareza ${eff}${level ? `, nivel ${level}` : ""}${owned ? "" : ", no conseguida"}`}
-            className="absolute inset-0 z-30 rounded-[16px] transition-transform active:scale-[.97]" />
-        )}
-        {onInfo && (
-          <button type="button" onClick={(e) => { e.stopPropagation(); onInfo(); }}
-            aria-label={`Info de ${name}: ataques y estadísticas`}
-            className="absolute left-1.5 top-[36%] z-40 flex h-7 w-7 items-center justify-center rounded-full bg-[#123a7a] text-white shadow-lg ring-2 ring-yellow-300 transition-transform active:scale-90">
-            <Info size={15} strokeWidth={2.6} />
-          </button>
-        )}
-      </div>
+    <div className={`relative aspect-[520/706] select-none overflow-hidden rounded-[14px] bg-transparent ${owned ? "" : "opacity-60 grayscale"}`}
+      role="img" aria-label={name}>
+      <img src={ART_THUMB[artKey]} alt="" draggable={false} loading="lazy" decoding="async"
+        className="absolute inset-0 h-full w-full object-cover object-center" />
+      {onClick && (
+        <button type="button" onClick={onClick} aria-label={`Ver ampliada: ${name}`}
+          className="absolute inset-0 z-30 transition-transform active:scale-[.97]" />
+      )}
+      {onInfo && (
+        <button type="button" onClick={(e) => { e.stopPropagation(); onInfo(); }}
+          aria-label={`Info de ${name}: ataques y estadísticas`}
+          className="absolute left-1.5 top-[36%] z-40 flex h-7 w-7 items-center justify-center rounded-full bg-[#123a7a] text-white shadow-lg ring-2 ring-yellow-300 transition-transform active:scale-90">
+          <Info size={15} strokeWidth={2.6} />
+        </button>
+      )}
     </div>
   );
 }

@@ -72,7 +72,7 @@ export function useArtSrc(src: string): string {
     let pending = artPending.get(src);
     if (!pending) {
       const load = (retry: boolean): Promise<string> =>
-        fetch(src + ".txt?v=saga1viejo" + (retry ? "&retry=1" : ""), retry ? { cache: "reload" } : undefined)
+        fetch(src + ".txt?v=icono-circulo1" + (retry ? "&retry=1" : ""), retry ? { cache: "reload" } : undefined)
           .then((r) => {
             if (!r.ok) throw new Error("arte " + r.status);
             return r.text();
@@ -117,8 +117,8 @@ ui = mustReplace(ui, `export function DialogueArt({ artKey, name, className = ""
   const artSrc = useArtSrc(ART[artKey]!);
   return (`, "ui dialogue hook");
 ui = mustReplace(ui, '<img src={ART[artKey]} alt={name}', '<img src={artSrc} alt={name}', "ui dialogue img");
-ui = mustReplace(ui, `  const corner = "pointer-events-none absolute z-20 h-5 w-5 border-white/80";`,
-  `  const corner = "pointer-events-none absolute z-20 h-5 w-5 border-white/80";
+ui = mustReplace(ui, `  const name = cardName(card, heroName);`,
+  `  const name = cardName(card, heroName);
   const thumbSrc = useArtSrc(ART_THUMB[artKey]!);
 `, "ui tile hooks");
 ui = mustReplace(ui, '<img src={ART_THUMB[artKey]} alt=""', '<img src={thumbSrc} alt=""', "ui tile thumb");
