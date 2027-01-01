@@ -34,31 +34,31 @@ export const MISSIONS: MissionDef[] = [
   {
     id: "torre", label: "Supera pisos de la torre", metric: "tower", unit: "pisos superados",
     goals: [5, 15, 25, 50, 100], goalGrowth: 2,
-    stones: [150, 300, 450, 700, 1100], stonesGrowth: 1.6, zeniPerStone: 120,
+    stones: [60, 120, 180, 300, 450], stonesGrowth: 1.6, zeniPerStone: 80,
     legacy: { "torre-5": 1, "torre-15": 2 },
   },
   {
     id: "coleccion", label: "Reúne cartas en tu colección", metric: "cards", unit: "cartas",
     goals: [25, 60, 120, 180], goalGrowth: 1.8,
-    stones: [150, 350, 700, 1100], stonesGrowth: 1.6, zeniPerStone: 120,
+    stones: [60, 140, 280, 450], stonesGrowth: 1.6, zeniPerStone: 80,
     legacy: { "coleccion-25": 1, "coleccion-60": 2, "coleccion-120": 3 },
   },
   {
     id: "online", label: "Gana combates Ranked Online", metric: "wins", unit: "victorias",
     goals: [5, 20, 50, 100, 200], goalGrowth: 2,
-    stones: [200, 500, 800, 1300, 2100], stonesGrowth: 1.6, zeniPerStone: 120,
+    stones: [80, 200, 350, 550, 900], stonesGrowth: 1.6, zeniPerStone: 80,
     legacy: { "online-5": 1, "online-20": 2 },
   },
   {
     id: "historia", label: "Completa capítulos de la historia", metric: "story", unit: "capítulos",
     goals: [1, 6, 12, 24, 36, 48, 60], goalGrowth: 1.5,
-    stones: [100, 200, 350, 500, 700, 950, 1500], stonesGrowth: 1.6, zeniPerStone: 120,
+    stones: [20, 40, 70, 120, 180, 260, 400], stonesGrowth: 1.6, zeniPerStone: 80,
     legacy: {},
   },
   {
     id: "nivel", label: "Sube una carta de nivel", metric: "maxLevel", unit: "nivel máximo",
     goals: [10, 25, 50, 100, 150, 200], goalGrowth: 1.5,
-    stones: [100, 200, 400, 800, 1300, 2100], stonesGrowth: 1.6, zeniPerStone: 120,
+    stones: [20, 40, 80, 160, 280, 450], stonesGrowth: 1.6, zeniPerStone: 80,
     legacy: {},
   },
 ];

@@ -2237,6 +2237,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
           "text": "Entre la gente de la caravana, una anciana se sacudió el polvo de la falda con una calma que desarmaba más que cualquier arma. Conocía una ruta hacia la isla de Genbu, de esas que no se dibujan en mapas porque se heredan en voz baja."
         },
         {
+          "art": "anciana-carta",
           "speaker": "Anciana",
           "text": "Genbu no recibe a quien llega presumiendo. Recibe a quien llega cansado de verdad."
         },
@@ -2246,6 +2247,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
           "text": "Eso no ayuda."
         },
         {
+          "art": "anciana-carta",
           "speaker": "Anciana",
           "text": "Ayudará cuando estéis delante de él."
         },
@@ -2255,6 +2257,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
           "text": "¿Nos dirá el camino?"
         },
         {
+          "art": "anciana-carta",
           "speaker": "Anciana",
           "text": "Os lo diré si antes lleváis una carta a mi hijo, en la ciudad. Las rutas se pagan con favores, no con prisa."
         },
@@ -2264,6 +2267,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
           "text": "Estamos huyendo. Desviarnos es un riesgo."
         },
         {
+          "art": "anciana-carta",
           "speaker": "Anciana",
           "text": "Todo el que vive está huyendo de algo, muchacho. La diferencia es si por el camino dejas algo bueno en manos de otro."
         },

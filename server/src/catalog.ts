@@ -651,7 +651,7 @@ export function statsAt(card: CardDef, level: number, rarityTier = 0): Stats {
   const rarityBoost = 1 + Math.min(6, Math.max(0, rarityTier)) * 0.09;
   const p = card.power * lvl * rarityBoost;
   return {
-    hp: Math.round(p * 16 * w.hp),
+    hp: Math.round(p * 12 * w.hp),
     atk: Math.round(p * 1.55 * w.atk),
     def: Math.round(p * 1.35 * w.def),
     kiAtk: Math.round(p * 1.55 * w.kiAtk),
@@ -661,7 +661,7 @@ export function statsAt(card: CardDef, level: number, rarityTier = 0): Stats {
   };
 }
 export function xpForLevel(level: number): number {
-  return Math.round(80 * Math.pow(level, 1.55));
+  return Math.round(50 * Math.pow(level, 1.3));
 }
 
 // ---- Ataques: aprende cada 5 niveles hasta 100, luego cada 10. Máx 200.

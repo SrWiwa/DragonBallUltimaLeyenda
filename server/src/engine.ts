@@ -106,8 +106,8 @@ export interface BattleState {
   events?: BattleEvent[];
   /** Eventos guionizados pendientes (solo batallas de historia). */
   storyEvents?: StoryBattleEvent[];
-  /** Medición guionizada de historia (Kael): nadie cae y al cumplir los
-   *  turnos Kael para antes de hacer daño; winner "a" = capítulo superado. */
+  /** Aguantar turnos en historia: nadie cae por KO y al cumplir los
+   *  turnos el capítulo se supera; winner "a" = capítulo superado. */
   scriptedMeasurement?: { turns: number; floored?: string[] };
   /** Última elección de cada lado: la IA la lee para adaptarse. */
   memory?: { a?: string; b?: string };
@@ -433,9 +433,9 @@ function checkBossPhase(s: BattleState, team: TeamState): boolean {
 function checkFaint(s: BattleState, team: TeamState, side: "a" | "b") {
   const f = activeFighter(team);
   if (s.scriptedMeasurement && f.hp <= 0 && !f.fainted) {
-    // Medición: Kael no cae (queda muy por encima) y Saito aguanta de pie
-    // hasta que Kael pare la medición; nadie gana por KO.
-    f.hp = side === "b" ? Math.max(1, Math.round(f.maxHp * 0.35)) : 1;
+    // Aguantar: nadie cae por KO en este capítulo; el rival queda en pie
+    // y el equipo aguanta hasta que la escena sigue.
+    f.hp = Math.max(1, Math.round(f.maxHp * (side === "b" ? 0.35 : 0.2)));
     s.scriptedMeasurement.floored ??= [];
     if (!s.scriptedMeasurement.floored.includes(side)) {
       s.scriptedMeasurement.floored.push(side);
@@ -681,7 +681,7 @@ function endOfRound(s: BattleState) {
   if (s.scriptedMeasurement && s.turn >= s.scriptedMeasurement.turns) {
     s.winner = "a";
     s.pendingSwitch = null;
-    s.log.push(`★ Medición completa: ${fighterName(activeFighter(s.b))} gana fácilmente y para antes de hacer daño. ${fighterName(activeFighter(s.a))} ha aprendido dónde está.`);
+    s.log.push("★ Habéis aguantado lo suficiente. La escena sigue.");
     return;
   }
   const aAlive = teamAlive(s.a); const bAlive = teamAlive(s.b);

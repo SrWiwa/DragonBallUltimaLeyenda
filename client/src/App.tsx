@@ -337,7 +337,7 @@ function Onboarding({ onDone }: { onDone: () => void }) {
         <form className="mx-auto w-full max-w-xl space-y-[clamp(.25rem,1dvh,.6rem)]" onSubmit={(e)=>{e.preventDefault();create.mutate();}}>
           {error && <p role="alert" className="text-sm font-bold leading-tight text-red-300">{error}</p>}
           <button type="submit" disabled={create.isPending} className="anim-aura w-full rounded-2xl bg-[var(--accent)] py-[clamp(.55rem,1.7dvh,.9rem)] text-[clamp(1rem,2.4dvh,1.2rem)] font-bold leading-none text-white disabled:opacity-50">{create.isPending?"Creando…":"Empezar la leyenda"}</button>
-          <p className="text-[clamp(.72rem,1.7dvh,.9rem)] font-semibold leading-tight text-white/80">Empiezas con Shion, 300 gemas y 50.000 zeni para summons y entrenamiento.</p>
+          <p className="text-[clamp(.72rem,1.7dvh,.9rem)] font-semibold leading-tight text-white/80">Empiezas con Shion, 150 gemas y 20.000 zeni para summons y entrenamiento.</p>
         </form>
       </main></div>
   );
@@ -1082,11 +1082,11 @@ function CardDetail({ card, owned, data, invalidate, setNotice, onClose, openZoo
             <div className="flex flex-wrap gap-2">
               <button type="button" disabled={train.isPending || level >= 200} onClick={() => train.mutate(1)}
                 className="rounded-2xl bg-sky-700 px-4 py-2.5 font-bold text-white disabled:opacity-50">
-                Entrenar (800 zeni)
+                Entrenar (600 zeni)
               </button>
               <button type="button" disabled={train.isPending || level >= 200} onClick={() => train.mutate(10)}
                 className="rounded-2xl bg-sky-900 px-4 py-2.5 font-bold text-white disabled:opacity-50">
-                Entrenar x10 (8.000 zeni)
+                Entrenar x10 (6.000 zeni)
               </button>
               <span className="flex items-center rounded-2xl bg-white/10 px-3 py-2.5 text-sm font-bold">
                 Objetos recordadores: {data.profile.moveReminders}
@@ -1229,9 +1229,9 @@ function RewardsPanel({ data, invalidate, setNotice }: {
         </div>
       </div>
       <button type="button" disabled={!data.profile.dailyAvailable || daily.isPending}
-        onClick={() => daily.mutate()} aria-label="Recoger recompensa diaria de 60 gemas y 20000 zeni"
+        onClick={() => daily.mutate()} aria-label="Recoger recompensa diaria de 25 gemas y 6000 zeni"
         className="anim-aura w-full rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 py-3 font-bold text-white disabled:opacity-45">
-        {data.profile.dailyAvailable ? "🎁 Recompensa diaria: +60 gemas · +20.000 zeni" : "Recompensa diaria recogida · vuelve mañana"}
+        {data.profile.dailyAvailable ? "🎁 Recompensa diaria: +25 gemas · +6.000 zeni" : "Recompensa diaria recogida · vuelve mañana"}
       </button>
       <div className="flex min-h-0 flex-1 flex-col gap-1.5">
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
@@ -1459,10 +1459,10 @@ function Training({ data, startBattle }: { data: State; startBattle: (b: BattleS
     id: Difficulty; label: string; desc: string; levelDelta: number; count: number;
     maxPower: number; xp: number; gems: number; zeni: number; ball: string; scene: SceneId;
   }[] = [
-    { id: "facil", label: "Fácil", desc: "Rivales aleatorios un poco por debajo de tu nivel. Para calentar.", levelDelta: -2, count: 3, maxPower: 140, xp: 300, gems: 2, zeni: 900, ball: "3%", scene: "paramo" },
-    { id: "normal", label: "Normal", desc: "Rivales aleatorios a tu nivel, distintos en cada intento.", levelDelta: 0, count: 4, maxPower: 185, xp: 540, gems: 4, zeni: 1620, ball: "5%", scene: "namek" },
-    { id: "dificil", label: "Difícil", desc: "Rivales parejos, algo por encima y con estrategia: cambios tácticos y ultimates.", levelDelta: 1, count: 5, maxPower: 230, xp: 960, gems: 7, zeni: 2880, ball: "8%", scene: "laboratorio" },
-    { id: "extremo", label: "Extremo", desc: "Equipo completo parejo con jefe, cambios tácticos y ultimates al 80% de Ki para rematar.", levelDelta: 2, count: 6, maxPower: 999, xp: 1650, gems: 12, zeni: 4950, ball: "12%", scene: "vacio" },
+    { id: "facil", label: "Fácil", desc: "Rivales aleatorios un poco por debajo de tu nivel. Para calentar.", levelDelta: -2, count: 3, maxPower: 140, xp: 450, gems: 3, zeni: 600, ball: "3%", scene: "paramo" },
+    { id: "normal", label: "Normal", desc: "Rivales aleatorios a tu nivel, distintos en cada intento.", levelDelta: 0, count: 4, maxPower: 185, xp: 800, gems: 5, zeni: 1100, ball: "5%", scene: "namek" },
+    { id: "dificil", label: "Difícil", desc: "Rivales parejos, algo por encima y con estrategia: cambios tácticos y ultimates.", levelDelta: 1, count: 5, maxPower: 230, xp: 1400, gems: 8, zeni: 1800, ball: "8%", scene: "laboratorio" },
+    { id: "extremo", label: "Extremo", desc: "Equipo completo parejo con jefe, cambios tácticos y ultimates al 80% de Ki para rematar.", levelDelta: 2, count: 6, maxPower: 999, xp: 2400, gems: 12, zeni: 3000, ball: "12%", scene: "vacio" },
   ];
   return (
     <div className="flex h-full min-h-0 flex-col gap-2">
@@ -1709,7 +1709,7 @@ function Online({ data, invalidate, setNotice }: { data: State; invalidate: () =
           ))}
         </ul>
         <p className="mt-2 font-semibold leading-6 text-white/90">
-          Por combate: victoria +25 gemas y +2.500 zeni · derrota +10 gemas y +800 zeni.
+          Por combate: victoria +8 gemas y +1.200 zeni · derrota +3 gemas y +400 zeni.
           Al subir de rango: bonus de gemas y zeni, y desde Oro una Bola de Dragón
           por hito de rango (tienes {data.profile.dragonBalls}/7).
           {lastClaimed

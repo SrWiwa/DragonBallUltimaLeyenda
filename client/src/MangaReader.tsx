@@ -8,21 +8,16 @@ import { CharacterArt, DialogueArt, SceneBg } from "./ui";
 
 // Lector de historia en viñetas manga: una viñeta por réplica, avance
 // tocando la viñeta (o con botones/teclas), bocadillos con rabillo hacia el
-// personaje, cartelas de narración, onomatopeyas y efectos ligeros CSS
-// según la narrativa (pelea, explosión, técnica, transformación, impacto,
-// serio). El fondo de escena es fijo: solo se mueven personaje y efectos,
+// personaje, cartelas de narración y onomatopeyas. Sin efectos de ki en
+// las viñetas (auras, rayos y partículas salían bugueados): solo quedan
+// líneas de impacto manga, tono serio y humo de explosión. El fondo de
+// escena es fijo: solo se mueven personaje y bocadillo,
 // nunca el fondo ni el texto. Respeta prefers-reduced-motion vía theme.css
 // (todas las animaciones manga usan clases anim-*).
-const PARTICLES: [number, number, number, number][] = [
-  [12, 78, 0, 7], [24, 86, 0.12, 5], [38, 80, 0.05, 8], [52, 88, 0.2, 6],
-  [66, 82, 0.08, 7], [78, 87, 0.16, 5], [88, 76, 0.02, 8], [45, 92, 0.26, 5],
-];
-
 function EffectLayers({ effect, side, hasArt }: { effect: StoryEffect; side: "left" | "right"; hasArt: boolean }) {
-  // Sin personaje en la viñeta no hay aura de ki flotando en el fondo:
-  // solo el tono serio y una explosión del entorno pueden ir sin él.
+  // Sin personaje en la viñeta solo el tono serio y el humo de una
+  // explosión del entorno pueden ir sin él.
   if (!hasArt && effect.kind !== "serio" && effect.kind !== "explosion") return null;
-  const color = effect.color ?? "#facc15";
   const charSide = side === "left" ? "left-[3%]" : "right-[3%]";
   switch (effect.kind) {
     case "pelea":
@@ -41,22 +36,11 @@ function EffectLayers({ effect, side, hasArt }: { effect: StoryEffect; side: "le
             style={{ background: "repeating-conic-gradient(from -90deg at 50% 50%, rgba(255,255,255,.38) 0deg 2deg, transparent 2deg 9deg)" }} />
           <span aria-hidden className={`anim-manga-impact absolute top-[38%] z-[2] h-44 w-44 ${charSide}`}
             style={{ background: "repeating-conic-gradient(from 12deg, rgba(255,240,190,.98) 0deg 9deg, transparent 9deg 24deg)", borderRadius: "50%", filter: "drop-shadow(0 0 22px rgba(255,150,0,.95))" }} />
-          <span aria-hidden className="anim-manga-flash absolute inset-0 z-[2] bg-white" />
         </>
       );
     case "explosion":
       return (
         <>
-          <span aria-hidden className="anim-manga-flash absolute inset-0 z-[2]"
-            style={{ background: `radial-gradient(circle at ${side === "left" ? "26%" : "74%"} 55%, rgba(255,255,230,.98), rgba(255,170,40,.75) 42%, transparent 72%)` }} />
-          <span aria-hidden className={`anim-manga-ring absolute top-[45%] z-[2] h-40 w-40 rounded-full border-[6px] border-orange-200/90 ${charSide}`}
-            style={{ boxShadow: "0 0 34px rgba(255,140,0,.9), inset 0 0 24px rgba(255,140,0,.7)" }} />
-          {PARTICLES.map(([x, y, delay, size], i) => (
-            <span key={i} aria-hidden className="anim-manga-particle absolute z-[2] rounded-full"
-              style={{ left: `${x}%`, top: `${y}%`, width: size, height: size, animationDelay: `${delay}s`,
-                background: "radial-gradient(circle,#fff7d6,#f97316 70%,transparent)",
-                boxShadow: "0 0 12px 3px rgba(249,115,22,.85)" }} />
-          ))}
           {[22, 50, 76].map((x, i) => (
             <span key={x} aria-hidden className="anim-manga-smoke absolute bottom-[6%] z-[2] h-20 w-28 rounded-[50%] bg-zinc-300/35 blur-xl"
               style={{ left: `${x - 12}%`, animationDelay: `${i * 0.18}s` }} />
@@ -64,43 +48,9 @@ function EffectLayers({ effect, side, hasArt }: { effect: StoryEffect; side: "le
         </>
       );
     case "tecnica":
-      return (
-        <>
-          <span aria-hidden className={`anim-manga-aura absolute bottom-0 z-[1] h-[86%] w-[52%] max-w-[320px] ${charSide}`}
-            style={{ background: `radial-gradient(52% 68% at 50% 78%, rgba(255,255,255,.9), ${color}cc 48%, transparent 74%)`,
-              filter: "blur(8px)", borderRadius: "50% 50% 46% 46% / 62% 62% 34% 34%" }} />
-          <span aria-hidden className="anim-manga-beam absolute top-[46%] z-[2] h-5 w-[72%] rounded-full"
-            style={{
-              [side === "left" ? "left" : "right"]: "16%",
-              background: `linear-gradient(${side === "left" ? "90deg" : "270deg"}, #ffffff, ${color} 45%, transparent)`,
-              boxShadow: `0 0 26px 8px ${color}aa`,
-              transformOrigin: side === "left" ? "left center" : "right center",
-            } as React.CSSProperties} />
-          {PARTICLES.slice(0, 6).map(([x, y, delay, size], i) => (
-            <span key={i} aria-hidden className="anim-manga-particle absolute z-[2] rounded-full"
-              style={{ left: `${side === "left" ? x / 2 : 50 + x / 2}%`, top: `${y}%`, width: size, height: size,
-                animationDelay: `${delay}s`, background: `radial-gradient(circle,#ffffff,${color} 70%,transparent)`,
-                boxShadow: `0 0 10px 3px ${color}99` }} />
-          ))}
-        </>
-      );
     case "transformacion":
-      return (
-        <>
-          <span aria-hidden className="anim-manga-flash absolute inset-0 z-[2] bg-white" />
-          <span aria-hidden className={`anim-manga-aura absolute bottom-0 z-[1] h-[96%] w-[52%] max-w-[320px] ${charSide}`}
-            style={{ background: `radial-gradient(52% 68% at 50% 78%, rgba(255,255,255,.95), ${color}dd 46%, transparent 74%)`,
-              filter: "blur(7px)", borderRadius: "50% 50% 46% 46% / 62% 62% 34% 34%" }} />
-          <span aria-hidden className={`anim-manga-ring-side absolute bottom-[8%] z-[2] h-44 w-44 rounded-full border-[5px] ${charSide}`}
-            style={{ borderColor: color, boxShadow: `0 0 36px ${color}` }} />
-          {PARTICLES.map(([x, y, delay, size], i) => (
-            <span key={i} aria-hidden className="anim-manga-particle absolute z-[2] rounded-full"
-              style={{ left: `${side === "left" ? x / 2 : 50 + x / 2}%`, top: `${y}%`, width: size + 2, height: size + 2,
-                animationDelay: `${delay}s`, background: `radial-gradient(circle,#fffbe6,${color} 70%,transparent)`,
-                boxShadow: `0 0 12px 4px ${color}aa` }} />
-          ))}
-        </>
-      );
+      // Sin aura, rayo, flash ni partículas de ki en viñetas.
+      return null;
     case "serio": {
       const light = effect.serioTone === "resurreccion" || effect.serioTone === "purificacion";
       return (
@@ -109,11 +59,6 @@ function EffectLayers({ effect, side, hasArt }: { effect: StoryEffect; side: "le
             style={{ background: light
               ? "radial-gradient(70% 60% at 50% 30%, rgba(255,244,200,.34), transparent 70%), linear-gradient(180deg, rgba(10,10,30,.18), rgba(5,5,20,.55))"
               : "linear-gradient(180deg, rgba(8,8,24,.42), rgba(4,4,16,.72))", backdropFilter: "saturate(.55)" }} />
-          {light && PARTICLES.slice(0, 5).map(([x, y, delay, size], i) => (
-            <span key={i} aria-hidden className="anim-manga-particle absolute z-[2] rounded-full bg-amber-100/90"
-              style={{ left: `${x}%`, top: `${y}%`, width: size - 2, height: size - 2,
-                animationDelay: `${delay + 0.3}s`, boxShadow: "0 0 10px 3px rgba(253,230,160,.8)" }} />
-          ))}
         </>
       );
     }
@@ -212,7 +157,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
           ) : hasArt && (
             <div className={`absolute bottom-[3%] z-[3] h-[54%] w-[46%] max-w-[300px] ${
               panel.side === "left" ? "left-0" : "right-0"} ${shake ? "anim-manga-shake" : ""} ${
-              panel.effect.kind === "transformacion" ? "anim-manga-pop" : panel.side === "left" ? "anim-manga-enter-l" : "anim-manga-enter-r"}`}
+              panel.side === "left" ? "anim-manga-enter-l" : "anim-manga-enter-r"}`}
               style={panel.flashback ? { filter: "sepia(.55) grayscale(.35) contrast(1.04)" } : undefined}>
               {artCard ? (
                 <CharacterArt card={artCard} heroName={heroName} displayName={speaker}
@@ -227,7 +172,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
           {panel.effect.label && hasArt && (
             <p aria-hidden className={`anim-manga-label font-display absolute bottom-[4%] z-[6] max-w-[86%] -rotate-2 px-3 py-1 text-3xl leading-none text-white sm:text-4xl ${
               panel.side === "left" ? "right-[3%] text-right" : "left-[3%]"}`}
-              style={{ textShadow: `3px 3px 0 #000, -2px -2px 0 #000, 0 0 22px ${panel.effect.color ?? "#facc15"}` }}>
+              style={{ textShadow: "3px 3px 0 #000, -2px -2px 0 #000" }}>
               {panel.effect.label}
             </p>
           )}
@@ -237,7 +182,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
             <p aria-hidden className={`anim-manga-ono font-display absolute z-[6] -rotate-6 text-5xl leading-none text-yellow-300 sm:text-6xl ${
               panel.flashback ? "bottom-[24%]" : "bottom-[6%]"} ${
               panel.side === "left" ? "left-[5%]" : "right-[5%]"}`}
-              style={{ textShadow: "3px 3px 0 #7c2d12, -2px -2px 0 #000, 0 0 24px rgba(255,150,0,.8)" }}>
+              style={{ textShadow: "3px 3px 0 #7c2d12, -2px -2px 0 #000" }}>
               {panel.effect.onomatopoeia}
             </p>
           )}

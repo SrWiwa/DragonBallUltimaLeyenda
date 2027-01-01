@@ -536,6 +536,23 @@ function shuffledReal(maxPower: number) {
     .sort(() => Math.random() - 0.5);
 }
 
+function storyGrantLevel(chapter: { id: number; level: number }): number {
+  return chapter.id === 21 ? 40 : Math.min(30, chapter.level);
+}
+function grantStoryCard(save: Save, cardId: string, chapter: { id: number; level: number }) {
+  const level = storyGrantLevel(chapter);
+  const result = grantCard(save, cardId, level);
+  const row = save.owned[cardId];
+  if (row && row.level < level) {
+    row.level = level; row.xp = 0;
+    row.equipped = defaultEquipped(getCard(cardId), level);
+    row.forgotten = learnedMoves(getCard(cardId), level).map((m) => m.id)
+      .filter((id) => !row.equipped.includes(id));
+    row.pendingLearn = [];
+  }
+  return result;
+}
+
 function planPveRewards(
   save: Save, mode: "story" | "training" | "tower",
   chapterId: number | undefined, difficulty: Difficulty,
@@ -548,9 +565,9 @@ function planPveRewards(
   let ballChance = won ? 0.08 : 0.03;
   const grantedCards: string[] = [];
   let dupeCard: string | null = null;
-  const grant = (cardId: string, startLevel: number) => {
+  const grant = (cardId: string, chapter: { id: number; level: number }) => {
     if (isArtPending(cardId)) return { isNew: false };
-    return grantCard(save, cardId, startLevel);
+    return grantStoryCard(save, cardId, chapter);
   };
   let firstClear = false;
   if (mode === "story") {
@@ -559,12 +576,12 @@ function planPveRewards(
       throw new Error("Ese capítulo de historia no tiene combate jugable.");
     }
     firstClear = won && chapter.id === p.storyChapter + 1;
-    xp = won ? 250 + chapter.level * 35 : 110 + chapter.level * 10;
-    if (!won) { zeni = 250; stones = 4; }
+    xp = won ? 450 + chapter.level * 45 : 200 + chapter.level * 15;
+    if (!won) { zeni = 200; stones = 2; }
     else if (firstClear) {
       stones = chapter.rewardStones; zeni = chapter.rewardZeni;
       for (const cardId of chapter.grantCards.map((id) => swapSpouseCardId(id, p.heroGender))) {
-        grant(cardId, chapter.level);
+        grant(cardId, chapter);
         grantedCards.push(cardId);
       }
       p.storyChapter = chapter.id;
@@ -575,20 +592,19 @@ function planPveRewards(
       xp = Math.ceil(xp * 0.5);
     }
   } else if (mode === "training") {
-    const mult = { facil: 1, normal: 1.8, dificil: 3.2, extremo: 5.5 }[difficulty];
-    xp = Math.round((won ? 300 : 110) * mult);
-    zeni = won ? Math.round(900 * mult) : 250;
-    stones = won ? { facil: 10, normal: 18, dificil: 30, extremo: 50 }[difficulty] : 4;
+    xp = won ? { facil: 450, normal: 800, dificil: 1400, extremo: 2400 }[difficulty] : 180;
+    zeni = won ? { facil: 600, normal: 1100, dificil: 1800, extremo: 3000 }[difficulty] : 200;
+    stones = won ? { facil: 3, normal: 5, dificil: 8, extremo: 12 }[difficulty] : 1;
     ballChance = won ? { facil: 0.03, normal: 0.05, dificil: 0.08, extremo: 0.12 }[difficulty] : 0.02;
   } else {
     const floor = p.towerFloor;
-    xp = won ? 240 + floor * 90 : 100 + floor * 25;
-    zeni = won ? 700 + floor * 350 : 300;
-    stones = won ? (floor % 5 === 0 ? 60 : 20) : 6;
+    xp = won ? 350 + floor * 110 : 150 + floor * 30;
+    zeni = won ? 500 + floor * 200 : 250;
+    stones = won ? (floor % 5 === 0 ? 15 : 5) : 2;
     ballChance = won ? 0.09 : 0.03;
     if (won) p.towerFloor = floor + 1;
   }
-  const dragonBall = Math.random() < ballChance;
+  const dragonBall = p.dragonBalls < 7 && Math.random() < ballChance;
   const reminder = Math.random() < (won ? 0.05 : 0.02);
   if (reminder) reminderBonus += 1;
   p.zeni += zeni; p.stones += stones;
@@ -924,15 +940,15 @@ function finishPvpSession(sess: PvpSession) {
   p.rankedPoints = Math.max(0, p.rankedPoints + delta);
   if (sess.won) { p.wins += 1; p.seasonWins += 1; }
   else { p.losses += 1; p.seasonLosses += 1; }
-  p.stones += sess.won ? 25 : 10;
-  p.zeni += sess.won ? 2500 : 800;
+  p.stones += sess.won ? 8 : 3;
+  p.zeni += sess.won ? 1200 : 400;
   sess.state.log.push(sess.won
-    ? `¡Victoria PvP! +${delta} puntos, +25 gemas y +2.500 zeni.`
-    : `Derrota PvP. ${delta} puntos, +10 gemas y +800 zeni.`);
+    ? `¡Victoria PvP! +${delta} puntos, +8 gemas y +1.200 zeni.`
+    : `Derrota PvP. ${delta} puntos, +3 gemas y +400 zeni.`);
   const leagueAfter = leagueFor(p.rankedPoints);
   if (sess.won && leagueAfter !== leagueBefore) {
-    p.stones += 50; p.zeni += 5000;
-    sess.state.log.push(`¡Subes a rango ${leagueAfter}! Bonus: +50 gemas y +5.000 zeni.`);
+    p.stones += 30; p.zeni += 3000;
+    sess.state.log.push(`¡Subes a rango ${leagueAfter}! Bonus: +30 gemas y +3.000 zeni.`);
     if (["Oro", "Platino", "Diamante", "Leyenda"].includes(leagueAfter) && p.dragonBalls < 7) {
       p.dragonBalls += 1;
       sess.state.log.push(`¡Bola de Dragón por hito de rango! Ahora tienes ${p.dragonBalls}/7.`);
@@ -1281,7 +1297,7 @@ export const api = {
     const team = ["shion"];
     save.profile.heroName = name;
     save.profile.heroGender = gender;
-    save.profile.stones = 300; save.profile.zeni = 50000;
+    save.profile.stones = 150; save.profile.zeni = 20000;
     save.profile.achievements.push("__starter_v1");
     for (const cardId of team) grantCard(save, cardId, 5);
     save.team = [...team];
@@ -1355,13 +1371,13 @@ export const api = {
     requireCatalog(cardId);
     requirePlayable(cardId);
     const sessions = Math.max(1, Math.min(20, Math.floor(args.sessions)));
-    const cost = sessions * 800;
+    const cost = sessions * 600;
     const row = save.owned[cardId];
     if (!row) throw new Error("No tienes esa carta: solo puedes entrenar cartas de tu colección.");
     if (row.level >= 200) throw new Error("Esa carta ya está al nivel máximo (200): no se gasta zeni en entrenarla.");
     if (save.profile.zeni < cost) throw new Error("No tienes zeni suficiente. El zeni solo se gasta entrenando y se gana en cualquier combate.");
     save.profile.zeni -= cost;
-    const r = applyXp(row, sessions * 420);
+    const r = applyXp(row, sessions * 650);
     store(save);
     return {
       ok: true,
@@ -1476,7 +1492,7 @@ export const api = {
     p.stones += chapter.rewardStones;
     p.storyChapter = chapter.id;
     if (!p.achievements.includes(SAGA1_MARKER)) p.achievements.push(SAGA1_MARKER);
-    for (const cardId of chapter.grantCards.map((id) => swapSpouseCardId(id, p.heroGender))) grantCard(save, cardId, chapter.level);
+    for (const cardId of chapter.grantCards.map((id) => swapSpouseCardId(id, p.heroGender))) grantStoryCard(save, cardId, chapter);
     store(save);
     return {
       ok: true, firstClear: true, zeni: chapter.rewardZeni, stones: chapter.rewardStones,
@@ -1736,10 +1752,10 @@ export const api = {
     const today = new Date().toISOString().slice(0, 10);
     if (save.profile.lastDaily === today) throw new Error("Ya has recogido la recompensa de hoy. Vuelve mañana.");
     save.profile.lastDaily = today;
-    save.profile.stones += 60;
-    save.profile.zeni += 20000;
+    save.profile.stones += 25;
+    save.profile.zeni += 6000;
     store(save);
-    return { stones: 60, zeni: 20000 };
+    return { stones: 25, zeni: 6000 };
   },
 
   async claimAchievement(args: { achievementId: string }) {
@@ -1812,8 +1828,8 @@ export const api = {
   async resetSave(args: { heroName: string }) {
     const save = freshSave();
     save.profile.heroName = args.heroName.trim();
-    save.profile.zeni = 50000;
-    save.profile.stones = 300;
+    save.profile.zeni = 20000;
+    save.profile.stones = 150;
     save.profile.moveReminders = 5;
     save.profile.achievements = ["__reset_v13", "__starter_v1"];
     grantCard(save, "shion", 5);

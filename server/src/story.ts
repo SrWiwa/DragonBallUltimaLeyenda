@@ -15,8 +15,8 @@ export const CHAPTERS: Chapter[] = [
     "sceneName": "Planeta saiyan",
     "team": [],
     "enemies": [],
-    "rewardStones": 34,
-    "rewardZeni": 2950,
+    "rewardStones": 6,
+    "rewardZeni": 500,
     "grantCards": [],
     "noBattle": true,
     "measurementTurns": null
@@ -32,8 +32,8 @@ export const CHAPTERS: Chapter[] = [
     "sceneName": "Planetas remotos",
     "team": [],
     "enemies": [],
-    "rewardStones": 38,
-    "rewardZeni": 3400,
+    "rewardStones": 7,
+    "rewardZeni": 580,
     "grantCards": [],
     "noBattle": true,
     "measurementTurns": null
@@ -49,8 +49,8 @@ export const CHAPTERS: Chapter[] = [
     "sceneName": "Dojo de Ren",
     "team": [],
     "enemies": [],
-    "rewardStones": 42,
-    "rewardZeni": 3850,
+    "rewardStones": 8,
+    "rewardZeni": 660,
     "grantCards": [
       "shara",
       "ryo",
@@ -71,28 +71,28 @@ export const CHAPTERS: Chapter[] = [
     "team": [
       {
         "cardId": "daikon",
-        "level": 12
+        "level": 14
       }
     ],
     "enemies": [
       {
         "cardId": "soldado-imperial-1",
-        "level": 9,
+        "level": 8,
         "boss": false
       },
       {
         "cardId": "soldado-imperial-2",
-        "level": 9,
+        "level": 8,
         "boss": false
       },
       {
         "cardId": "soldado-imperial-3",
-        "level": 9,
+        "level": 8,
         "boss": false
       }
     ],
-    "rewardStones": 46,
-    "rewardZeni": 4300,
+    "rewardStones": 9,
+    "rewardZeni": 740,
     "grantCards": [
       "daikon"
     ],
@@ -110,8 +110,8 @@ export const CHAPTERS: Chapter[] = [
     "sceneName": "Tierra",
     "team": [],
     "enemies": [],
-    "rewardStones": 50,
-    "rewardZeni": 4750,
+    "rewardStones": 10,
+    "rewardZeni": 820,
     "grantCards": [],
     "noBattle": true,
     "measurementTurns": null
@@ -138,17 +138,17 @@ export const CHAPTERS: Chapter[] = [
     "enemies": [
       {
         "cardId": "explorador1",
-        "level": 13,
+        "level": 15,
         "boss": false
       },
       {
         "cardId": "explorador2",
-        "level": 13,
+        "level": 15,
         "boss": false
       }
     ],
-    "rewardStones": 54,
-    "rewardZeni": 5200,
+    "rewardStones": 11,
+    "rewardZeni": 900,
     "grantCards": [
       "ren"
     ],
@@ -166,8 +166,8 @@ export const CHAPTERS: Chapter[] = [
     "sceneName": "Dojo de Ren",
     "team": [],
     "enemies": [],
-    "rewardStones": 58,
-    "rewardZeni": 5650,
+    "rewardStones": 12,
+    "rewardZeni": 980,
     "grantCards": [],
     "noBattle": true,
     "measurementTurns": null
@@ -179,12 +179,12 @@ export const CHAPTERS: Chapter[] = [
     "arcTitle": "Saga 1 · El último saiyan",
     "kind": "Historia",
     "level": 20,
-    "scene": "capital",
+    "scene": "ciudad",
     "sceneName": "Ciudad",
     "team": [],
     "enemies": [],
-    "rewardStones": 62,
-    "rewardZeni": 6100,
+    "rewardStones": 13,
+    "rewardZeni": 1060,
     "grantCards": [],
     "noBattle": true,
     "measurementTurns": null
@@ -219,27 +219,27 @@ export const CHAPTERS: Chapter[] = [
     "enemies": [
       {
         "cardId": "zargon",
-        "level": 15,
+        "level": 12,
         "boss": true
       },
       {
         "cardId": "bruk",
-        "level": 15,
+        "level": 12,
         "boss": false
       },
       {
         "cardId": "vex",
-        "level": 15,
+        "level": 12,
         "boss": false
       },
       {
         "cardId": "mira",
-        "level": 15,
+        "level": 12,
         "boss": false
       }
     ],
-    "rewardStones": 66,
-    "rewardZeni": 6550,
+    "rewardStones": 14,
+    "rewardZeni": 1140,
     "grantCards": [
       "zargon",
       "bruk",
@@ -257,11 +257,11 @@ export const CHAPTERS: Chapter[] = [
     "kind": "Historia",
     "level": 24,
     "scene": "paramo",
-    "sceneName": "Camino al torneo",
+    "sceneName": "Camino a la isla de Genbu",
     "team": [],
     "enemies": [],
-    "rewardStones": 70,
-    "rewardZeni": 7000,
+    "rewardStones": 15,
+    "rewardZeni": 1220,
     "grantCards": [],
     "noBattle": true,
     "measurementTurns": null
@@ -296,12 +296,12 @@ export const CHAPTERS: Chapter[] = [
     "enemies": [
       {
         "cardId": "monstruo-herido",
-        "level": 23,
-        "boss": false
+        "level": 34,
+        "boss": true
       }
     ],
-    "rewardStones": 74,
-    "rewardZeni": 7450,
+    "rewardStones": 16,
+    "rewardZeni": 1300,
     "grantCards": [],
     "noBattle": false,
     "measurementTurns": null
@@ -328,8 +328,8 @@ export const CHAPTERS: Chapter[] = [
         "boss": false
       }
     ],
-    "rewardStones": 78,
-    "rewardZeni": 7900,
+    "rewardStones": 17,
+    "rewardZeni": 1380,
     "grantCards": [],
     "noBattle": false,
     "measurementTurns": null
@@ -364,17 +364,17 @@ export const CHAPTERS: Chapter[] = [
     "enemies": [
       {
         "cardId": "bandido-1",
-        "level": 27,
+        "level": 22,
         "boss": false
       },
       {
         "cardId": "bandido-2",
-        "level": 27,
+        "level": 22,
         "boss": false
       }
     ],
-    "rewardStones": 82,
-    "rewardZeni": 8350,
+    "rewardStones": 18,
+    "rewardZeni": 1460,
     "grantCards": [],
     "noBattle": false,
     "measurementTurns": null
@@ -386,12 +386,12 @@ export const CHAPTERS: Chapter[] = [
     "arcTitle": "Saga 1 · El último saiyan",
     "kind": "Historia",
     "level": 32,
-    "scene": "capital",
-    "sceneName": "Ciudad",
+    "scene": "playa",
+    "sceneName": "Isla Tortuga",
     "team": [],
     "enemies": [],
-    "rewardStones": 86,
-    "rewardZeni": 8800,
+    "rewardStones": 19,
+    "rewardZeni": 1540,
     "grantCards": [],
     "noBattle": true,
     "measurementTurns": null
@@ -418,8 +418,8 @@ export const CHAPTERS: Chapter[] = [
         "boss": false
       }
     ],
-    "rewardStones": 90,
-    "rewardZeni": 9250,
+    "rewardStones": 20,
+    "rewardZeni": 1620,
     "grantCards": [],
     "noBattle": false,
     "measurementTurns": null
@@ -435,8 +435,8 @@ export const CHAPTERS: Chapter[] = [
     "sceneName": "Torneo de noche",
     "team": [],
     "enemies": [],
-    "rewardStones": 94,
-    "rewardZeni": 9700,
+    "rewardStones": 21,
+    "rewardZeni": 1700,
     "grantCards": [],
     "noBattle": true,
     "measurementTurns": null
@@ -471,27 +471,27 @@ export const CHAPTERS: Chapter[] = [
     "enemies": [
       {
         "cardId": "zargon",
-        "level": 19,
+        "level": 15,
         "boss": true
       },
       {
         "cardId": "bruk",
-        "level": 19,
+        "level": 15,
         "boss": false
       },
       {
         "cardId": "vex",
-        "level": 19,
+        "level": 15,
         "boss": false
       },
       {
         "cardId": "mira",
-        "level": 19,
+        "level": 15,
         "boss": false
       }
     ],
-    "rewardStones": 98,
-    "rewardZeni": 10150,
+    "rewardStones": 22,
+    "rewardZeni": 1780,
     "grantCards": [],
     "noBattle": false,
     "measurementTurns": null
@@ -503,12 +503,12 @@ export const CHAPTERS: Chapter[] = [
     "arcTitle": "Saga 1 · El último saiyan",
     "kind": "Historia",
     "level": 40,
-    "scene": "templo",
-    "sceneName": "Isla de Genbu",
+    "scene": "laboratorio",
+    "sceneName": "Base de Glacier",
     "team": [],
     "enemies": [],
-    "rewardStones": 102,
-    "rewardZeni": 10600,
+    "rewardStones": 23,
+    "rewardZeni": 1860,
     "grantCards": [
       "genbu"
     ],
@@ -522,12 +522,12 @@ export const CHAPTERS: Chapter[] = [
     "arcTitle": "Saga 1 · El último saiyan",
     "kind": "Historia",
     "level": 42,
-    "scene": "capital",
-    "sceneName": "Ciudad",
+    "scene": "laboratorio",
+    "sceneName": "Base de Glacier",
     "team": [],
     "enemies": [],
-    "rewardStones": 106,
-    "rewardZeni": 11050,
+    "rewardStones": 24,
+    "rewardZeni": 1940,
     "grantCards": [],
     "noBattle": true,
     "measurementTurns": null
@@ -562,12 +562,12 @@ export const CHAPTERS: Chapter[] = [
     "enemies": [
       {
         "cardId": "glacier",
-        "level": 44,
+        "level": 40,
         "boss": true
       }
     ],
-    "rewardStones": 110,
-    "rewardZeni": 11500,
+    "rewardStones": 25,
+    "rewardZeni": 2020,
     "grantCards": [],
     "noBattle": false,
     "measurementTurns": 5
@@ -584,18 +584,18 @@ export const CHAPTERS: Chapter[] = [
     "team": [
       {
         "cardId": "legendario",
-        "level": 52
+        "level": 50
       }
     ],
     "enemies": [
       {
         "cardId": "glacier",
-        "level": 36,
+        "level": 40,
         "boss": true
       }
     ],
-    "rewardStones": 114,
-    "rewardZeni": 11950,
+    "rewardStones": 26,
+    "rewardZeni": 2100,
     "grantCards": [
       "legendario"
     ],
@@ -613,8 +613,8 @@ export const CHAPTERS: Chapter[] = [
     "sceneName": "Tierra",
     "team": [],
     "enemies": [],
-    "rewardStones": 118,
-    "rewardZeni": 12400,
+    "rewardStones": 27,
+    "rewardZeni": 2180,
     "grantCards": [
       "daikon-vagabundo"
     ],
