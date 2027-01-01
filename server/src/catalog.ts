@@ -925,10 +925,10 @@ export function bannerLockMessage(banner: Banner, storyChapter: number): string 
   return `El banner ${banner.name} está bloqueado: completa la Saga 1 entera para desbloquearlo. Llevas ${done}/${total} capítulos.`;
 }
 const BASE_RATES: [Rarity, number][] = [["N", 28], ["R", 30], ["SR", 24], ["SSR", 11], ["UR", 5], ["LR", 1.5], ["DIVINA", 0.5]];
+// Banner único de summons (Jesus, 2027-01-01): todos los personajes
+// invocables de la Saga 1 en un solo banner, sin pestañas ni bloqueo.
 export const BANNERS: Banner[] = [
-  { id: "saga1", name: "Saga 1 · El último saiyan", desc: "Personajes de la Saga 1: Shara, Ryo, Akira, Ren, Genbu, el escuadrón de Glacier y todos los demás. Shion y su forma Legendaria se consiguen en la historia.", cost1: 10, cost10: 100, pool: (c) => c.obtain === "gacha", rates: BASE_RATES },
-  { id: "escuadron", name: "Escuadrón de Glacier", desc: "Zargon, Bruk, Vex, Mira, exploradores y guardias del imperio de Glacier.", cost1: 10, cost10: 100, pool: (c) => ["zargon","bruk","vex","mira","explorador1","explorador2","soldado-imperial-1","soldado-imperial-2","soldado-imperial-3","guardia-glacier-1","guardia-glacier-2"].includes(c.id), rates: [["R", 35], ["SR", 35], ["SSR", 20], ["UR", 10]] },
-  { id: "leyenda", name: "La Última Leyenda", desc: "Probabilidades altas de SSR, UR y DIVINA con los personajes principales y secundarios de la Saga 1. Se desbloquea al completar la Saga 1.", cost1: 10, cost10: 100, pool: (c) => c.obtain === "gacha" && ["SSR","UR","LR","DIVINA"].includes(c.rarity), rates: [["SSR", 62], ["UR", 30], ["DIVINA", 8]], lockedUntilStory: 22, lockedUntilSaga: 1 },
+  { id: "saga1", name: "Saga 1 · El último saiyan", desc: "Todos los personajes invocables de la Saga 1 en un solo banner: Shara, Ryo, Akira, Ren, Genbu, Zargon, Bruk, Vex, Mira, exploradores, guardias y todos los demás. Shion y su forma Legendaria se consiguen en la historia.", cost1: 10, cost10: 100, pool: (c) => c.obtain === "gacha", rates: BASE_RATES },
 ];
 export function bannerPoolForGender(banner: Banner, _gender: HeroGender, _storyChapter = 0): CardDef[] {
   return CARDS.filter((c) => banner.pool(c));

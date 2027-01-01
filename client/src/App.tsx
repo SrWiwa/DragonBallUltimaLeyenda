@@ -9,7 +9,7 @@ import { api, type ApiResponse } from "./api";
 import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
 import type { Actions } from "../../server/src/actions";
 import {
-  BANNERS, bannerDescription, bannerPoolForGender as bannerPool, CARDS, RARITY_ORDER, bannerLockProgress, isBannerLocked, isCardVisibleForGender,
+  BANNERS, bannerDescription, bannerPoolForGender as bannerPool, CARDS, RARITY_ORDER, isCardVisibleForGender,
   RARITY_TIER_XP, RARITY_XP_PER_DUPE, effectiveRarity,
   getCard, learnset, leagueFor, maxRarityTier, statsAt, ultimateMove, xpForLevel,
   type CardDef, type Rarity,
@@ -95,7 +95,7 @@ export function App() {
       } else if (chapter) {
         lines.push(`Capítulo ${chapter.id} repetido: recompensa reducida, sin cartas nuevas.`);
       }
-      if (r.bannerUnlocked) lines.push("¡Has completado la Saga 1 entera! Banner «La Última Leyenda» desbloqueado en Summons.");
+      if (r.bannerUnlocked) lines.push("¡Has completado la Saga 1 entera!");
       if (r.won) sessionStorage.setItem("db-post-chapter", String(r.chapterId));
       setTab("historia");
     }
@@ -594,7 +594,7 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
           `Nueva carta desbloqueada: ${cardName(getCard(id), heroName)} · ${getCard(id).form}`),
         `Progreso de historia: ${r.storyChapter}/${CHAPTERS.length}.`,
       ];
-      if (r.bannerUnlocked) lines.push("¡Has completado la Saga 1 entera! Banner «La Última Leyenda» desbloqueado en Summons.");
+      if (r.bannerUnlocked) lines.push("¡Has completado la Saga 1 entera!");
       setSelectedId(null);
       onResult(lines);
     },
@@ -1224,7 +1224,6 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
   const [results, setResults] = useState<SummonResult[]>([]);
   const [idx, setIdx] = useState(0);
   const [shenron, setShenron] = useState(false);
-  const [bannerSel, setBannerSel] = useState(BANNERS[0].id);
   const summon = useMutation({
     mutationFn: (args: { bannerId: string; count: 1 | 10 }) => api.summon({ ...args, idempotencyKey: crypto.randomUUID() }),
     onSuccess: (r, args) => {
@@ -1247,20 +1246,12 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
   const current = results[idx];
   const currentCard = current ? getCard(current.cardId) : null;
 
-  const b = BANNERS.find((x) => x.id === bannerSel) ?? BANNERS[0];
-  const locked = isBannerLocked(b, data.profile.storyChapter);
-  const [lockDone, lockTotal] = bannerLockProgress(b, data.profile.storyChapter);
+  const b = BANNERS[0]; // banner único
   const featured = bannerPool(b, data.profile.heroGender ?? "chico", data.profile.storyChapter)
     .sort((x, y) => y.power - x.power).slice(0, 4);
   return (
     <div className="flex h-full min-h-0 flex-col gap-2">
       <div className="flex shrink-0 flex-wrap gap-1.5">
-        {BANNERS.map((x) => (
-          <button key={x.id} type="button" onClick={() => setBannerSel(x.id)}
-            className={`rounded-xl px-3 py-2 font-display text-lg ${x.id === bannerSel ? "bg-orange-600 text-white" : "bg-white/10 text-[var(--dim)]"}`}>
-            {isBannerLocked(x, data.profile.storyChapter) ? "🔒 " : ""}{x.name}
-          </button>
-        ))}
         <button type="button" disabled={summon.isPending || balls < 7}
           onClick={() => summon.mutate({ bannerId: "shenron", count: 1 })}
           className="ml-auto rounded-xl bg-emerald-700 px-3 py-2 font-display text-lg text-white disabled:opacity-45">
@@ -1281,12 +1272,7 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
               </div>
             ))}
           </div>
-          {locked ? (
-            <p className="shrink-0 rounded-2xl bg-black/55 p-3 text-center font-bold text-yellow-200">
-              🔒 Completa la Saga {b.lockedUntilSaga ?? 1} entera · {lockDone}/{lockTotal} capítulos de la Saga {b.lockedUntilSaga ?? 1}
-            </p>
-          ) : (
-            <div className="grid shrink-0 grid-cols-2 gap-2">
+          <div className="grid shrink-0 grid-cols-2 gap-2">
               <button type="button" disabled={summon.isPending || data.profile.stones < b.cost1}
                 onClick={() => summon.mutate({ bannerId: b.id, count: 1 })}
                 aria-label={`Invocar 1 en ${b.name} por ${b.cost1} gemas`}
@@ -1299,8 +1285,7 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
                 className="anim-aura flex items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-orange-500 to-fuchsia-600 py-3.5 font-display text-2xl text-white disabled:opacity-40">
                 Invocar x10 · <Gem size={18} /> {b.cost10}
               </button>
-            </div>
-          )}
+          </div>
         </div>
       </section>
 
