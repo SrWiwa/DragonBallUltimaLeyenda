@@ -12,7 +12,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Glacier",
-          "text": "Los saiyan conquistaban planetas para quien pagara. Hoy les toca estar debajo.",
+          "text": "Los saiyans conquistaban planetas para quien pagara. Hoy les toca estar debajo.",
           "art": "glacier"
         },
         {
@@ -87,7 +87,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Shion",
-          "text": "Somos saiyan.",
+          "text": "Somos saiyans.",
           "art": "shion"
         },
         {
@@ -979,7 +979,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Daikon",
-          "text": "La que salió sola el día que Glacier exterminó a los saiyan.",
+          "text": "La que salió sola el día que Glacier exterminó a los saiyans.",
           "art": "daikon"
         },
         {
@@ -989,7 +989,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Daikon",
-          "text": "Shion y Shara son saiyan. Los últimos que quedan, que yo sepa. Éramos conquistadores: tomábamos planetas para imperios como el de Glacier. Él decidió que ya no le servíamos y nos exterminó. Yo saqué a Shion y huí de planeta en planeta. A ti, Shara, te enviaron sola a la Tierra ese mismo día.",
+          "text": "Shion y Shara son saiyans. Los últimos que quedan, que yo sepa. Éramos conquistadores: tomábamos planetas para imperios como el de Glacier. Él decidió que ya no le servíamos y nos exterminó. Yo saqué a Shion y huí de planeta en planeta. A ti, Shara, te enviaron sola a la Tierra ese mismo día.",
           "art": "daikon"
         },
         {
@@ -1040,7 +1040,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
       "lines": [
         {
           "speaker": "Narración",
-          "text": "Glacier aparece. Se ríe de ellos: dos chavales saiyan, dos humanos y un prisionero que apenas puede tenerse en pie."
+          "text": "Glacier aparece. Se ríe de ellos: dos chavales saiyans, dos humanos y un prisionero que apenas puede tenerse en pie."
         },
         {
           "speaker": "Glacier",
@@ -1054,7 +1054,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Glacier",
-          "text": "Entonces verás cómo extermino la Tierra igual que exterminé a los saiyan. Despacio. Para que entiendas de dónde vienes.",
+          "text": "Entonces verás cómo extermino la Tierra igual que exterminé a los saiyans. Despacio. Para que entiendas de dónde vienes.",
           "art": "glacier"
         },
         {
@@ -1144,7 +1144,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Glacier",
-          "text": "¡Yo exterminé a los saiyan!",
+          "text": "¡Yo exterminé a los saiyans!",
           "art": "glacier"
         },
         {

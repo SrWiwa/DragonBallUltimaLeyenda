@@ -280,9 +280,9 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
             </div>
           )}
 
-          {!isLast && (
-            <span aria-hidden className="absolute bottom-32 right-3 z-[8] rounded-full bg-black/65 px-2.5 py-0.5 text-xs font-black text-white ring-1 ring-white/40">
-              Toca para seguir ▸
+          {panel.flashback && (
+            <span className="font-display absolute bottom-3 left-3 z-[8] -rotate-2 bg-[#2b1d0e] px-2.5 py-1 text-sm tracking-[.22em] text-amber-100 shadow-[3px_3px_0_rgba(0,0,0,.6)] ring-1 ring-amber-200/70">
+              FLASHBACK
             </span>
           )}
         </div>
