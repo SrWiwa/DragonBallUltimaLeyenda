@@ -1608,10 +1608,15 @@ function Online({ data, invalidate, setNotice }: { data: State; invalidate: () =
       )}
 
       <p className="font-semibold text-[var(--dim)]">
-        PvP online real por turnos, igual que las batallas de historia. Solo contra perfiles
-        online creados que estén buscando partida a la vez: si no hay nadie buscando, esperas
-        en cola. Nunca contra bots. También puedes probar móvil contra PC creando un perfil
-        en cada dispositivo. La batalla se abre en su propia pantalla y no se guarda.
+        PvP online real por turnos, igual que las batallas de historia. Tu perfil y la
+        clasificación viven en el servidor online: los demás perfiles creados salen abajo
+        aunque estén desconectados. Solo juegas contra perfiles que estén buscando partida
+        a la vez: si no hay nadie buscando, esperas en cola. Nunca contra bots. También
+        puedes probar móvil contra PC creando un perfil en cada dispositivo. La batalla se
+        abre en su propia pantalla y no se guarda.
+        {profile && (data.onlineConnected
+          ? ` Conectado al servidor online${data.onlineSearching > 0 ? ` · ${data.onlineSearching} perfil(es) buscando partida ahora` : ""}.`
+          : " Conectando con el servidor online…")}
       </p>
 
       <section className="rounded-2xl bg-[var(--surface)] p-3 ring-1 ring-yellow-300/30">
@@ -1630,8 +1635,9 @@ function Online({ data, invalidate, setNotice }: { data: State; invalidate: () =
           </div>
           <p className="font-display text-3xl text-white">Buscando rival online…</p>
           <p className="font-semibold text-[var(--dim)]">
-            {profile.name}, estás en cola. En cuanto otro perfil online busque partida,
-            se abrirá la batalla a pantalla completa. Sin bots: si no hay nadie, seguirás esperando.
+            {profile.name}, estás en cola en el servidor online. En cuanto otro perfil online
+            busque partida, se abrirá la batalla a pantalla completa. Sin bots: si no hay
+            nadie, seguirás esperando.
           </p>
           <button type="button" onClick={() => cancel.mutate()} disabled={cancel.isPending}
             className="mt-3 rounded-2xl bg-red-800 px-5 py-2.5 font-bold text-white disabled:opacity-50">

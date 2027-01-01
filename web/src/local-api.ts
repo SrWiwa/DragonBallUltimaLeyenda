@@ -2,10 +2,14 @@
 // acciones del Space, pero resuelta en el navegador reutilizando el
 // catálogo y el motor puros de server/src. La partida vive en
 // localStorage de este navegador. El PvP Ranked es online real entre
-// navegadores (WebRTC P2P vía Trystero, sin servidor propio; exige perfil online creado (nombre + avatar)
-// y solo empareja perfiles online buscando partida a la vez. Cero bots):
-// matchmaking en sala pública y combate por turnos igual que el de
-// historia, con un jugador como anfitrión que resuelve los turnos.
+// navegadores contra un backend MQTT público y gratuito (brokers
+// EMQX/HiveMQ/Mosquitto, sin cuenta): los perfiles online se publican
+// como mensajes retenidos (clasificación persistente entre dispositivos),
+// la cola de matchmaking es un topic retenido con caducidad y los
+// movimientos viajan al inbox de cada perfil. Exige perfil online creado
+// (nombre + avatar) y solo empareja perfiles buscando partida. Cero bots.
+// Combate por turnos igual que el de historia, con un jugador como
+// anfitrión que resuelve los turnos.
 // La batalla PvP NO se guarda: vive solo en memoria mientras ambos están
 // conectados; al terminar/abandonar se limpia y solo quedan puntos/liga.
 //
@@ -23,9 +27,6 @@ import {
   type BattleState, type Choice, type Difficulty, type FighterInput,
 } from "./server/engine";
 import { CHAPTERS, STORY_BATTLE_EVENTS, chapterById, spouseFighters, swapSpouseCardId, type StoryFighter } from "./server/story";
-import { joinRoom as joinNostrRoom } from "trystero";
-import { joinRoom as joinMqttRoom } from "@trystero-p2p/mqtt";
-import { joinRoom as joinTorrentRoom } from "@trystero-p2p/torrent";
 import {
   MISSIONS, allMissionStates, missionById, missionClaimId, missionProgressValue,
   missionReward, missionState, type MissionProgress,
@@ -532,18 +533,234 @@ function publicProfile(p: Profile) {
   };
 }
 
-// ---- PvP online real (P2P WebRTC, perfil online obligatorio) ----
-// Sala pública de matchmaking; al emparejar, el userId menor es anfitrión
-// (lado "a") y resuelve los turnos con el mismo motor que la historia.
-// Cada dispositivo/navegador tiene su propio userId de sesión: el mismo
-// usuario puede probar móvil contra PC aunque ambos se llamen Shion.
-// La sesión vive solo en memoria: nada de batalla guardada en la partida.
-type PvpRoom = ReturnType<typeof joinNostrRoom>;
+// ---- PvP online real (backend MQTT público, perfil online obligatorio) ----
+// Sin cuenta y sin servidor propio: tres brokers MQTT públicos gratuitos
+// a la vez (EMQX, HiveMQ, Mosquitto) por WebSocket seguro. Basta que uno
+// responda en móvil y PC; los mensajes llevan id y se deduplican.
+// - profiles/<id> retenido: perfil + puntos => clasificación persistente
+//   visible en cualquier dispositivo, aunque el dueño esté offline.
+// - queue/<id> retenido con caducidad + latido: solo empareja perfiles
+//   online que estén buscando partida de verdad. Cero bots.
+// - inbox/<id>: start/move/state/resign/ping entre los dos perfiles.
+// El perfil con id menor es anfitrión (lado "a") y resuelve los turnos
+// con el mismo motor que la historia. La sesión vive solo en memoria.
+const MQTT_BROKERS = [
+  "wss://broker.emqx.io:8084/mqtt",
+  "wss://broker.hivemq.com:8884/mqtt",
+  "wss://test.mosquitto.org:8081/mqtt",
+];
+const ONLINE_NS = "srwiwa/dbul-saga1-v3";
+
+function mqttEncLen(n: number): number[] {
+  const out: number[] = [];
+  do { let b = n % 128; n = Math.floor(n / 128); if (n) b |= 128; out.push(b); } while (n);
+  return out;
+}
+function mqttEncStr(str: string): number[] {
+  const b = new TextEncoder().encode(str);
+  return [b.length >> 8, b.length & 255, ...b];
+}
+function mqttPacket(type: number, body: number[]): Uint8Array {
+  return new Uint8Array([type, ...mqttEncLen(body.length), ...body]);
+}
+
+interface MqttConn {
+  url: string; ws: WebSocket | null; connected: boolean;
+  pending: Uint8Array[]; packetId: number; retryMs: number;
+}
+type OnlineHandler = (topic: string, msg: Record<string, unknown>) => void;
+
+class OnlineBus {
+  conns: MqttConn[] = MQTT_BROKERS.map((url) => ({
+    url, ws: null, connected: false, pending: [], packetId: 1, retryMs: 1000,
+  }));
+  subs = new Set<string>();
+  handlers = new Map<string, OnlineHandler>();
+  seen = new Set<string>();
+  profiles = new Map<string, Record<string, unknown>>();
+  queueSeen = new Map<string, number>();
+  clientId = `dbul-${Math.random().toString(36).slice(2, 12)}`;
+  willTopic = "";
+  started = false;
+
+  start(willTopic: string) {
+    this.willTopic = willTopic;
+    if (this.started) return;
+    this.started = true;
+    for (const conn of this.conns) this.connect(conn);
+    setInterval(() => {
+      for (const conn of this.conns) {
+        if (conn.connected && conn.ws?.readyState === WebSocket.OPEN) {
+          conn.ws.send(mqttPacket(0xc0, [])); // PINGREQ
+        }
+      }
+    }, 30_000);
+  }
+
+  get connected() { return this.conns.some((c) => c.connected); }
+
+  connect(conn: MqttConn) {
+    let ws: WebSocket;
+    try { ws = new WebSocket(conn.url, "mqtt"); } catch { this.scheduleRetry(conn); return; }
+    conn.ws = ws;
+    ws.binaryType = "arraybuffer";
+    let buf = new Uint8Array(0);
+    ws.onopen = () => {
+      // CONNECT MQTT 3.1.1, clean session, keepalive 60, will = limpiar
+      // mi cola retenida si el dispositivo se desconecta de golpe.
+      const will = this.willTopic
+        ? [...mqttEncStr(this.willTopic), 0, 0] : [];
+      const flags = 0x02 | (this.willTopic ? 0x04 | 0x20 : 0); // clean + will + will retain
+      ws.send(mqttPacket(0x10, [
+        ...mqttEncStr("MQTT"), 4, flags, 0, 60,
+        ...mqttEncStr(this.clientId), ...will,
+      ]));
+    };
+    ws.onmessage = (ev) => {
+      const chunk = new Uint8Array(ev.data as ArrayBuffer);
+      const merged = new Uint8Array(buf.length + chunk.length);
+      merged.set(buf); merged.set(chunk, buf.length);
+      buf = merged;
+      for (;;) {
+        if (buf.length < 2) break;
+        let i = 1, mult = 1, len = 0, ok = true;
+        for (;;) {
+          if (i >= buf.length) { ok = false; break; }
+          const b = buf[i++]!;
+          len += (b & 127) * mult; mult *= 128;
+          if (!(b & 128)) break;
+        }
+        if (!ok || buf.length < i + len) break;
+        const head = buf[0]!;
+        const body = buf.slice(i, i + len);
+        buf = buf.slice(i + len);
+        this.onPacket(conn, head, body);
+      }
+    };
+    ws.onclose = () => { conn.connected = false; this.scheduleRetry(conn); };
+    ws.onerror = () => { try { ws.close(); } catch { /* noop */ } };
+  }
+
+  scheduleRetry(conn: MqttConn) {
+    if (!this.started) return;
+    setTimeout(() => this.connect(conn), conn.retryMs);
+    conn.retryMs = Math.min(30_000, conn.retryMs * 2);
+  }
+
+  onPacket(conn: MqttConn, head: number, body: Uint8Array) {
+    const type = head >> 4;
+    if (type === 2) { // CONNACK
+      if (body[1] !== 0) { try { conn.ws?.close(); } catch { /* noop */ } return; }
+      conn.connected = true;
+      conn.retryMs = 1000;
+      for (const topic of this.subs) this.sendSub(conn, topic);
+      const pending = conn.pending.splice(0);
+      for (const pkt of pending) conn.ws?.send(pkt);
+      // Al (re)conectar, republico mi perfil retenido y, si estoy en
+      // cola, también mi entrada de cola (lo hace el latido de sesión).
+      publishMyProfile(true);
+      return;
+    }
+    if (type !== 3) return; // solo PUBLISH entrante
+    const topicLen = (body[0]! << 8) | body[1]!;
+    const topic = new TextDecoder().decode(body.slice(2, 2 + topicLen));
+    let off = 2 + topicLen;
+    const qos = (head >> 1) & 3;
+    if (qos > 0) {
+      const pid = (body[off]! << 8) | body[off + 1]!;
+      off += 2;
+      if (qos === 1 && conn.ws?.readyState === WebSocket.OPEN) {
+        conn.ws.send(mqttPacket(0x40, [pid >> 8, pid & 255])); // PUBACK
+      }
+    }
+    const payload = new TextDecoder().decode(body.slice(off));
+    if (!payload) { // retained vacío = borrado
+      const id = topic.split("/").pop() ?? "";
+      if (topic.includes("/profiles/")) this.profiles.delete(id);
+      if (topic.includes("/queue/")) this.queueSeen.delete(id);
+      return;
+    }
+    let msg: Record<string, unknown>;
+    try { msg = JSON.parse(payload) as Record<string, unknown>; } catch { return; }
+    const mid = typeof msg.mid === "string" ? msg.mid : "";
+    if (mid) {
+      if (this.seen.has(mid)) return;
+      this.seen.add(mid);
+      if (this.seen.size > 4000) this.seen = new Set([...this.seen].slice(-2000));
+    }
+    if (topic.includes("/profiles/")) {
+      const id = topic.split("/").pop() ?? "";
+      if (id && msg.id === id) this.profiles.set(id, msg);
+    }
+    if (topic.includes("/queue/")) {
+      const id = topic.split("/").pop() ?? "";
+      if (id) this.queueSeen.set(id, Number(msg.exp) || 0);
+    }
+    for (const handler of this.handlers.values()) handler(topic, msg);
+  }
+
+  sendSub(conn: MqttConn, topic: string) {
+    const pid = conn.packetId = (conn.packetId % 65535) + 1;
+    conn.ws?.send(mqttPacket(0x82, [pid >> 8, pid & 255, ...mqttEncStr(topic), 1]));
+  }
+
+  subscribe(topic: string) {
+    if (this.subs.has(topic)) return;
+    this.subs.add(topic);
+    for (const conn of this.conns) if (conn.connected) this.sendSub(conn, topic);
+  }
+
+  publish(topic: string, msg: Record<string, unknown> | null, retain = false) {
+    const payload = msg ? JSON.stringify(msg) : "";
+    for (const conn of this.conns) {
+      const pid = conn.packetId = (conn.packetId % 65535) + 1;
+      const pkt = mqttPacket(0x32 | (retain ? 1 : 0), [
+        ...mqttEncStr(topic), pid >> 8, pid & 255,
+        ...new TextEncoder().encode(payload),
+      ]);
+      if (conn.connected && conn.ws?.readyState === WebSocket.OPEN) conn.ws.send(pkt);
+      else if (conn.pending.length < 200) conn.pending.push(pkt);
+    }
+  }
+}
+let onlineBus: OnlineBus | null = null;
+let lastProfilePublish = 0;
+let lastProfileJson = "";
+
+function ensureOnlineBus(save: Save): OnlineBus | null {
+  const profile = onlineProfileOf(save);
+  if (!profile) return null;
+  if (!onlineBus) onlineBus = new OnlineBus();
+  onlineBus.start(`${ONLINE_NS}/queue/${profile.id}`);
+  onlineBus.subscribe(`${ONLINE_NS}/profiles/+`);
+  onlineBus.subscribe(`${ONLINE_NS}/queue/+`);
+  publishMyProfile(false);
+  return onlineBus;
+}
+
+function publishMyProfile(force: boolean) {
+  const save = load();
+  const profile = onlineProfileOf(save);
+  if (!profile || !onlineBus) return;
+  const p = save.profile;
+  const msg = {
+    id: profile.id, name: profile.name, avatarCardId: profile.avatarCardId,
+    heroName: p.heroName, heroGender: p.heroGender,
+    points: p.rankedPoints, wins: p.wins, losses: p.losses,
+    season: p.season, updatedAt: Date.now(),
+  };
+  const json = JSON.stringify({ ...msg, updatedAt: 0 });
+  const now = Date.now();
+  if (!force && json === lastProfileJson && now - lastProfilePublish < 120_000) return;
+  lastProfileJson = json;
+  lastProfilePublish = now;
+  onlineBus.profiles.set(profile.id, msg);
+  onlineBus.publish(`${ONLINE_NS}/profiles/${profile.id}`,
+    { ...msg, mid: `prof-${profile.id}-${now}` }, true);
+}
+
 interface PvpSession {
-  rooms: PvpRoom[];
-  selfIds: string[];
-  peerId: string | null;
-  peerTransport: number;
+  cleanup: () => void;
   side: "a" | "b";
   battleId: number;
   opponentName: string;
@@ -557,6 +774,7 @@ interface PvpSession {
   oppChoice: Choice | null;
   rewarded: boolean;
   lastOppAt: number;
+  acked: boolean;
   send: (msg: Record<string, unknown>) => void;
 }
 let pvpSession: PvpSession | null = null;
@@ -623,13 +841,13 @@ function finishPvpSession(sess: PvpSession) {
     sess.state.log.push(`¡Bola de Dragón! Ahora tienes ${p.dragonBalls}/7.`);
   }
   store(save);
-  setTimeout(() => { for (const r of sess.rooms) void r.leave().catch(() => {}); }, 1000);
+  publishMyProfile(true); // puntos/historial nuevos a la clasificación
 }
 
 function clearPvpSession() {
   const sess = pvpSession;
   pvpSession = null;
-  if (sess) setTimeout(() => { for (const r of sess.rooms) void r.leave().catch(() => {}); }, 350);
+  if (sess) sess.cleanup();
   const save = load();
   if (save.pvp) { save.pvp = null; store(save); }
 }
@@ -655,93 +873,103 @@ async function startPvpQueue(save: Save): Promise<PvpSession> {
   const myTeam = teamInputs(save);
   const myProfile = onlineProfileOf(save);
   if (!myProfile) throw new Error("Crea tu perfil online antes de jugar PvP.");
+  const bus = ensureOnlineBus(save);
+  if (!bus) throw new Error("Crea tu perfil online antes de jugar PvP.");
   const myName = myProfile.name;
   const myPoints = save.profile.rankedPoints;
-  // Tres vías de señalización a la vez (Nostr + MQTT + Torrent): basta
-  // que una responda en móvil y PC para emparejar. La primera vía que
-  // conecta con un perfil válido manda; el resto se ignora.
-  const roomId = "ranked-lobby-v2-perfil-online";
-  const rooms = [
-    joinNostrRoom({ appId: "srwiwa/dragon-ball-ultima-leyenda" }, roomId),
-    joinMqttRoom({ appId: "srwiwa/dragon-ball-ultima-leyenda" }, roomId),
-    joinTorrentRoom({ appId: "srwiwa/dragon-ball-ultima-leyenda" }, roomId),
-  ] as PvpRoom[];
-  const actions = rooms.map((r) => r.makeAction<Record<string, unknown>>("pvp"));
+  const myQueueTopic = `${ONLINE_NS}/queue/${myProfile.id}`;
+  const myInboxTopic = `${ONLINE_NS}/inbox/${myProfile.id}`;
+  bus.subscribe(myInboxTopic);
+  publishMyProfile(true);
+
+  let seq = 0;
   const sess: PvpSession = {
-    rooms, selfIds: rooms.map(() => ""), peerId: null, peerTransport: -1, side: "a",
+    cleanup: () => {},
+    side: "a",
     battleId: Date.now() % 1_000_000_000,
-    opponentName: "", opponentAvatar: "shion", opponentOnlineId: "", opponentPoints: myPoints,
+    opponentName: "", opponentAvatar: "shion", opponentOnlineId: "",
+    opponentPoints: myPoints,
     state: null, status: "queue", won: null,
     myChoice: null, oppChoice: null, rewarded: false,
-    lastOppAt: Date.now(),
+    lastOppAt: Date.now(), acked: false,
     send: (msg) => {
-      if (sess.peerId && sess.peerTransport >= 0) {
-        void actions[sess.peerTransport]!.send({ ...msg, to: sess.peerId }).catch(() => {});
-      } else {
-        for (const a of actions) void a.send({ ...msg, to: "" }).catch(() => {});
-      }
+      if (!sess.opponentOnlineId) return;
+      bus.publish(`${ONLINE_NS}/inbox/${sess.opponentOnlineId}`, {
+        ...msg, from: myProfile.id, battleId: sess.battleId,
+        mid: `${myProfile.id}-${sess.battleId}-${++seq}-${Date.now()}`,
+      });
     },
   };
-  const hello = () => sess.send({ t: "hello", profile: myProfile, name: myName, points: myPoints, team: myTeam });
-  rooms.forEach((room, transport) => {
-    room.onUserJoin(() => { if (sess.status === "queue") hello(); });
-    room.onUserLeave(({ userId }) => {
-      if (sess.peerTransport !== transport || sess.peerId !== userId
-        || sess.status !== "active" || !sess.state) return;
-      sess.state.winner = sess.side;
-      sess.state.log.push(`${sess.opponentName} se ha desconectado. ¡Victoria PvP!`);
-      finishPvpSession(sess);
-    });
-    actions[transport]!.onMessage((msg, { userId }) => {
-    if (pvpSession !== sess || !msg || typeof msg !== "object") return;
-    if (msg.to && msg.to !== sess.selfIds[transport]) return;
-    if (sess.peerId && (userId !== sess.peerId || transport !== sess.peerTransport)) return;
+
+  const publishQueue = () => {
+    if (sess.status !== "queue") return;
+    bus.publish(myQueueTopic, {
+      profile: myProfile, name: myName, points: myPoints, team: myTeam,
+      exp: Date.now() + 20_000,
+      mid: `queue-${myProfile.id}-${Date.now()}`,
+    }, true);
+  };
+  const clearQueue = () => bus.publish(myQueueTopic, null, true);
+
+  const matchWith = (oppProfile: OnlineProfileMsg, oppTeam: FighterInput[], oppPoints: number) => {
+    sess.opponentName = oppProfile.name;
+    sess.opponentAvatar = oppProfile.avatarCardId;
+    sess.opponentOnlineId = oppProfile.id;
+    sess.opponentPoints = oppPoints;
+    sess.side = myProfile.id < oppProfile.id ? "a" : "b";
+    sess.status = "active";
     sess.lastOppAt = Date.now();
-    if (msg.t === "hello" && sess.status === "queue") {
+    clearQueue();
+    if (sess.side === "a") {
+      sess.state = createBattle(myTeam, oppTeam);
+      sess.send({ t: "start", profile: myProfile, name: myName, points: myPoints, state: sess.state });
+    }
+    // Lado "b": el anfitrión manda el start a mi inbox; si no llega en
+    // 15 s (rival ya emparejado con otro), vuelvo a la cola.
+  };
+
+  const handler: OnlineHandler = (topic, msg) => {
+    if (pvpSession !== sess) return;
+    if (topic.startsWith(`${ONLINE_NS}/queue/`) && sess.status === "queue") {
       const oppProfile = sanitizeOnlineProfile(msg.profile);
       const oppTeam = sanitizeTeam(msg.team);
-      // Solo perfiles online creados y buscando partida. Sin perfil
-      // válido no hay emparejamiento: cero bots y cero clientes viejos.
+      // Solo perfiles online creados y buscando partida ahora mismo
+      // (cola retenida sin caducar). Sin perfil válido no hay combate:
+      // cero bots y cero clientes viejos.
       if (!oppProfile || oppProfile.id === myProfile.id || oppTeam.length === 0) return;
-      sess.peerId = userId;
-      sess.peerTransport = transport;
-      sess.opponentName = oppProfile.name;
-      sess.opponentAvatar = oppProfile.avatarCardId;
-      sess.opponentOnlineId = oppProfile.id;
-      sess.opponentPoints = Math.max(0, Math.round(Number(msg.points) || 1000));
-      sess.side = myProfile.id < oppProfile.id ? "a" : "b";
-      sess.status = "active";
-      if (sess.side === "a") {
-        sess.state = createBattle(myTeam, oppTeam);
-        // Hello también como anfitrión: si el rival aún está en cola
-        // (entró antes y no ha recibido nuestro hello), así se empareja
-        // en su lado antes de que le llegue el start.
-        hello();
-        sess.send({ t: "start", battleId: sess.battleId, profile: myProfile, name: myName, points: myPoints, state: sess.state });
-      } else {
-        hello(); // el anfitrión crea la batalla y manda el estado inicial
-      }
-    } else if (msg.t === "start" && !sess.state && sess.status !== "finished") {
-      // Aceptar el start también desde cola: el anfitrión puede ser el
-      // segundo en entrar y mandar el start antes de que procesemos su
-      // hello. Sin esto, móvil/PC se quedaban sin emparejar según el
-      // orden de userId.
+      if (Number(msg.exp) < Date.now()) return;
+      matchWith(oppProfile, oppTeam, Math.max(0, Math.round(Number(msg.points) || 1000)));
+      return;
+    }
+    if (topic !== myInboxTopic) return;
+    const from = typeof msg.from === "string" ? msg.from : "";
+    if (!from || from === myProfile.id) return;
+    if (sess.opponentOnlineId && from !== sess.opponentOnlineId) return;
+    if (msg.t === "start" && sess.status !== "finished" && !sess.state) {
       const oppProfile = sanitizeOnlineProfile(msg.profile);
-      if (!oppProfile || oppProfile.id === myProfile.id) return;
+      if (!oppProfile || oppProfile.id !== from) return;
       const state = msg.state as BattleState;
       if (!state?.a?.fighters?.length || !state?.b?.fighters?.length) return;
       if (![...state.a.fighters, ...state.b.fighters].every((f) => inCatalog(f.cardId))) return;
-      sess.peerId = userId;
-      sess.peerTransport = transport;
-      sess.side = "b";
-      sess.status = "active";
-      sess.state = state;
-      sess.battleId = Number(msg.battleId) || sess.battleId;
       sess.opponentName = oppProfile.name;
       sess.opponentAvatar = oppProfile.avatarCardId;
       sess.opponentOnlineId = oppProfile.id;
       sess.opponentPoints = Math.max(0, Math.round(Number(msg.points) || sess.opponentPoints));
+      sess.side = "b";
+      sess.status = "active";
+      sess.state = state;
+      sess.battleId = Number(msg.battleId) || sess.battleId;
+      sess.lastOppAt = Date.now();
+      clearQueue();
+      sess.send({ t: "ack" });
+      return;
+    }
+    if (Number(msg.battleId) !== sess.battleId) return;
+    sess.lastOppAt = Date.now();
+    if (msg.t === "ack" && sess.side === "a") {
+      sess.acked = true;
     } else if (msg.t === "move" && sess.side === "a" && sess.status === "active") {
+      sess.acked = true;
       sess.oppChoice = msg.choice as Choice;
       hostResolve(sess);
     } else if (msg.t === "state" && sess.side === "b" && sess.status === "active") {
@@ -755,12 +983,93 @@ async function startPvpQueue(save: Save): Promise<PvpSession> {
       sess.state.log.push(`${sess.opponentName} abandona el combate PvP.`);
       finishPvpSession(sess);
     }
-    });
-  });
-  const selfs = await Promise.all(rooms.map((r) => r.getSelf().catch(() => null)));
-  sess.selfIds = selfs.map((x) => x?.userId ?? "");
-  hello();
+    // "ping": solo refresca lastOppAt (rival sigue conectado).
+  };
+  bus.handlers.set(myInboxTopic, handler);
+
+  const heartbeat = setInterval(() => {
+    if (pvpSession !== sess) return;
+    if (sess.status === "queue") { publishQueue(); return; }
+    if (sess.status !== "active") return;
+    sess.send({ t: "ping" });
+    const silentMs = Date.now() - sess.lastOppAt;
+    if (!sess.state && silentMs > 15_000) {
+      // Emparejado como invitado pero el anfitrión no manda el start:
+      // de vuelta a la cola a buscar otro perfil.
+      sess.status = "queue";
+      sess.opponentOnlineId = ""; sess.opponentName = "";
+      sess.battleId = Date.now() % 1_000_000_000;
+      sess.lastOppAt = Date.now();
+      publishQueue();
+    } else if (sess.state && sess.side === "a" && !sess.acked && silentMs > 15_000) {
+      sess.status = "queue";
+      sess.state = null;
+      sess.opponentOnlineId = ""; sess.opponentName = "";
+      sess.battleId = Date.now() % 1_000_000_000;
+      sess.lastOppAt = Date.now();
+      publishQueue();
+    } else if (sess.state && silentMs > 60_000 && !sess.state.winner) {
+      sess.state.winner = sess.side;
+      sess.state.log.push(`${sess.opponentName} se ha desconectado. ¡Victoria PvP!`);
+      finishPvpSession(sess);
+    }
+  }, 5_000);
+
+  sess.cleanup = () => {
+    clearInterval(heartbeat);
+    bus.handlers.delete(myInboxTopic);
+    clearQueue();
+  };
+
+  publishQueue();
   return sess;
+}
+
+
+function leaderboardRows(save: Save) {
+  const p = save.profile;
+  const bus = ensureOnlineBus(save);
+  const rows = new Map<string, {
+    name: string; heroName: string | null; avatarCardId: string;
+    points: number; wins: number; losses: number; isYou: boolean;
+    heroGender: "chico" | "chica";
+  }>();
+  if (bus) {
+    for (const raw of bus.profiles.values()) {
+      const prof = sanitizeOnlineProfile(raw);
+      if (!prof) continue;
+      if (raw.season !== p.season) continue;
+      if (Date.now() - (Number(raw.updatedAt) || 0) > 90 * 24 * 3600_000) continue;
+      rows.set(prof.id, {
+        name: prof.name,
+        heroName: typeof raw.heroName === "string" ? raw.heroName : null,
+        avatarCardId: prof.avatarCardId,
+        points: Math.max(0, Math.round(Number(raw.points) || 1000)),
+        wins: Math.max(0, Math.round(Number(raw.wins) || 0)),
+        losses: Math.max(0, Math.round(Number(raw.losses) || 0)),
+        isYou: prof.id === p.onlineId,
+        heroGender: raw.heroGender === "chica" ? "chica" : "chico",
+      });
+    }
+  }
+  if (p.onlineId && p.onlineName && p.onlineAvatar) {
+    rows.set(p.onlineId, {
+      name: p.onlineName, heroName: p.heroName, avatarCardId: p.onlineAvatar,
+      points: p.rankedPoints, wins: p.wins, losses: p.losses,
+      isYou: true, heroGender: p.heroGender,
+    });
+  }
+  return [...rows.values()].sort((a, b) => b.points - a.points || b.wins - a.wins).slice(0, 50);
+}
+
+function onlineSearchingCount(save: Save): number {
+  if (!onlineBus) return 0;
+  const now = Date.now();
+  let n = 0;
+  for (const [id, exp] of onlineBus.queueSeen) {
+    if (id !== save.profile.onlineId && exp > now) n += 1;
+  }
+  return n;
 }
 
 export const api = {
@@ -791,9 +1100,9 @@ export const api = {
       inQueue: pvpSession?.status === "queue"
         || (pvpSession?.status === "active" && !pvpSession.state),
       pvp,
-      leaderboard: p.onlineName && p.onlineAvatar
-        ? [{ name: p.onlineName, heroName: p.heroName, avatarCardId: p.onlineAvatar, points: p.rankedPoints, wins: p.wins, losses: p.losses, isYou: true, heroGender: p.heroGender }]
-        : [],
+      leaderboard: leaderboardRows(save),
+      onlineConnected: !!onlineBus?.connected,
+      onlineSearching: onlineSearchingCount(save),
     };
   },
 
@@ -1142,10 +1451,12 @@ export const api = {
     save.profile.onlineName = name;
     save.profile.onlineAvatar = args.avatarCardId;
     store(save);
+    ensureOnlineBus(save);
+    publishMyProfile(true); // entra ya en la clasificación online
     return { ok: true, profile: onlineProfileOf(save) };
   },
 
-  // PvP online real P2P: cola solo entre perfiles online creados.
+  // PvP online real (backend MQTT): cola solo entre perfiles online creados.
   // Sin rival buscando partida no hay combate: nada de bots ni IA.
   async pvpJoin(_args: Record<string, never>) {
     const save = load();
