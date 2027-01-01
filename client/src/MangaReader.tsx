@@ -163,7 +163,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
     <section className="flex h-full min-h-0 flex-col gap-3" aria-label="Lector manga">
       {/* Viñeta: marco manga grueso, fondo fijo, tocar para avanzar */}
       <div ref={panelRef} role="button" tabIndex={0}
-        aria-label={`${panel.flashback ? "Flashback. " : ""}${isLast
+        aria-label={`${isLast
           ? `Última viñeta. ${speaker}: ${render(panel.text)}`
           : `Viñeta ${idx + 1} de ${total}. Toca para avanzar. ${speaker}: ${render(panel.text)}`}`}
         onClick={() => { if (!isLast) go(idx + 1); }}
@@ -280,11 +280,6 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
             </div>
           )}
 
-          {panel.flashback && (
-            <span className="font-display absolute bottom-16 left-3 z-[8] -rotate-2 bg-[#2b1d0e] px-2.5 py-1 text-sm tracking-[.22em] text-amber-100 shadow-[3px_3px_0_rgba(0,0,0,.6)] ring-1 ring-amber-200/70">
-              FLASHBACK
-            </span>
-          )}
           {!isLast && (
             <span aria-hidden className="absolute bottom-32 right-3 z-[8] rounded-full bg-black/65 px-2.5 py-0.5 text-xs font-black text-white ring-1 ring-white/40">
               Toca para seguir ▸

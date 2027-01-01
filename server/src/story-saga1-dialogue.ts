@@ -3,12 +3,12 @@ export interface StoryScene { title: string; flashback?: boolean; lines: StoryLi
 export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
   "1": [
     {
-      "title": "Flashback: el exterminio",
+      "title": "El exterminio",
       "flashback": true,
       "lines": [
         {
           "speaker": "Narración",
-          "text": "Blanco y negro. El planeta saiyan arde en unas zonas y se congela en otras. Las naves de Glacier cubren el cielo; soldados de muchas razas ocupan las plataformas de despegue."
+          "text": "El planeta saiyan arde en unas zonas y se congela en otras. Las naves de Glacier cubren el cielo; soldados de muchas razas ocupan las plataformas de despegue."
         },
         {
           "speaker": "Glacier",
@@ -783,7 +783,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
       "lines": [
         {
           "speaker": "Narración",
-          "text": "Genbu los lleva a un torneo grande con humanos randoms, sin peso en la historia. Sabe que exponerse tiene riesgo, pero también que los chavales necesitan pelear delante de gente sin perder el control. Usan nombres de alumnos de la Escuela Tortuga y Shara mantiene la cola oculta."
+          "text": "Genbu los lleva a un torneo grande, lleno de luchadores humanos desconocidos. Sabe que exponerse tiene riesgo, pero también que los chavales necesitan pelear delante de gente sin perder el control. Usan nombres de alumnos de la Escuela Tortuga y Shara mantiene la cola oculta."
         },
         {
           "speaker": "Narración",
@@ -925,7 +925,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Antes de llegar a Glacier, el escuadrón los separa y los pone a prueba. No es una batalla final contra ellos: Zargon quiere comprobar cuánto han crecido y Glacier quiere verlos llegar agotados. Los chavales consiguen pasar, pero llegan heridos y cansados. El escuadrón se retira por orden de Glacier, que quiere encargarse personalmente."
+          "text": "Antes de llegar a Glacier, el escuadrón los separa y los pone a prueba. Zargon quiere comprobar cuánto han crecido y Glacier quiere verlos llegar agotados. Los chavales consiguen pasar, pero llegan heridos y cansados. El escuadrón se retira por orden de Glacier, que quiere encargarse personalmente."
         }
       ]
     }
@@ -1028,7 +1028,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "No hay tiempo para resolverlo. Tampoco para perdonar a Ren o a Shion en ese momento. La verdad llega tarde y duele, pero llega antes de la batalla final."
+          "text": "No hay tiempo para resolverlo. Tampoco para perdonar a Ren o a Shion en ese momento. La verdad llega tarde y duele, pero llega antes de enfrentarse a Glacier."
         }
       ]
     }
@@ -1135,7 +1135,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Es la primera vez que se escucha ese término. Shion no lo ha aprendido de Daikon ni de ningún libro: lo nombra él, en ese momento, como si la rabia le hubiera dado un nombre a lo que es. Es el equivalente al Super Saiyan de la leyenda saiyan, como Broly: pelo y cola verdes, rabia pura."
+          "text": "Es la primera vez que se escucha ese término. Shion no lo ha aprendido de Daikon ni de ningún libro: lo nombra él, en ese momento, como si la rabia le hubiera dado un nombre a lo que es. Pelo y cola verdes, rabia pura: el Super Saiyan de la leyenda saiyan."
         },
         {
           "speaker": "Daikon",
@@ -1190,14 +1190,6 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         {
           "speaker": "Narración",
           "text": "Shion mira la Tierra que casi pierde. Ya no es solo el chaval que huía ni el conquistador que Daikon intentó mantener vivo. Tampoco es un héroe hecho. Es un saiyan que ha empezado a humanizarse y que acaba de perder a dos amigos por defender su nuevo hogar."
-        },
-        {
-          "speaker": "Narración",
-          "text": "Fin de la Saga 1."
-        },
-        {
-          "speaker": "Narración",
-          "text": "---"
         }
       ]
     }

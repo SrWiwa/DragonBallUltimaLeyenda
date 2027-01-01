@@ -6,7 +6,7 @@ export const STORY_ARCS = [{ arc: 1, title: "Saga 1 · El último saiyan", from:
 export const CHAPTERS: Chapter[] = [
   {
     "id": 1,
-    "title": "Flashback: el exterminio",
+    "title": "El exterminio",
     "arc": 1,
     "arcTitle": "Saga 1 · El último saiyan",
     "kind": "Historia",
