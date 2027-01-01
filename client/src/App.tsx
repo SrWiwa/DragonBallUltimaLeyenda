@@ -67,9 +67,16 @@ export function App() {
   const [zoom, setZoom] = useState<ZoomState | null>(null);
   const [detail, setDetail] = useState<CardDef | null>(null);
   const [soundOn, setSoundOn] = useState(music.enabled);
+  const [masInitialView, setMasInitialView] = useState<"hub" | "pvp">("hub");
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ["state"] });
 
-  const inBattle = !!battle;
+  const inBattle = !!battle || stateQ.data?.pvp?.status === "active";
+  const pvpLive = !!stateQ.data?.inQueue || stateQ.data?.pvp?.status === "active";
+  useEffect(() => {
+    if (!pvpLive) return;
+    const t = setInterval(() => queryClient.invalidateQueries({ queryKey: ["state"] }), 1000);
+    return () => clearInterval(t);
+  }, [pvpLive, queryClient]);
   useEffect(() => { music.setMode(inBattle ? "battle" : "menu"); }, [inBattle]);
   useEffect(() => {
     const unlock = () => { if (music.enabled) music.setMode(inBattle ? "battle" : "menu"); };
@@ -136,6 +143,14 @@ export function App() {
   };
 
   if (!heroName) return <Onboarding onDone={invalidate} />;
+
+  // Batalla PvP en su propia pantalla completa, fuera del menú PvP.
+  if (data.pvp) {
+    return (
+      <PvPBattleScreen data={data} invalidate={invalidate} setNotice={setNotice}
+        onExit={() => { setMasInitialView("pvp"); setTab("mas"); }} />
+    );
+  }
 
   if (battle) {
     if (battle.mode !== "story" && playerTeam.length === 0) {
@@ -217,7 +232,7 @@ export function App() {
         {tab === "invocar" && <Summon data={data} invalidate={invalidate} setNotice={setNotice} openZoom={openZoom} />}
         {tab === "misiones" && <RewardsPanel data={data} invalidate={invalidate} setNotice={setNotice} />}
         {tab === "mas" && (
-          <MasHub data={data} invalidate={invalidate} setNotice={setNotice}
+          <MasHub key={masInitialView} initialView={masInitialView} data={data} invalidate={invalidate} setNotice={setNotice}
             startBattle={setBattle} openZoom={openZoom} openInfo={setDetail} />
         )}
       </main>
@@ -376,11 +391,12 @@ function HomeTab({ data }: {
   );
 }
 
-function MasHub({ data, invalidate, setNotice, startBattle, openZoom, openInfo }: {
+function MasHub({ data, invalidate, setNotice, startBattle, openZoom, openInfo, initialView = "hub" }: {
   data: State; invalidate: () => void; setNotice: (s: string) => void;
   startBattle: (b: BattleSession) => void; openZoom: (c: CardDef) => void; openInfo: (c: CardDef) => void;
+  initialView?: "hub" | "pvp";
 }) {
-  const [view, setView] = useState<"hub" | "pvp" | "entrenar" | "mazo" | "misiones" | "partida">("hub");
+  const [view, setView] = useState<"hub" | "pvp" | "entrenar" | "mazo" | "misiones" | "partida">(initialView);
   if (view !== "hub") {
     return (
       <div className="flex h-full min-h-0 flex-col">
@@ -1490,29 +1506,79 @@ function Training({ data, startBattle }: { data: State; startBattle: (b: BattleS
   );
 }
 
+function OnlineAvatar({ cardId, heroName, className = "h-14 w-14" }: {
+  cardId: string; heroName: string | null; className?: string;
+}) {
+  const card = getCard(cardId);
+  return (
+    <span className={`relative block shrink-0 overflow-hidden rounded-full bg-black/40 ring-2 ring-amber-300 ${className}`}
+      role="img" aria-label={`Avatar de ${cardName(card, heroName)}`}>
+      <CharacterArt card={card} heroName={heroName} showLabel={false} className="h-full w-full" />
+    </span>
+  );
+}
+
+function OnlineProfileForm({ data, invalidate, setNotice, onDone }: {
+  data: State; invalidate: () => void; setNotice: (s: string) => void; onDone?: () => void;
+}) {
+  const current = data.profile.onlineProfile;
+  const [name, setName] = useState(current?.name ?? "");
+  const [avatarCardId, setAvatarCardId] = useState(current?.avatarCardId ?? "shion");
+  const saveProfile = useMutation({
+    mutationFn: () => api.createOnlineProfile({ name: name.trim(), avatarCardId }),
+    onSuccess: () => { invalidate(); setNotice(""); onDone?.(); },
+    onError: (e) => setNotice(e instanceof Error ? e.message : String(e)),
+  });
+  return (
+    <section className="space-y-3 rounded-3xl bg-[var(--surface)] p-4 ring-1 ring-amber-300/40" aria-label="Crear perfil online">
+      <div>
+        <h2 className="font-display text-2xl text-yellow-200">
+          {current ? "Editar perfil online" : "Crea tu perfil online"}
+        </h2>
+        <p className="font-semibold text-[var(--dim)]">
+          Antes de jugar PvP necesitas tu perfil online: elige tu nombre y tu avatar.
+          Solo jugarás contra perfiles online creados que estén buscando partida. Sin bots.
+        </p>
+      </div>
+      <label className="block font-bold text-white">
+        Nombre online
+        <input value={name} onChange={(e) => setName(e.target.value.slice(0, 18))}
+          maxLength={18} autoComplete="nickname" placeholder="Tu nombre online"
+          className="mt-1 w-full rounded-2xl bg-black/45 px-4 py-3 text-lg font-bold text-white ring-1 ring-white/25 outline-none focus:ring-2 focus:ring-amber-300" />
+      </label>
+      <div>
+        <p className="mb-2 font-bold text-white">Avatar · elige uno de los {CARDS.length} iconos</p>
+        <div className="grid max-h-72 grid-cols-4 gap-2 overflow-y-auto pr-1 sm:grid-cols-6" role="radiogroup" aria-label="Avatar online">
+          {CARDS.map((card) => {
+            const selected = avatarCardId === card.id;
+            const label = cardName(card, data.profile.heroName);
+            return (
+              <button key={card.id} type="button" role="radio" aria-checked={selected}
+                aria-label={`Avatar ${label}`} title={label}
+                onClick={() => setAvatarCardId(card.id)}
+                className={`flex min-w-0 flex-col items-center gap-1 rounded-2xl p-1.5 font-bold transition active:scale-95 ${
+                  selected ? "bg-amber-400/25 ring-2 ring-amber-300" : "bg-black/25 ring-1 ring-white/10"}`}>
+                <OnlineAvatar cardId={card.id} heroName={data.profile.heroName} className="h-14 w-14 sm:h-16 sm:w-16" />
+                <span className="w-full truncate text-center text-[11px] leading-tight text-white">{label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      <button type="button" disabled={saveProfile.isPending || name.trim().length < 2}
+        onClick={() => saveProfile.mutate()}
+        className="w-full rounded-3xl bg-gradient-to-r from-orange-500 to-fuchsia-600 py-3.5 text-lg font-bold text-white disabled:opacity-50">
+        {saveProfile.isPending ? "Guardando perfil…" : current ? "Guardar perfil online" : "Crear perfil online"}
+      </button>
+    </section>
+  );
+}
+
 function Online({ data, invalidate, setNotice }: { data: State; invalidate: () => void; setNotice: (s: string) => void }) {
-  const pvp = data.pvp;
-  const join = useMutation({ mutationFn: () => api.pvpJoin({}), onSuccess: invalidate, onError: (e) => setNotice(String(e)) });
-  const cancel = useMutation({ mutationFn: () => api.pvpCancel({}), onSuccess: invalidate, onError: (e) => setNotice(String(e)) });
-  const move = useMutation({
-    mutationFn: (choice: Choice) => api.pvpMove({ battleId: pvp!.battleId, choice }),
-    onSuccess: invalidate, onError: (e) => setNotice(String(e)),
-  });
-  const resign = useMutation({
-    mutationFn: () => api.pvpResign({ battleId: pvp!.battleId }),
-    onSuccess: invalidate, onError: (e) => setNotice(String(e)),
-  });
-  const claim = useMutation({
-    mutationFn: () => api.pvpClaim({ battleId: pvp!.battleId }),
-    onSuccess: invalidate, onError: (e) => setNotice(String(e)),
-  });
-  const battleState = pvp ? (JSON.parse(pvp.stateJson) as BattleState) : null;
-  const active = pvp?.status === "active";
-  useEffect(() => {
-    if (!data.inQueue && !active) return;
-    const t = setInterval(invalidate, 1000);
-    return () => clearInterval(t);
-  }, [data.inQueue, active, invalidate]);
+  const [editingProfile, setEditingProfile] = useState(false);
+  const profile = data.profile.onlineProfile;
+  const join = useMutation({ mutationFn: () => api.pvpJoin({}), onSuccess: invalidate, onError: (e) => setNotice(e instanceof Error ? e.message : String(e)) });
+  const cancel = useMutation({ mutationFn: () => api.pvpCancel({}), onSuccess: invalidate, onError: (e) => setNotice(e instanceof Error ? e.message : String(e)) });
 
   return (
     <div className="h-full space-y-4 overflow-y-auto pb-4 pr-1">
@@ -1522,12 +1588,30 @@ function Online({ data, invalidate, setNotice }: { data: State; invalidate: () =
         <div className="rounded-2xl bg-[var(--surface)] p-3 ring-1 ring-white/10"><p className="font-display text-2xl text-orange-300">{data.profile.rankedPoints}</p><p className="text-xs font-bold text-[var(--dim)]">Puntos · temp. {data.profile.season}</p></div>
         <div className="rounded-2xl bg-[var(--surface)] p-3 ring-1 ring-white/10"><p className="font-display text-2xl text-orange-300">{data.profile.wins}V · {data.profile.losses}D</p><p className="text-xs font-bold text-[var(--dim)]">Historial</p></div>
       </section>
+
+      {!profile || editingProfile ? (
+        <OnlineProfileForm data={data} invalidate={invalidate} setNotice={setNotice}
+          onDone={() => setEditingProfile(false)} />
+      ) : (
+        <section className="flex items-center gap-3 rounded-3xl bg-[var(--surface)] p-4 ring-1 ring-amber-300/35" aria-label="Tu perfil online">
+          <OnlineAvatar cardId={profile.avatarCardId} heroName={data.profile.heroName} className="h-16 w-16" />
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-black uppercase tracking-wide text-amber-200">Tu perfil online</p>
+            <p className="truncate font-display text-3xl leading-tight text-white">{profile.name}</p>
+            <p className="font-semibold text-[var(--dim)]">Avatar: {cardName(getCard(profile.avatarCardId), data.profile.heroName)}</p>
+          </div>
+          <button type="button" onClick={() => setEditingProfile(true)}
+            className="shrink-0 rounded-2xl bg-white/10 px-4 py-2.5 font-bold text-white ring-1 ring-white/25">
+            Editar
+          </button>
+        </section>
+      )}
+
       <p className="font-semibold text-[var(--dim)]">
-        PvP online real por turnos contra otra persona conectada, igual que las batallas de historia.
-        También puedes probar móvil contra PC siendo el mismo usuario: cada dispositivo entra como jugador distinto, aunque ambos se llamen igual.
-        Ambos tenéis que estar en línea: la batalla no se guarda. Si tu rival no mueve en 60 s, puedes reclamar la victoria.
-        Todo combate da zeni y gemas, y rara vez una Bola de Dragón.
-        Rangos: Novato → Bronce → Plata → Oro → Platino → Diamante → Leyenda. Cada mes, nueva temporada.
+        PvP online real por turnos, igual que las batallas de historia. Solo contra perfiles
+        online creados que estén buscando partida a la vez: si no hay nadie buscando, esperas
+        en cola. Nunca contra bots. También puedes probar móvil contra PC creando un perfil
+        en cada dispositivo. La batalla se abre en su propia pantalla y no se guarda.
       </p>
 
       <section className="rounded-2xl bg-[var(--surface)] p-3 ring-1 ring-yellow-300/30">
@@ -1535,76 +1619,140 @@ function Online({ data, invalidate, setNotice }: { data: State; invalidate: () =
         <p className="font-semibold leading-6 text-white/90">
           Victoria: +25 gemas y +2.500 zeni · Derrota: +10 gemas y +800 zeni.
           Al subir de rango: bonus de gemas y zeni, y desde Oro una Bola de Dragón
-          por hito de rango (tienes {data.profile.dragonBalls}/7). Rivales de nivel
-          parejo a tu equipo y a tu rango.
+          por hito de rango (tienes {data.profile.dragonBalls}/7).
         </p>
       </section>
 
-      {pvp && battleState ? (
-        <section className="fixed inset-0 z-[60] space-y-3 overflow-y-auto bg-[var(--bg)] p-3 pb-8">
-          <h2 className="font-display text-2xl text-white">
-            {active ? `Combate contra ${pvp.opponentName}` : pvp.won ? `¡Ganaste a ${pvp.opponentName}!` : `Perdiste contra ${pvp.opponentName}`}
-          </h2>
-          <Arena
-            state={battleState} mySide={pvp.side} scene="torneo"
-            onChoice={active ? (c) => move.mutate(c) : undefined}
-            busy={move.isPending}
-            waitingText={active && pvp.waitingOpponent && battleState.pendingSwitch !== pvp.side
-              ? `Movimiento enviado. Esperando a ${pvp.opponentName}…` : undefined}
-          />
-          {active && (
-            <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => claim.mutate()} className="rounded-2xl bg-sky-700 px-4 py-2.5 font-bold text-white">
-                Reclamar victoria (rival sin mover 60 s)
-              </button>
-              <button type="button" onClick={() => resign.mutate()} className="rounded-2xl bg-red-800 px-4 py-2.5 font-bold text-white">
-                Abandonar combate
-              </button>
-            </div>
-          )}
-          {!active && (
-            <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => cancel.mutate()} disabled={cancel.isPending}
-                className="flex-1 rounded-2xl bg-white/10 px-4 py-3 font-bold text-white ring-1 ring-white/25 disabled:opacity-50">
-                Salir y limpiar resultado
-              </button>
-              <button type="button" onClick={() => join.mutate()} disabled={join.isPending}
-                className="flex-1 rounded-2xl bg-[var(--accent)] px-4 py-3 font-bold text-white disabled:opacity-50">
-                Buscar otro rival PvP
-              </button>
-            </div>
-          )}
-        </section>
-      ) : data.inQueue ? (
-        <section className="rounded-3xl bg-[var(--surface)] p-4 text-center ring-1 ring-white/10">
-          <p className="font-display text-2xl text-white">Buscando rival…</p>
-          <p className="font-semibold text-[var(--dim)]">En cuanto otra persona entre en la cola, empezará vuestro combate a pantalla completa. Mantén el juego abierto.</p>
-          <button type="button" onClick={() => cancel.mutate()} className="mt-3 rounded-2xl bg-red-800 px-5 py-2.5 font-bold text-white">
+      {profile && !editingProfile && (data.inQueue ? (
+        <section className="rounded-3xl bg-[var(--surface)] p-4 text-center ring-1 ring-white/10" aria-live="polite">
+          <div className="mb-2 flex justify-center">
+            <OnlineAvatar cardId={profile.avatarCardId} heroName={data.profile.heroName} className="h-20 w-20" />
+          </div>
+          <p className="font-display text-3xl text-white">Buscando rival online…</p>
+          <p className="font-semibold text-[var(--dim)]">
+            {profile.name}, estás en cola. En cuanto otro perfil online busque partida,
+            se abrirá la batalla a pantalla completa. Sin bots: si no hay nadie, seguirás esperando.
+          </p>
+          <button type="button" onClick={() => cancel.mutate()} disabled={cancel.isPending}
+            className="mt-3 rounded-2xl bg-red-800 px-5 py-2.5 font-bold text-white disabled:opacity-50">
             Salir de la cola
           </button>
         </section>
       ) : (
         <button type="button" onClick={() => join.mutate()} disabled={join.isPending || data.team.length === 0}
           className="anim-aura flex w-full items-center justify-center gap-2 rounded-3xl bg-gradient-to-r from-orange-500 to-fuchsia-600 py-4 text-lg font-bold text-white disabled:opacity-50">
-          <Swords size={20} /> {data.team.length === 0 ? "Primero forma tu equipo" : "Buscar rival PvP"}
+          <Swords size={20} /> {data.team.length === 0 ? "Primero forma tu equipo" : "Buscar rival online"}
         </button>
-      )}
+      ))}
 
       <section>
         <h2 className="font-display mb-2 text-2xl text-orange-300">Clasificación · temporada {data.profile.season}</h2>
         {data.leaderboard.length === 0 ? (
-          <p className="rounded-2xl bg-[var(--surface)] p-3 font-semibold">Aún no hay jugadores en la clasificación.</p>
+          <p className="rounded-2xl bg-[var(--surface)] p-3 font-semibold">Crea tu perfil online para entrar en la clasificación.</p>
         ) : (
           <ol className="space-y-1.5">
             {data.leaderboard.map((row, i) => (
-              <li key={i} className={`flex items-center justify-between rounded-2xl px-3 py-2.5 font-bold ring-1 ${row.isYou ? "bg-orange-600/70 text-white ring-orange-300" : "bg-[var(--surface)] ring-white/10"}`}>
-                <span className="min-w-0 leading-snug">{i + 1}. {row.name}{row.heroName && row.heroName !== row.name ? ` · ${row.heroName}` : ""} <span className="text-sm opacity-75">({leagueFor(row.points, row.heroGender ?? (row.isYou ? data.profile.heroGender : undefined))})</span></span>
+              <li key={i} className={`flex items-center gap-3 rounded-2xl px-3 py-2.5 font-bold ring-1 ${row.isYou ? "bg-orange-600/70 text-white ring-orange-300" : "bg-[var(--surface)] ring-white/10"}`}>
+                {row.avatarCardId && <OnlineAvatar cardId={row.avatarCardId} heroName={data.profile.heroName} className="h-11 w-11" />}
+                <span className="min-w-0 flex-1 leading-snug">{i + 1}. {row.name} <span className="text-sm opacity-75">({leagueFor(row.points, row.heroGender ?? (row.isYou ? data.profile.heroGender : undefined))})</span></span>
                 <span className="shrink-0">{row.points} pts · {row.wins}V/{row.losses}D</span>
               </li>
             ))}
           </ol>
         )}
       </section>
+    </div>
+  );
+}
+
+// Pantalla de batalla PvP aparte: ocupa todo el móvil/PC, sin menú PvP,
+// sin cabecera ni navegación del juego alrededor. Al salir/abandonar, la
+// sesión se limpia y esta pantalla desaparece por completo.
+function PvPBattleScreen({ data, invalidate, setNotice, onExit }: {
+  data: State; invalidate: () => void; setNotice: (s: string) => void; onExit: () => void;
+}) {
+  const pvp = data.pvp!;
+  const profile = data.profile.onlineProfile;
+  const battleState = JSON.parse(pvp.stateJson) as BattleState;
+  const active = pvp.status === "active";
+  const move = useMutation({
+    mutationFn: (choice: Choice) => api.pvpMove({ battleId: pvp.battleId, choice }),
+    onSuccess: invalidate, onError: (e) => setNotice(e instanceof Error ? e.message : String(e)),
+  });
+  const abandon = useMutation({
+    mutationFn: () => api.pvpAbandonAndClear({ battleId: pvp.battleId }),
+    onSuccess: () => { invalidate(); onExit(); },
+    onError: (e) => setNotice(e instanceof Error ? e.message : String(e)),
+  });
+  const claim = useMutation({
+    mutationFn: () => api.pvpClaim({ battleId: pvp.battleId }),
+    onSuccess: invalidate, onError: (e) => setNotice(e instanceof Error ? e.message : String(e)),
+  });
+  const exitAndClear = useMutation({
+    mutationFn: () => api.pvpCancel({}),
+    onSuccess: () => { invalidate(); onExit(); },
+    onError: (e) => setNotice(e instanceof Error ? e.message : String(e)),
+  });
+  const searchAgain = useMutation({
+    mutationFn: () => api.pvpJoin({}),
+    onSuccess: () => { invalidate(); onExit(); },
+    onError: (e) => setNotice(e instanceof Error ? e.message : String(e)),
+  });
+
+  return (
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[var(--bg)]" aria-label="Batalla PvP">
+      <SafeAreaTopScrim backgroundColor="var(--bg)" />
+      <header className="flex shrink-0 items-center gap-2 px-3 py-2 sm:gap-3 sm:px-4">
+        {profile && <OnlineAvatar cardId={profile.avatarCardId} heroName={data.profile.heroName} className="h-11 w-11 sm:h-14 sm:w-14" />}
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-display text-xl leading-tight text-white sm:text-2xl">
+            {profile?.name ?? "Tu perfil"} <span className="text-orange-300">VS</span> {pvp.opponentName}
+          </p>
+          <p className="hidden truncate text-xs font-bold text-[var(--dim)] min-[420px]:block sm:text-sm">
+            {active ? "Batalla PvP online · perfil contra perfil, sin bots"
+              : pvp.won ? `¡Ganaste a ${pvp.opponentName}!` : `Perdiste contra ${pvp.opponentName}`}
+          </p>
+        </div>
+        <OnlineAvatar cardId={pvp.opponentAvatar} heroName={data.profile.heroName} className="h-9 w-9 sm:h-14 sm:w-14" />
+        {active && (
+          <button type="button" onClick={() => abandon.mutate()} disabled={abandon.isPending}
+            className="shrink-0 rounded-2xl bg-red-800 px-2.5 py-2 text-sm font-bold text-white disabled:opacity-50 sm:px-4 sm:py-2.5 sm:text-base">
+            Abandonar
+          </button>
+        )}
+      </header>
+
+      <div className="min-h-0 flex-1 px-2 pb-2 sm:px-3 sm:pb-3">
+        <Arena
+          state={battleState} mySide={pvp.side} scene="torneo"
+          className="relative h-full w-full overflow-hidden"
+          onChoice={active ? (c) => move.mutate(c) : undefined}
+          onAbandon={active ? () => abandon.mutate() : undefined}
+          busy={move.isPending || abandon.isPending}
+          waitingText={active && pvp.waitingOpponent && battleState.pendingSwitch !== pvp.side
+            ? `Movimiento enviado. Esperando a ${pvp.opponentName}…` : undefined}
+        />
+      </div>
+
+      {active ? (
+        <div className="flex shrink-0 gap-2 px-3 pb-safe-offset-3 sm:px-4">
+          <button type="button" onClick={() => claim.mutate()} disabled={claim.isPending}
+            className="flex-1 rounded-2xl bg-sky-700 px-4 py-3 font-bold text-white disabled:opacity-50">
+            Reclamar victoria si el rival lleva 60 s sin mover
+          </button>
+        </div>
+      ) : (
+        <div className="flex shrink-0 flex-wrap gap-2 px-3 pb-safe-offset-3 sm:px-4">
+          <button type="button" onClick={() => exitAndClear.mutate()} disabled={exitAndClear.isPending}
+            className="flex-1 rounded-2xl bg-white/10 px-4 py-3.5 font-bold text-white ring-1 ring-white/25 disabled:opacity-50">
+            Salir al menú PvP
+          </button>
+          <button type="button" onClick={() => searchAgain.mutate()} disabled={searchAgain.isPending}
+            className="flex-1 rounded-2xl bg-[var(--accent)] px-4 py-3.5 font-bold text-white disabled:opacity-50">
+            Buscar otro rival online
+          </button>
+        </div>
+      )}
     </div>
   );
 }

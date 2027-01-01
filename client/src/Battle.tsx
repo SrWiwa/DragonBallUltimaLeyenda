@@ -99,9 +99,10 @@ const FX_MS: Record<string, number> = {
 };
 const fxMs = (e?: BattleEvent) => FX_MS[e?.kind ?? ""] ?? 840;
 
-export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, busy, waitingText }: {
+export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, busy, waitingText, className }: {
   state: BattleState; mySide: "a" | "b"; scene?: SceneId;
   onChoice?: (choice: Choice) => void; onAbandon?: () => void; busy?: boolean; waitingText?: string;
+  className?: string;
 }) {
   const [menu, setMenu] = useState<"main" | "attack" | "defense" | "switch">("main");
   const [sel, setSel] = useState("attack");
@@ -268,7 +269,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
   };
 
   return (
-    <div className="relative left-1/2 h-[calc(100dvh-4.5rem)] w-screen -translate-x-1/2 overflow-hidden">
+    <div className={className ?? "relative left-1/2 h-[calc(100dvh-4.5rem)] w-screen -translate-x-1/2 overflow-hidden"}>
       {/* Escenario a pantalla: personajes grandes y enteros, HUD en esquinas */}
       <div className={`relative h-full overflow-hidden rounded-3xl ring-2 ring-white/25 ${fx?.kind === "ultimate" ? "anim-screen-shake" : ""}`}
         style={{ boxShadow: "0 18px 40px rgba(0,0,0,.6)" }}>

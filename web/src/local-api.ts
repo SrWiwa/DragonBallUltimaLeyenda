@@ -2,7 +2,8 @@
 // acciones del Space, pero resuelta en el navegador reutilizando el
 // catálogo y el motor puros de server/src. La partida vive en
 // localStorage de este navegador. El PvP Ranked es online real entre
-// navegadores (WebRTC P2P vía Trystero, sin cuenta ni servidor propio):
+// navegadores (WebRTC P2P vía Trystero, sin servidor propio; exige perfil online creado (nombre + avatar)
+// y solo empareja perfiles online buscando partida a la vez. Cero bots):
 // matchmaking en sala pública y combate por turnos igual que el de
 // historia, con un jugador como anfitrión que resuelve los turnos.
 // La batalla PvP NO se guarda: vive solo en memoria mientras ambos están
@@ -22,7 +23,9 @@ import {
   type BattleState, type Choice, type Difficulty, type FighterInput,
 } from "./server/engine";
 import { CHAPTERS, STORY_BATTLE_EVENTS, chapterById, spouseFighters, swapSpouseCardId, type StoryFighter } from "./server/story";
-import { joinRoom } from "trystero";
+import { joinRoom as joinNostrRoom } from "trystero";
+import { joinRoom as joinMqttRoom } from "@trystero-p2p/mqtt";
+import { joinRoom as joinTorrentRoom } from "@trystero-p2p/torrent";
 import {
   MISSIONS, allMissionStates, missionById, missionClaimId, missionProgressValue,
   missionReward, missionState, type MissionProgress,
@@ -56,6 +59,7 @@ interface Profile {
   zeni: number; stones: number; dragonBalls: number; moveReminders: number;
   storyChapter: number; towerFloor: number; rankedPoints: number; season: string;
   wins: number; losses: number; summonPity: number; lastDaily: string;
+  onlineId: string | null; onlineName: string | null; onlineAvatar: string | null;
   achievements: string[];
 }
 interface PveSave {
@@ -98,7 +102,7 @@ function freshSave(): Save {
     profile: {
       heroName: null, heroGender: "chico", displayName: null, zeni: 0, stones: 0, dragonBalls: 0,
       moveReminders: 0, storyChapter: 0, towerFloor: 1, rankedPoints: 1000,
-      season: seasonKey(), wins: 0, losses: 0, summonPity: 0, lastDaily: "",
+      season: seasonKey(), wins: 0, losses: 0, summonPity: 0, lastDaily: "", onlineId: null, onlineName: null, onlineAvatar: null,
       achievements: [],
     },
     owned: {}, team: [], pve: null, pvp: null, nextBattleId: 1,
@@ -120,6 +124,17 @@ function load(): Save {
     // cartas; un progreso de historia sin marca es de la historia borrada
     // y la saga nueva empieza en 0. El resto de la partida se queda.
     if (!Array.isArray(save.profile.achievements)) save.profile.achievements = [];
+    save.profile.onlineId = typeof save.profile.onlineId === "string" && save.profile.onlineId.length >= 8
+      ? save.profile.onlineId.slice(0, 64) : null;
+    save.profile.onlineName = typeof save.profile.onlineName === "string"
+      && save.profile.onlineName.trim().length >= 2
+      ? save.profile.onlineName.trim().slice(0, 18) : null;
+    save.profile.onlineAvatar = typeof save.profile.onlineAvatar === "string"
+      && CARD_MAP.has(save.profile.onlineAvatar) && !isArtPending(save.profile.onlineAvatar)
+      ? save.profile.onlineAvatar : null;
+    if (!save.profile.onlineId || !save.profile.onlineName || !save.profile.onlineAvatar) {
+      save.profile.onlineId = null; save.profile.onlineName = null; save.profile.onlineAvatar = null;
+    }
     // Migración nombre canónico: Shion (chico) / Shara (chica). La partida
     // antigua conserva todo su progreso; solo cambia el nombre mostrado.
     // Género guardado manda; si una partida antigua/importada no lo trae,
@@ -257,6 +272,11 @@ function sanitizeImportedSave(raw: unknown): Save {
       summonPity: clampInt(p.summonPity, 0, 999, 0),
       lastDaily: typeof p.lastDaily === "string" && /^\d{4}-\d{2}-\d{2}$/.test(p.lastDaily) ? p.lastDaily : "",
       achievements: stringList(p.achievements, 10000),
+      onlineId: typeof p.onlineId === "string" && p.onlineId.length >= 8 ? p.onlineId.slice(0, 64) : null,
+      onlineName: typeof p.onlineName === "string" && p.onlineName.trim().length >= 2
+        ? p.onlineName.trim().slice(0, 18) : null,
+      onlineAvatar: typeof p.onlineAvatar === "string" && CARD_MAP.has(p.onlineAvatar)
+        && !isArtPending(p.onlineAvatar) ? p.onlineAvatar : null,
     },
     owned: {}, team: [], pve: null, pvp: null, nextBattleId: 1,
   };
@@ -291,6 +311,9 @@ function sanitizeImportedSave(raw: unknown): Save {
       forgotten: validMoves(value.forgotten, 64).filter((id) => !equipped.includes(id)),
       pendingLearn: validMoves(value.pendingLearn, 64).filter((id) => !equipped.includes(id)),
     };
+  }
+  if (!save.profile.onlineId || !save.profile.onlineName || !save.profile.onlineAvatar) {
+    save.profile.onlineId = null; save.profile.onlineName = null; save.profile.onlineAvatar = null;
   }
   save.owned = Object.fromEntries(
     mergeChosenCounterpartOwned(Object.values(save.owned), save.profile.heroGender)
@@ -502,24 +525,30 @@ function publicProfile(p: Profile) {
     storyChapter: Math.min(CHAPTERS.length, Math.max(0, p.storyChapter)), towerFloor: p.towerFloor,
     rankedPoints: p.rankedPoints, season: p.season, wins: p.wins, losses: p.losses,
     summonPity: p.summonPity,
+    onlineProfile: p.onlineId && p.onlineName && p.onlineAvatar
+      ? { id: p.onlineId, name: p.onlineName, avatarCardId: p.onlineAvatar } : null,
     dailyAvailable: p.lastDaily !== new Date().toISOString().slice(0, 10),
     achievements: [...p.achievements],
   };
 }
 
-// ---- PvP online real (P2P WebRTC, sin servidor ni cuenta) ----
+// ---- PvP online real (P2P WebRTC, perfil online obligatorio) ----
 // Sala pública de matchmaking; al emparejar, el userId menor es anfitrión
 // (lado "a") y resuelve los turnos con el mismo motor que la historia.
 // Cada dispositivo/navegador tiene su propio userId de sesión: el mismo
 // usuario puede probar móvil contra PC aunque ambos se llamen Shion.
 // La sesión vive solo en memoria: nada de batalla guardada en la partida.
+type PvpRoom = ReturnType<typeof joinNostrRoom>;
 interface PvpSession {
-  room: ReturnType<typeof joinRoom>;
-  selfId: string;
+  rooms: PvpRoom[];
+  selfIds: string[];
   peerId: string | null;
+  peerTransport: number;
   side: "a" | "b";
   battleId: number;
   opponentName: string;
+  opponentAvatar: string;
+  opponentOnlineId: string;
   opponentPoints: number;
   state: BattleState | null;
   status: "queue" | "active" | "finished";
@@ -531,6 +560,22 @@ interface PvpSession {
   send: (msg: Record<string, unknown>) => void;
 }
 let pvpSession: PvpSession | null = null;
+
+interface OnlineProfileMsg { id: string; name: string; avatarCardId: string }
+function onlineProfileOf(save: Save): OnlineProfileMsg | null {
+  const p = save.profile;
+  return p.onlineId && p.onlineName && p.onlineAvatar
+    ? { id: p.onlineId, name: p.onlineName, avatarCardId: p.onlineAvatar } : null;
+}
+function sanitizeOnlineProfile(raw: unknown): OnlineProfileMsg | null {
+  if (!raw || typeof raw !== "object") return null;
+  const o = raw as Record<string, unknown>;
+  const id = typeof o.id === "string" ? o.id.slice(0, 64) : "";
+  const name = typeof o.name === "string" ? o.name.trim().slice(0, 18) : "";
+  const avatarCardId = typeof o.avatarCardId === "string" ? o.avatarCardId : "";
+  if (id.length < 8 || name.length < 2 || !inCatalog(avatarCardId) || isArtPending(avatarCardId)) return null;
+  return { id, name, avatarCardId };
+}
 
 function sanitizeTeam(raw: unknown): FighterInput[] {
   if (!Array.isArray(raw)) return [];
@@ -578,13 +623,13 @@ function finishPvpSession(sess: PvpSession) {
     sess.state.log.push(`¡Bola de Dragón! Ahora tienes ${p.dragonBalls}/7.`);
   }
   store(save);
-  void sess.room.leave().catch(() => {});
+  setTimeout(() => { for (const r of sess.rooms) void r.leave().catch(() => {}); }, 1000);
 }
 
 function clearPvpSession() {
   const sess = pvpSession;
   pvpSession = null;
-  if (sess) void sess.room.leave().catch(() => {});
+  if (sess) setTimeout(() => { for (const r of sess.rooms) void r.leave().catch(() => {}); }, 350);
   const save = load();
   if (save.pvp) { save.pvp = null; store(save); }
 }
@@ -608,42 +653,63 @@ function hostResolve(sess: PvpSession) {
 
 async function startPvpQueue(save: Save): Promise<PvpSession> {
   const myTeam = teamInputs(save);
-  const myName = save.profile.heroName ?? "Shion";
+  const myProfile = onlineProfileOf(save);
+  if (!myProfile) throw new Error("Crea tu perfil online antes de jugar PvP.");
+  const myName = myProfile.name;
   const myPoints = save.profile.rankedPoints;
-  const room = joinRoom(
-    { appId: "srwiwa/dragon-ball-ultima-leyenda" },
-    "ranked-lobby-v1",
-  );
-  const action = room.makeAction<Record<string, unknown>>("pvp");
+  // Tres vías de señalización a la vez (Nostr + MQTT + Torrent): basta
+  // que una responda en móvil y PC para emparejar. La primera vía que
+  // conecta con un perfil válido manda; el resto se ignora.
+  const roomId = "ranked-lobby-v2-perfil-online";
+  const rooms = [
+    joinNostrRoom({ appId: "srwiwa/dragon-ball-ultima-leyenda" }, roomId),
+    joinMqttRoom({ appId: "srwiwa/dragon-ball-ultima-leyenda" }, roomId),
+    joinTorrentRoom({ appId: "srwiwa/dragon-ball-ultima-leyenda" }, roomId),
+  ] as PvpRoom[];
+  const actions = rooms.map((r) => r.makeAction<Record<string, unknown>>("pvp"));
   const sess: PvpSession = {
-    room, selfId: "", peerId: null, side: "a",
+    rooms, selfIds: rooms.map(() => ""), peerId: null, peerTransport: -1, side: "a",
     battleId: Date.now() % 1_000_000_000,
-    opponentName: "", opponentPoints: myPoints,
+    opponentName: "", opponentAvatar: "shion", opponentOnlineId: "", opponentPoints: myPoints,
     state: null, status: "queue", won: null,
     myChoice: null, oppChoice: null, rewarded: false,
     lastOppAt: Date.now(),
-    send: (msg) => { void action.send({ ...msg, to: sess.peerId ?? "" }).catch(() => {}); },
+    send: (msg) => {
+      if (sess.peerId && sess.peerTransport >= 0) {
+        void actions[sess.peerTransport]!.send({ ...msg, to: sess.peerId }).catch(() => {});
+      } else {
+        for (const a of actions) void a.send({ ...msg, to: "" }).catch(() => {});
+      }
+    },
   };
-  const hello = () => sess.send({ t: "hello", name: myName, points: myPoints, team: myTeam });
-  room.onUserJoin(() => { if (sess.status === "queue") hello(); });
-  room.onUserLeave(({ userId }) => {
-    if (sess.peerId !== userId || sess.status !== "active" || !sess.state) return;
-    sess.state.winner = sess.side;
-    sess.state.log.push(`${sess.opponentName} se ha desconectado. ¡Victoria PvP!`);
-    finishPvpSession(sess);
-  });
-  action.onMessage((msg, { userId }) => {
+  const hello = () => sess.send({ t: "hello", profile: myProfile, name: myName, points: myPoints, team: myTeam });
+  rooms.forEach((room, transport) => {
+    room.onUserJoin(() => { if (sess.status === "queue") hello(); });
+    room.onUserLeave(({ userId }) => {
+      if (sess.peerTransport !== transport || sess.peerId !== userId
+        || sess.status !== "active" || !sess.state) return;
+      sess.state.winner = sess.side;
+      sess.state.log.push(`${sess.opponentName} se ha desconectado. ¡Victoria PvP!`);
+      finishPvpSession(sess);
+    });
+    actions[transport]!.onMessage((msg, { userId }) => {
     if (pvpSession !== sess || !msg || typeof msg !== "object") return;
-    if (msg.to && msg.to !== sess.selfId) return;
-    if (sess.peerId && userId !== sess.peerId) return;
+    if (msg.to && msg.to !== sess.selfIds[transport]) return;
+    if (sess.peerId && (userId !== sess.peerId || transport !== sess.peerTransport)) return;
     sess.lastOppAt = Date.now();
     if (msg.t === "hello" && sess.status === "queue") {
+      const oppProfile = sanitizeOnlineProfile(msg.profile);
       const oppTeam = sanitizeTeam(msg.team);
-      if (oppTeam.length === 0) return;
+      // Solo perfiles online creados y buscando partida. Sin perfil
+      // válido no hay emparejamiento: cero bots y cero clientes viejos.
+      if (!oppProfile || oppProfile.id === myProfile.id || oppTeam.length === 0) return;
       sess.peerId = userId;
-      sess.opponentName = typeof msg.name === "string" ? msg.name.slice(0, 24) : "Rival PvP";
+      sess.peerTransport = transport;
+      sess.opponentName = oppProfile.name;
+      sess.opponentAvatar = oppProfile.avatarCardId;
+      sess.opponentOnlineId = oppProfile.id;
       sess.opponentPoints = Math.max(0, Math.round(Number(msg.points) || 1000));
-      sess.side = sess.selfId < userId ? "a" : "b";
+      sess.side = myProfile.id < oppProfile.id ? "a" : "b";
       sess.status = "active";
       if (sess.side === "a") {
         sess.state = createBattle(myTeam, oppTeam);
@@ -651,7 +717,7 @@ async function startPvpQueue(save: Save): Promise<PvpSession> {
         // (entró antes y no ha recibido nuestro hello), así se empareja
         // en su lado antes de que le llegue el start.
         hello();
-        sess.send({ t: "start", battleId: sess.battleId, name: myName, points: myPoints, state: sess.state });
+        sess.send({ t: "start", battleId: sess.battleId, profile: myProfile, name: myName, points: myPoints, state: sess.state });
       } else {
         hello(); // el anfitrión crea la batalla y manda el estado inicial
       }
@@ -660,15 +726,20 @@ async function startPvpQueue(save: Save): Promise<PvpSession> {
       // segundo en entrar y mandar el start antes de que procesemos su
       // hello. Sin esto, móvil/PC se quedaban sin emparejar según el
       // orden de userId.
+      const oppProfile = sanitizeOnlineProfile(msg.profile);
+      if (!oppProfile || oppProfile.id === myProfile.id) return;
       const state = msg.state as BattleState;
       if (!state?.a?.fighters?.length || !state?.b?.fighters?.length) return;
       if (![...state.a.fighters, ...state.b.fighters].every((f) => inCatalog(f.cardId))) return;
       sess.peerId = userId;
+      sess.peerTransport = transport;
       sess.side = "b";
       sess.status = "active";
       sess.state = state;
       sess.battleId = Number(msg.battleId) || sess.battleId;
-      sess.opponentName = typeof msg.name === "string" ? msg.name.slice(0, 24) : sess.opponentName;
+      sess.opponentName = oppProfile.name;
+      sess.opponentAvatar = oppProfile.avatarCardId;
+      sess.opponentOnlineId = oppProfile.id;
       sess.opponentPoints = Math.max(0, Math.round(Number(msg.points) || sess.opponentPoints));
     } else if (msg.t === "move" && sess.side === "a" && sess.status === "active") {
       sess.oppChoice = msg.choice as Choice;
@@ -684,9 +755,10 @@ async function startPvpQueue(save: Save): Promise<PvpSession> {
       sess.state.log.push(`${sess.opponentName} abandona el combate PvP.`);
       finishPvpSession(sess);
     }
+    });
   });
-  const self = await room.getSelf();
-  sess.selfId = self.userId;
+  const selfs = await Promise.all(rooms.map((r) => r.getSelf().catch(() => null)));
+  sess.selfIds = selfs.map((x) => x?.userId ?? "");
   hello();
   return sess;
 }
@@ -700,7 +772,7 @@ export const api = {
     const pvp = sess && sess.state && sess.status !== "queue"
       ? {
           battleId: sess.battleId, side: sess.side,
-          opponentName: sess.opponentName,
+          opponentName: sess.opponentName, opponentAvatar: sess.opponentAvatar,
           stateJson: JSON.stringify(sess.state),
           waitingOpponent: sess.status === "active" && !!sess.myChoice
             && sess.state.pendingSwitch !== sess.side,
@@ -719,8 +791,8 @@ export const api = {
       inQueue: pvpSession?.status === "queue"
         || (pvpSession?.status === "active" && !pvpSession.state),
       pvp,
-      leaderboard: p.heroName
-        ? [{ name: p.heroName, heroName: p.heroName, points: p.rankedPoints, wins: p.wins, losses: p.losses, isYou: true, heroGender: p.heroGender }]
+      leaderboard: p.onlineName && p.onlineAvatar
+        ? [{ name: p.onlineName, heroName: p.heroName, avatarCardId: p.onlineAvatar, points: p.rankedPoints, wins: p.wins, losses: p.losses, isYou: true, heroGender: p.heroGender }]
         : [],
     };
   },
@@ -1055,11 +1127,30 @@ export const api = {
     return { ok: true };
   },
 
-  // PvP online real P2P: cola en sala pública, rival humano conectado.
-  // Sin rival en cola no hay combate: nada de IA disfrazada.
+  async createOnlineProfile(args: { name: string; avatarCardId: string }) {
+    const save = load();
+    if (!save.profile.heroName) throw new Error("Primero crea tu protagonista.");
+    const name = String(args.name ?? "").trim().replace(/\s+/g, " ").slice(0, 18);
+    if (name.length < 2) throw new Error("Elige un nombre online de al menos 2 letras.");
+    if (!inCatalog(args.avatarCardId) || isArtPending(args.avatarCardId)) {
+      throw new Error("Elige un avatar válido.");
+    }
+    if (!save.profile.onlineId) {
+      save.profile.onlineId = globalThis.crypto?.randomUUID?.()
+        ?? `online-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+    }
+    save.profile.onlineName = name;
+    save.profile.onlineAvatar = args.avatarCardId;
+    store(save);
+    return { ok: true, profile: onlineProfileOf(save) };
+  },
+
+  // PvP online real P2P: cola solo entre perfiles online creados.
+  // Sin rival buscando partida no hay combate: nada de bots ni IA.
   async pvpJoin(_args: Record<string, never>) {
     const save = load();
     if (!save.profile.heroName) throw new Error("Primero crea tu protagonista.");
+    if (!onlineProfileOf(save)) throw new Error("Crea tu perfil online antes de jugar PvP.");
     if (pvpSession?.status === "active") {
       return { matched: true, battleId: pvpSession.battleId };
     }
@@ -1101,6 +1192,21 @@ export const api = {
     } else {
       clearPvpSession();
     }
+    return { ok: true };
+  },
+
+  // Abandonar desde la pantalla de batalla: avisa al rival, aplica el
+  // resultado y limpia la sesión al instante para volver al menú PvP
+  // sin que la batalla quede incrustada ni guardada en pantalla.
+  async pvpAbandonAndClear(args: { battleId: number }) {
+    const sess = pvpSession;
+    if (sess && sess.battleId === args.battleId && sess.status === "active" && sess.state) {
+      sess.send({ t: "resign" });
+      sess.state.winner = sess.side === "a" ? "b" : "a";
+      sess.state.log.push("Abandonas el combate PvP.");
+      finishPvpSession(sess);
+    }
+    clearPvpSession();
     return { ok: true };
   },
 

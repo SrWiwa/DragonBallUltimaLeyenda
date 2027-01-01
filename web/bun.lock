@@ -6,6 +6,8 @@
       "name": "dragon-ball-ultima-leyenda-web",
       "dependencies": {
         "@tanstack/react-query": "5.100.10",
+        "@trystero-p2p/mqtt": "0.27.1",
+        "@trystero-p2p/torrent": "0.27.1",
         "lucide-react": "^0.544.0",
         "react": "19.2.5",
         "react-dom": "19.2.5",
@@ -27,7 +29,11 @@
 
     "@trystero-p2p/core": ["@trystero-p2p/core@0.27.1", "", {}, "sha512-P3MLTNu9vFjSPW3exdD9U0EEg8eAjcDnKGQ6wVGs/PwgbbJmJvim0bxSajWafOTETRYJCLkbtVCTECoItQ29nQ=="],
 
+    "@trystero-p2p/mqtt": ["@trystero-p2p/mqtt@0.27.1", "", { "dependencies": { "@trystero-p2p/core": "0.27.1" } }, "sha512-Ci2EtWLJs4tisSF9VH29qlwhOEXJPisXVE7A1nRnXhQu2V8t7/Z/UAUZVL4WnPyR3OzSZJTdnGXX1CMKeque4A=="],
+
     "@trystero-p2p/nostr": ["@trystero-p2p/nostr@0.27.1", "", { "dependencies": { "@noble/secp256k1": "^3.3.0", "@trystero-p2p/core": "0.27.1" } }, "sha512-NREPc6fuCCvPOUuFRsOV0JTmLBcVti6ik+W2Q9VkPobJvQYPySw9ZuCDl3+ksGKxsHUOcs/IYrEifYVZIxEszw=="],
+
+    "@trystero-p2p/torrent": ["@trystero-p2p/torrent@0.27.1", "", { "dependencies": { "@trystero-p2p/core": "0.27.1" } }, "sha512-OT3AoVgomEiOltjMUHGTCH6sS9JzVdZG+tz9NuZNMAqA3SAMgZBnJ+F59LRm1N/eECRw6mKIr89jUJN6ZDlnlg=="],
 
     "bun-plugin-tailwind": ["bun-plugin-tailwind@0.1.2", "", { "peerDependencies": { "bun": ">=1.0.0" }, "optionalPeers": ["bun"] }, "sha512-41jNC1tZRSK3s1o7pTNrLuQG8kL/0vR/JgiTmZAJ1eHwe0w5j6HFPKeqEk0WAD13jfrUC7+ULuewFBBCoADPpg=="],
 
