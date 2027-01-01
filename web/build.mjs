@@ -99,7 +99,7 @@ export function useArtSrc(src: string): string {
 }`, "ui art hook");
 ui = mustReplace(ui, `export function SceneBg({ scene, blur = true, plain = false }: { scene: SceneId; blur?: boolean; plain?: boolean }) {
   const s = SCENES[scene];`,
-  `export function SceneBg({ scene, blur = true }: { scene: SceneId; blur?: boolean }) {
+  `export function SceneBg({ scene, blur = true, plain = false }: { scene: SceneId; blur?: boolean; plain?: boolean }) {
   const s = SCENES[scene];
   const imgSrc = useArtSrc(s.img ?? "");`, "ui scene hook");
 ui = mustReplace(ui, '<img src={s.img} alt=""', '<img src={imgSrc} alt=""', "ui scene img");
@@ -111,8 +111,8 @@ ui = mustReplace(ui, `export function DialogueArt({ artKey, name, className = ""
   artKey: string; name: string; className?: string; plain?: boolean;
 }) {
   return (`,
-  `export function DialogueArt({ artKey, name, className = "" }: {
-  artKey: string; name: string; className?: string;
+  `export function DialogueArt({ artKey, name, className = "", plain = false }: {
+  artKey: string; name: string; className?: string; plain?: boolean;
 }) {
   const artSrc = useArtSrc(ART[artKey]!);
   return (`, "ui dialogue hook");
