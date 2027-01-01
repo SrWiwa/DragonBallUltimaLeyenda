@@ -1,10 +1,5 @@
 # Dragon Ball: La Última Leyenda
 
-Base limpia para rehacer de 0 (2027-01-01).
+Saga 1 jugable (2027-01-01): 22 capítulos, 36 personajes con carta e icono, diálogos con cara redonda y combate por turnos con icono (Vida/Ki, físico, onda de Ki, cargar, guardia, cambio y ultimate repetible con Ki ≥80%).
 
-- Personajes: 0
-- Cartas: 0
-- Banners: 0
-- Historias/capítulos: 0
-
-La web publicada es un placeholder mínimo. El respaldo local de personajes se conserva fuera de este repositorio.
+Web: https://srwiwa.github.io/DragonBallUltimaLeyenda/
