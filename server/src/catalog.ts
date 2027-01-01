@@ -95,7 +95,7 @@ export const CARDS: CardDef[] = [
     "power": 132,
     "archetype": "equilibrado",
     "signature": "Puño de supervivencia",
-    "ultimate": "Onda Saiyan",
+    "ultimate": "Corazón Saiyan: Onda Final",
     "obtain": "starter",
     "origin": "original",
     "transformTo": "legendario"
@@ -109,8 +109,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/shara",
     "power": 130,
     "archetype": "veloz",
-    "signature": "Golpe preciso",
-    "ultimate": "Onda de Ren",
+    "signature": "Palma precisa de Ren",
+    "ultimate": "Danza Final de Shara",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -123,8 +123,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/glacier",
     "power": 215,
     "archetype": "ki",
-    "signature": "Rayo imperial",
-    "ultimate": "Exterminio Glacial",
+    "signature": "Rayo imperial de Glacier",
+    "ultimate": "Supernova del Emperador Glacier",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -138,7 +138,7 @@ export const CARDS: CardDef[] = [
     "power": 168,
     "archetype": "fisico",
     "signature": "Embate del General",
-    "ultimate": "Onda Conquistadora",
+    "ultimate": "Juicio del General Saiyan",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -151,8 +151,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/daikon-vagabundo",
     "power": 105,
     "archetype": "apoyo",
-    "signature": "Golpe débil",
-    "ultimate": "Último aliento",
+    "signature": "Golpe débil del prisionero",
+    "ultimate": "Último Aliento por Shion",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -165,8 +165,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/ren",
     "power": 145,
     "archetype": "equilibrado",
-    "signature": "Palma del dojo",
-    "ultimate": "Técnica de Ren",
+    "signature": "Palma del dojo de Ren",
+    "ultimate": "Lección Final del Maestro Ren",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -179,8 +179,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/ryo",
     "power": 118,
     "archetype": "fisico",
-    "signature": "Patada competitiva",
-    "ultimate": "Serie de Ryo",
+    "signature": "Patada competitiva de Ryo",
+    "ultimate": "Asalto Orgulloso de Ryo",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -193,8 +193,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/akira",
     "power": 118,
     "archetype": "veloz",
-    "signature": "Golpe de Akira",
-    "ultimate": "Serie de Akira",
+    "signature": "Golpe cruzado de Akira",
+    "ultimate": "Torbellino de Akira",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -207,8 +207,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/genbu",
     "power": 172,
     "archetype": "tanque",
-    "signature": "Palma Tortuga",
-    "ultimate": "Onda Tortuga",
+    "signature": "Palma Tortuga de Genbu",
+    "ultimate": "Onda Tortuga Ancestral",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -221,8 +221,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/zargon",
     "power": 170,
     "archetype": "ki",
-    "signature": "Corte elegante",
-    "ultimate": "Orden de exterminio",
+    "signature": "Corte elegante de Zargon",
+    "ultimate": "Sentencia del Estratega Zargon",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -235,8 +235,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/bruk",
     "power": 176,
     "archetype": "tanque",
-    "signature": "Puñetazo de roca",
-    "ultimate": "Avalancha Bruk",
+    "signature": "Puñetazo de roca de Bruk",
+    "ultimate": "Avalancha Viviente de Bruk",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -249,8 +249,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/vex",
     "power": 148,
     "archetype": "veloz",
-    "signature": "Cuchillas de ki",
-    "ultimate": "Danza de Vex",
+    "signature": "Cuchillas de ki de Vex",
+    "ultimate": "Mil Cortes de Vex",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -263,8 +263,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/mira",
     "power": 146,
     "archetype": "apoyo",
-    "signature": "Pulso psíquico",
-    "ultimate": "Lectura total",
+    "signature": "Pulso psíquico de Mira",
+    "ultimate": "Mente que Todo lo Ve",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -278,7 +278,7 @@ export const CARDS: CardDef[] = [
     "power": 92,
     "archetype": "veloz",
     "signature": "Ráfaga rastreadora",
-    "ultimate": "Señal imperial",
+    "ultimate": "Señal de Exterminio Imperial",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -291,8 +291,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/explorador2",
     "power": 98,
     "archetype": "fisico",
-    "signature": "Puño cargado",
-    "ultimate": "Embate imperial",
+    "signature": "Puño cargado del explorador",
+    "ultimate": "Impacto del Explorador Imperial",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -306,7 +306,7 @@ export const CARDS: CardDef[] = [
     "power": 238,
     "archetype": "fisico",
     "signature": "Puño Legendario",
-    "ultimate": "Furia Legendaria",
+    "ultimate": "Furia del Super Saiyan Legendario",
     "obtain": "story",
     "origin": "original"
   },
@@ -319,8 +319,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/soldado-imperial-1",
     "power": 88,
     "archetype": "tanque",
-    "signature": "Ráfaga imperial",
-    "ultimate": "Fuego de cobertura",
+    "signature": "Ráfaga de vanguardia",
+    "ultimate": "Asalto de Vanguardia Imperial",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -333,8 +333,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/soldado-imperial-2",
     "power": 95,
     "archetype": "apoyo",
-    "signature": "Ráfaga imperial",
-    "ultimate": "Fuego de cobertura",
+    "signature": "Mordida reptiliana",
+    "ultimate": "Caza Reptiliana Imperial",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -347,8 +347,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/soldado-imperial-3",
     "power": 102,
     "archetype": "fisico",
-    "signature": "Golpe múltiple",
-    "ultimate": "Fuego de cobertura",
+    "signature": "Golpe cuádruple insectoide",
+    "ultimate": "Tormenta de Cuatro Brazos",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -362,7 +362,7 @@ export const CARDS: CardDef[] = [
     "power": 109,
     "archetype": "veloz",
     "signature": "Lanza de cristal",
-    "ultimate": "Guardia imperial",
+    "ultimate": "Juicio de la Guardia de Cristal",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -375,8 +375,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/guardia-glacier-2",
     "power": 116,
     "archetype": "equilibrado",
-    "signature": "Golpe de guardia",
-    "ultimate": "Guardia imperial",
+    "signature": "Garra helada de guardia",
+    "ultimate": "Defensa Absoluta de la Base de Glacier",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -389,8 +389,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/monstruo-herido",
     "power": 75,
     "archetype": "ki",
-    "signature": "Zarpa salvaje",
-    "ultimate": "Embestida",
+    "signature": "Zarpa salvaje herida",
+    "ultimate": "Furia de la Bestia Herida",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -403,8 +403,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/luchador-tramposo",
     "power": 82,
     "archetype": "tanque",
-    "signature": "Polvo en la faja",
-    "ultimate": "Trampa sucia",
+    "signature": "Polvo cegador de la faja",
+    "ultimate": "Trampa Sucia del Torneo Local",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -417,8 +417,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/aldeano-pueblo",
     "power": 89,
     "archetype": "apoyo",
-    "signature": "Golpe asustado",
-    "ultimate": "Grito de ayuda",
+    "signature": "Golpe asustado del aldeano",
+    "ultimate": "El Pueblo se Defiende",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -431,8 +431,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/luchador-local-1",
     "power": 96,
     "archetype": "fisico",
-    "signature": "Agarre local",
-    "ultimate": "Embate local",
+    "signature": "Agarre local corpulento",
+    "ultimate": "Abrazo del Campeón Local",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -445,8 +445,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/luchador-local-2",
     "power": 103,
     "archetype": "veloz",
-    "signature": "Patada rápida",
-    "ultimate": "Serie local",
+    "signature": "Patada rápida local",
+    "ultimate": "Torbellino del Luchador Local",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -460,7 +460,7 @@ export const CARDS: CardDef[] = [
     "power": 110,
     "archetype": "equilibrado",
     "signature": "Disparo de contrabando",
-    "ultimate": "Ráfaga del desierto",
+    "ultimate": "Emboscada del Desierto",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -473,8 +473,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/bandido-2",
     "power": 117,
     "archetype": "ki",
-    "signature": "Golpe bandido",
-    "ultimate": "Ráfaga del desierto",
+    "signature": "Golpe del pañuelo rojo",
+    "ultimate": "Asalto del Pañuelo Rojo",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -487,8 +487,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/anciana-carta",
     "power": 76,
     "archetype": "tanque",
-    "signature": "Bastón",
-    "ultimate": "Consejo certero",
+    "signature": "Bastón certero de la anciana",
+    "ultimate": "Sabiduría de la Anciana de la Carta",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -501,8 +501,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/hijo-anciana",
     "power": 83,
     "archetype": "apoyo",
-    "signature": "Golpe torpe",
-    "ultimate": "Ayuda vecinal",
+    "signature": "Golpe torpe del hijo",
+    "ultimate": "Todos los Vecinos a Una",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -515,8 +515,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/humano-ciudad-1",
     "power": 90,
     "archetype": "fisico",
-    "signature": "Empujón",
-    "ultimate": "Grito del mercado",
+    "signature": "Empujón de mercado",
+    "ultimate": "Avalancha del Mercado",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -529,8 +529,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/humano-ciudad-2",
     "power": 97,
     "archetype": "veloz",
-    "signature": "Empujón",
-    "ultimate": "Grito del mercado",
+    "signature": "Golpe de vendedora",
+    "ultimate": "Furia de la Vendedora del Mercado",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -543,8 +543,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/luchador-torneo-1",
     "power": 104,
     "archetype": "equilibrado",
-    "signature": "Golpe de torneo",
-    "ultimate": "Serie del torneo",
+    "signature": "Golpe del Torneo Grande",
+    "ultimate": "Puño del Torneo Grande",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -557,8 +557,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/luchador-torneo-2",
     "power": 111,
     "archetype": "ki",
-    "signature": "Técnica veterana",
-    "ultimate": "Serie del torneo",
+    "signature": "Técnica veterana de torneo",
+    "ultimate": "Lección del Veterano del Torneo",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -571,8 +571,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/luchador-torneo-3",
     "power": 118,
     "archetype": "tanque",
-    "signature": "Patada de torneo",
-    "ultimate": "Serie del torneo",
+    "signature": "Patada de la luchadora",
+    "ultimate": "Danza Final de la Luchadora",
     "obtain": "gacha",
     "origin": "original"
   },
@@ -585,8 +585,8 @@ export const CARDS: CardDef[] = [
     "art": "saga1/publico-torneo",
     "power": 77,
     "archetype": "apoyo",
-    "signature": "Ánimo",
-    "ultimate": "Ovación",
+    "signature": "Empujón de grada",
+    "ultimate": "La Grada Entera Ruge",
     "obtain": "gacha",
     "origin": "original"
   }
@@ -671,10 +671,9 @@ export interface MoveDef {
 }
 export const LEARN_LEVELS = [1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200];
 
-// Apoyo: técnicas básicas canónicas de control del Ki (no nombres
-// inventados por personaje). El resto de huecos de daño sale de la familia
-// de técnicas propias de cada personaje (FAMILIES), nunca de un pool
-// genérico compartido.
+// Apoyo y daño: cada carta tiene técnicas propias con sentido según su
+// lore/raza (FAMILIES + SUPPORT_FAMILIES) y ultimate especial único.
+// SUPPORT solo queda como red de seguridad si faltara una carta.
 const SUPPORT: [string, NonNullable<MoveDef["effect"]>][] = [
   ["Cargar Ki", "cargarKi"], ["Barrera de Ki", "subirDefensa"], ["Aumento de Poder", "subirAtaque"],
   ["Curación", "curar"], ["Onda de Choque", "bajarDefensa"], ["Zanzoken", "bajarVelocidad"],
@@ -693,48 +692,124 @@ const SUPPORT: [string, NonNullable<MoveDef["effect"]>][] = [
 // canónicas según raza/linaje. El learnset recorre esta lista en orden y
 // al agotarla repite con calificativo (perfeccionado, definitivo...),
 // así ningún hueco de daño cae en un nombre genérico inventado.
-const FAMILIES: [string, string[]][] = [
-  ["shion", ["Pu\u00f1o de supervivencia", "Onda Saiyan", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["shara", ["Golpe preciso", "Onda de Ren", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["glacier", ["Rayo imperial", "Exterminio Glacial", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["daikon", ["Embate del General", "Onda Conquistadora", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["daikon-vagabundo", ["Golpe d\u00e9bil", "\u00daltimo aliento", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["ren", ["Palma del dojo", "T\u00e9cnica de Ren", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["ryo", ["Patada competitiva", "Serie de Ryo", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["akira", ["Golpe de Akira", "Serie de Akira", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["genbu", ["Palma Tortuga", "Onda Tortuga", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["zargon", ["Corte elegante", "Orden de exterminio", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["bruk", ["Pu\u00f1etazo de roca", "Avalancha Bruk", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["vex", ["Cuchillas de ki", "Danza de Vex", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["mira", ["Pulso ps\u00edquico", "Lectura total", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["explorador1", ["R\u00e1faga rastreadora", "Se\u00f1al imperial", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["explorador2", ["Pu\u00f1o cargado", "Embate imperial", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["legendario", ["Pu\u00f1o Legendario", "Furia Legendaria", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["soldado-imperial-1", ["R\u00e1faga imperial", "Fuego de cobertura", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["soldado-imperial-2", ["R\u00e1faga imperial", "Fuego de cobertura", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["soldado-imperial-3", ["Golpe m\u00faltiple", "Fuego de cobertura", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["guardia-glacier-1", ["Lanza de cristal", "Guardia imperial", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["guardia-glacier-2", ["Golpe de guardia", "Guardia imperial", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["monstruo-herido", ["Zarpa salvaje", "Embestida", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["luchador-tramposo", ["Polvo en la faja", "Trampa sucia", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["aldeano-pueblo", ["Golpe asustado", "Grito de ayuda", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["luchador-local-1", ["Agarre local", "Embate local", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["luchador-local-2", ["Patada r\u00e1pida", "Serie local", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["bandido-1", ["Disparo de contrabando", "R\u00e1faga del desierto", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["bandido-2", ["Golpe bandido", "R\u00e1faga del desierto", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["anciana-carta", ["Bast\u00f3n", "Consejo certero", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["hijo-anciana", ["Golpe torpe", "Ayuda vecinal", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["humano-ciudad-1", ["Empuj\u00f3n", "Grito del mercado", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["humano-ciudad-2", ["Empuj\u00f3n", "Grito del mercado", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["luchador-torneo-1", ["Golpe de torneo", "Serie del torneo", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["luchador-torneo-2", ["T\u00e9cnica veterana", "Serie del torneo", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["luchador-torneo-3", ["Patada de torneo", "Serie del torneo", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
-  ["publico-torneo", ["\u00c1nimo", "Ovaci\u00f3n", "Onda de Ki", "Golpe de Ki", "Ráfaga de Ki"]],
+const FAMILIES: [string, [string, MoveKind][]][] = [
+  ["shion", [["Puño de supervivencia", "fisico"], ["Esfera saiyan salvaje", "ki"], ["Patada de huida", "fisico"], ["Onda instintiva", "ki"], ["Embate del último saiyan", "fisico"], ["Ráfaga de cola", "ki"]]],
+  ["shara", [["Palma precisa de Ren", "fisico"], ["Paso del dojo", "fisico"], ["Onda serena de Shara", "ki"], ["Patada giratoria técnica", "fisico"], ["Golpe al punto débil", "fisico"], ["Esfera de la alumna de Ren", "ki"]]],
+  ["glacier", [["Rayo imperial de Glacier", "ki"], ["Cola estranguladora", "fisico"], ["Esfera glacial", "ki"], ["Corte de hielo imperial", "ki"], ["Golpe del emperador", "fisico"], ["Supernova glacial", "ki"]]],
+  ["daikon", [["Embate del General", "fisico"], ["Onda conquistadora", "ki"], ["Puño de asedio saiyan", "fisico"], ["Esfera de conquista", "ki"], ["Patada de campaña", "fisico"], ["Ráfaga de la flota saiyan", "ki"]]],
+  ["daikon-vagabundo", [["Golpe débil del prisionero", "fisico"], ["Cadena rota", "fisico"], ["Empujón desesperado", "fisico"], ["Esfera tenue de Daikon", "ki"], ["Cabezazo de prisionero", "fisico"], ["Último puño por Shion", "fisico"]]],
+  ["ren", [["Palma del dojo de Ren", "fisico"], ["Desvío del maestro", "fisico"], ["Patada baja de Ren", "fisico"], ["Onda serena del maestro", "ki"], ["Golpe a la muñeca", "fisico"], ["Serie del Maestro Ren", "fisico"]]],
+  ["ryo", [["Patada competitiva de Ryo", "fisico"], ["Puño directo", "fisico"], ["Rodillazo orgulloso", "fisico"], ["Serie corta de Ryo", "fisico"], ["Esfera impaciente", "ki"], ["Carga frontal de Ryo", "fisico"]]],
+  ["akira", [["Golpe cruzado de Akira", "fisico"], ["Paso lateral veloz", "fisico"], ["Patada en arco", "fisico"], ["Esfera rápida de Akira", "ki"], ["Serie veloz de Akira", "fisico"], ["Golpe al contraataque", "fisico"]]],
+  ["genbu", [["Palma Tortuga de Genbu", "fisico"], ["Onda Tortuga", "ki"], ["Bastón giratorio", "fisico"], ["Esfera lenta de la isla", "ki"], ["Golpe de la Escuela Tortuga", "fisico"], ["Ráfaga ancestral de Genbu", "ki"]]],
+  ["zargon", [["Corte elegante de Zargon", "ki"], ["Rayo calculado", "ki"], ["Paso del estratega", "fisico"], ["Esfera violeta imperial", "ki"], ["Trampa de ki de Zargon", "ki"], ["Estocada del líder", "fisico"]]],
+  ["bruk", [["Puñetazo de roca de Bruk", "fisico"], ["Cabezazo sísmico", "fisico"], ["Agarre aplastante", "fisico"], ["Roca de ki", "ki"], ["Pisada brutal", "fisico"], ["Embate de montaña", "fisico"]]],
+  ["vex", [["Cuchillas de ki de Vex", "ki"], ["Corte por la espalda", "fisico"], ["Danza burlona de Vex", "fisico"], ["Dagas de ki", "ki"], ["Patada burlona", "fisico"], ["Cruce relámpago de Vex", "ki"]]],
+  ["mira", [["Pulso psíquico de Mira", "ki"], ["Orbe mental", "ki"], ["Presión cerebral", "ki"], ["Rayo de lectura", "ki"], ["Esfera psíquica", "ki"], ["Golpe anticipado de Mira", "fisico"]]],
+  ["explorador1", [["Ráfaga rastreadora", "ki"], ["Disparo del rastreador", "ki"], ["Patada exploradora", "fisico"], ["Esfera de señal imperial", "ki"], ["Golpe bajo imperial", "fisico"], ["Rayo de aviso", "ki"]]],
+  ["explorador2", [["Puño cargado del explorador", "fisico"], ["Embate imperial pesado", "fisico"], ["Cabezazo explorador", "fisico"], ["Esfera pesada imperial", "ki"], ["Agarre del explorador", "fisico"], ["Rodillazo brutal imperial", "fisico"]]],
+  ["legendario", [["Puño Legendario", "fisico"], ["Esfera verde salvaje", "ki"], ["Agarre legendario", "fisico"], ["Onda furiosa legendaria", "ki"], ["Patada devastadora", "fisico"], ["Ráfaga del Legendario", "ki"]]],
+  ["soldado-imperial-1", [["Ráfaga de vanguardia", "ki"], ["Cornada imperial", "fisico"], ["Disparo azul imperial", "ki"], ["Esfera de asalto", "ki"], ["Golpe de escudo imperial", "fisico"], ["Ráfaga cruzada imperial", "ki"]]],
+  ["soldado-imperial-2", [["Mordida reptiliana", "fisico"], ["Cola látigo reptiliana", "fisico"], ["Disparo rastreador reptil", "ki"], ["Esfera escamosa", "ki"], ["Garra reptiliana", "fisico"], ["Ráfaga sigilosa imperial", "ki"]]],
+  ["soldado-imperial-3", [["Golpe cuádruple insectoide", "fisico"], ["Serie de cuatro brazos", "fisico"], ["Antenas de ki", "ki"], ["Esfera insectoide", "ki"], ["Agarre múltiple", "fisico"], ["Ráfaga de cuatro brazos", "ki"]]],
+  ["guardia-glacier-1", [["Lanza de cristal", "fisico"], ["Estocada glacial de guardia", "fisico"], ["Esquirlas de hielo", "ki"], ["Golpe de guardia imperial", "fisico"], ["Esfera de cristal", "ki"], ["Corte ceremonial de Glacier", "fisico"]]],
+  ["guardia-glacier-2", [["Garra helada de guardia", "fisico"], ["Serie insectoide de base", "fisico"], ["Esfera lavanda helada", "ki"], ["Golpe de la base de Glacier", "fisico"], ["Antenas heladas", "ki"], ["Embate de guardia insectoide", "fisico"]]],
+  ["monstruo-herido", [["Zarpa salvaje herida", "fisico"], ["Mordida desesperada", "fisico"], ["Embestida de la bestia herida", "fisico"], ["Rugido sísmico", "ki"], ["Cola aplastante", "fisico"], ["Zarpazo doble salvaje", "fisico"]]],
+  ["luchador-tramposo", [["Polvo cegador de la faja", "fisico"], ["Golpe sucio tramposo", "fisico"], ["Patada traicionera", "fisico"], ["Arena a los ojos", "fisico"], ["Esfera de contrabando", "ki"], ["Cabezazo tramposo", "fisico"]]],
+  ["aldeano-pueblo", [["Golpe asustado del aldeano", "fisico"], ["Bastón de aldeano", "fisico"], ["Empujón de pueblo", "fisico"], ["Piedra del camino lanzada", "fisico"], ["Patada de pánico", "fisico"], ["Cabezazo de aldeano", "fisico"]]],
+  ["luchador-local-1", [["Agarre local corpulento", "fisico"], ["Abrazo aplastante local", "fisico"], ["Cabezazo de torneo local", "fisico"], ["Embate corpulento", "fisico"], ["Puño pesado local", "fisico"], ["Lanzamiento del luchador local", "fisico"]]],
+  ["luchador-local-2", [["Patada rápida local", "fisico"], ["Serie del luchador flaco", "fisico"], ["Salto y golpe local", "fisico"], ["Puño relámpago local", "fisico"], ["Barrido bajo local", "fisico"], ["Esfera pequeña de torneo", "ki"]]],
+  ["bandido-1", [["Disparo de contrabando", "ki"], ["Ráfaga del desierto", "ki"], ["Culatazo bandido", "fisico"], ["Granada de arena", "fisico"], ["Tiro a la pierna", "ki"], ["Emboscada bandida", "fisico"]]],
+  ["bandido-2", [["Golpe del pañuelo rojo", "fisico"], ["Puñal del desierto", "fisico"], ["Patada larga bandida", "fisico"], ["Esfera robada de contrabando", "ki"], ["Serie del pañuelo rojo", "fisico"], ["Agarre de botín", "fisico"]]],
+  ["anciana-carta", [["Bastón certero de la anciana", "fisico"], ["Golpe de anciana sabia", "fisico"], ["Piedra del camino de la anciana", "fisico"], ["Empujón sabio", "fisico"], ["Regaño de la anciana", "fisico"], ["Bastonazo a la espinilla", "fisico"]]],
+  ["hijo-anciana", [["Golpe torpe del hijo", "fisico"], ["Empujón vecinal", "fisico"], ["Caja lanzada de la ciudad", "fisico"], ["Puño de barrio", "fisico"], ["Patada asustada vecinal", "fisico"], ["Cabezazo torpe", "fisico"]]],
+  ["humano-ciudad-1", [["Empujón de mercado", "fisico"], ["Caja de mercancía lanzada", "fisico"], ["Golpe de comerciante", "fisico"], ["Monedas lanzadas del puesto", "fisico"], ["Barrido de puesto", "fisico"], ["Cabezazo de comerciante", "fisico"]]],
+  ["humano-ciudad-2", [["Golpe de vendedora", "fisico"], ["Cesta giratoria del mercado", "fisico"], ["Empujón firme de vendedora", "fisico"], ["Pañuelo látigo", "fisico"], ["Patada de mercado", "fisico"], ["Serie de la vendedora", "fisico"]]],
+  ["luchador-torneo-1", [["Golpe del Torneo Grande", "fisico"], ["Puño musculoso de torneo", "fisico"], ["Serie del gi blanco", "fisico"], ["Patada frontal de torneo", "fisico"], ["Esfera del Torneo Grande", "ki"], ["Agarre de luchador de torneo", "fisico"]]],
+  ["luchador-torneo-2", [["Técnica veterana de torneo", "fisico"], ["Desvío del veterano", "fisico"], ["Palma sabia de torneo", "fisico"], ["Patada baja veterana", "fisico"], ["Esfera serena azul", "ki"], ["Golpe al equilibrio", "fisico"]]],
+  ["luchador-torneo-3", [["Patada de la luchadora", "fisico"], ["Serie rosa de torneo", "fisico"], ["Golpe giratorio de luchadora", "fisico"], ["Esfera de la luchadora", "ki"], ["Patada alta de torneo", "fisico"], ["Embate elegante de luchadora", "fisico"]]],
+  ["publico-torneo", [["Empujón de grada", "fisico"], ["Golpe asustado del público", "fisico"], ["Silbido de la grada", "fisico"], ["Bandera del torneo agitada", "fisico"], ["Patada de espectador", "fisico"], ["Cabezazo de grada", "fisico"]]],
 ];
-export function signatureFamily(card: CardDef): string[] {
+const SUPPORT_FAMILIES: Record<string, [string, NonNullable<MoveDef["effect"]>][]> = {
+  "shion": [["Respirar y seguir", "cargarKi"], ["Instinto saiyan", "subirAtaque"]],
+  "shara": [["Postura de Ren", "subirDefensa"], ["Concentración del dojo", "cargarKi"]],
+  "glacier": [["Aura glacial", "subirDefensa"], ["Frío absoluto", "bajarVelocidad"]],
+  "daikon": [["Orden del General", "subirAtaque"], ["Armadura de campaña", "subirDefensa"]],
+  "daikon-vagabundo": [["Aguantar en pie", "cargarKi"], ["Recuerdo de Shion", "subirAtaque"]],
+  "ren": [["Respiración del dojo", "curar"], ["Postura firme de Ren", "subirDefensa"]],
+  "ryo": [["Rivalidad de Ryo", "subirAtaque"], ["No rendirse", "cargarKi"]],
+  "akira": [["Ritmo de Akira", "bajarVelocidad"], ["Concentración de Akira", "cargarKi"]],
+  "genbu": [["Caparazón de Genbu", "subirDefensa"], ["Sabiduría de la tortuga", "curar"]],
+  "zargon": [["Plan de Zargon", "bajarDefensa"], ["Orden fría", "subirAtaque"]],
+  "bruk": [["Piel de roca", "subirDefensa"], ["Rugido de Bruk", "subirAtaque"]],
+  "vex": [["Burla de Vex", "bajarVelocidad"], ["Desaparecer riendo", "subirDefensa"]],
+  "mira": [["Lectura de ki", "bajarDefensa"], ["Calma psíquica", "cargarKi"]],
+  "explorador1": [["Marcar objetivo", "bajarDefensa"], ["Transmitir la señal", "cargarKi"]],
+  "explorador2": [["Cargar el puño", "subirAtaque"], ["Armadura exploradora", "subirDefensa"]],
+  "legendario": [["Furia creciente", "subirAtaque"], ["Aura legendaria", "subirDefensa"]],
+  "soldado-imperial-1": [["Formación imperial", "subirDefensa"], ["Avance de vanguardia", "subirAtaque"]],
+  "soldado-imperial-2": [["Olfato reptiliano", "bajarDefensa"], ["Camuflaje escamoso", "subirDefensa"]],
+  "soldado-imperial-3": [["Coordinación insectoide", "subirAtaque"], ["Exoesqueleto imperial", "subirDefensa"]],
+  "guardia-glacier-1": [["Muro de cristal", "subirDefensa"], ["Guardia firme", "cargarKi"]],
+  "guardia-glacier-2": [["Exoesqueleto helado", "subirDefensa"], ["Alerta de la base", "bajarVelocidad"]],
+  "monstruo-herido": [["Lamerse las heridas", "curar"], ["Instinto de bestia herida", "subirAtaque"]],
+  "luchador-tramposo": [["Polvo a traición", "aturdir"], ["Escurrirse del torneo", "subirDefensa"]],
+  "aldeano-pueblo": [["Grito de ayuda del pueblo", "curar"], ["Esconderse tras la cerca", "subirDefensa"]],
+  "luchador-local-1": [["Agarrarse bien", "subirAtaque"], ["Guardia corpulenta", "subirDefensa"]],
+  "luchador-local-2": [["Pies ligeros locales", "bajarVelocidad"], ["Respirar entre asaltos", "cargarKi"]],
+  "bandido-1": [["Cubrirse tras la duna", "subirDefensa"], ["Apuntar con calma", "bajarDefensa"]],
+  "bandido-2": [["Huida bandida", "bajarVelocidad"], ["Contar el botín", "cargarKi"]],
+  "anciana-carta": [["Consejo certero de la anciana", "curar"], ["Ruta segura a Genbu", "subirDefensa"]],
+  "hijo-anciana": [["Ayuda vecinal", "curar"], ["Correr a casa", "bajarVelocidad"]],
+  "humano-ciudad-1": [["Grito del mercado", "aturdir"], ["Cerrar el puesto", "subirDefensa"]],
+  "humano-ciudad-2": [["Voz del mercado", "subirAtaque"], ["Ordenar el puesto", "curar"]],
+  "luchador-torneo-1": [["Flexionar en el ring", "subirAtaque"], ["Guardia del Torneo Grande", "subirDefensa"]],
+  "luchador-torneo-2": [["Experiencia veterana", "bajarDefensa"], ["Respiración veterana", "curar"]],
+  "luchador-torneo-3": [["Ritmo de luchadora", "subirAtaque"], ["Paso elegante de torneo", "bajarVelocidad"]],
+  "publico-torneo": [["Ánimo del público", "subirAtaque"], ["Ovación de la grada", "curar"]],
+};
+const ULTIMATE_KIND: Record<string, MoveKind> = {
+  "shion": "ki",
+  "shara": "fisico",
+  "glacier": "ki",
+  "daikon": "ki",
+  "daikon-vagabundo": "fisico",
+  "ren": "fisico",
+  "ryo": "fisico",
+  "akira": "fisico",
+  "genbu": "ki",
+  "zargon": "ki",
+  "bruk": "fisico",
+  "vex": "ki",
+  "mira": "ki",
+  "explorador1": "ki",
+  "explorador2": "fisico",
+  "legendario": "ki",
+  "soldado-imperial-1": "ki",
+  "soldado-imperial-2": "fisico",
+  "soldado-imperial-3": "fisico",
+  "guardia-glacier-1": "fisico",
+  "guardia-glacier-2": "fisico",
+  "monstruo-herido": "fisico",
+  "luchador-tramposo": "fisico",
+  "aldeano-pueblo": "fisico",
+  "luchador-local-1": "fisico",
+  "luchador-local-2": "fisico",
+  "bandido-1": "ki",
+  "bandido-2": "fisico",
+  "anciana-carta": "fisico",
+  "hijo-anciana": "fisico",
+  "humano-ciudad-1": "fisico",
+  "humano-ciudad-2": "fisico",
+  "luchador-torneo-1": "fisico",
+  "luchador-torneo-2": "fisico",
+  "luchador-torneo-3": "fisico",
+  "publico-torneo": "fisico",
+};
+export function signatureFamily(card: CardDef): [string, MoveKind][] {
   const match = [...FAMILIES].sort((a, b) => b[0].length - a[0].length)
     .find(([prefix]) => card.id.startsWith(prefix));
-  return match ? match[1] : [card.signature];
+  return match ? match[1] : [[card.signature, "fisico"]];
 }
 const SIGNATURE_LEVELS = [5, 15, 25, 40, 50, 65, 80, 100, 130, 160, 200];
 
@@ -842,7 +917,8 @@ export function learnset(card: CardDef): MoveDef[] {
     const isSignature = sigIdx >= 0;
     const supportEvery = card.archetype === "apoyo" ? 3 : 5;
     if (!isSignature && i > 0 && i % supportEvery === supportEvery - 1) {
-      const [baseName, effect] = SUPPORT[(h + i) % SUPPORT.length] ?? SUPPORT[0]!;
+      const ownSupport = SUPPORT_FAMILIES[card.id] ?? SUPPORT;
+      const [baseName, effect] = ownSupport[(h + i) % ownSupport.length] ?? ownSupport[0]!;
       const name = usedNames.has(baseName)
         ? progressedMoveName(baseName, 0, usedNames) : baseName;
       usedNames.add(name);
@@ -851,13 +927,13 @@ export function learnset(card: CardDef): MoveDef[] {
         kiCost: 8 + tier, accuracy: 100, learnLevel: lvl, effect,
       };
     }
-    const kiKind = card.archetype === "ki" || (card.archetype !== "fisico" && (h + i) % 2 === 0);
+
     // Todo hueco de daño sale de las técnicas propias del personaje, en
     // orden; al agotarse la lista se repite con calificativo creciente
     // (perfeccionado -> definitivo -> supremo...). Sin pool genérico: un
     // personaje real nunca aprende un ataque inventado. El id sigue siendo
     // carta-m<nivel>, así que las partidas guardadas no se rompen.
-    const baseName = family[damageIdx % family.length] ?? card.signature;
+    const [baseName, moveKind] = family[damageIdx % family.length] ?? [card.signature, "fisico" as MoveKind];
     const cycle = Math.floor(damageIdx / family.length);
     damageIdx += 1;
     let name: string;
@@ -869,7 +945,7 @@ export function learnset(card: CardDef): MoveDef[] {
     usedNames.add(name);
     const power = Math.round((34 + tier * 7.5) * (isSignature ? 1.45 : 1));
     return {
-      id: `${card.id}-m${lvl}`, name, kind: kiKind ? "ki" as const : "fisico" as const,
+      id: `${card.id}-m${lvl}`, name, kind: moveKind,
       power, kiCost: Math.round(6 + tier * 2.6 + (isSignature ? 14 : 0)),
       accuracy: isSignature ? 92 : 96, learnLevel: lvl,
     };
@@ -901,7 +977,7 @@ export function ultimateMove(card: CardDef): MoveDef {
     if (usedNames.has(name)) name = progressedMoveName(name, 0, usedNames);
   }
   return {
-    id: `${card.id}-ultimate`, name, kind: card.archetype === "fisico" ? "fisico" : "ki",
+    id: `${card.id}-ultimate`, name, kind: ULTIMATE_KIND[card.id] ?? (card.archetype === "fisico" ? "fisico" : "ki"),
     power: 440, kiCost: 0, accuracy: 100, learnLevel: 1,
   };
 }
