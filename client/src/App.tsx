@@ -12,6 +12,7 @@ import {
   BANNERS, bannerDescription, bannerPoolForGender as bannerPool, CARDS, RARITY_ORDER, isCardVisibleForGender,
   RARITY_TIER_XP, RARITY_XP_PER_DUPE, effectiveRarity,
   getCard, learnset, leagueFor, maxRarityTier, statsAt, ultimateMove, xpForLevel,
+  SEASON_REWARD_TIERS, seasonEndMs, seasonLabel, seasonRewardForRank,
   type CardDef, type Rarity,
 } from "../../server/src/catalog";
 import {
@@ -1579,14 +1580,40 @@ function Online({ data, invalidate, setNotice }: { data: State; invalidate: () =
   const profile = data.profile.onlineProfile;
   const join = useMutation({ mutationFn: () => api.pvpJoin({}), onSuccess: invalidate, onError: (e) => setNotice(e instanceof Error ? e.message : String(e)) });
   const cancel = useMutation({ mutationFn: () => api.pvpCancel({}), onSuccess: invalidate, onError: (e) => setNotice(e instanceof Error ? e.message : String(e)) });
+  const claimSeason = useMutation({
+    mutationFn: (season: string) => api.claimSeasonReward({ season }),
+    onSuccess: (r) => {
+      invalidate();
+      setNotice(`Recompensa de ${seasonLabel(r.season)} cobrada: acabaste ${r.rank}.º de ${r.total}. `
+        + `+${r.gems} gemas · +${r.zeni.toLocaleString("es")} zeni`
+        + (r.dragonBalls ? ` · +${r.dragonBalls} Bola(s) de Dragón` : "")
+        + (r.dragonBallsOverflow ? ` (${r.dragonBallsOverflow} bola(s) convertida(s) en gemas por el tope de 7)` : "")
+        + ".");
+    },
+    onError: (e) => setNotice(e instanceof Error ? e.message : String(e)),
+  });
+  // La clasificación y la recompensa de temporada llegan del servidor
+  // online: refrescar mientras estás en la pantalla PvP.
+  useEffect(() => {
+    const id = setInterval(invalidate, 3000);
+    return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const seasonEnd = new Date(seasonEndMs(data.profile.season));
+  const seasonEndText = seasonEnd.toLocaleDateString("es-ES", {
+    day: "numeric", month: "long", timeZone: "Europe/Madrid",
+  });
+  const myRank = data.mySeasonRank;
+  const myReward = myRank ? seasonRewardForRank(myRank.rank) : null;
+  const lastClaimed = data.profile.claimedSeasonRewards.at(-1);
 
   return (
     <div className="h-full space-y-4 overflow-y-auto pb-4 pr-1">
       <h1 className="font-display text-3xl text-orange-300">PvP Ranked</h1>
       <section className="grid grid-cols-3 gap-2 text-center">
         <div className="rounded-2xl bg-[var(--surface)] p-3 ring-1 ring-white/10"><p className="font-display text-2xl text-orange-300">{leagueFor(data.profile.rankedPoints, data.profile.heroGender ?? "chico")}</p><p className="text-xs font-bold text-[var(--dim)]">Liga</p></div>
-        <div className="rounded-2xl bg-[var(--surface)] p-3 ring-1 ring-white/10"><p className="font-display text-2xl text-orange-300">{data.profile.rankedPoints}</p><p className="text-xs font-bold text-[var(--dim)]">Puntos · temp. {data.profile.season}</p></div>
-        <div className="rounded-2xl bg-[var(--surface)] p-3 ring-1 ring-white/10"><p className="font-display text-2xl text-orange-300">{data.profile.wins}V · {data.profile.losses}D</p><p className="text-xs font-bold text-[var(--dim)]">Historial</p></div>
+        <div className="rounded-2xl bg-[var(--surface)] p-3 ring-1 ring-white/10"><p className="font-display text-2xl text-orange-300">{data.profile.rankedPoints}</p><p className="text-xs font-bold text-[var(--dim)]">Puntos · {seasonLabel(data.profile.season)}</p></div>
+        <div className="rounded-2xl bg-[var(--surface)] p-3 ring-1 ring-white/10"><p className="font-display text-2xl text-orange-300">{data.profile.seasonWins}V · {data.profile.seasonLosses}D</p><p className="text-xs font-bold text-[var(--dim)]">Esta temporada{myRank ? ` · vas ${myRank.rank}.º de ${myRank.total}` : ""}</p></div>
       </section>
 
       {!profile || editingProfile ? (
@@ -1619,12 +1646,75 @@ function Online({ data, invalidate, setNotice }: { data: State; invalidate: () =
           : " Conectando con el servidor online…")}
       </p>
 
+      {data.seasonRewards.map((r) => (
+        <section key={r.season} className="space-y-2 rounded-3xl bg-[var(--surface)] p-4 ring-2 ring-amber-300/60"
+          aria-label={`Recompensa de la temporada ${seasonLabel(r.season)}`}>
+          <h2 className="font-display text-2xl text-yellow-200">
+            Temporada de {seasonLabel(r.season)} terminada
+          </h2>
+          <p className="font-semibold leading-6 text-white/90">
+            {r.rank
+              ? <>Acabaste <strong>{r.rank}.º de {r.total}</strong> con {r.points} puntos ({r.wins}V/{r.losses}D).
+                Tu recompensa: <strong>+{r.gems} gemas · +{r.zeni.toLocaleString("es")} zeni
+                {r.dragonBalls ? ` · +${r.dragonBalls} Bola(s) de Dragón` : ""}</strong>
+                {r.dragonBallsOverflow
+                  ? ` (${r.dragonBallsOverflow} bola(s) se convierte(n) en +100 gemas cada una porque ya tienes ${data.profile.dragonBalls}/7).`
+                  : "."}</>
+              : "Cargando tu puesto final desde el servidor online…"}
+          </p>
+          <button type="button" disabled={!r.ready || claimSeason.isPending}
+            onClick={() => claimSeason.mutate(r.season)}
+            className="w-full rounded-3xl bg-gradient-to-r from-amber-500 to-orange-600 py-3.5 text-lg font-bold text-white disabled:opacity-50">
+            {claimSeason.isPending ? "Cobrando…"
+              : r.ready ? "Cobrar recompensa de temporada"
+              : "Cargando clasificación final…"}
+          </button>
+          {r.standings.length > 0 && (
+            <details>
+              <summary className="cursor-pointer font-bold text-amber-200">
+                Clasificación final de {seasonLabel(r.season)}
+              </summary>
+              <ol className="mt-2 space-y-1.5">
+                {r.standings.map((row, i) => (
+                  <li key={i} className={`flex items-center gap-3 rounded-2xl px-3 py-2 font-bold ring-1 ${row.isYou ? "bg-orange-600/70 text-white ring-orange-300" : "bg-black/25 ring-white/10"}`}>
+                    {row.avatarCardId && <OnlineAvatar cardId={row.avatarCardId} heroName={data.profile.heroName} className="h-9 w-9" />}
+                    <span className="min-w-0 flex-1 leading-snug">{i + 1}. {row.name}</span>
+                    <span className="shrink-0">{row.points} pts · {row.wins}V/{row.losses}D</span>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )}
+        </section>
+      ))}
+
       <section className="rounded-2xl bg-[var(--surface)] p-3 ring-1 ring-yellow-300/30">
-        <h2 className="font-display text-xl text-yellow-200">Recompensas PvP</h2>
+        <h2 className="font-display text-xl text-yellow-200">Temporada online · 1 mes</h2>
         <p className="font-semibold leading-6 text-white/90">
-          Victoria: +25 gemas y +2.500 zeni · Derrota: +10 gemas y +800 zeni.
+          La temporada de {seasonLabel(data.profile.season)} termina el {seasonEndText}.
+          Al cambiar de mes la clasificación se resetea: todos volvéis a 1.000 puntos
+          y 0V/0D, y cobras recompensa según el puesto en el que acabes: cuanto mejor
+          puesto, más gemas, más zeni y más Bolas de Dragón.
+          {myRank && myReward
+            ? ` Ahora vas ${myRank.rank}.º de ${myRank.total}: si acabara hoy cobrarías +${myReward.gems} gemas, +${myReward.zeni.toLocaleString("es")} zeni${myReward.dragonBalls ? ` y +${myReward.dragonBalls} Bola(s) de Dragón` : ""}.`
+            : " Juega PvP esta temporada para entrar en el reparto."}
+        </p>
+        <ul className="mt-2 space-y-1 font-semibold text-white/90">
+          {SEASON_REWARD_TIERS.map((t) => (
+            <li key={t.label} className="flex flex-wrap gap-x-2">
+              <span className="w-32 shrink-0 font-black text-amber-200">{t.label}</span>
+              <span>{t.reward.gems} gemas · {t.reward.zeni.toLocaleString("es")} zeni
+                {t.reward.dragonBalls ? ` · ${t.reward.dragonBalls} Bola(s) de Dragón` : ""}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2 font-semibold leading-6 text-white/90">
+          Por combate: victoria +25 gemas y +2.500 zeni · derrota +10 gemas y +800 zeni.
           Al subir de rango: bonus de gemas y zeni, y desde Oro una Bola de Dragón
           por hito de rango (tienes {data.profile.dragonBalls}/7).
+          {lastClaimed
+            ? ` Última temporada cobrada: ${seasonLabel(lastClaimed.season)}, ${lastClaimed.rank}.º de ${lastClaimed.total} (+${lastClaimed.gems} gemas, +${lastClaimed.zeni.toLocaleString("es")} zeni${lastClaimed.dragonBalls ? `, +${lastClaimed.dragonBalls} Bola(s)` : ""}).`
+            : ""}
         </p>
       </section>
 
@@ -1652,7 +1742,7 @@ function Online({ data, invalidate, setNotice }: { data: State; invalidate: () =
       ))}
 
       <section>
-        <h2 className="font-display mb-2 text-2xl text-orange-300">Clasificación · temporada {data.profile.season}</h2>
+        <h2 className="font-display mb-2 text-2xl text-orange-300">Clasificación · {seasonLabel(data.profile.season)} (se resetea el {seasonEndText})</h2>
         {data.leaderboard.length === 0 ? (
           <p className="rounded-2xl bg-[var(--surface)] p-3 font-semibold">Crea tu perfil online para entrar en la clasificación.</p>
         ) : (

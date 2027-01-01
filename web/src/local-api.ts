@@ -20,7 +20,7 @@ import {
   canonicalTeamForGender, isBannerLocked, isCardVisibleForGender, mergeChosenCounterpartOwned,
   RARITY_XP_PER_DUPE, defaultEquipped,
   getCard, heroNameFor, isArtPending, learnedMoves, learnset, maxRarityTier, rarityTierForXp,
-  leagueFor, seasonKey, xpForLevel, SAGA3_CARD_IDS, SAGA4_CARD_IDS, SAGA5_CARD_IDS, type Rarity,
+  leagueFor, seasonKey, seasonRewardForRank, xpForLevel, SAGA3_CARD_IDS, SAGA4_CARD_IDS, SAGA5_CARD_IDS, type Rarity,
 } from "./server/catalog";
 import {
   aiChoice, createBattle, resolveRound,
@@ -55,11 +55,25 @@ interface Owned {
   rarityXp: number; rarityTier: number;
   equipped: string[]; forgotten: string[]; pendingLearn: string[];
 }
+/** Cierre de una temporada online mensual: puesto final y recompensa. */
+interface SeasonSnapshot {
+  season: string; points: number; wins: number; losses: number;
+}
+interface ClaimedSeasonReward extends SeasonSnapshot {
+  rank: number; total: number; gems: number; zeni: number;
+  dragonBalls: number; claimedAt: string;
+}
 interface Profile {
   heroName: string | null; heroGender: "chico" | "chica"; displayName: string | null;
   zeni: number; stones: number; dragonBalls: number; moveReminders: number;
   storyChapter: number; towerFloor: number; rankedPoints: number; season: string;
-  wins: number; losses: number; summonPity: number; lastDaily: string;
+  // wins/losses = historial PvP total (misiones); seasonWins/Losses se
+  // resetean cada temporada junto a los puntos de la clasificación.
+  wins: number; losses: number; seasonWins: number; seasonLosses: number;
+  seasonHistory: SeasonSnapshot[];
+  pendingSeasonRewards: SeasonSnapshot[];
+  claimedSeasonRewards: ClaimedSeasonReward[];
+  summonPity: number; lastDaily: string;
   onlineId: string | null; onlineName: string | null; onlineAvatar: string | null;
   achievements: string[];
 }
@@ -103,11 +117,51 @@ function freshSave(): Save {
     profile: {
       heroName: null, heroGender: "chico", displayName: null, zeni: 0, stones: 0, dragonBalls: 0,
       moveReminders: 0, storyChapter: 0, towerFloor: 1, rankedPoints: 1000,
-      season: seasonKey(), wins: 0, losses: 0, summonPity: 0, lastDaily: "", onlineId: null, onlineName: null, onlineAvatar: null,
+      season: seasonKey(), wins: 0, losses: 0, seasonWins: 0, seasonLosses: 0,
+      seasonHistory: [], pendingSeasonRewards: [], claimedSeasonRewards: [],
+      summonPity: 0, lastDaily: "", onlineId: null, onlineName: null, onlineAvatar: null,
       achievements: [],
     },
     owned: {}, team: [], pve: null, pvp: null, nextBattleId: 1,
   };
+}
+
+function sanitizeSeasonSnapshots(raw: unknown): SeasonSnapshot[] {
+  if (!Array.isArray(raw)) return [];
+  const bySeason = new Map<string, SeasonSnapshot>();
+  for (const item of raw) {
+    if (!item || typeof item !== "object") continue;
+    const o = item as Record<string, unknown>;
+    const season = typeof o.season === "string" ? o.season : "";
+    if (!/^\d{4}-\d{2}$/.test(season)) continue;
+    bySeason.set(season, {
+      season,
+      points: Math.max(0, Math.min(99_999, Math.round(Number(o.points) || 1000))),
+      wins: Math.max(0, Math.min(999_999, Math.round(Number(o.wins) || 0))),
+      losses: Math.max(0, Math.min(999_999, Math.round(Number(o.losses) || 0))),
+    });
+  }
+  return [...bySeason.values()].sort((a, b) => a.season.localeCompare(b.season)).slice(-12);
+}
+function sanitizeClaimedSeasonRewards(raw: unknown): ClaimedSeasonReward[] {
+  if (!Array.isArray(raw)) return [];
+  const bySeason = new Map<string, ClaimedSeasonReward>();
+  for (const item of raw) {
+    if (!item || typeof item !== "object") continue;
+    const o = item as Record<string, unknown>;
+    const [snapshot] = sanitizeSeasonSnapshots([o]);
+    if (!snapshot) continue;
+    bySeason.set(snapshot.season, {
+      ...snapshot,
+      rank: Math.max(1, Math.round(Number(o.rank) || 1)),
+      total: Math.max(1, Math.round(Number(o.total) || 1)),
+      gems: Math.max(0, Math.round(Number(o.gems) || 0)),
+      zeni: Math.max(0, Math.round(Number(o.zeni) || 0)),
+      dragonBalls: Math.max(0, Math.min(7, Math.round(Number(o.dragonBalls) || 0))),
+      claimedAt: typeof o.claimedAt === "string" ? o.claimedAt.slice(0, 40) : "",
+    });
+  }
+  return [...bySeason.values()].sort((a, b) => a.season.localeCompare(b.season)).slice(-12);
 }
 
 function load(): Save {
@@ -192,9 +246,44 @@ function load(): Save {
       grantCard(save, "shion", 5);
       save.team = ["shion"];
     }
+    // Temporadas online de 1 mes: al cambiar de mes se guarda el cierre
+    // de la anterior (para cobrar recompensa por puesto), la
+    // clasificación se resetea (1.000 puntos, 0V/0D de temporada) y el
+    // historial total PvP se conserva para las misiones.
+    const rawProfile = (parsed.profile ?? {}) as Record<string, unknown>;
+    save.profile.seasonWins = typeof rawProfile.seasonWins === "number"
+      ? Math.max(0, Math.round(rawProfile.seasonWins)) : save.profile.wins;
+    save.profile.seasonLosses = typeof rawProfile.seasonLosses === "number"
+      ? Math.max(0, Math.round(rawProfile.seasonLosses)) : save.profile.losses;
+    save.profile.seasonHistory = sanitizeSeasonSnapshots(rawProfile.seasonHistory);
+    save.profile.pendingSeasonRewards = sanitizeSeasonSnapshots(rawProfile.pendingSeasonRewards)
+      .filter((x) => !sanitizeClaimedSeasonRewards(rawProfile.claimedSeasonRewards)
+        .some((c) => c.season === x.season));
+    save.profile.claimedSeasonRewards = sanitizeClaimedSeasonRewards(rawProfile.claimedSeasonRewards);
     const season = seasonKey();
     if (save.profile.season !== season) {
-      save.profile.rankedPoints = 1000 + Math.round((save.profile.rankedPoints - 1000) / 2);
+      const oldSeason = save.profile.season;
+      if (/^\d{4}-\d{2}$/.test(oldSeason) && oldSeason < season) {
+        const snapshot: SeasonSnapshot = {
+          season: oldSeason, points: save.profile.rankedPoints,
+          wins: save.profile.seasonWins, losses: save.profile.seasonLosses,
+        };
+        save.profile.seasonHistory = [
+          ...save.profile.seasonHistory.filter((x) => x.season !== oldSeason), snapshot,
+        ].slice(-12);
+        // Recompensa solo si tenías perfil online y jugaste esa temporada.
+        const played = snapshot.wins + snapshot.losses > 0;
+        if (played && save.profile.onlineId
+          && !save.profile.pendingSeasonRewards.some((x) => x.season === oldSeason)
+          && !save.profile.claimedSeasonRewards.some((x) => x.season === oldSeason)) {
+          save.profile.pendingSeasonRewards = [
+            ...save.profile.pendingSeasonRewards, snapshot,
+          ].slice(-12);
+        }
+      }
+      save.profile.rankedPoints = 1000;
+      save.profile.seasonWins = 0;
+      save.profile.seasonLosses = 0;
       save.profile.season = season;
     }
     return save;
@@ -270,6 +359,11 @@ function sanitizeImportedSave(raw: unknown): Save {
       season: typeof p.season === "string" && /^\d{4}-\d{2}$/.test(p.season) ? p.season : seasonKey(),
       wins: clampInt(p.wins, 0, 999_999, 0),
       losses: clampInt(p.losses, 0, 999_999, 0),
+      seasonWins: clampInt(p.seasonWins, 0, 999_999, clampInt(p.wins, 0, 999_999, 0)),
+      seasonLosses: clampInt(p.seasonLosses, 0, 999_999, clampInt(p.losses, 0, 999_999, 0)),
+      seasonHistory: sanitizeSeasonSnapshots(p.seasonHistory),
+      pendingSeasonRewards: sanitizeSeasonSnapshots(p.pendingSeasonRewards),
+      claimedSeasonRewards: sanitizeClaimedSeasonRewards(p.claimedSeasonRewards),
       summonPity: clampInt(p.summonPity, 0, 999, 0),
       lastDaily: typeof p.lastDaily === "string" && /^\d{4}-\d{2}-\d{2}$/.test(p.lastDaily) ? p.lastDaily : "",
       achievements: stringList(p.achievements, 10000),
@@ -525,6 +619,8 @@ function publicProfile(p: Profile) {
     dragonBalls: p.dragonBalls, moveReminders: p.moveReminders,
     storyChapter: Math.min(CHAPTERS.length, Math.max(0, p.storyChapter)), towerFloor: p.towerFloor,
     rankedPoints: p.rankedPoints, season: p.season, wins: p.wins, losses: p.losses,
+    seasonWins: p.seasonWins, seasonLosses: p.seasonLosses,
+    claimedSeasonRewards: p.claimedSeasonRewards.map((x) => ({ ...x })),
     summonPity: p.summonPity,
     onlineProfile: p.onlineId && p.onlineName && p.onlineAvatar
       ? { id: p.onlineId, name: p.onlineName, avatarCardId: p.onlineAvatar } : null,
@@ -582,6 +678,7 @@ class OnlineBus {
   clientId = `dbul-${Math.random().toString(36).slice(2, 12)}`;
   willTopic = "";
   started = false;
+  firstConnectedAt = 0;
 
   start(willTopic: string) {
     this.willTopic = willTopic;
@@ -652,6 +749,7 @@ class OnlineBus {
     if (type === 2) { // CONNACK
       if (body[1] !== 0) { try { conn.ws?.close(); } catch { /* noop */ } return; }
       conn.connected = true;
+      if (!this.firstConnectedAt) this.firstConnectedAt = Date.now();
       conn.retryMs = 1000;
       for (const topic of this.subs) this.sendSub(conn, topic);
       const pending = conn.pending.splice(0);
@@ -746,8 +844,10 @@ function publishMyProfile(force: boolean) {
   const msg = {
     id: profile.id, name: profile.name, avatarCardId: profile.avatarCardId,
     heroName: p.heroName, heroGender: p.heroGender,
-    points: p.rankedPoints, wins: p.wins, losses: p.losses,
-    season: p.season, updatedAt: Date.now(),
+    points: p.rankedPoints, wins: p.seasonWins, losses: p.seasonLosses,
+    totalWins: p.wins, totalLosses: p.losses,
+    season: p.season, seasonHistory: p.seasonHistory.slice(-6),
+    updatedAt: Date.now(),
   };
   const json = JSON.stringify({ ...msg, updatedAt: 0 });
   const now = Date.now();
@@ -822,7 +922,8 @@ function finishPvpSession(sess: PvpSession) {
   const delta = Math.round(32 * ((sess.won ? 1 : 0) - expected));
   const leagueBefore = leagueFor(p.rankedPoints);
   p.rankedPoints = Math.max(0, p.rankedPoints + delta);
-  if (sess.won) p.wins += 1; else p.losses += 1;
+  if (sess.won) { p.wins += 1; p.seasonWins += 1; }
+  else { p.losses += 1; p.seasonLosses += 1; }
   p.stones += sess.won ? 25 : 10;
   p.zeni += sess.won ? 2500 : 800;
   sess.state.log.push(sess.won
@@ -1026,40 +1127,99 @@ async function startPvpQueue(save: Save): Promise<PvpSession> {
 }
 
 
-function leaderboardRows(save: Save) {
+interface StandingRow {
+  id: string; name: string; heroName: string | null; avatarCardId: string;
+  points: number; wins: number; losses: number; isYou: boolean;
+  heroGender: "chico" | "chica";
+}
+/** Clasificación completa de una temporada: la actual sale de los
+ *  perfiles retenidos en el servidor; una cerrada sale del historial
+ *  de cierre que cada perfil publica (seasonHistory) o de su perfil
+ *  retenido si aún no ha abierto el juego en el mes nuevo. */
+function seasonStandings(save: Save, targetSeason: string): StandingRow[] {
   const p = save.profile;
   const bus = ensureOnlineBus(save);
-  const rows = new Map<string, {
-    name: string; heroName: string | null; avatarCardId: string;
-    points: number; wins: number; losses: number; isYou: boolean;
-    heroGender: "chico" | "chica";
-  }>();
+  const rows = new Map<string, StandingRow>();
   if (bus) {
     for (const raw of bus.profiles.values()) {
       const prof = sanitizeOnlineProfile(raw);
       if (!prof) continue;
-      if (raw.season !== p.season) continue;
-      if (Date.now() - (Number(raw.updatedAt) || 0) > 90 * 24 * 3600_000) continue;
+      if (Date.now() - (Number(raw.updatedAt) || 0) > 400 * 24 * 3600_000) continue;
+      let entry: SeasonSnapshot | null = null;
+      if (raw.season === targetSeason) {
+        entry = {
+          season: targetSeason,
+          points: Math.max(0, Math.round(Number(raw.points) || 1000)),
+          wins: Math.max(0, Math.round(Number(raw.wins) || 0)),
+          losses: Math.max(0, Math.round(Number(raw.losses) || 0)),
+        };
+      } else {
+        entry = sanitizeSeasonSnapshots(raw.seasonHistory)
+          .find((x) => x.season === targetSeason) ?? null;
+      }
+      if (!entry) continue;
+      // En una temporada cerrada solo clasifica quien jugó esa temporada.
+      if (targetSeason !== p.season && entry.wins + entry.losses === 0) continue;
       rows.set(prof.id, {
-        name: prof.name,
+        id: prof.id, name: prof.name,
         heroName: typeof raw.heroName === "string" ? raw.heroName : null,
         avatarCardId: prof.avatarCardId,
-        points: Math.max(0, Math.round(Number(raw.points) || 1000)),
-        wins: Math.max(0, Math.round(Number(raw.wins) || 0)),
-        losses: Math.max(0, Math.round(Number(raw.losses) || 0)),
+        points: entry.points, wins: entry.wins, losses: entry.losses,
         isYou: prof.id === p.onlineId,
         heroGender: raw.heroGender === "chica" ? "chica" : "chico",
       });
     }
   }
   if (p.onlineId && p.onlineName && p.onlineAvatar) {
-    rows.set(p.onlineId, {
-      name: p.onlineName, heroName: p.heroName, avatarCardId: p.onlineAvatar,
-      points: p.rankedPoints, wins: p.wins, losses: p.losses,
-      isYou: true, heroGender: p.heroGender,
-    });
+    const mine: SeasonSnapshot | null = targetSeason === p.season
+      ? { season: targetSeason, points: p.rankedPoints, wins: p.seasonWins, losses: p.seasonLosses }
+      : p.pendingSeasonRewards.find((x) => x.season === targetSeason)
+        ?? p.seasonHistory.find((x) => x.season === targetSeason) ?? null;
+    if (mine && (targetSeason === p.season || mine.wins + mine.losses > 0)) {
+      rows.set(p.onlineId, {
+        id: p.onlineId, name: p.onlineName, heroName: p.heroName,
+        avatarCardId: p.onlineAvatar, points: mine.points,
+        wins: mine.wins, losses: mine.losses,
+        isYou: true, heroGender: p.heroGender,
+      });
+    }
   }
-  return [...rows.values()].sort((a, b) => b.points - a.points || b.wins - a.wins).slice(0, 50);
+  return [...rows.values()].sort((a, b) =>
+    b.points - a.points || b.wins - a.wins || a.losses - b.losses
+    || a.name.localeCompare(b.name));
+}
+
+function leaderboardRows(save: Save) {
+  return seasonStandings(save, save.profile.season).slice(0, 50)
+    .map(({ id: _id, ...row }) => row);
+}
+
+/** Recompensas de temporadas cerradas pendientes de cobrar, con el
+ *  puesto final calculado contra la clasificación de ese mes. */
+function pendingSeasonRewardRows(save: Save) {
+  const connectedForMs = onlineBus?.firstConnectedAt
+    ? Date.now() - onlineBus.firstConnectedAt : 0;
+  return save.profile.pendingSeasonRewards.map((snapshot) => {
+    const standings = seasonStandings(save, snapshot.season);
+    const idx = standings.findIndex((r) => r.isYou);
+    const rank = idx >= 0 ? idx + 1 : null;
+    const reward = rank ? seasonRewardForRank(rank) : null;
+    const ballsFit = reward
+      ? Math.min(reward.dragonBalls, Math.max(0, 7 - save.profile.dragonBalls)) : 0;
+    return {
+      season: snapshot.season, points: snapshot.points,
+      wins: snapshot.wins, losses: snapshot.losses,
+      rank, total: standings.length,
+      gems: reward ? reward.gems + (reward.dragonBalls - ballsFit) * 100 : 0,
+      zeni: reward?.zeni ?? 0,
+      dragonBalls: ballsFit,
+      dragonBallsOverflow: reward ? reward.dragonBalls - ballsFit : 0,
+      // Cobrar solo cuando el servidor online ya ha entregado los
+      // perfiles retenidos (si no, el puesto saldría inflado).
+      ready: !!onlineBus?.connected && connectedForMs >= 5_000 && rank !== null,
+      standings: standings.slice(0, 50).map(({ id: _id, ...row }) => row),
+    };
+  });
 }
 
 function onlineSearchingCount(save: Save): number {
@@ -1101,6 +1261,12 @@ export const api = {
         || (pvpSession?.status === "active" && !pvpSession.state),
       pvp,
       leaderboard: leaderboardRows(save),
+      seasonRewards: pendingSeasonRewardRows(save),
+      mySeasonRank: (() => {
+        const standings = seasonStandings(save, p.season);
+        const idx = standings.findIndex((r) => r.isYou);
+        return idx >= 0 ? { rank: idx + 1, total: standings.length } : null;
+      })(),
       onlineConnected: !!onlineBus?.connected,
       onlineSearching: onlineSearchingCount(save),
     };
@@ -1533,6 +1699,36 @@ export const api = {
     sess.state.log.push(`${sess.opponentName} no mueve. ¡Victoria PvP reclamada!`);
     finishPvpSession(sess);
     return { ok: true };
+  },
+
+  // Cobrar la recompensa de una temporada cerrada según el puesto
+  // final: gemas + zeni + Bolas de Dragón (las que no quepan por el
+  // tope de 7 se convierten en +100 gemas cada una). Una vez por mes.
+  async claimSeasonReward(args: { season: string }) {
+    const save = load();
+    const p = save.profile;
+    if (!onlineProfileOf(save)) throw new Error("Crea tu perfil online para cobrar la recompensa de temporada.");
+    const row = pendingSeasonRewardRows(save).find((x) => x.season === args.season);
+    if (!row) throw new Error("No tienes recompensa pendiente de esa temporada.");
+    if (!row.ready || row.rank === null) {
+      throw new Error("Espera a que cargue la clasificación final del servidor online y vuelve a intentarlo.");
+    }
+    p.stones += row.gems;
+    p.zeni += row.zeni;
+    p.dragonBalls = Math.min(7, p.dragonBalls + row.dragonBalls);
+    p.pendingSeasonRewards = p.pendingSeasonRewards.filter((x) => x.season !== row.season);
+    p.claimedSeasonRewards = [...p.claimedSeasonRewards, {
+      season: row.season, points: row.points, wins: row.wins, losses: row.losses,
+      rank: row.rank, total: row.total, gems: row.gems, zeni: row.zeni,
+      dragonBalls: row.dragonBalls, claimedAt: new Date().toISOString(),
+    }].slice(-12);
+    store(save);
+    publishMyProfile(true);
+    return {
+      season: row.season, rank: row.rank, total: row.total,
+      gems: row.gems, zeni: row.zeni, dragonBalls: row.dragonBalls,
+      dragonBallsOverflow: row.dragonBallsOverflow,
+    };
   },
 
   async claimDaily(_args: Record<string, never>) {

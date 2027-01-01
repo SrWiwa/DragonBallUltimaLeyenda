@@ -1020,6 +1020,58 @@ export function leagueFor(points: number, _gender?: "chico" | "chica"): string {
   if (points >= 1100) return "Bronce";
   return "Novato";
 }
+// Temporadas online (Jesus, 2027-01-01): duran 1 mes natural
+// (Europe/Madrid). Al cambiar de mes la clasificación se resetea
+// (todos a 1.000 puntos, victorias/derrotas de temporada a 0) y cada
+// perfil recibe recompensa según el puesto en el que acabó la
+// temporada anterior: cuanto mejor puesto, más gemas, más zeni y
+// más Bolas de Dragón.
 export function seasonKey(d = new Date()): string {
-  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Madrid", year: "numeric", month: "2-digit",
+  }).formatToParts(d);
+  const year = parts.find((x) => x.type === "year")?.value ?? String(d.getUTCFullYear());
+  const month = parts.find((x) => x.type === "month")?.value
+    ?? String(d.getUTCMonth() + 1).padStart(2, "0");
+  return `${year}-${month}`;
+}
+const SEASON_MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio",
+  "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+export function seasonLabel(key: string): string {
+  const m = /^(\d{4})-(\d{2})$/.exec(key);
+  if (!m) return key;
+  return `${SEASON_MONTHS[Number(m[2]) - 1] ?? m[2]} ${m[1]}`;
+}
+/** Instante (ms) en que termina la temporada: día 1 del mes siguiente
+ *  a las 00:00 Europe/Madrid. */
+export function seasonEndMs(key: string): number {
+  const m = /^(\d{4})-(\d{2})$/.exec(key);
+  if (!m) return 0;
+  let year = Number(m[1]); let month = Number(m[2]) + 1;
+  if (month > 12) { month = 1; year += 1; }
+  // Medianoche Madrid = 23:00 UTC en invierno / 22:00 UTC en verano;
+  // se resuelve probando ambos desfases contra Intl.
+  for (const offsetH of [1, 2]) {
+    const t = Date.UTC(year, month - 1, 1, 0, 0, 0) - offsetH * 3600_000;
+    const hh = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/Madrid", hour: "2-digit", hourCycle: "h23",
+    }).format(new Date(t));
+    if (hh === "00") return t;
+  }
+  return Date.UTC(year, month - 1, 1);
+}
+export interface SeasonReward { gems: number; zeni: number; dragonBalls: number }
+export const SEASON_REWARD_TIERS: { maxRank: number; label: string; reward: SeasonReward }[] = [
+  { maxRank: 1, label: "1.º", reward: { gems: 500, zeni: 100_000, dragonBalls: 3 } },
+  { maxRank: 2, label: "2.º", reward: { gems: 400, zeni: 80_000, dragonBalls: 2 } },
+  { maxRank: 3, label: "3.º", reward: { gems: 300, zeni: 60_000, dragonBalls: 2 } },
+  { maxRank: 10, label: "4.º–10.º", reward: { gems: 200, zeni: 40_000, dragonBalls: 1 } },
+  { maxRank: 25, label: "11.º–25.º", reward: { gems: 120, zeni: 25_000, dragonBalls: 1 } },
+  { maxRank: 50, label: "26.º–50.º", reward: { gems: 80, zeni: 15_000, dragonBalls: 0 } },
+  { maxRank: 100, label: "51.º–100.º", reward: { gems: 50, zeni: 10_000, dragonBalls: 0 } },
+  { maxRank: Number.POSITIVE_INFINITY, label: "101.º en adelante", reward: { gems: 30, zeni: 5_000, dragonBalls: 0 } },
+];
+export function seasonRewardForRank(rank: number): SeasonReward {
+  const r = Math.max(1, Math.round(rank) || 1);
+  return { ...(SEASON_REWARD_TIERS.find((t) => r <= t.maxRank) ?? SEASON_REWARD_TIERS.at(-1)!).reward };
 }
