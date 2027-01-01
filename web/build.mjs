@@ -97,7 +97,7 @@ export function useArtSrc(src: string): string {
   }, [src]);
   return url;
 }`, "ui art hook");
-ui = mustReplace(ui, `export function SceneBg({ scene, blur = true }: { scene: SceneId; blur?: boolean }) {
+ui = mustReplace(ui, `export function SceneBg({ scene, blur = true, plain = false }: { scene: SceneId; blur?: boolean; plain?: boolean }) {
   const s = SCENES[scene];`,
   `export function SceneBg({ scene, blur = true }: { scene: SceneId; blur?: boolean }) {
   const s = SCENES[scene];
@@ -107,8 +107,8 @@ ui = mustReplace(ui, `  const name = displayName ?? cardName(card, heroName ?? n
   `  const name = displayName ?? cardName(card, heroName ?? null);
   const artSrc = useArtSrc(ART[artKey]!);`, "ui character hook");
 ui = mustReplace(ui, '<img src={ART[artKey]} alt=""', '<img src={artSrc} alt=""', "ui character img");
-ui = mustReplace(ui, `export function DialogueArt({ artKey, name, className = "" }: {
-  artKey: string; name: string; className?: string;
+ui = mustReplace(ui, `export function DialogueArt({ artKey, name, className = "", plain = false }: {
+  artKey: string; name: string; className?: string; plain?: boolean;
 }) {
   return (`,
   `export function DialogueArt({ artKey, name, className = "" }: {

@@ -50,13 +50,13 @@ export const SCENES: Record<SceneId, { img: string; filter: string; label: strin
   "torneo-noche": { img: torneoImg, filter: "brightness(.34) hue-rotate(24deg) saturate(.65)", label: "Torneo de noche" },
 };
 
-export function SceneBg({ scene, blur = true }: { scene: SceneId; blur?: boolean }) {
+export function SceneBg({ scene, blur = true, plain = false }: { scene: SceneId; blur?: boolean; plain?: boolean }) {
   const s = SCENES[scene];
   return (
     <div className="absolute inset-0 overflow-hidden" aria-hidden>
-      <img src={s.img} alt="" className={`h-full w-full scale-110 object-cover ${blur ? "blur-[3px]" : ""}`}
-        style={{ filter: `${s.filter} brightness(.82)` }} />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/55" />
+      <img src={s.img} alt="" className={`h-full w-full object-cover ${plain ? "" : "scale-110"} ${!plain && blur ? "blur-[3px]" : ""}`}
+        style={plain ? undefined : { filter: `${s.filter} brightness(.82)` }} />
+      {!plain && <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/55" />}
     </div>
   );
 }
@@ -199,9 +199,9 @@ const PARTICLES: [number, number, number][] = [[14, 72, 0], [26, 82, 0.7], [48, 
 
 // Personaje entero con su diseño cerrado (combate, viñetas, inicio).
 // La imagen se agranda a todo el alto disponible: sin recortes visibles.
-export function CharacterArt({ card, heroName, displayName, rarityTier = 0, className = "", showLabel = true, heroGender, artOverride }: {
+export function CharacterArt({ card, heroName, displayName, rarityTier = 0, className = "", showLabel = true, heroGender, artOverride, plain = false }: {
   card: CardDef; heroName?: string | null; displayName?: string; rarityTier?: number; artOverride?: string;
-  className?: string; showLabel?: boolean; heroGender?: HeroGender;
+  className?: string; showLabel?: boolean; heroGender?: HeroGender; plain?: boolean;
 }) {
   const artKey = artOverride ?? heroArtKey(card, heroGender);
   const eff = effectiveRarity(card, rarityTier);
@@ -213,11 +213,11 @@ export function CharacterArt({ card, heroName, displayName, rarityTier = 0, clas
     <div role="img" aria-label={`${name}, ${card.form}, tipo ${card.type}, raza ${cat.label}, rareza ${eff}`}
       className={`flex flex-col items-center justify-end ${className}`}>
       <div className="relative flex min-h-0 w-full flex-1 items-center justify-center [container-type:size]">
-        <span aria-hidden className="anim-ki-aura absolute bottom-[4%] left-1/2 h-[72%] w-[86%] -translate-x-1/2 rounded-[50%]"
-          style={{ background: `radial-gradient(50% 50% at 50% 62%, ${RARITY_EPIC[eff].glow}, transparent 72%)` }} />
+        {!plain && <span aria-hidden className="anim-ki-aura absolute bottom-[4%] left-1/2 h-[72%] w-[86%] -translate-x-1/2 rounded-[50%]"
+          style={{ background: `radial-gradient(50% 50% at 50% 62%, ${RARITY_EPIC[eff].glow}, transparent 72%)` }} />}
         <img src={ART[artKey]} alt="" draggable={false} decoding="async"
           onLoad={(e) => setLoadedSrc(e.currentTarget.src)}
-          className={`relative aspect-square h-[min(100cqw,100cqh)] w-[min(100cqw,100cqh)] rounded-full bg-transparent object-cover ring-4 ring-amber-300 [clip-path:circle(50%)] drop-shadow-[0_12px_16px_rgba(0,0,0,.6)] transition-opacity duration-200 ${loadedSrc ? "opacity-100" : "opacity-0"}`} />
+          className={`relative aspect-square h-[min(100cqw,100cqh)] w-[min(100cqw,100cqh)] rounded-full bg-transparent object-cover ring-4 ring-amber-300 [clip-path:circle(50%)] ${plain ? "" : "drop-shadow-[0_12px_16px_rgba(0,0,0,.6)]"} ${loadedSrc ? "opacity-100" : "opacity-0"}`} />
       </div>
       {showLabel && (
         <div className="mt-1 rounded-xl px-3 py-1.5 text-center ring-1 ring-white/35 backdrop-blur-sm"
@@ -235,16 +235,16 @@ export function CharacterArt({ card, heroName, displayName, rarityTier = 0, clas
 
 // Arte solo de diálogo (Bulma, Madre de Aka): se ven en sus viñetas pero
 // no son cartas ni jugables; sin marco, rareza ni placa de combate.
-export function DialogueArt({ artKey, name, className = "" }: {
-  artKey: string; name: string; className?: string;
+export function DialogueArt({ artKey, name, className = "", plain = false }: {
+  artKey: string; name: string; className?: string; plain?: boolean;
 }) {
   return (
     <div role="img" aria-label={name} className={`flex flex-col items-center justify-end ${className}`}>
       <div className="relative flex min-h-0 w-full flex-1 items-center justify-center [container-type:size]">
-        <span aria-hidden className="anim-ki-aura absolute bottom-[4%] left-1/2 h-[72%] w-[86%] -translate-x-1/2 rounded-[50%]"
-          style={{ background: "radial-gradient(50% 50% at 50% 62%, rgba(251,191,36,.45), transparent 72%)" }} />
+        {!plain && <span aria-hidden className="anim-ki-aura absolute bottom-[4%] left-1/2 h-[72%] w-[86%] -translate-x-1/2 rounded-[50%]"
+          style={{ background: "radial-gradient(50% 50% at 50% 62%, rgba(251,191,36,.45), transparent 72%)" }} />}
         <img src={ART[artKey]} alt={name} draggable={false} decoding="async"
-          className="relative aspect-square h-[min(100cqw,100cqh)] w-[min(100cqw,100cqh)] rounded-full bg-transparent object-cover ring-4 ring-amber-300 [clip-path:circle(50%)] drop-shadow-[0_12px_16px_rgba(0,0,0,.6)]" />
+          className={`relative aspect-square h-[min(100cqw,100cqh)] w-[min(100cqw,100cqh)] rounded-full bg-transparent object-cover ring-4 ring-amber-300 [clip-path:circle(50%)] ${plain ? "" : "drop-shadow-[0_12px_16px_rgba(0,0,0,.6)]"}`} />
       </div>
     </div>
   );

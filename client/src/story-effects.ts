@@ -12,12 +12,9 @@ export function isMetaLine(_speaker:string,text:string){return text.startsWith('
 export function isShout(panel:{text:string}){return /¡.*!/.test(panel.text);}
 export function isThought(_panel:{text:string}){return false;}
 export function classifyStoryLine(line:StoryLineLike,_ctx:StoryEffectContext):StoryEffect{
- const t=line.text.toLowerCase();
- if(/super saiyan legendario/.test(t)) return {kind:'transformacion',color:'#a3e635',label:'¡SUPER SAIYAN LEGENDARIO!',art:'legendario'};
- if(/explosi|estalla|detona/.test(t)) return {kind:'explosion',color:'#fb923c',onomatopoeia:'¡BOOM!'};
- if(/onda|rayo|ki |energía|ataque/.test(t)) return {kind:'tecnica',color:'#facc15'};
- if(/golpe|puño|patada|pelea|combate|ataca/.test(t)) return {kind:'pelea',color:'#fb923c',onomatopoeia:'¡ZAS!'};
- if(/muere|muerto|herida|prisionero|extermin/.test(t)) return {kind:'serio'};
+ // Viñetas sin ningún efecto visual (orden de Jesus): nada de ki, luz,
+ // aura, onomatopeyas ni pelea. Solo se conserva el arte del Legendario.
+ if(/super saiyan legendario/i.test(line.text)) return {kind:'ninguno',art:'legendario'};
  return {kind:'ninguno'};
 }
 export interface StoryPanel { sceneIdx:number; sceneTitle:string; lineIdx:number; speaker:string; text:string; note?:string; art?:string; arts?:string[]; effect:StoryEffect; side:'left'|'right'; firstOfScene:boolean; flashback:boolean; sceneBg:string }

@@ -3,71 +3,13 @@ import { ChevronLeft, ChevronRight, FastForward, RotateCcw, SkipForward } from "
 import { getCard } from "../../server/src/catalog";
 import { renderStoryText, swapSpouseCardId, type SceneId } from "../../server/src/story";
 import type { StoryScene } from "../../server/src/story-saga1-dialogue";
-import { buildStoryPanels, DIALOGUE_ART, isShout, isThought, type StoryEffect } from "./story-effects";
+import { buildStoryPanels, DIALOGUE_ART, isShout, isThought } from "./story-effects";
 import { CharacterArt, DialogueArt, SceneBg } from "./ui";
 
-// Lector de historia en viñetas manga: una viñeta por réplica, avance
-// tocando la viñeta (o con botones/teclas), bocadillos con rabillo hacia el
-// personaje, cartelas de narración y onomatopeyas. Sin efectos de ki en
-// las viñetas (auras, rayos y partículas salían bugueados): solo quedan
-// líneas de impacto manga, tono serio y humo de explosión. El fondo de
-// escena es fijo: solo se mueven personaje y bocadillo,
-// nunca el fondo ni el texto. Respeta prefers-reduced-motion vía theme.css
-// (todas las animaciones manga usan clases anim-*).
-function EffectLayers({ effect, side, hasArt }: { effect: StoryEffect; side: "left" | "right"; hasArt: boolean }) {
-  // Sin personaje en la viñeta solo el tono serio y el humo de una
-  // explosión del entorno pueden ir sin él.
-  if (!hasArt && effect.kind !== "serio" && effect.kind !== "explosion") return null;
-  const charSide = side === "left" ? "left-[3%]" : "right-[3%]";
-  switch (effect.kind) {
-    case "pelea":
-      return (
-        <>
-          <span aria-hidden className="anim-manga-speed absolute inset-0 z-[1]"
-            style={{ background: "repeating-conic-gradient(from -90deg at 50% 55%, rgba(255,255,255,.30) 0deg 2deg, transparent 2deg 11deg)" }} />
-          <span aria-hidden className={`anim-manga-impact absolute top-[30%] z-[2] h-32 w-32 ${charSide}`}
-            style={{ background: "repeating-conic-gradient(from 0deg, rgba(255,236,170,.95) 0deg 10deg, transparent 10deg 26deg)", borderRadius: "50%", filter: "drop-shadow(0 0 16px rgba(255,170,0,.9))" }} />
-        </>
-      );
-    case "impacto":
-      return (
-        <>
-          <span aria-hidden className="anim-manga-speed absolute inset-0 z-[1]"
-            style={{ background: "repeating-conic-gradient(from -90deg at 50% 50%, rgba(255,255,255,.38) 0deg 2deg, transparent 2deg 9deg)" }} />
-          <span aria-hidden className={`anim-manga-impact absolute top-[38%] z-[2] h-44 w-44 ${charSide}`}
-            style={{ background: "repeating-conic-gradient(from 12deg, rgba(255,240,190,.98) 0deg 9deg, transparent 9deg 24deg)", borderRadius: "50%", filter: "drop-shadow(0 0 22px rgba(255,150,0,.95))" }} />
-        </>
-      );
-    case "explosion":
-      return (
-        <>
-          {[22, 50, 76].map((x, i) => (
-            <span key={x} aria-hidden className="anim-manga-smoke absolute bottom-[6%] z-[2] h-20 w-28 rounded-[50%] bg-zinc-300/35 blur-xl"
-              style={{ left: `${x - 12}%`, animationDelay: `${i * 0.18}s` }} />
-          ))}
-        </>
-      );
-    case "tecnica":
-    case "transformacion":
-      // Sin aura, rayo, flash ni partículas de ki en viñetas.
-      return null;
-    case "serio": {
-      const light = effect.serioTone === "resurreccion" || effect.serioTone === "purificacion";
-      return (
-        <>
-          <span aria-hidden className="absolute inset-0 z-[1]"
-            style={{ background: light
-              ? "radial-gradient(70% 60% at 50% 30%, rgba(255,244,200,.34), transparent 70%), linear-gradient(180deg, rgba(10,10,30,.18), rgba(5,5,20,.55))"
-              : "linear-gradient(180deg, rgba(8,8,24,.42), rgba(4,4,16,.72))", backdropFilter: "saturate(.55)" }} />
-        </>
-      );
-    }
-    default:
-      return null;
-  }
-}
-
-
+// Lector de historia en viñetas: SIN ningún efecto visual (orden de
+// Jesus): nada de ki, luz, aura, líneas de impacto, humo, tono serio,
+// onomatopeyas (¡ZAS!), rótulos de técnica, temblores ni animaciones.
+// Solo fondo fijo, icono del personaje y bocadillo/cartela.
 export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReachEnd, sceneOffset = 0, initialHeroForm, battleHeroForm }: {
   chapterId: number; scene: SceneId; scenes: StoryScene[]; sceneOffset?: number;
   heroName: string | null; gender: "chico" | "chica";
@@ -101,8 +43,6 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
   const thought = !isNarration && isThought(panel);
   const nextSceneStart = panels.findIndex((p) => p.sceneIdx === panel.sceneIdx + 1);
   const go = (n: number) => setIdx(Math.max(0, Math.min(total - 1, n)));
-  const shake = panel.effect.kind === "pelea" || panel.effect.kind === "impacto"
-    || panel.effect.kind === "explosion";
 
   return (
     <section className="flex h-full min-h-0 flex-col gap-3" aria-label="Lector manga">
@@ -118,37 +58,28 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
         }}
         className={`relative min-h-0 w-full flex-1 cursor-pointer touch-manipulation select-none overflow-hidden rounded-[4px] bg-black shadow-[8px_8px_0_rgba(0,0,0,.55)] ring-4 outline-none focus-visible:ring-orange-400 ${
           panel.flashback ? "ring-[#4a3418]" : "ring-black"}`}>
-        <div aria-hidden className="anim-manga-kenburns absolute inset-0"
-          style={panel.flashback ? { filter: "sepia(.8) grayscale(.45) contrast(1.06) brightness(.9)" } : undefined}>
-          <SceneBg scene={panel.sceneBg} blur={false} />
+        <div aria-hidden className="absolute inset-0">
+          <SceneBg scene={panel.sceneBg} blur={false} plain />
         </div>
-        {panel.flashback && (
-          <span aria-hidden className="pointer-events-none absolute inset-0 z-[7] border-[10px] border-[#2b1d0e]/85 shadow-[inset_0_0_70px_rgba(43,29,14,.75)]" />
-        )}
-        {/* Trama de puntos manga sobre el fondo (fija, no se mueve) */}
-        <span aria-hidden className="absolute inset-0 z-[1] opacity-25"
-          style={{ backgroundImage: "radial-gradient(rgba(0,0,0,.55) 1px, transparent 1.4px)", backgroundSize: "7px 7px" }} />
-        <div key={idx} className="manga-panel-anim absolute inset-0">
-          <EffectLayers effect={panel.effect} side={panel.side} hasArt={hasArt} />
+        <div key={idx} className="absolute inset-0">
 
           {/* Grupo de personajes nombrados en la narración, todos visibles */}
           {panel.arts && panel.arts.length > 1 ? (
-            <div className="absolute inset-x-0 bottom-0 z-[3] flex h-[56%] items-end justify-center gap-3 px-4 pb-10"
-              style={panel.flashback ? { filter: "sepia(.55) grayscale(.35) contrast(1.04)" } : undefined}>
+            <div className="absolute inset-x-0 bottom-0 z-[3] flex h-[56%] items-end justify-center gap-3 px-4 pb-10">
               {panel.arts.map((id) => {
                 let card = null;
                 try { card = getCard(id); } catch { card = null; }
                 const dlg = DIALOGUE_ART[id];
                 if (!card && !dlg) return null;
                 return (
-                  <div key={id} className="anim-manga-enter-r h-full max-w-[260px] shrink"
+                  <div key={id} className="h-full max-w-[260px] shrink"
                     style={{ width: `${Math.min(36, 100 / panel.arts!.length)}%` }}>
                     {card ? (
                       <CharacterArt card={card} heroName={heroName}
                         displayName={id.startsWith("hero-") ? (gender === "chica" ? "Shara" : "Shion") : card.name}
-                        showLabel={true} className="h-full w-full" />
+                        showLabel={true} plain className="h-full w-full" />
                     ) : (
-                      <DialogueArt artKey={dlg!} name={speaker} className="h-full w-full" />
+                      <DialogueArt artKey={dlg!} name={speaker} plain className="h-full w-full" />
                     )}
                   </div>
                 );
@@ -156,40 +87,20 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
             </div>
           ) : hasArt && (
             <div className={`absolute bottom-[3%] z-[3] h-[54%] w-[46%] max-w-[300px] ${
-              panel.side === "left" ? "left-0" : "right-0"} ${shake ? "anim-manga-shake" : ""} ${
-              panel.side === "left" ? "anim-manga-enter-l" : "anim-manga-enter-r"}`}
-              style={panel.flashback ? { filter: "sepia(.55) grayscale(.35) contrast(1.04)" } : undefined}>
+              panel.side === "left" ? "left-0" : "right-0"}`}>
               {artCard ? (
                 <CharacterArt card={artCard} heroName={heroName} displayName={speaker}
-                  showLabel={false} className="h-full w-full" />
+                  showLabel={false} plain className="h-full w-full" />
               ) : (
-                <DialogueArt artKey={dialogueArtKey!} name={speaker} className="h-full w-full" />
+                <DialogueArt artKey={dialogueArtKey!} name={speaker} plain className="h-full w-full" />
               )}
             </div>
           )}
 
-          {/* Rótulo de técnica / forma, estilo manga, sin tapar el bocadillo */}
-          {panel.effect.label && hasArt && (
-            <p aria-hidden className={`anim-manga-label font-display absolute bottom-[4%] z-[6] max-w-[86%] -rotate-2 px-3 py-1 text-3xl leading-none text-white sm:text-4xl ${
-              panel.side === "left" ? "right-[3%] text-right" : "left-[3%]"}`}
-              style={{ textShadow: "3px 3px 0 #000, -2px -2px 0 #000" }}>
-              {panel.effect.label}
-            </p>
-          )}
-
-          {/* Onomatopeya anclada al personaje que actúa */}
-          {panel.effect.onomatopoeia && !panel.effect.label && (hasArt || panel.effect.kind === "explosion") && (
-            <p aria-hidden className={`anim-manga-ono font-display absolute z-[6] -rotate-6 text-5xl leading-none text-yellow-300 sm:text-6xl ${
-              panel.flashback ? "bottom-[24%]" : "bottom-[6%]"} ${
-              panel.side === "left" ? "left-[5%]" : "right-[5%]"}`}
-              style={{ textShadow: "3px 3px 0 #7c2d12, -2px -2px 0 #000" }}>
-              {panel.effect.onomatopoeia}
-            </p>
-          )}
 
           {/* Bocadillo / cartela de narración: siempre por encima de efectos */}
           {isNarration ? (
-            <div className={`anim-bubble-pop absolute inset-x-4 z-[8] border-[3px] p-4 sm:inset-x-6 sm:p-5 text-zinc-900 shadow-[5px_5px_0_rgba(0,0,0,.55)] ${
+            <div className={`absolute inset-x-4 z-[8] border-[3px] p-4 sm:inset-x-6 sm:p-5 text-zinc-900 shadow-[5px_5px_0_rgba(0,0,0,.55)] ${
               panel.flashback ? "border-[#4a3418] bg-[#f3e2b8]" : "border-black bg-[#fff8e1]"} ${
               "top-4"}`}>
               <p lang="es" className={`break-words font-semibold italic leading-[1.55] [hyphens:auto] ${
@@ -200,7 +111,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
               </p>
             </div>
           ) : (
-            <div className={`anim-bubble-pop absolute top-4 z-[8] w-fit max-w-[88%] sm:max-w-[68%] ${
+            <div className={`absolute top-4 z-[8] w-fit max-w-[88%] sm:max-w-[68%] ${
               panel.side === "left" ? "left-4" : "right-4"}`}>
               <div className={`relative p-3 text-zinc-900 shadow-[5px_5px_0_rgba(0,0,0,.55)] ${
                 panel.flashback ? "bg-[#fff3d6]" : "bg-white"} ${
