@@ -120,7 +120,7 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   e.respondWith(
-    caches.match(e.request, { ignoreSearch: false }).then((hit) => {
+    caches.match(e.request, { ignoreSearch: true }).then((hit) => {
       const refresh = fetch(e.request)
         .then((r) => {
           if (r.ok) {
