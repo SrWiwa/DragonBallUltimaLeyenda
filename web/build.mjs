@@ -11,7 +11,7 @@
 // para decodificarlos en CI): la UI los pide solo al pintarlos, los
 // decodifica a blob WebP y los cachea en memoria.
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import tailwind from "bun-plugin-tailwind";
 
@@ -220,25 +220,41 @@ if (!existsSync(join(docs, "assets/main.css"))) throw new Error("Falta docs/asse
 const css = readFileSync(join(docs, "assets/main.css"), "utf8");
 const assetVersion = createHash("sha256").update(bundle).update(css).digest("hex").slice(0, 12);
 
-// Icono del juego (collage aprobado por Jesús): viaja en base64 como el
-// resto del arte (snapshot UTF-8) y se incrusta como data URI, así el
-// favicon, el apple-touch-icon y el manifest no necesitan binarios.
+// PWA instalable (Android/Chrome): icono SVG real servido como fichero
+// (los data URI no cuentan para instalar), manifest standalone y service
+// worker que precachea juego + artes para abrir sin navegador y offline.
+// El icono webp en base64 se queda como favicon/apple-touch-icon.
 const icon192 = readFileSync(join(webDir, "icon-192.webp.txt"), "utf8").trim();
-const icon512 = readFileSync(join(webDir, "icon-512.webp.txt"), "utf8").trim();
 const icon192Uri = `data:image/webp;base64,${icon192}`;
-const icon512Uri = `data:image/webp;base64,${icon512}`;
+const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#070b1e"/>
+  <circle cx="256" cy="256" r="176" fill="#f97316" stroke="#fbbf24" stroke-width="20"/>
+  <circle cx="256" cy="256" r="140" fill="#fb923c"/>
+  <g fill="#dc2626">
+    <path d="M256 168l22 46 50 6-37 35 10 50-45-25-45 25 10-50-37-35 50-6z"/>
+    <path d="M168 292l14 29 32 4-23 22 6 32-29-16-29 16 6-32-23-22 32-4z"/>
+    <path d="M344 292l14 29 32 4-23 22 6 32-29-16-29 16 6-32-23-22 32-4z"/>
+  </g>
+  <ellipse cx="196" cy="176" rx="72" ry="40" fill="#ffffff" opacity="0.35" transform="rotate(-24 196 176)"/>
+</svg>
+`;
+writeFileSync(join(docs, "icon.svg"), iconSvg);
 writeFileSync(join(docs, "manifest.webmanifest"), JSON.stringify({
   name: "Dragon Ball: La Última Leyenda",
   short_name: "Dragon Ball",
+  description: "Saga 1 con Shion: historia en viñetas, cartas, summons, PvP, entrenamiento y torre.",
   lang: "es",
+  id: ".",
   start_url: ".",
   scope: ".",
   display: "standalone",
+  orientation: "portrait",
   background_color: "#070b1e",
   theme_color: "#070b1e",
+  categories: ["games"],
   icons: [
-    { src: icon192Uri, sizes: "192x192", type: "image/webp", purpose: "any" },
-    { src: icon512Uri, sizes: "512x512", type: "image/webp", purpose: "any" },
+    { src: "icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
+    { src: "icon.svg", sizes: "any", type: "image/svg+xml", purpose: "maskable" },
   ],
 }, null, 2) + "\n");
 
@@ -249,16 +265,14 @@ writeFileSync(join(docs, "index.html"), `<!doctype html>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <meta http-equiv="Pragma" content="no-cache" />
-    <meta http-equiv="Expires" content="0" />
     <meta name="description" content="Dragon Ball: La Última Leyenda — Saga 1 nueva con Shion: 22 capítulos en viñetas, 36 cartas, summons, PvP ranked, entrenamiento y torre. Combate con icono y diseño clásico del juego." />
-    <link rel="icon" type="image/webp" sizes="192x192" href="${icon192Uri}" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="apple-touch-icon" sizes="192x192" href="${icon192Uri}" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <meta name="theme-color" content="#070b1e" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Dragon Ball" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -269,6 +283,19 @@ writeFileSync(join(docs, "index.html"), `<!doctype html>
   <body>
     <div id="root"><p style="font-family:sans-serif;color:#fdba74;background:#070b1e;margin:0;padding:2rem;text-align:center">Cargando tu leyenda…</p></div>
     <noscript>Este juego necesita JavaScript.</noscript>
+    <script>
+      // PWA: registra el service worker (offline + instalable) y guarda el
+      // evento de instalación para el botón «Instalar app» del juego.
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        window.__dbInstallPrompt = e;
+      });
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+    </script>
     <script type="module" src="./assets/main.js?v=${assetVersion}"></script>
   </body>
 </html>
@@ -282,4 +309,73 @@ if (existsSync(artSrcDir)) {
 } else {
   console.warn("AVISO: falta art-base64/; docs/art no se ha regenerado");
 }
+
+// Service worker: precachea el juego entero (index, bundle, artes) con
+// versión = hash del bundle; al publicar una versión nueva, el botón
+// «Actualizar» del juego lo detecta, limpia cachés y recarga fresco.
+// Navegaciones: red primero (última versión) con caída a caché offline.
+// Resto same-origin: caché primero y refresco en segundo plano.
+function listFiles(dir, base = "") {
+  const out = [];
+  for (const name of readdirSync(dir).sort()) {
+    const full = join(dir, name);
+    const rel = base ? `${base}/${name}` : name;
+    if (statSync(full).isDirectory()) out.push(...listFiles(full, rel));
+    else out.push(rel);
+  }
+  return out;
+}
+const precache = [
+  "./", "./index.html", "./manifest.webmanifest", "./icon.svg",
+  `./assets/main.js?v=${assetVersion}`, `./assets/main.css?v=${assetVersion}`,
+  ...listFiles(join(docs, "art")).map((f) => `./art/${f}`),
+];
+writeFileSync(join(docs, "sw.js"), `// Dragon Ball: La Última Leyenda — service worker PWA (generado en build).
+const CACHE = "ultima-leyenda-${assetVersion}";
+const PRECACHE = ${JSON.stringify(precache, null, 1)};
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("ultima-leyenda") && k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
+});
+self.addEventListener("message", (e) => {
+  if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting();
+});
+self.addEventListener("fetch", (e) => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (e.request.mode === "navigate") {
+    e.respondWith(
+      fetch(e.request)
+        .then((r) => {
+          const copy = r.clone();
+          caches.open(CACHE).then((c) => c.put("./index.html", copy));
+          return r;
+        })
+        .catch(() => caches.match("./index.html")),
+    );
+    return;
+  }
+  e.respondWith(
+    caches.match(e.request, { ignoreSearch: false }).then((hit) => {
+      const refresh = fetch(e.request)
+        .then((r) => {
+          if (r.ok) {
+            const copy = r.clone();
+            caches.open(CACHE).then((c) => c.put(e.request, copy));
+          }
+          return r;
+        })
+        .catch(() => hit);
+      return hit || refresh;
+    }),
+  );
+});
+`);
+console.log("PWA: manifest + icon.svg + sw.js con", precache.length, "ficheros precacheados");
 console.log("docs/ listo:", join(docs, "index.html"));

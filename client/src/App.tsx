@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { SafeAreaTopScrim, useSpaceViewer } from "@hatch/space-sdk/client";
 import {
-  BookOpen, ChevronLeft, ChevronRight, Download, Dumbbell, Gem, Home, Layers, ListTodo, Lock, Menu, Sparkles,
+  BookOpen, ChevronLeft, ChevronRight, Download, Dumbbell, Gem, Home, Layers, ListTodo, Lock, Menu, RefreshCw, Sparkles,
   Swords, Trash2, Trophy, Upload, Users, Volume2, VolumeX, X,
 } from "lucide-react";
 import { api, type ApiResponse } from "./api";
@@ -417,7 +417,38 @@ function SaveManager({ invalidate, setNotice }: {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleteText, setDeleteText] = useState("");
   const [pendingImport, setPendingImport] = useState<{ name: string; content: string } | null>(null);
+  const [updating, setUpdating] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+
+  // Actualizar a la última versión publicada en GitHub: pide al service
+  // worker que busque versión nueva, limpia las cachés del juego (no la
+  // partida, que vive en localStorage) y recarga saltándose la caché.
+  const updateGame = async () => {
+    setUpdating(true);
+    setMsg("Buscando la última versión en GitHub…");
+    try {
+      if ("serviceWorker" in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (reg) {
+          await reg.update();
+          reg.waiting?.postMessage({ type: "SKIP_WAITING" });
+        }
+      }
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.filter((k) => k.startsWith("ultima-leyenda")).map((k) => caches.delete(k)));
+      }
+    } catch { /* sin red o sin SW: la recarga con ?v= sigue forzando fresco */ }
+    const url = new URL(window.location.href);
+    url.searchParams.set("v", String(Date.now()));
+    window.location.replace(url.toString());
+  };
+
+  const installGame = async () => {
+    const prompt = (window as unknown as { __dbInstallPrompt?: { prompt: () => Promise<void> } }).__dbInstallPrompt;
+    if (prompt) { await prompt.prompt(); return; }
+    setMsg("Para instalarla: abre el menú ⋮ de Chrome y toca «Instalar aplicación» o «Añadir a pantalla de inicio». Quedará como app, sin entrar al navegador.");
+  };
 
   const exportSave = useMutation({
     mutationFn: () => api.exportSave({}),
@@ -480,6 +511,21 @@ function SaveManager({ invalidate, setNotice }: {
       <p className="mb-3 text-sm font-semibold leading-5 text-[var(--dim)]">
         Exporta una copia de seguridad en JSON, importa una partida guardada
         o borra la actual para empezar de cero.
+      </p>
+      <div className="mb-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <button type="button" disabled={updating} onClick={() => void updateGame()}
+          className="flex items-center justify-center gap-2 rounded-2xl bg-orange-600 px-4 py-3 font-bold text-white ring-1 ring-orange-300/50 disabled:opacity-50">
+          <RefreshCw size={18} aria-hidden /> {updating ? "Actualizando…" : "Actualizar a la última versión"}
+        </button>
+        <button type="button" onClick={() => void installGame()}
+          className="flex items-center justify-center gap-2 rounded-2xl bg-[var(--surface2)] px-4 py-3 font-bold ring-1 ring-white/15">
+          <Download size={18} aria-hidden /> Instalar app en el móvil
+        </button>
+      </div>
+      <p className="mb-3 text-xs font-semibold leading-5 text-[var(--dim)]">
+        Actualizar descarga la última versión de GitHub y recarga el juego;
+        tu partida no se borra. Instalada, se abre desde su icono como una
+        app, sin entrar al navegador, y funciona sin conexión.
       </p>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
         <button type="button" disabled={exportSave.isPending} onClick={() => exportSave.mutate()}
