@@ -117,7 +117,7 @@ export function cardCategory(card: CardDef): Category {
   if (["capitan-escarcha", "granizo", "ventisca", "bruma", "helada"].includes(id))
     return CATEGORIES.exploradoresHielo!;
   // Daikon purificado ya no es maligno: saiyan puro, como su linaje.
-  if (id.startsWith("daikon-purificado") || id.startsWith("daikon-ssj-maligno-purificado"))
+  if (id.startsWith("daikon-libre") || id.startsWith("daikon-rejuvenecido") || id.startsWith("daikon-purificado") || id.startsWith("daikon-ssj-maligno-purificado"))
     return CATEGORIES.saiyan!;
   if (id === "c17" || id.startsWith("super-c17")) return CATEGORIES.androide!;
   if (/Maligno|maligno|Corrupto|oscuro|Black/.test(form) || id.startsWith("daikon") ||
@@ -127,11 +127,11 @@ export function cardCategory(card: CardDef): Category {
   if (/Dios|Ángel|Hakaishin|Ultra|Beast|divina|Destrucción|Purificado|Rey de Todo/.test(form) ||
       ["zeno", "whis", "vados", "merus", "biru", "biru-destruccion", "nailo-dios", "shin-adulto", "kaio-del-norte", "zakuro"].includes(id))
     return CATEGORIES.divino!;
-  if (["nailo", "piccolo"].some((p) => id.startsWith(p))) return CATEGORIES.namekiano!;
-  if (["lapis", "rudo", "c18"].some((p) => id.startsWith(p))) return CATEGORIES.androide!;
+  if (["naril", "nailo", "piccolo"].some((p) => id.startsWith(p))) return CATEGORIES.namekiano!;
+  if (["androide-", "lapis", "rudo", "c18"].some((p) => id.startsWith(p))) return CATEGORIES.androide!;
   if (["gomahra", "gomah", "tamagami", "glorio", "panzy", "arinsu", "degesu", "janemba", "capitan-vorgath", "sylthara", "brukk", "umbrak", "pyraxis"].some((p) => id.startsWith(p))) return CATEGORIES.demonio!;
   if (["buu", "buu-flaco", "super-buu", "kid-buu", "bujin", "majuub", "majin-kuu", "majin-duu"].includes(id)) return CATEGORIES.majin!;
-  if (["ren", "ryo", "akira", "luchador", "bandido", "anciana", "hijo", "humano", "publico", "aldeano", "aka", "kaito", "krilin", "tenshinhan", "pan", "uub", "kameshi", "yuna", "yuto", "kael", "madre-de-kael", "padre-de-kael"].some((p) => id.startsWith(p))) return CATEGORIES.humano!;
+  if (["rey-carmesi", "coronel-", "capitana-", "teniente-", "sargento-", "doctor-", "patron-", "monje-", "soldado-carmesi", "militar-", "ren", "ryo", "akira", "luchador", "bandido", "anciana", "hijo", "humano", "publico", "aldeano", "aka", "kaito", "krilin", "tenshinhan", "pan", "uub", "kameshi", "yuna", "yuto", "kael", "madre-de-kael", "padre-de-kael"].some((p) => id.startsWith(p))) return CATEGORIES.humano!;
   if (["shion", "legendario", "shara", "daikon", "hero-", "goku", "vegeta", "gohan", "goten", "trunks", "bardock", "cabba", "caulifla", "kale", "broly", "shallot", "giblet", "nino-saito", "joven-saito", "adulto-saito"]
         .some((p) => id.startsWith(p))) return CATEGORIES.saiyan!;
   return CATEGORIES.guerrero!;
@@ -346,6 +346,25 @@ export const COMBATE_FIGURAS: Record<string, string> = {
   "saga1/luchador-torneo-2": "luchador-torneo-2",
   "saga1/luchador-torneo-3": "luchador-torneo-3",
   "saga1/publico-torneo": "publico-torneo",
+  "saga2/daikon-libre": "daikon-libre",
+  "saga2/daikon-rejuvenecido": "daikon-rejuvenecido",
+  "saga2/rey-carmesi": "rey-carmesi",
+  "saga2/coronel-escarlata": "coronel-escarlata",
+  "saga2/capitana-rubi": "capitana-rubi",
+  "saga2/teniente-granate": "teniente-granate",
+  "saga2/sargento-carmin": "sargento-carmin",
+  "saga2/doctor-oxido": "doctor-oxido",
+  "saga2/naril": "naril",
+  "saga2/androide-a7": "androide-a7",
+  "saga2/androide-a8": "androide-a8",
+  "saga2/androide-a9": "androide-a9",
+  "saga2/androide-cero": "androide-cero",
+  "saga2/shenron": "shenron",
+  "saga2/shion-ssjl-controlado": "shion-ssjl-controlado",
+  "saga2/patron-de-barco": "patron-de-barco",
+  "saga2/monje-guardian": "monje-guardian",
+  "saga2/soldado-carmesi": "soldado-carmesi",
+  "saga2/militar-carmesi": "militar-carmesi",
 };
 export function combateSlug(card: CardDef, gender?: HeroGender): string | undefined {
   return COMBATE_FIGURAS[heroArtKey(card, gender)];

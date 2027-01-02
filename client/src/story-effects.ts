@@ -2,7 +2,7 @@ export type StoryEffectKind = "ninguno" | "pelea" | "impacto" | "explosion" | "t
 export interface StoryEffect { kind: StoryEffectKind; color?: string; label?: string; onomatopoeia?: string; art?: string; serioTone?: string }
 export interface StoryLineLike { speaker: string; text: string; note?: string; art?: string }
 export interface StoryEffectContext { chapterId: number; sceneTitle: string }
-export const SPEAKER_ART: Record<string,string> = {"Shion": "shion", "Shara": "shara", "Glacier": "glacier", "Daikon": "daikon", "Daikon Prisionero": "daikon-vagabundo", "Daikon vagabundo": "daikon-vagabundo", "Maestro Ren": "ren", "Ryo": "ryo", "Akira": "akira", "Maestro Genbu": "genbu", "Zargon": "zargon", "Bruk": "bruk", "Vex": "vex", "Mira": "mira", "Soldado Explorador 1": "explorador1", "Soldado Explorador 2": "explorador2", "Shion Super Saiyan Legendario": "legendario", "Soldado Imperial 1": "soldado-imperial-1", "Guardia Glacier 1": "guardia-glacier-1", "Monstruo Herido": "monstruo-herido", "Luchador Tramposo": "luchador-tramposo", "Anciana": "anciana-carta", "Ren": "ren", "Genbu": "genbu", "Soldado imperial": "soldado-imperial-1"};
+export const SPEAKER_ART: Record<string,string> = {"Shion": "shion", "Shara": "shara", "Glacier": "glacier", "Daikon": "daikon", "Daikon Prisionero": "daikon-vagabundo", "Daikon vagabundo": "daikon-vagabundo", "Maestro Ren": "ren", "Ryo": "ryo", "Akira": "akira", "Maestro Genbu": "genbu", "Zargon": "zargon", "Bruk": "bruk", "Vex": "vex", "Mira": "mira", "Soldado Explorador 1": "explorador1", "Soldado Explorador 2": "explorador2", "Shion Super Saiyan Legendario": "legendario", "Soldado Imperial 1": "soldado-imperial-1", "Guardia Glacier 1": "guardia-glacier-1", "Monstruo Herido": "monstruo-herido", "Luchador Tramposo": "luchador-tramposo", "Anciana": "anciana-carta", "Ren": "ren", "Genbu": "genbu", "Soldado imperial": "soldado-imperial-1", "Daikon Libre": "daikon-libre", "Daikon Rejuvenecido": "daikon-rejuvenecido", "Rey Carmesí": "rey-carmesi", "Coronel Escarlata": "coronel-escarlata", "Capitana Rubí": "capitana-rubi", "Teniente Granate": "teniente-granate", "Sargento Carmín": "sargento-carmin", "Doctor Óxido": "doctor-oxido", "Naril": "naril", "Androide A-7": "androide-a7", "Androide A-8": "androide-a8", "Androide A-9": "androide-a9", "Androide Cero": "androide-cero", "Shenron": "shenron", "Dragón": "shenron", "Shion SSJL Controlado": "shion-ssjl-controlado", "Patrón de barco": "patron-de-barco", "Monje Guardián": "monje-guardian", "Soldado carmesí": "soldado-carmesi", "Militar Carmesí": "militar-carmesi", "Aldeano": "aldeano-pueblo", "Hijo de la anciana": "hijo-anciana", "Humano Ciudad 1": "humano-ciudad-1", "Humano Ciudad 2": "humano-ciudad-2", "Luchador local 1": "luchador-local-1"};
 export const DIALOGUE_ART: Record<string,string> = {};
 export const MISSING_ART_SPEAKERS: ReadonlySet<string> = new Set();
 export const FLASHBACK_SCENES: ReadonlySet<string> = new Set();
@@ -23,11 +23,29 @@ interface MentionRule { pattern: string; ids: string[]; flags?: string }
 function mentionRules(chapterId: number): MentionRule[] {
   // Daikon Prisionero desde el capítulo 18: su icono es el de
   // esa forma, igual que en sus diálogos de esos capítulos.
-  const daikon = chapterId >= 18 ? "daikon-vagabundo" : "daikon";
+  const daikon = chapterId >= 44 ? "daikon-rejuvenecido" : chapterId >= 23 ? "daikon-libre" : chapterId >= 18 ? "daikon-vagabundo" : "daikon";
   return [
     // Formas y nombres largos primero: al solaparse gana la mención larga
     // (Maestro Ren sobre Ren, Hijo de la Anciana sobre Anciana…).
     { pattern: "Shion Super Saiyan Legendario|Super Saiyan Legendario", ids: ["legendario"] },
+    { pattern: "Shion SSJL Controlado|Super Saiyan Legendario Controlado|Legendario Controlado", ids: ["shion-ssjl-controlado"] },
+    { pattern: "Daikon Rejuvenecido", ids: ["daikon-rejuvenecido"] },
+    { pattern: "Rey Carmesí", ids: ["rey-carmesi"] },
+    { pattern: "Coronel Escarlata|Escarlata", ids: ["coronel-escarlata"] },
+    { pattern: "Capitana Rubí|Rubí", ids: ["capitana-rubi"] },
+    { pattern: "Teniente Granate|Granate", ids: ["teniente-granate"] },
+    { pattern: "Sargento Carmín|Carmín", ids: ["sargento-carmin"] },
+    { pattern: "Doctor Óxido|Óxido", ids: ["doctor-oxido"] },
+    { pattern: "Androide Cero|Cero", ids: ["androide-cero"] },
+    { pattern: "Androide A-7|A-7", ids: ["androide-a7"] },
+    { pattern: "Androide A-8|A-8", ids: ["androide-a8"] },
+    { pattern: "Androide A-9|A-9", ids: ["androide-a9"] },
+    { pattern: "Naril", ids: ["naril"] },
+    { pattern: "Shenron", ids: ["shenron"] },
+    { pattern: "Monje Guardián", ids: ["monje-guardian"] },
+    { pattern: "Patrón de barco|patrón", ids: ["patron-de-barco"], flags: "i" },
+    { pattern: "Militar Carmesí|militar carmesí", ids: ["militar-carmesi"], flags: "i" },
+    { pattern: "soldados carmesí|soldado carmesí|Ejército Carmesí", ids: ["soldado-carmesi"], flags: "i" },
     { pattern: "Daikon Prisionero|Daikon vagabundo", ids: ["daikon-vagabundo"] },
     { pattern: "Hijo de la Anciana", ids: ["hijo-anciana"] },
     { pattern: "Soldado Explorador 1|Explorador 1", ids: ["explorador1"] },
@@ -113,6 +131,8 @@ export function isThought(_panel:{text:string}){return false;}
 export function classifyStoryLine(line:StoryLineLike,_ctx:StoryEffectContext):StoryEffect{
  // Viñetas sin ningún efecto visual (orden de Jesus): nada de ki, luz,
  // aura, onomatopeyas ni pelea. Solo se conserva el arte del Legendario.
+ if(/legendario controlado|ssjl controlado/i.test(line.text)) return {kind:'ninguno',art:'shion-ssjl-controlado'};
+ if(_ctx.chapterId>=41&&/super saiyan legendario/i.test(line.text)) return {kind:'ninguno',art:'shion-ssjl-controlado'};
  if(/super saiyan legendario/i.test(line.text)) return {kind:'ninguno',art:'legendario'};
  return {kind:'ninguno'};
 }
