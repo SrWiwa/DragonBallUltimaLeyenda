@@ -373,7 +373,7 @@ const giroCache = new Map<string, Promise<string>>();
 function loadGiroSrc(path: string): Promise<string> {
   let pending = giroCache.get(path);
   if (!pending) {
-    pending = fetch(path + ".txt?v=fijas-1")
+    pending = fetch(path + ".txt?v=fijas-2")
       .then((r) => { if (!r.ok) throw new Error("giro " + r.status); return r.text(); })
       .then((b64) => {
         const bin = atob(b64.trim());
