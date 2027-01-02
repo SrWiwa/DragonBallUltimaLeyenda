@@ -344,6 +344,18 @@ export const GIRO_FIGURAS: Record<string, string> = {
   "saga1/soldado-imperial-2": "soldado-imperial-2",
   "saga1/soldado-imperial-3": "soldado-imperial-3",
   "saga1/guardia-glacier-1": "guardia-glacier-1",
+  "saga1/daikon-vagabundo": "daikon-vagabundo",
+  "saga1/ren": "ren",
+  "saga1/ryo": "ryo",
+  "saga1/akira": "akira",
+  "saga1/genbu": "genbu",
+  "saga1/zargon": "zargon",
+  "saga1/bruk": "bruk",
+  "saga1/vex": "vex",
+  "saga1/mira": "mira",
+  "saga1/explorador1": "explorador1",
+  "saga1/explorador2": "explorador2",
+  "saga1/legendario": "legendario",
 };
 // Pose de combate transparente sobre el campo: todas las figuras con
 // combate.webp subido, tengan ya giro 360 o no.
