@@ -333,6 +333,7 @@ export const GIRO_FIGURAS: Record<string, string> = {
   "saga1/luchador-torneo-3": "luchador-torneo-3",
   "saga1/publico-torneo": "publico-torneo",
   "saga1/luchador-local-2": "luchador-local-2",
+  "saga1/humano-ciudad-1": "humano-ciudad-1",
 };
 // Pose de combate transparente sobre el campo: todas las figuras con
 // combate.webp subido, tengan ya giro 360 o no.
