@@ -31,7 +31,7 @@ import { Arena, PvEBattle, type PveRewards } from "./Battle";
 import { MangaReader } from "./MangaReader";
 import { music } from "./music";
 import {
-  CardTile, CardZoom, CharacterArt, DragonBallIcon, DragonRadar, Modal, RARITY_STYLE, RarityBadge, SCENES, SceneBg,
+  CardTile, CardZoom, CharacterArt, FiguraGiro, tieneGiro, DragonBallIcon, DragonRadar, Modal, RARITY_STYLE, RarityBadge, SCENES, SceneBg,
   TYPE_LABEL, TypeEmblem, cardCategory, cardName, setHeroGender, type HeroGender
 } from "./ui";
 
@@ -1404,9 +1404,13 @@ function Summon({ data, invalidate, setNotice, openZoom }: {
                 Figura {idx + 1} de {results.length}
               </p>
               <div key={idx} className="anim-card-reveal w-[min(78vw,340px,calc((100dvh-13rem)*0.736))] shrink-0">
-                <CardTile card={currentCard} heroName={heroName} level={1} full
-                  rarityTier={current.rarityTier} dupes={current.isNew ? 0 : current.dupes}
-                  onClick={() => openZoom(currentCard)} />
+                {tieneGiro(currentCard) ? (
+                  <FiguraGiro card={currentCard} heroName={heroName} className="aspect-[640/869] w-full" />
+                ) : (
+                  <CardTile card={currentCard} heroName={heroName} level={1} full
+                    rarityTier={current.rarityTier} dupes={current.isNew ? 0 : current.dupes}
+                    onClick={() => openZoom(currentCard)} />
+                )}
               </div>
               <p className={`anim-pop rounded-full px-4 py-1.5 font-display text-2xl ring-1 ${
                 current.rarityTierUp ? "bg-fuchsia-600 text-white ring-yellow-300"

@@ -286,7 +286,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
           <div className="absolute right-[2%] top-[18%] z-10 h-[36%] w-[40%] lg:w-[46%]">
             <div className="relative h-full">
               <CharacterArt key={shownFighter(foeFighter, foeSide).cardId + foe.active} card={fighterCard(shownFighter(foeFighter, foeSide))}
-                displayName={fighterName(foeFighter)} artOverride={DISPLAY_ART[fighterName(foeFighter)]} rarityTier={foeFighter.rarityTier} showLabel={false}
+                displayName={fighterName(foeFighter)} artOverride={DISPLAY_ART[fighterName(foeFighter)]} rarityTier={foeFighter.rarityTier} showLabel={false} battleFigure
                 className={`h-full w-full ${fighterAnim(foeSide, true)}`} />
               {fxOverlay(foeSide)}
             </div>
@@ -296,7 +296,7 @@ export function Arena({ state, mySide, scene = "torneo", onChoice, onAbandon, bu
           <div className="absolute bottom-[20%] left-0 z-10 h-[48%] w-[48%] sm:h-[58%] sm:w-[58%] lg:w-[50%]">
             <div className="relative h-full">
               <CharacterArt key={shownFighter(myFighter, mySide).cardId + me.active} card={fighterCard(shownFighter(myFighter, mySide))}
-                displayName={fighterName(myFighter)} artOverride={DISPLAY_ART[fighterName(myFighter)]} rarityTier={myFighter.rarityTier} showLabel={false}
+                displayName={fighterName(myFighter)} artOverride={DISPLAY_ART[fighterName(myFighter)]} rarityTier={myFighter.rarityTier} showLabel={false} battleFigure
                 className={`h-full w-full ${fighterAnim(mySide, false)}`} />
               {fxOverlay(mySide)}
             </div>

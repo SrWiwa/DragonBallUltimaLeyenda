@@ -56,8 +56,8 @@ write("art-thumb.ts", artMap("client/src/art-thumb.ts", "art/thumb/", "ART_THUMB
 
 // ui.tsx: escenas como ficheros art/scenes/*.webp
 let ui = read("client/src/ui.tsx");
-ui = mustReplace(ui, 'import { useEffect, useState } from "react";',
-  `import { useEffect, useState } from "react";
+ui = mustReplace(ui, 'import { useEffect, useRef, useState } from "react";',
+  `import { useEffect, useRef, useState } from "react";
 
 // Arte diferido: cada WebP viaja como .webp.txt en base64 junto a la web;
 // se pide solo al pintarse, se decodifica a blob y se cachea en memoria.
@@ -72,7 +72,7 @@ export function useArtSrc(src: string): string {
     let pending = artPending.get(src);
     if (!pending) {
       const load = (retry: boolean): Promise<string> =>
-        fetch(src + ".txt?v=figuras-summons-1" + (retry ? "&retry=1" : ""), retry ? { cache: "reload" } : undefined)
+        fetch(src + ".txt?v=giro-fluido-1" + (retry ? "&retry=1" : ""), retry ? { cache: "reload" } : undefined)
           .then((r) => {
             if (!r.ok) throw new Error("arte " + r.status);
             return r.text();
