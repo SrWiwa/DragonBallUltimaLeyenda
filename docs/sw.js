@@ -1,12 +1,12 @@
 // Dragon Ball: La Última Leyenda — service worker PWA (generado en build).
-const CACHE = "ultima-leyenda-93fb0d465b06";
+const CACHE = "ultima-leyenda-baf13c7ffd67";
 const PRECACHE = [
  "./",
  "./index.html",
  "./manifest.webmanifest",
  "./icon.svg",
- "./assets/main.js?v=93fb0d465b06",
- "./assets/main.css?v=93fb0d465b06",
+ "./assets/main.js?v=baf13c7ffd67",
+ "./assets/main.css?v=baf13c7ffd67",
  "./art/saga1/akira.webp.txt",
  "./art/saga1/aldeano-pueblo.webp.txt",
  "./art/saga1/anciana-carta.webp.txt",
@@ -85,6 +85,17 @@ const PRECACHE = [
  "./art/saga3/tobias.webp.txt",
  "./art/saga3/vasco.webp.txt",
  "./art/saga3/yomichi.webp.txt",
+ "./art/saga4/akyo.webp.txt",
+ "./art/saga4/bardo.webp.txt",
+ "./art/saga4/kail.webp.txt",
+ "./art/saga4/kion.webp.txt",
+ "./art/saga4/nailo.webp.txt",
+ "./art/saga4/pina.webp.txt",
+ "./art/saga4/shara-ssj2.webp.txt",
+ "./art/saga4/shion-ssjl3.webp.txt",
+ "./art/saga4/torga.webp.txt",
+ "./art/saga4/vael.webp.txt",
+ "./art/saga4/vela.webp.txt",
  "./art/scenes/atalaya.webp.txt",
  "./art/scenes/capital.webp.txt",
  "./art/scenes/casa.webp.txt",
@@ -173,7 +184,18 @@ const PRECACHE = [
  "./art/thumb/saga3/shion-ssjl2.webp.txt",
  "./art/thumb/saga3/tobias.webp.txt",
  "./art/thumb/saga3/vasco.webp.txt",
- "./art/thumb/saga3/yomichi.webp.txt"
+ "./art/thumb/saga3/yomichi.webp.txt",
+ "./art/thumb/saga4/akyo.webp.txt",
+ "./art/thumb/saga4/bardo.webp.txt",
+ "./art/thumb/saga4/kail.webp.txt",
+ "./art/thumb/saga4/kion.webp.txt",
+ "./art/thumb/saga4/nailo.webp.txt",
+ "./art/thumb/saga4/pina.webp.txt",
+ "./art/thumb/saga4/shara-ssj2.webp.txt",
+ "./art/thumb/saga4/shion-ssjl3.webp.txt",
+ "./art/thumb/saga4/torga.webp.txt",
+ "./art/thumb/saga4/vael.webp.txt",
+ "./art/thumb/saga4/vela.webp.txt"
 ];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
