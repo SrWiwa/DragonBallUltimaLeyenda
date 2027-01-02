@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Brain, Crosshair, Flame, Info, Shield, Wind, X } from "lucide-react";
 import { effectiveRarity, heroNameFor, type CardDef, type CardType, type Rarity } from "../../server/src/catalog";
 import type { SceneId } from "../../server/src/story";
@@ -209,7 +209,7 @@ export function CharacterArt({ card, heroName, displayName, rarityTier = 0, clas
   const name = displayName ?? cardName(card, heroName ?? null);
   const [loadedSrc, setLoadedSrc] = useState("");
   useEffect(() => { setLoadedSrc(""); }, [artKey]);
-  // En combate, las figuras con giro usan su pose de pelea transparente
+  // En combate, las figuras usan su pose de pelea transparente
   // sobre el campo de batalla; el resto sigue con icono redondo.
   const battleSlug = battleFigure && !artOverride ? combateSlug(card, heroGender) : undefined;
   const [battleSrc, setBattleSrc] = useState("");
@@ -317,52 +317,10 @@ export function DragonRadar({ balls, size = 132 }: { balls: number; size?: numbe
 }
 
 
-// ── Figuras giro fluido deslizable (tanda verificada: Shion, Shara,
-// Glacier, Daikon) ─────────────────────────────────────────────────────
-// 72 ángulos transparentes (cada 5°) en giro/<slug>/fNNN.webp.txt junto a
-// la web, fuera de la precache del service worker: se piden al verse y
-// quedan en caché runtime. Giro continuo interpolado entre ángulos,
-// deslizable con dedo/ratón e inercia. Sin fondo: se ve lo que haya detrás.
-export const GIRO_FIGURAS: Record<string, string> = {
-  "saga1/shion": "shion",
-  "saga1/shara": "shara",
-  "saga1/glacier": "glacier",
-  "saga1/daikon": "daikon",
-  "saga1/luchador-torneo-1": "luchador-torneo-1",
-  "saga1/luchador-torneo-2": "luchador-torneo-2",
-  "saga1/luchador-torneo-3": "luchador-torneo-3",
-  "saga1/publico-torneo": "publico-torneo",
-  "saga1/luchador-local-2": "luchador-local-2",
-  "saga1/humano-ciudad-1": "humano-ciudad-1",
-  "saga1/bandido-1": "bandido-1",
-  "saga1/bandido-2": "bandido-2",
-  "saga1/luchador-tramposo": "luchador-tramposo",
-  "saga1/anciana-carta": "anciana-carta",
-  "saga1/hijo-anciana": "hijo-anciana",
-  "saga1/humano-ciudad-2": "humano-ciudad-2",
-  "saga1/soldado-imperial-1": "soldado-imperial-1",
-  "saga1/soldado-imperial-2": "soldado-imperial-2",
-  "saga1/soldado-imperial-3": "soldado-imperial-3",
-  "saga1/guardia-glacier-1": "guardia-glacier-1",
-  "saga1/daikon-vagabundo": "daikon-vagabundo",
-  "saga1/ren": "ren",
-  "saga1/ryo": "ryo",
-  "saga1/akira": "akira",
-  "saga1/genbu": "genbu",
-  "saga1/zargon": "zargon",
-  "saga1/bruk": "bruk",
-  "saga1/vex": "vex",
-  "saga1/mira": "mira",
-  "saga1/explorador1": "explorador1",
-  "saga1/explorador2": "explorador2",
-  "saga1/legendario": "legendario",
-  "saga1/guardia-glacier-2": "guardia-glacier-2",
-  "saga1/monstruo-herido": "monstruo-herido",
-  "saga1/aldeano-pueblo": "aldeano-pueblo",
-  "saga1/luchador-local-1": "luchador-local-1",
-};
+// Figuras fijas (sin giro 360, orden de Wiwa 2027-01-02): la escultura
+// aprobada se muestra tal cual en colección, summons y zoom.
 // Pose de combate transparente sobre el campo: todas las figuras con
-// combate.webp subido, tengan ya giro 360 o no.
+// combate.webp subido.
 export const COMBATE_FIGURAS: Record<string, string> = {
   "saga1/shion": "shion", "saga1/shara": "shara", "saga1/glacier": "glacier",
   "saga1/daikon": "daikon", "saga1/daikon-vagabundo": "daikon-vagabundo",
@@ -392,17 +350,11 @@ export const COMBATE_FIGURAS: Record<string, string> = {
 export function combateSlug(card: CardDef, gender?: HeroGender): string | undefined {
   return COMBATE_FIGURAS[heroArtKey(card, gender)];
 }
-export function giroSlug(card: CardDef, gender?: HeroGender): string | undefined {
-  return GIRO_FIGURAS[heroArtKey(card, gender)];
-}
-export function tieneGiro(card: CardDef): boolean {
-  return !!giroSlug(card);
-}
 const giroCache = new Map<string, Promise<string>>();
 function loadGiroSrc(path: string): Promise<string> {
   let pending = giroCache.get(path);
   if (!pending) {
-    pending = fetch(path + ".txt?v=giro-fluido-2")
+    pending = fetch(path + ".txt?v=fijas-1")
       .then((r) => { if (!r.ok) throw new Error("giro " + r.status); return r.text(); })
       .then((b64) => {
         const bin = atob(b64.trim());
@@ -415,133 +367,6 @@ function loadGiroSrc(path: string): Promise<string> {
   }
   return pending;
 }
-const GIRO_FRAMES = 72;
-export function FiguraGiro({ card, heroName, className = "" }: {
-  card: CardDef; heroName?: string | null; className?: string;
-}) {
-  const slug = giroSlug(card);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const stateRef = useRef({ angle: 0, vel: -28, dragging: false, lastX: 0, lastT: 0, auto: true, samples: [] as { t: number; angle: number }[] });
-  const framesRef = useRef<(HTMLImageElement | null)[]>(Array(GIRO_FRAMES).fill(null));
-  const [loaded, setLoaded] = useState(0);
-  useEffect(() => {
-    if (!slug) return;
-    let alive = true;
-    framesRef.current = Array(GIRO_FRAMES).fill(null);
-    setLoaded(0);
-    // Primero cada 30° para girar enseguida; luego el resto para fluidez total.
-    const order = [...Array(12)].map((_, i) => i * 6)
-      .concat([...Array(GIRO_FRAMES).keys()].filter((i) => i % 6 !== 0));
-    (async () => {
-      for (const i of order) {
-        if (!alive) return;
-        const url = await loadGiroSrc(`giro/${slug}/f${String(i).padStart(3, "0")}.webp`);
-        if (!alive || !url) continue;
-        const img = new Image();
-        img.src = url;
-        await img.decode().catch(() => {});
-        if (!alive) return;
-        framesRef.current[i] = img;
-        setLoaded((n) => n + 1);
-      }
-    })();
-    return () => { alive = false; };
-  }, [slug]);
-  useEffect(() => {
-    let raf = 0;
-    let prev = performance.now();
-    const loop = (t: number) => {
-      const dt = Math.min((t - prev) / 1000, 0.05);
-      prev = t;
-      const st = stateRef.current;
-      if (!st.dragging) {
-        if (st.auto) st.vel += (-28 - st.vel) * Math.min(dt * 1.2, 1);
-        st.angle += st.vel * dt;
-        if (!st.auto) {
-          st.vel *= Math.pow(0.35, dt); // inercia natural, frena suave
-          if (Math.abs(st.vel) < 4) { st.vel = 0; st.auto = true; }
-        }
-        st.angle = ((st.angle % 360) + 360) % 360; // 360 continuo sin rebote
-      }
-      const cv = canvasRef.current;
-      const ctx = cv?.getContext("2d");
-      if (cv && ctx) {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
-        if (w > 0 && h > 0 && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; }
-        ctx.clearRect(0, 0, w, h);
-        // Frame más cercano, sin crossfade: el fundido entre ángulos se veía
-        // como doble imagen/raya. 72 frames (5°) ya dan giro fluido.
-        const pos = (((st.angle % 360) + 360) % 360) / 360 * GIRO_FRAMES;
-        const i = Math.round(pos) % GIRO_FRAMES;
-        let img = framesRef.current[i];
-        for (let d = 1; !img && d < GIRO_FRAMES; d++) {
-          img = framesRef.current[(i + d) % GIRO_FRAMES] ?? framesRef.current[(i - d + GIRO_FRAMES) % GIRO_FRAMES];
-        }
-        if (img) {
-          const s = Math.min(w / img.naturalWidth, h / img.naturalHeight);
-          const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
-          ctx.drawImage(img, (w - dw) / 2, h - dh, dw, dh);
-        }
-      }
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, []);
-  if (!slug) return null;
-  const name = cardName(card, heroName ?? null);
-  return (
-    <div role="img" aria-label={`Figura de ${name} girando; desliza para girarla`}
-      className={`relative touch-none select-none ${className}`}
-      style={{ cursor: "grab" }}
-      onPointerDown={(e) => {
-        const st = stateRef.current;
-        st.dragging = true; st.auto = false; st.vel = 0;
-        st.lastX = e.clientX; st.lastT = performance.now();
-        st.samples = [{ t: st.lastT, angle: st.angle }];
-        try { (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId); } catch { /* noop */ }
-      }}
-      onPointerMove={(e) => {
-        const st = stateRef.current;
-        if (!st.dragging) return;
-        // Dirección intuitiva: agarras la figura y la arrastras; deslizar a
-        // la derecha gira la cara hacia la derecha del jugador. Los frames
-        // avanzan en sentido contrario, por eso el signo va invertido.
-        // Una pasada de ~260px = vuelta completa 360.
-        const degPerPx = 360 / 260;
-        const dx = e.clientX - st.lastX;
-        st.angle -= dx * degPerPx;
-        st.angle = ((st.angle % 360) + 360) % 360;
-        st.lastX = e.clientX;
-        const now = performance.now();
-        st.samples.push({ t: now, angle: st.angle });
-        st.samples = st.samples.filter((x) => now - x.t < 120);
-      }}
-      onPointerUp={() => {
-        const st = stateRef.current;
-        st.dragging = false;
-        // Inercia desde el gesto real (últimos 120ms), con tope para que
-        // no salga disparada ni se raye.
-        const sm = st.samples;
-        if (sm.length >= 2) {
-          const a = sm[0], b = sm[sm.length - 1];
-          let d = b.angle - a.angle;
-          if (d > 180) d -= 360; if (d < -180) d += 360;
-          const dt = Math.max((b.t - a.t) / 1000, 0.03);
-          st.vel = Math.max(-540, Math.min(540, d / dt));
-        } else st.vel = 0;
-        st.samples = [];
-      }}
-      onPointerCancel={() => { stateRef.current.dragging = false; stateRef.current.vel = 0; }}>
-      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
-      <span aria-hidden className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/55 px-3 py-1 text-xs font-bold text-amber-100">
-        {loaded < 12 ? "Cargando figura 3D…" : "← desliza para girar →"}
-      </span>
-    </div>
-  );
-}
-
 // Figura aprobada de summons/colección: escultura sobre plataforma con el
 // nombre grabado en la propia plataforma. Sin carta ni placa antigua encima.
 export function CardTile({ card, heroName, owned = true, onClick, onInfo, heroGender }: {
@@ -593,11 +418,7 @@ export function CardZoom({ card, heroName, level, rarityTier = 0, onClose }: {
     <div className="perspective-card overlay-contain fixed inset-0 z-[70] flex items-center justify-center overflow-hidden bg-black/95 p-4 pb-safe pt-safe" role="dialog"
       aria-label={`Figura de ${cardName(card, heroName)} ampliada`} onClick={onClose}>
       <div className="anim-card-reveal w-[min(94vw,440px,calc((100dvh-7rem)*0.736))]" onClick={(e) => e.stopPropagation()}>
-        {tieneGiro(card) ? (
-          <FiguraGiro card={card} heroName={heroName} className="aspect-[640/869] w-full" />
-        ) : (
-          <CardTile card={card} heroName={heroName} level={level} rarityTier={rarityTier} onClick={onClose} full />
-        )}
+        <CardTile card={card} heroName={heroName} level={level} rarityTier={rarityTier} onClick={onClose} full />
       </div>
       <button type="button" onClick={onClose} aria-label="Cerrar figura ampliada"
         className="absolute right-4 top-safe-offset-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur">
