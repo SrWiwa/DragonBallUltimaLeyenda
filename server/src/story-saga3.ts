@@ -1505,17 +1505,17 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "shara-adulta"
     },
     {
-     "speaker": "Anciana Mina",
+     "speaker": "Anciana Alba",
      "text": "*Sale de su casa apoyada en un bastón, temblando.* Anoche mi marido se levantó a cerrar la ventana. Dijo que el aire olía a metal frío.",
      "art": "anciana-brisa"
     },
     {
      "speaker": "Shion",
-     "text": "¿Vio a alguien, Mina?",
+     "text": "¿Vio a alguien, Alba?",
      "art": "shion-adulto"
     },
     {
-     "speaker": "Anciana Mina",
+     "speaker": "Anciana Alba",
      "text": "Vi una sombra alta junto al faro. No caminaba como una persona. Se deslizaba, y donde pisaba, las farolas se apagaban.",
      "art": "anciana-brisa"
     },
@@ -1545,13 +1545,13 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "shion-adulto"
     },
     {
-     "speaker": "Anciana Mina",
+     "speaker": "Anciana Alba",
      "text": "Mi marido llevaba la alianza de mi padre. Si lo encontráis… decidle que no cerré la ventana. Que lo sigo esperando.",
      "art": "anciana-brisa"
     },
     {
      "speaker": "Daikon",
-     "text": "Lo encontraremos, Mina. Y quien se lo llevó va a explicar por qué no deja ki.",
+     "text": "Lo encontraremos, Alba. Y quien se lo llevó va a explicar por qué no deja ki.",
      "art": "daikon-maestro"
     },
     {
@@ -3205,7 +3205,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
  ],
  "62": [
   {
-   "title": "Paso de la Tortuga",
+   "title": "El precio del paso",
    "lines": [
     {
      "speaker": "Daikon",

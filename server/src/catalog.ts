@@ -1132,8 +1132,8 @@ export const CARDS: CardDef[] = [
 },
 {
   "id": "anciana-brisa",
-  "name": "Anciana de Brisa Baja",
-  "form": "Pueblo costero",
+  "name": "Anciana Alba",
+  "form": "Brisa Baja",
   "rarity": "R",
   "type": "TEQ",
   "art": "saga3/anciana-brisa",

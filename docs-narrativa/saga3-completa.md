@@ -375,16 +375,16 @@ Capítulos 45-52. Arco del torneo de apertura de la Escuela Tortuga Saiyan.
 5. **Ryo:** A menos que alguien la haya borrado. O se la haya llevado entera.
 6. **Akira:** Mirad el pozo. El agua está quieta, pero las plantas de la orilla están secas hasta la raíz.
 7. **Shara:** No quemadas. Vacías. Como si les hubieran quitado hasta la última gota de vida.
-8. **Anciana Mina:** *Sale de su casa apoyada en un bastón, temblando.* Anoche mi marido se levantó a cerrar la ventana. Dijo que el aire olía a metal frío.
-9. **Shion:** ¿Vio a alguien, Mina?
-10. **Anciana Mina:** Vi una sombra alta junto al faro. No caminaba como una persona. Se deslizaba, y donde pisaba, las farolas se apagaban.
+8. **Anciana Alba:** *Sale de su casa apoyada en un bastón, temblando.* Anoche mi marido se levantó a cerrar la ventana. Dijo que el aire olía a metal frío.
+9. **Shion:** ¿Vio a alguien, Alba?
+10. **Anciana Alba:** Vi una sombra alta junto al faro. No caminaba como una persona. Se deslizaba, y donde pisaba, las farolas se apagaban.
 11. **Daikon:** ¿Sin luz y sin ki? Eso no es un guerrero. Es un agujero con forma de hombre.
 12. **Akira:** *Se agacha junto a una huella en la arena húmeda.* No es una huella normal. La arena está hundida en círculo, como si algo pesado hubiera absorbido el suelo.
 13. **Ryo:** Hay más. Una fila que sale del pueblo hacia las dunas. Cada paso está más separado que el anterior.
 14. **Shara:** Como si cada vez tuviera más fuerza. Como si cada persona que se llevaba lo hiciera más rápido.
 15. **Shion:** Entonces no los mató aquí. Se los llevó vivos, o se llevó su energía y dejó el resto… pero no hay cuerpos.
-16. **Anciana Mina:** Mi marido llevaba la alianza de mi padre. Si lo encontráis… decidle que no cerré la ventana. Que lo sigo esperando.
-17. **Daikon:** Lo encontraremos, Mina. Y quien se lo llevó va a explicar por qué no deja ki.
+16. **Anciana Alba:** Mi marido llevaba la alianza de mi padre. Si lo encontráis… decidle que no cerré la ventana. Que lo sigo esperando.
+17. **Daikon:** Lo encontraremos, Alba. Y quien se lo llevó va a explicar por qué no deja ki.
 18. **Akira:** Esperad. Antes de seguir las huellas, hay que mirar el patrón. Brisa Baja no es el primer pueblo, ¿verdad?
 19. **Shara:** No. Llegaron avisos de otros tres pueblos en dos semanas. Nadie les hizo caso porque no había destrucción.
 20. **Ryo:** Claro. Sin explosiones, nadie llama a los Guerreros Z. Solo gente que falta y farolas apagadas.
@@ -769,7 +769,7 @@ Escenario: La misma llanura, minutos después; el óxido forma un anillo alreded
 39. **Daikon:** ¿Ves? A tiempo.
 40. **Shara:** Cállate y respira. Respira, Daikon.
 
-## Capítulo 62 · Paso de la Tortuga
+## Capítulo 62 · El precio del paso
 Tipo: Combate
 Escenario: El anillo de óxido, con Daikon herido en el centro y Kanzen rodeando al grupo sin emitir ki.
 
