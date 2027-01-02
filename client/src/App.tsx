@@ -768,8 +768,8 @@ function StoryTab({ data, go, startBattle, invalidate, setNotice, onResult, open
                 </p>
                 <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6 sm:gap-2">
                   {spouseFighters(selected.team, gender).map((f, i) => (
-                    <CardTile key={`t-${i}`} card={getCard(f.cardId)} heroName={heroName}
-                      level={f.level} small onClick={() => openZoom(getCard(f.cardId))} />
+                    <CharacterArt key={`t-${i}`} card={getCard(f.cardId)} heroName={heroName}
+                      showLabel={false} plain className="aspect-square w-full" />
                   ))}
                 </div>
                 <p className="text-sm font-bold text-red-300">

@@ -107,9 +107,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
                     <figure key={id} className="flex w-full min-w-0 max-w-[92px] flex-col items-center gap-1 sm:max-w-[150px]">
                       <div className="aspect-square w-full">
                         {card ? (
-                          <CharacterArt card={card} heroName={heroName}
-                            displayName={id.startsWith("hero-") ? (gender === "chica" ? "Shara" : "Shion") : card.name}
-                            showLabel={false} plain className="h-full w-full" />
+                          <DialogueArt artKey={card.art} name={label} plain className="h-full w-full" />
                         ) : (
                           <DialogueArt artKey={dlg!} name={label} plain className="h-full w-full" />
                         )}
@@ -126,8 +124,7 @@ export function MangaReader({ chapterId, scene, scenes, heroName, gender, onReac
             <div className={`absolute bottom-[3%] z-[3] h-[54%] w-[46%] max-w-[300px] ${
               panel.side === "left" ? "left-0" : "right-0"}`}>
               {artCard ? (
-                <CharacterArt card={artCard} heroName={heroName} displayName={speaker}
-                  showLabel={false} plain className="h-full w-full" />
+                <DialogueArt artKey={artCard.art} name={speaker} plain className="h-full w-full" />
               ) : (
                 <DialogueArt artKey={dialogueArtKey!} name={speaker} plain className="h-full w-full" />
               )}
