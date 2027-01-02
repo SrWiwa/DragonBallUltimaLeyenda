@@ -170,7 +170,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Daikon elige sitios sin importancia, donde nadie pregunta demasiado y una señal pequeña puede perderse entre el ruido del mundo."
+          "text": "Daikon elige sitios sin importancia, donde nadie pregunta demasiado y una señal de ki pequeña puede perderse entre el ki de todo un mundo."
         },
         {
           "speaker": "Narración",
@@ -193,7 +193,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "El entrenamiento no busca lucirse: esconder el ki, moverse sin ruido, pelear herido y seguir corriendo cuando el cuerpo pide parar."
+          "text": "El entrenamiento no busca lucirse: esconder el ki, moverse sin dejar señal que los rastreadores puedan seguir, pelear herido y seguir corriendo cuando el cuerpo pide parar."
         },
         {
           "speaker": "Shion",
@@ -222,7 +222,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Daikon",
-          "text": "Somos dos. Y tú todavía haces ruido al moverte. Otra vez.",
+          "text": "Somos dos. Y a ti todavía se te escapa el ki al moverte. Otra vez.",
           "art": "daikon"
         },
         {
@@ -250,7 +250,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Daikon",
-          "text": "Por no anunciar dónde estamos. Robar un planeta hace mucho ruido.",
+          "text": "Por no anunciar dónde estamos. Robar un planeta deja una señal de ki que el Imperio puede seguir.",
           "art": "daikon"
         },
         {
@@ -297,7 +297,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Daikon",
-          "text": "Otra vez. Sin ruido.",
+          "text": "Otra vez. Ki escondido.",
           "art": "daikon"
         },
         {
@@ -307,7 +307,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Daikon",
-          "text": "Intentarlo hace ruido. Hazlo.",
+          "text": "Dudar hace que tu ki se escape. Hazlo.",
           "art": "daikon"
         },
         {
@@ -1000,7 +1000,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "El silencio después de la pelea es peor que el ruido. La señal ya había salido, y el imperio ya sabe que en la Tierra hay algo que merece una segunda visita."
+          "text": "El silencio después de la pelea llega tarde. La señal de ki ya había salido, y el imperio ya sabe que en la Tierra hay algo que merece una segunda visita."
         },
         {
           "speaker": "Shara",
@@ -1199,7 +1199,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Ren les prohíbe pelear en serio dentro del dojo. No conoce el nombre de quienes los buscan ni la palabra que Shion se guarda, pero ha visto cómo los exploradores llegaron tras una señal y entiende que el ruido, sea de metal o de ki, atrae miradas."
+          "text": "Ren les prohíbe pelear en serio dentro del dojo. No conoce el nombre de quienes los buscan ni la palabra que Shion se guarda, pero ha visto cómo los exploradores llegaron tras una señal y entiende que un ki alto atrae a los rastreadores de quienes los buscan."
         },
         {
           "art": "ren",
@@ -1294,7 +1294,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         {
           "art": "zargon",
           "speaker": "Zargon",
-          "text": "Apretando se obtiene ruido. Yo quiero la verdad entera: quién los crió, quién los esconde y si los saiyans dejaron algo más en ese planeta."
+          "text": "Apretando, un prisionero dice cualquier cosa para que pare el dolor. Yo quiero la verdad entera: quién los crió, quién los esconde y si los saiyans dejaron algo más en ese planeta."
         },
         {
           "art": "glacier",
@@ -1517,7 +1517,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         {
           "art": "ren",
           "speaker": "Ren",
-          "text": "Sé que miráis donde hay ruido. Los maestros viejos hacemos mucho."
+          "text": "Sé que vuestros rastreadores siguen el ki. Y los maestros viejos aún tenemos el nuestro."
         },
         {
           "speaker": "Narración",
@@ -1554,7 +1554,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Escapan por la parte trasera, entre el huerto y el arroyo, sin levantar el ki. Ren se queda en el humo el tiempo justo para que Mira pierda los picos de los chavales entre el ruido de su propia pelea, y luego desaparece por el terreno que conoce palmo a palmo. Sobrevive, aunque queda malherido."
+          "text": "Escapan por la parte trasera, entre el huerto y el arroyo, sin levantar el ki. Ren se queda en el humo el tiempo justo para que Mira pierda los picos de ki de los chavales bajo el ki desatado de su propia pelea, y luego desaparece por el terreno que conoce palmo a palmo. Sobrevive, aunque queda malherido."
         },
         {
           "art": "bruk",
@@ -1663,7 +1663,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         {
           "art": "ren",
           "speaker": "Ren",
-          "text": "Me quedo, me curo y hago ruido en otra dirección. Que crean que seguís cerca de mí mientras vosotros os alejáis sin pelear."
+          "text": "Me quedo, me curo y dejo que detecten mi ki en otra dirección. Que crean que seguís cerca de mí mientras vosotros os alejáis sin pelear."
         },
         {
           "art": "akira",
@@ -1724,7 +1724,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         {
           "art": "shion",
           "speaker": "Shion",
-          "text": "Si te mueres haciendo ruido, no habrá servido de nada."
+          "text": "Si te mueres dejando que te detecten el ki, no habrá servido de nada."
         },
         {
           "art": "ren",
@@ -1758,11 +1758,11 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         {
           "art": "zargon",
           "speaker": "Zargon",
-          "text": "Es cazar de verdad. Lo demás es hacer ruido."
+          "text": "Es cazar de verdad. Lo demás solo avisa a la presa."
         },
         {
           "speaker": "Narración",
-          "text": "Al amanecer, los cuatro echan a andar hacia la costa sin mirar atrás demasiado rato. Ren se queda con el dojo herido y el ruido que ha prometido hacer. La búsqueda de Genbu empieza como empiezan las cosas que cambian a la gente: con hambre, con miedo y sin saber si el maestro existe tal como lo recuerdan."
+          "text": "Al amanecer, los cuatro echan a andar hacia la costa sin mirar atrás demasiado rato. Ren se queda con el dojo herido y la señal de ki que ha prometido dejar en otra dirección. La búsqueda de Genbu empieza como empiezan las cosas que cambian a la gente: con hambre, con miedo y sin saber si el maestro existe tal como lo recuerdan."
         }
       ]
     }
@@ -2306,7 +2306,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         {
           "art": "shion",
           "speaker": "Shion",
-          "text": "Es ruidoso."
+          "text": "Demasiado bullicio."
         },
         {
           "art": "shara",
@@ -2399,7 +2399,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Genbu notó que Shion y Shara eran distintos en la fuerza, en el hambre, en la forma de sobresaltarse ante un ruido del cielo. No preguntó. Shara agradeció ese silencio como se agradece una puerta que no se fuerza. Shion desconfió de él, porque en su vida el silencio solía esconder una emboscada."
+          "text": "Genbu notó que Shion y Shara eran distintos en la fuerza, en el hambre, en la forma de sobresaltarse ante un estruendo del cielo. No preguntó. Shara agradeció ese silencio como se agradece una puerta que no se fuerza. Shion desconfió de él, porque en su vida el silencio solía esconder una emboscada."
         },
         {
           "art": "shion",
@@ -2437,7 +2437,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         {
           "art": "shara",
           "speaker": "Shara",
-          "text": "Ren debe de estar curándose. O haciendo ruido en otra dirección, como dijo."
+          "text": "Ren debe de estar curándose. O dejando que detecten su ki en otra dirección, como dijo."
         },
         {
           "art": "shion",
@@ -2993,7 +2993,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "En la base, las luces vuelven una a una, no para alumbrar: para señalar. Cada pasillo encendido es una frase; cada pasillo oscuro, una puerta que se les cierra sin hacer ruido."
+          "text": "En la base, las luces vuelven una a una, no para alumbrar: para señalar. Cada pasillo encendido es una frase; cada pasillo oscuro, una puerta que se les cierra sin un sonido."
         },
         {
           "speaker": "Shara",
@@ -4062,7 +4062,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Fuera, la Tierra sigue girando como si nada, con sus mercados ruidosos y sus pueblos que no saben que estuvieron a punto de apagarse. Dentro, cuatro nombres pesan sobre dos supervivientes y un prisionero libre."
+          "text": "Fuera, la Tierra sigue girando como si nada, con sus mercados llenos de voces y sus pueblos que no saben que estuvieron a punto de apagarse. Dentro, cuatro nombres pesan sobre dos supervivientes y un prisionero libre."
         },
         {
           "speaker": "Daikon",
