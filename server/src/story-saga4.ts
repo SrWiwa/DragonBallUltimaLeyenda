@@ -4181,7 +4181,7 @@ export const SAGA4_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "El sol sube sobre la isla y el día empieza como empiezan los días buenos: con trabajo, con hambre, con torneitos y con todos en casa. Fin de la Saga 4."
+     "text": "El sol sube sobre la isla y el día empieza como empiezan los días buenos: con trabajo, con hambre, con torneitos y con todos en casa."
     }
    ]
   }

@@ -1472,7 +1472,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Seis años después de la Saga 2, Brisa Baja despierta con las barcas amarradas y nadie para soltarlas."
+     "text": "Seis años después de la caída del Rey Carmesí, Brisa Baja despierta con las barcas amarradas y nadie para soltarlas."
     },
     {
      "speaker": "Shara",
@@ -1615,7 +1615,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Shara",
-     "text": "Nada en los mapas nuevos. Pero en los viejos… ahí estaba el laboratorio de Óxido. El que quedó enterrado bajo la arena en la Saga 2.",
+     "text": "Nada en los mapas nuevos. Pero en los viejos… ahí estaba el laboratorio de Óxido. El que quedó enterrado bajo la arena cuando cayó el Ejército Carmesí.",
      "art": "shara-adulta"
     },
     {
@@ -1778,7 +1778,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Shara",
-     "text": "Óxido desapareció tras la Saga 2. Todos creímos que había muerto bajo la arena.",
+     "text": "Óxido desapareció tras la caída del Rey Carmesí. Todos creímos que había muerto bajo la arena.",
      "art": "shara-adulta"
     },
     {
@@ -1837,7 +1837,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Ryo",
-     "text": "Al resucitar al final de la Saga 2, ese ritmo volvió con nosotros. Forzar el corazón a marcarlo suena a romperse por dentro.",
+     "text": "Al resucitar tras la guerra contra el Ejército Carmesí, ese ritmo volvió con nosotros. Forzar el corazón a marcarlo suena a romperse por dentro.",
      "art": "ryo-adulto"
     },
     {
@@ -1862,7 +1862,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Daikon",
-     "text": "Aquí peleamos en la Saga 2. Recuerdo esa duna. Debajo quedó el laboratorio de Óxido, sellado con la arena encima.",
+     "text": "Aquí peleamos contra el Ejército Carmesí. Recuerdo esa duna. Debajo quedó el laboratorio de Óxido, sellado con la arena encima.",
      "art": "daikon-maestro"
     },
     {
@@ -1949,7 +1949,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Shara",
-     "text": "Ese tanque… es más grande que los de la Saga 2. Y está roto desde dentro.",
+     "text": "Ese tanque… es más grande que los que vimos en el laboratorio enterrado. Y está roto desde dentro.",
      "art": "shara-adulta"
     },
     {
@@ -2245,7 +2245,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Shara",
-     "text": "«Proyecto Kanzen. Proyecto secreto, ni siquiera para mis propios socios». Lo empezó antes de la Saga 2.",
+     "text": "«Proyecto Kanzen. Proyecto secreto, ni siquiera para mis propios socios». Lo empezó antes de que el Rey Carmesí nos pusiera precio.",
      "art": "shara-adulta"
     },
     {
@@ -2260,7 +2260,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Shara",
-     "text": "Células. Recogió células de Shion, de mí y de Daikon durante nuestros combates de la Saga 2. Sin que lo supiéramos.",
+     "text": "Células. Recogió células de Shion, de mí y de Daikon durante nuestros combates contra el Ejército Carmesí. Sin que lo supiéramos.",
      "art": "shara-adulta"
     },
     {
@@ -2634,7 +2634,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Flashback, Saga 2: Ryo y Akira, muertos, despiertan sobre una pradera infinita bajo un cielo dorado, con un halo sobre la cabeza."
+     "text": "Recuerdo: Ryo y Akira, muertos, despiertan sobre una pradera infinita bajo un cielo dorado, con un halo sobre la cabeza."
     },
     {
      "speaker": "Akira",
@@ -2731,7 +2731,7 @@ export const SAGA3_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Flashback, final de la Saga 2: una luz cálida envuelve a Ryo y Akira. Sus halos se desvanecen."
+     "text": "Recuerdo: una luz cálida envuelve a Ryo y Akira. Sus halos se desvanecen."
     },
     {
      "speaker": "Akira",

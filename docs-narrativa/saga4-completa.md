@@ -988,7 +988,7 @@ Ocho años después de Kanzen. Shion y Shara son pareja y tienen un hijo, Kion, 
 36. **Narración:** En el altar pequeño de la escuela, las Bolas de Dragón siguen de piedra, dormidas, sin brillo y sin prisa. Nadie las necesita para estar entero.
 37. **Kail:** Duerme tranquila, Tierra. Tienes un Dios que sana, un guerrero que camina entre los tuyos y un Kaio que vela de cerca.
 38. **Nailo:** Y una familia que protege sin juzgar, que es lo más parecido a la paz que este universo ha visto.
-39. **Narración:** El sol sube sobre la isla y el día empieza como empiezan los días buenos: con trabajo, con hambre, con torneitos y con todos en casa. Fin de la Saga 4.
+39. **Narración:** El sol sube sobre la isla y el día empieza como empiezan los días buenos: con trabajo, con hambre, con torneitos y con todos en casa.
 
 ---
 

@@ -368,7 +368,7 @@ Capítulos 45-52. Arco del torneo de apertura de la Escuela Tortuga Saiyan.
 **Tipo:** Investigación
 **Escenario:** Pueblo de Brisa Baja, costa sur, al amanecer
 
-1. **Narrador:** *Seis años después de la Saga 2, Brisa Baja despierta con las barcas amarradas y nadie para soltarlas.*
+1. **Narrador:** *Seis años después de la caída del Rey Carmesí, Brisa Baja despierta con las barcas amarradas y nadie para soltarlas.*
 2. **Shara:** Conté las casas dos veces, Shion. Faltan diecisiete personas. No hay puertas rotas. No hay lucha.
 3. **Shion:** Y no siento su ki. Ni cerca, ni lejos. Como si nunca hubieran estado.
 4. **Daikon:** Eso no puede ser. Incluso dormido, un cuerpo deja una huella de ki.
@@ -397,7 +397,7 @@ Capítulos 45-52. Arco del torneo de apertura de la Escuela Tortuga Saiyan.
 27. **Daikon:** Aquí se detuvo. Mira: el círculo es más grande. Estuvo absorbiendo algo durante un rato.
 28. **Shara:** *Llega volando con el mapa en la mano.* Los cuatro pueblos forman un arco. Y todos miran hacia el mismo punto del desierto.
 29. **Shion:** ¿Qué hay ahí?
-30. **Shara:** Nada en los mapas nuevos. Pero en los viejos… ahí estaba el laboratorio de Óxido. El que quedó enterrado bajo la arena en la Saga 2.
+30. **Shara:** Nada en los mapas nuevos. Pero en los viejos… ahí estaba el laboratorio de Óxido. El que quedó enterrado bajo la arena cuando cayó el Ejército Carmesí.
 31. **Daikon:** Pensé que lo habíamos sellado para siempre.
 32. **Shion:** Sellamos la entrada. Quizá alguien cavó otra. O quizá algo salió desde dentro.
 33. **Ryo:** *Llega con Akira, cargando una caja de metal oxidado.* Encontramos esto bajo el faro. No es del pueblo. Tiene el sello de Óxido.
@@ -436,7 +436,7 @@ Capítulos 45-52. Arco del torneo de apertura de la Escuela Tortuga Saiyan.
 21. **Akira:** ¿Recuerdas la voz?
 22. **Pastor Iker:** Era de un hombre mayor. Hablaba como quien regaña a un perro… o como quien corrige una obra suya.
 23. **Ryo:** Óxido. Tiene que ser Óxido. Nadie más habla así de sus creaciones.
-24. **Shara:** Óxido desapareció tras la Saga 2. Todos creímos que había muerto bajo la arena.
+24. **Shara:** Óxido desapareció tras la caída del Rey Carmesí. Todos creímos que había muerto bajo la arena.
 25. **Shion:** Creer no es comprobar. Y su laboratorio está en el centro del arco. Ahí es «casa».
 26. **Pastor Iker:** Esperad. Antes de irse, la sombra dejó caer esto. *Muestra una placa de metal con un símbolo: un círculo partido por una línea.*
 27. **Daikon:** Ese símbolo no es de Óxido. Los suyos llevaban una gota. Esto es otra cosa.
@@ -448,7 +448,7 @@ Capítulos 45-52. Arco del torneo de apertura de la Escuela Tortuga Saiyan.
 33. **Narrador:** *Esa noche, acampados entre dunas, Ryo y Akira entrenan en silencio junto a la hoguera.*
 34. **Ryo:** Si no podemos fiarnos solo del ki, necesitamos algo del cuerpo. Velocidad de verdad, de músculo y paso. Como nos enseñó el Maestro Yomichi cuando estábamos muertos.
 35. **Akira:** En el más allá no teníamos corazón que latiera, y aun así nos hizo buscar el ritmo interior. La Tortuga no corre, pero cuando decide moverse, nada la detiene.
-36. **Ryo:** Al resucitar al final de la Saga 2, ese ritmo volvió con nosotros. Forzar el corazón a marcarlo suena a romperse por dentro.
+36. **Ryo:** Al resucitar tras la guerra contra el Ejército Carmesí, ese ritmo volvió con nosotros. Forzar el corazón a marcarlo suena a romperse por dentro.
 37. **Akira:** Suena a escuela nuestra, y a deuda con Yomichi. Mañana lo probamos. Despacio, paso a paso, como él decía.
 38. **Narrador:** *Lejos, entre las dunas, una farola de un pueblo sin nombre se apaga sin que nadie la toque.*
 
@@ -459,7 +459,7 @@ Capítulos 45-52. Arco del torneo de apertura de la Escuela Tortuga Saiyan.
 **Escenario:** Desierto de Ceniza, sobre el laboratorio enterrado de Óxido
 
 1. **Narrador:** *Al cuarto día, el grupo llega al punto exacto del mapa donde no debería haber nada.*
-2. **Daikon:** Aquí peleamos en la Saga 2. Recuerdo esa duna. Debajo quedó el laboratorio de Óxido, sellado con la arena encima.
+2. **Daikon:** Aquí peleamos contra el Ejército Carmesí. Recuerdo esa duna. Debajo quedó el laboratorio de Óxido, sellado con la arena encima.
 3. **Shara:** Pues la arena se ha movido. Mira las líneas: alguien ha estado entrando y saliendo durante meses.
 4. **Akira:** No hay huellas de máquinas. Solo esos círculos drenados, cada vez más grandes.
 5. **Ryo:** La sombra entra por aquí. Y sale con más hambre cada vez.
@@ -477,7 +477,7 @@ Capítulos 45-52. Arco del torneo de apertura de la Escuela Tortuga Saiyan.
 17. **Ryo:** ¿Óxido? ¿O su creación?
 18. **Shion:** Silencio. Abajo hay luz.
 19. **Narrador:** *Al final de la escalera, un pasillo largo se abre hacia una sala circular con un tanque vacío en el centro.*
-20. **Shara:** Ese tanque… es más grande que los de la Saga 2. Y está roto desde dentro.
+20. **Shara:** Ese tanque… es más grande que los que vimos en el laboratorio enterrado. Y está roto desde dentro.
 21. **Daikon:** El cristal está curvado hacia fuera. Lo que había dentro empujó hasta salir.
 22. **Akira:** Hay líquido seco en el suelo, en círculo. Y plantas marchitas en macetas, todas drenadas.
 23. **Ryo:** Entrenaba aquí. Absorbía plantas, luego animales… y cuando se le quedó pequeño, salió a los pueblos.
@@ -549,10 +549,10 @@ Capítulos 45-52. Arco del torneo de apertura de la Escuela Tortuga Saiyan.
 **Escenario:** Archivo y sala del tanque, laboratorio subterráneo de Óxido
 
 1. **Narrador:** *El archivo de Óxido ocupa una pared entera: notas, fechas y un solo nombre repetido, Kanzen.*
-2. **Shara:** «Proyecto Kanzen. Proyecto secreto, ni siquiera para mis propios socios». Lo empezó antes de la Saga 2.
+2. **Shara:** «Proyecto Kanzen. Proyecto secreto, ni siquiera para mis propios socios». Lo empezó antes de que el Rey Carmesí nos pusiera precio.
 3. **Akira:** *Con el brazo vendado, lee otra página.* «La perfección no se entrena. Se compone». Qué frase tan de Óxido.
 4. **Shion:** Sigue. Quiero saber de qué está hecho.
-5. **Shara:** Células. Recogió células de Shion, de mí y de Daikon durante nuestros combates de la Saga 2. Sin que lo supiéramos.
+5. **Shara:** Células. Recogió células de Shion, de mí y de Daikon durante nuestros combates contra el Ejército Carmesí. Sin que lo supiéramos.
 6. **Daikon:** Por eso Rouke dijo que mi nombre estaba en el tanque. Y el tuyo, Shara. Y el de Shion.
 7. **Ryo:** ¿Y esto? «Material de los androides caídos». Mezcló células saiyan con las de sus guerreros artificiales.
 8. **Akira:** No es un guerrero nacido. Es un guerrero compuesto, pieza a pieza, buscando lo mejor de cada uno.
@@ -640,7 +640,7 @@ Capítulos 45-52. Arco del torneo de apertura de la Escuela Tortuga Saiyan.
 
 1. **Narrador:** *Ryo y Akira duermen con el pulso vigilado. El dolor del Paso de la Tortuga les abre un recuerdo que nunca contaron entero.*
 2. **Ryo:** *En sueños, con la voz débil.* Maestro Yomichi… otra vez no. Otra vez el más allá no.
-3. **Narrador:** *Flashback, Saga 2: Ryo y Akira, muertos, despiertan sobre una pradera infinita bajo un cielo dorado, con un halo sobre la cabeza.*
+3. **Narrador:** *Recuerdo: Ryo y Akira, muertos, despiertan sobre una pradera infinita bajo un cielo dorado, con un halo sobre la cabeza.*
 4. **Akira:** ¿Estamos… muertos? Recuerdo la batalla. Recuerdo caer. Y luego, nada.
 5. **Ryo:** Si esto es el más allá, es más bonito de lo que esperaba. Y más aburrido.
 6. **Maestro Yomichi:** *Una voz serena y burlona llega desde una roca.* Aburrido, dice. Llevo siglos muerto y aún no he tenido tiempo de aburrirme.
@@ -660,7 +660,7 @@ Capítulos 45-52. Arco del torneo de apertura de la Escuela Tortuga Saiyan.
 20. **Maestro Yomichi:** Todavía no. Las técnicas sin nombre son promesas. Cuando volváis a la vida y la uséis para proteger a alguien, ella misma os dirá cómo se llama.
 21. **Ryo:** ¿Volver a la vida? ¿Eso es posible?
 22. **Maestro Yomichi:** *Sonríe con humor seco.* Vuestros amigos están peleando por ello ahora mismo. Los saiyan son tercos incluso con la muerte. Aprovechadlo mejor que yo.
-23. **Narrador:** *Flashback, final de la Saga 2: una luz cálida envuelve a Ryo y Akira. Sus halos se desvanecen.*
+23. **Narrador:** *Recuerdo: una luz cálida envuelve a Ryo y Akira. Sus halos se desvanecen.*
 24. **Akira:** ¡Maestro! ¡Nos vamos! ¿Cómo le pagamos lo enseñado?
 25. **Maestro Yomichi:** Viviendo despacio y peleando deprisa, solo cuando toque. Y fundad algo con caparazón: que vuestra escuela proteja antes de golpear.
 26. **Ryo:** ¡Escuela Tortuga Saiyan! ¡Así se llamará, maestro! ¡Se lo prometo!
