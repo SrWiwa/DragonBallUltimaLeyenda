@@ -38,7 +38,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Shion",
-     "text": "Ryo siempre decía que si perdía, limpiaba él el dojo.",
+     "text": "Akira siempre decía que si perdía, limpiaba él el dojo.",
      "art": "shion"
     },
     {
@@ -109,7 +109,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Shara se suelta la cola y la deja salir ante todos, sin esconderla bajo la ropa por primera vez en su vida. Nadie retrocede. Nadie aparta la mirada."
+     "text": "Shara se suelta la cola y la deja salir ante todos, sin esconderla bajo la ropa por primera vez ante todo el pueblo. Nadie retrocede. Nadie aparta la mirada."
     },
     {
      "speaker": "Shara",
@@ -200,7 +200,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Genbu",
-     "text": "Siete esferas. Reunidas, cumplen un deseo a quien las invoque. Cualquiera. Incluso uno que hoy, junto a dos tumbas recién cavadas, ni nos atrevemos a decir en voz alta.",
+     "text": "Siete esferas. Reunidas, cumplen deseos a quien las invoque. Cualquiera. Incluso uno que hoy, junto a dos tumbas recién cavadas, ni nos atrevemos a decir en voz alta.",
      "art": "genbu"
     },
     {
@@ -2135,7 +2135,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Shion",
-     "text": "Y ahora ellos tienen algo que no tiene energía que sentir. Esconderse ya no sirve, ¿verdad?",
+     "text": "Y ahora ellos tienen algo sin ki detectable que sentir. Esconderse ya no sirve, ¿verdad?",
      "art": "shion"
     },
     {
@@ -2268,7 +2268,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Shara",
-     "text": "Maestro. Usted conoció al Naril, ¿verdad?",
+     "text": "Maestro. Usted conoció al ser de piel verde, ¿verdad?",
      "art": "shara"
     },
     {
@@ -3188,7 +3188,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Naril",
-     "text": "Deteneos. Ese deseo no se pronunciará hasta que yo haya escuchado a quienes lo piden y a quienes lo impiden.",
+     "text": "Deteneos. Ese deseo no se concederá hasta que yo haya escuchado a quienes lo piden y a quienes lo impiden.",
      "art": "naril"
     },
     {
@@ -3373,7 +3373,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "El verde deja de temblar. No se apaga: se ordena. Shion respira, mira a Cero a los ojos y, por primera vez, el Legendario obedece a su dueño."
+     "text": "El verde deja de temblar. No se apaga: se ordena. Shion respira, mira a Cero a los ojos y, por primera vez, las pupilas amarillo-verdosas regresan a sus ojos y el Legendario, por primera vez, obedece."
     },
     {
      "speaker": "Shara",
@@ -3396,7 +3396,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Cero concentra toda su energía en un solo disparo. Shion no lo esquiva: lo atraviesa, con el pelo verde ardiendo, y su puño llega al pecho de la máquina antes que el disparo a la explanada."
+     "text": "Cero concentra toda su energía en un solo disparo. Shion no lo esquiva: lo atraviesa, con el pelo verde quieto y las pupilas amarillo-verdosas visibles, y su puño llega al pecho de la máquina antes que el disparo a la explanada."
     },
     {
      "speaker": "Shion",

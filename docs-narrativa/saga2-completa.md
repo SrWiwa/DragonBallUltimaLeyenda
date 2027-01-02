@@ -15,7 +15,7 @@ Tras la muerte de Glacier, la paz dura lo que tarda en llegar el funeral. Genbu 
 5. **Shara:** Maestro, siéntate. Te vas a abrir la herida otra vez.
 6. **Ren:** Ya me sentaré cuando ellos estén en su sitio.
 7. **Narración:** Los vecinos del dojo ayudan sin hacer ruido: agua, velas, dos sitios preparados uno junto al otro. Ryo y Akira, como entrenaban. Como cayeron.
-8. **Shion:** Ryo siempre decía que si perdía, limpiaba él el dojo.
+8. **Shion:** Akira siempre decía que si perdía, limpiaba él el dojo.
 9. **Shara:** Y Akira decía que mañana le ganaba. Siempre mañana.
 10. **Narración:** Shara se arrodilla entre los dos y les acomoda las mantas con un cuidado que no ha tenido nunca con nadie vivo. Le tiemblan las manos y no lo esconde.
 11. **Shara:** Os dije que no bajarais la guardia. Os lo dije mil veces.
@@ -30,7 +30,7 @@ Tras la muerte de Glacier, la paz dura lo que tarda en llegar el funeral. Genbu 
 20. **Shion:** ¿Te quedas?
 21. **Daikon:** Me quedo en la Tierra, Shion. Si esta gente me acepta con lo que soy y con lo que fui.
 22. **Narración:** Shara escucha eso y se levanta despacio. Todos la miran: vecinos, Ren, Genbu, Daikon. Ella sabe exactamente qué está a punto de hacer.
-23. **Narración:** Shara se suelta la cola y la deja salir ante todos, sin esconderla bajo la ropa por primera vez en su vida. Nadie retrocede. Nadie aparta la mirada.
+23. **Narración:** Shara se suelta la cola y la deja salir ante todos, sin esconderla bajo la ropa por primera vez ante todo el pueblo. Nadie retrocede. Nadie aparta la mirada.
 24. **Shara:** Esto también soy yo. Lo he escondido desde niña porque no sabía ni lo que era. Ya no me escondo. Ni de Glacier, ni de vosotros, ni de mí.
 25. **Ren:** En este dojo siempre fuiste tú, Shara. Con cola o sin ella.
 26. **Shara:** Entonces aprende a decirlo antes, maestro. La próxima vez, antes.
@@ -49,7 +49,7 @@ Tras la muerte de Glacier, la paz dura lo que tarda en llegar el funeral. Genbu 
 39. **Shara:** ¿Un ser verde? ¿Como… otro de fuera?
 40. **Genbu:** De fuera o de aquí, su corazón es noble. Lo he visto cuidar de este planeta sin pedir nada a cambio. Y a su alrededor hay una leyenda que no es solo leyenda: las Bolas de Dragón.
 41. **Shion:** ¿Bolas de Dragón?
-42. **Genbu:** Siete esferas. Reunidas, cumplen un deseo a quien las invoque. Cualquiera. Incluso uno que hoy, junto a dos tumbas recién cavadas, ni nos atrevemos a decir en voz alta.
+42. **Genbu:** Siete esferas. Reunidas, cumplen deseos a quien las invoque. Cualquiera. Incluso uno que hoy, junto a dos tumbas recién cavadas, ni nos atrevemos a decir en voz alta.
 43. **Narración:** Nadie responde. Shara mira hacia la sala donde descansan Ryo y Akira, y por primera vez desde la batalla, en su cara no hay solo duelo. Hay una dirección. Hay que buscar a ese ser verde.
 
 ## Capítulo 24 · La bola de Genbu
@@ -518,7 +518,7 @@ Tras la muerte de Glacier, la paz dura lo que tarda en llegar el funeral. Genbu 
 31. **Narración:** Desaparece entre los árboles sin dejar rastro de ki que seguir. El bosque vuelve a sonar a pájaros, como si nada hubiera pasado.
 32. **Shion:** No lo sentimos venir. Ni a él, ni a los que vengan después.
 33. **Shara:** Genbu nos enseñó a bajar el ki hasta parecer parte de la isla. A escondernos de quien nos buscaba sintiendo nuestra energía.
-34. **Shion:** Y ahora ellos tienen algo que no tiene energía que sentir. Esconderse ya no sirve, ¿verdad?
+34. **Shion:** Y ahora ellos tienen algo sin ki detectable que sentir. Esconderse ya no sirve, ¿verdad?
 35. **Shara:** No. Contra esto, la regla de toda la vida ya no sirve. Tendremos que aprender otra forma de pelear... antes de que A-7 vuelva a medirnos.
 36. **Narración:** Recogen las Bolas, comprueban que siguen siendo tres y echan a andar hacia el dojo. El bosque es el mismo de antes. Ellos ya no.
 
@@ -550,7 +550,7 @@ Tras la muerte de Glacier, la paz dura lo que tarda en llegar el funeral. Genbu 
 22. **Shion:** ¿Y si el Doctor Óxido hace uno que no avise?
 23. **Genbu:** Entonces tendréis que ser más rápidos que su silencio. Para eso entrenamos.
 24. **Narración:** Al mediodía comen pescado y arroz en el porche. Genbu mira el horizonte como quien mira una puerta que conoce demasiado bien.
-25. **Shara:** Maestro. Usted conoció al Naril, ¿verdad?
+25. **Shara:** Maestro. Usted conoció al ser de piel verde, ¿verdad?
 26. **Genbu:** Lo conocí. Aunque «conocerlo» es una palabra grande para alguien que era dos personas.
 27. **Narración:** **[Flashback]** Hace muchos años, en lo alto de una torre que toca las nubes, un ser verde y alto mira la Tierra desde una plataforma de piedra. Tiene las orejas puntiagudas, la piel verde y una mirada que parece llevar siglos sin dormir.
 28. **Narración:** **[Flashback]** Junto a él, otro ser de su misma raza, más joven y con ropa de guerrero, discute con él. No se oyen las palabras. Se ve el gesto: uno niega, el otro insiste.
@@ -780,7 +780,7 @@ Tras la muerte de Glacier, la paz dura lo que tarda en llegar el funeral. Genbu 
 32. **Narración:** El dragón no responde. Su mirada se aparta del Rey y se alza hacia un punto del cielo oscurecido, como si acabara de reconocer a alguien.
 33. **Capitana Rubí:** Coronel… los sensores. Hay algo bajando. Algo con un ki que no se parece a nada que hayamos registrado.
 34. **Narración:** Una luz serena atraviesa las nubes. Desciende despacio, sin prisa y sin amenaza, un ser alto de piel verde, con ropas sencillas y una calma que silencia la explanada entera.
-35. **Naril:** Deteneos. Ese deseo no se pronunciará hasta que yo haya escuchado a quienes lo piden y a quienes lo impiden.
+35. **Naril:** Deteneos. Ese deseo no se concederá hasta que yo haya escuchado a quienes lo piden y a quienes lo impiden.
 36. **Narración:** El Rey Carmesí da un paso atrás por primera vez en su vida. Sobre él, el dragón espera. Y el Naril toca el suelo.
 
 ## Capítulo 41 · Androide Cero
@@ -825,12 +825,12 @@ Tras la muerte de Glacier, la paz dura lo que tarda en llegar el funeral. Genbu 
 34. **Shion:** Ryo… Akira…
 35. **Narración:** Los nombra en voz baja, como quien se agarra a una cuerda. Ryo cubriéndoles la retirada. Akira abriendo la brecha. No murieron para que él se perdiera; murieron para que los demás vivieran.
 36. **Shion:** No me pierdo. Estoy aquí. Y esta fuerza también.
-37. **Narración:** El verde deja de temblar. No se apaga: se ordena. Shion respira, mira a Cero a los ojos y, por primera vez, el Legendario obedece a su dueño.
+37. **Narración:** El verde deja de temblar. No se apaga: se ordena. Shion respira, mira a Cero a los ojos y, por primera vez, las pupilas amarillo-verdosas regresan a sus ojos y el Legendario, por primera vez, obedece.
 38. **Shara:** Lo estás controlando…
 39. **Shion:** No del todo. Pero lo suficiente. Apartaos.
 40. **Narración:** La pelea ya no es entre una máquina perfecta y un saiyan herido. Cero corrige, recalcula, busca el hueco, y cada vez encuentra lo mismo: a Shion esperándole un paso antes.
 41. **Doctor Óxido:** ¡Cero! ¡Protocolo final! ¡Quema tus reservas si hace falta!
-42. **Narración:** Cero concentra toda su energía en un solo disparo. Shion no lo esquiva: lo atraviesa, con el pelo verde ardiendo, y su puño llega al pecho de la máquina antes que el disparo a la explanada.
+42. **Narración:** Cero concentra toda su energía en un solo disparo. Shion no lo esquiva: lo atraviesa, con el pelo verde quieto y las pupilas amarillo-verdosas visibles, y su puño llega al pecho de la máquina antes que el disparo a la explanada.
 43. **Shion:** Se acabó.
 44. **Narración:** El golpe atraviesa a Cero. La máquina se queda quieta un instante, como si calculara algo que ya no tiene solución, y se desploma entre chispas.
 45. **Doctor Óxido:** No… no puede ser. Cero era perfecto. Era mi nombre en la historia.

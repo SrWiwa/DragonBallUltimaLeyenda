@@ -1324,12 +1324,12 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         {
           "art": "vex",
           "speaker": "Vex",
-          "text": "Yo me pido al chico. Seguro que muerde."
+          "text": "Yo me pido al de la cola. Seguro que muerde."
         },
         {
           "art": "zargon",
           "speaker": "Zargon",
-          "text": "Te pedirás lo que yo te deje. Primero miramos. Si el chico es el hijo que huyó, peleará como un acorralado. Si la chica es la de la otra cápsula, peleará como alguien a quien enseñaron a esconderse."
+          "text": "Te pedirás lo que yo te deje. Primero miramos. Si el de la cola es el hijo que huyó, peleará como un acorralado. Si la chica es la de la otra cápsula, peleará como alguien a quien enseñaron a esconderse."
         },
         {
           "art": "mira",
@@ -1455,7 +1455,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         {
           "art": "mira",
           "speaker": "Mira",
-          "text": "El chico, a tu izquierda. Ahora la chica: se está guardando fuerza."
+          "text": "Shion, a tu izquierda. Ahora la chica: se está guardando fuerza."
         },
         {
           "art": "vex",
@@ -2702,7 +2702,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         {
           "art": "vex",
           "speaker": "Vex",
-          "text": "El chico ha aprendido a no morder. Qué aburrido."
+          "text": "Shion ha aprendido a no morder. Qué aburrido."
         },
         {
           "art": "zargon",
@@ -2712,7 +2712,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         {
           "art": "mira",
           "speaker": "Mira",
-          "text": "Y el chico casi pierde el control dos veces."
+          "text": "Y Shion casi pierde el control dos veces."
         },
         {
           "art": "zargon",
@@ -2819,7 +2819,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         {
           "art": "zargon",
           "speaker": "Zargon",
-          "text": "No. El torneo nos los ha enseñado. La chica esconde fuerza desde hace años; el chico conoce nuestros símbolos demasiado bien."
+          "text": "No. El torneo nos los ha enseñado. La chica esconde fuerza desde hace años; Shion conoce nuestros símbolos demasiado bien."
         },
         {
           "art": "bruk",
@@ -3026,7 +3026,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Vex",
-          "text": "Vaya. El chico que muerde ha traído a sus amigos a cenar.",
+          "text": "Vaya. Shion, el que muerde ha traído a sus amigos a cenar.",
           "art": "vex"
         },
         {
