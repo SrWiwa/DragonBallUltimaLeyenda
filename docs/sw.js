@@ -1,12 +1,12 @@
 // Dragon Ball: La Última Leyenda — service worker PWA (generado en build).
-const CACHE = "ultima-leyenda-e1e12faec274";
+const CACHE = "ultima-leyenda-b25de5e505bd";
 const PRECACHE = [
  "./",
  "./index.html",
  "./manifest.webmanifest",
  "./icon.svg",
- "./assets/main.js?v=e1e12faec274",
- "./assets/main.css?v=e1e12faec274",
+ "./assets/main.js?v=b25de5e505bd",
+ "./assets/main.css?v=b25de5e505bd",
  "./art/saga1/akira.webp.txt",
  "./art/saga1/aldeano-pueblo.webp.txt",
  "./art/saga1/anciana-carta.webp.txt",
