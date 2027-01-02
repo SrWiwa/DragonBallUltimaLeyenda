@@ -104,12 +104,17 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "art": "daikon-libre"
     },
     {
+     "speaker": "Ren",
+     "text": "Te conocí entre escombros, Daikon, y aun así te quedaste a cargar a mis alumnos. En este dojo hay sitio para ti.",
+     "art": "ren"
+    },
+    {
      "speaker": "Narración",
      "text": "Shara escucha eso y se levanta despacio. Todos la miran: vecinos, Ren, Genbu, Daikon. Ella sabe exactamente qué está a punto de hacer."
     },
     {
      "speaker": "Narración",
-     "text": "Shara se suelta la cola y la deja salir ante todos, sin esconderla bajo la ropa por primera vez ante todo el pueblo. Nadie retrocede. Nadie aparta la mirada."
+     "text": "Shara se suelta la cola y la deja salir ante todos, sin esconderla bajo la ropa delante de todo el pueblo. Nadie retrocede. Nadie aparta la mirada."
     },
     {
      "speaker": "Shara",
@@ -151,7 +156,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Daikon",
-     "text": "Lo más seguro es que fuese algo temporal, Shara. El Legendario de los cuentos no era una técnica que se aprende: era algo que le pasaba a un saiyan una vez, si es que le pasaba. Y Shion, además, no lo tenía controlado. Se sostuvo porque os miró a vosotros, no porque dominara nada.",
+     "text": "Lo más seguro es que fuese algo temporal, Shara. Eso no existía antes de Shion: no es una técnica que se aprende ni algo que yo hubiera visto jamás. Le pasó una vez, sin control, y no sabemos si puede volver. Se sostuvo porque os miró a vosotros, no porque dominara nada.",
      "art": "daikon-libre"
     },
     {
@@ -214,6 +219,10 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
   {
    "title": "La bola de Genbu",
    "lines": [
+    {
+     "speaker": "Narración",
+     "text": "Esa noche nadie duerme bien en el dojo. Al amanecer, Genbu por fin desenvuelve ante todos lo que traía envuelto en tela la tarde del funeral."
+    },
     {
      "speaker": "Narración",
      "text": "Al amanecer, Genbu desenvuelve la tela sobre la mesa del dojo. Dentro hay una esfera naranja, tibia como si guardara sol, con cuatro estrellas rojas en su interior."
@@ -348,7 +357,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Genbu",
-     "text": "Recordad lo de la isla: proteger vale más que demostrar. Y bajad el ki. Glacier ha muerto, pero no sabéis quién escucha ahora.",
+     "text": "Recordad lo de la isla: cuidar a los vecinos va antes que lucirse. Y bajad el ki. Glacier ha muerto, pero no sabéis quién escucha ahora.",
      "art": "genbu"
     },
     {
@@ -392,6 +401,10 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
+     "text": "Con la Bola de Genbu guardada, salen del dojo hacia el sur siguiendo el rumor de soldados rojos. El primer pueblo del camino es uno conocido, y esta vez está cercado."
+    },
+    {
+     "speaker": "Narración",
      "text": "El rumor les lleva a un pueblo conocido: el de la Anciana de la carta, donde Shion y Shara pasaron camino de Genbu. Esta vez no hay bienvenida. Hay un cerco."
     },
     {
@@ -412,6 +425,10 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "speaker": "Sargento Carmín",
      "text": "Eso lo decidiré yo cuando termine de registrar el pueblo. Casa por casa. Si hace falta, piedra por piedra.",
      "art": "sargento-carmin"
+    },
+    {
+     "speaker": "Soldado carmesí",
+     "text": "¡Sargento Carmín, la plaza está cerrada!"
     },
     {
      "speaker": "Narración",
@@ -505,7 +522,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Los vecinos escapan guiados por el hijo de la anciana mientras Shara contiene a los soldados de la plaza. Pelea contenida, sin ki desatado: proteger vale más que demostrar."
+     "text": "Los vecinos escapan guiados por el hijo de la anciana mientras Shara contiene a los soldados de la plaza. Pelea contenida, sin ki desatado: cuidar a los vecinos va antes que lucirse."
     },
     {
      "speaker": "Aldeano",
@@ -566,6 +583,10 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
   {
    "title": "Patrullas del desierto",
    "lines": [
+    {
+     "speaker": "Narración",
+     "text": "Liberado el pueblo, siguen al sur tras las huellas carmesí. El camino se seca hasta volverse desierto, y Daikon se separa a buscar agua y un paso seguro."
+    },
     {
      "speaker": "Narración",
      "text": "Al sur del pueblo, el camino se convierte en desierto: arena, piedra y un sol que no perdona. Las huellas de los soldados carmesí se pierden entre las dunas."
@@ -741,6 +762,10 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
   {
    "title": "La bola de la ciudad",
    "lines": [
+    {
+     "speaker": "Narración",
+     "text": "Daikon vuelve con agua y una ruta hasta la ciudad del sur. Al amanecer entran en ella buscando la Bola que los soldados mencionaban, con Daikon guardando la salida."
+    },
     {
      "speaker": "Narración",
      "text": "La ciudad del sur hierve de gente, puestos y ruido. Daikon se queda a las afueras guardando la ruta de salida; Shion y Shara entran mezclándose con la multitud, con el ki bajo."
@@ -919,6 +944,10 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
+     "text": "De la ciudad salen con Bolas y con preguntas. De vuelta en el desierto, Daikon les enseña la entrada semienterrada que encontró buscando agua: de ahí salían las patrullas."
+    },
+    {
+     "speaker": "Narración",
      "text": "De vuelta en el desierto, Daikon les muestra lo que encontró buscando agua: una entrada de metal semienterrada en la arena, con el sello carmesí y huellas de vehículos pesados."
     },
     {
@@ -1091,6 +1120,14 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
   {
    "title": "La bola del fondo del mar",
    "lines": [
+    {
+     "speaker": "Narración",
+     "text": "Lo visto bajo la arena les dice que el Carmesí busca Bolas por todas partes. Siguiendo la señal de otra esfera, dejan el desierto y llegan a un pueblo pesquero: la Bola está bajo el mar."
+    },
+    {
+     "speaker": "Narración",
+     "text": "El viaje hasta la costa les lleva dos días desde el desierto, siguiendo la señal de la Bola y los rumores de buzos carmesí. Daikon se queda con la ruta de vuelta vigilada mientras Shion y Shara entran en el pueblo."
+    },
     {
      "speaker": "Narración",
      "text": "El pueblo pesquero huele a sal, a redes mojadas y a pescado recién sacado. Nadie mira dos veces a Shion y a Shara: aquí todo el mundo está demasiado ocupado con el mar."
@@ -1268,7 +1305,11 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Dejan el pueblo al amanecer, con la Bola del mar guardada junto a las otras dos. Tres Bolas. Por primera vez, van por delante del Ejército Carmesí."
+     "text": "Con la Bola del mar a salvo, dejan el pueblo al amanecer. No saben que Escarlata ya ha dado la orden y que la Capitana Rubí les sigue el rastro desde la costa."
+    },
+    {
+     "speaker": "Narración",
+     "text": "Dejan el pueblo al amanecer, con la Bola del mar guardada junto a las otras dos. Tres Bolas. Van por delante del Ejército Carmesí, por fin."
     },
     {
      "speaker": "Shion",
@@ -1432,6 +1473,11 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Capitana Rubí",
+     "text": "El Rey Carmesí quiere las siete. Cuando las tenga, pedirá gobernar la Tierra sin que nadie pueda negarse. Pensad si vuestro deseo vale ese riesgo.",
+     "art": "capitana-rubi"
+    },
+    {
+     "speaker": "Capitana Rubí",
      "text": "Dos Bolas para vosotros, tres para el Carmesí. La próxima vez, proteged la bolsa como protegéis a vuestra compañera. Y tú... sigue sin esconderla.",
      "art": "capitana-rubi"
     }
@@ -1444,7 +1490,11 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "Vuelven al dojo con dos Bolas y la derrota todavía caliente. El patio está como lo dejaron: barrido, en silencio, con las marcas del entrenamiento en la tierra."
+     "text": "Rubí les arrebata una Bola y se retira. Sin perseguirla a ciegas, vuelven al dojo a curarse, contar lo perdido y decidir el siguiente paso con Ren y Genbu."
+    },
+    {
+     "speaker": "Narración",
+     "text": "Vuelven al dojo con dos Bolas y la derrota todavía caliente. El patio está como lo dejaron: barrido, quieto, con las marcas del entrenamiento en la tierra."
     },
     {
      "speaker": "Shion",
@@ -1505,7 +1555,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "El silencio que sigue pesa más que la conversación. Shion mira el rincón del dojo donde antes entrenaban cuatro, no dos."
+     "text": "La pausa que sigue pesa más que la conversación. Shion mira el rincón del dojo donde antes entrenaban cuatro, no dos."
     },
     {
      "speaker": "Shion",
@@ -1623,6 +1673,10 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
   {
    "title": "El templo de la montaña",
    "lines": [
+    {
+     "speaker": "Narración",
+     "text": "La carta de Genbu les manda a un templo de montaña donde los monjes guardan algo que brilla. Salen del dojo al amanecer y suben la escalera de piedra hasta el templo."
+    },
     {
      "speaker": "Narración",
      "text": "La subida al templo es una escalera de piedra tallada en la montaña, con campanas pequeñas que suenan cuando pasa el viento. Nada de atajos: el camino forma parte de la visita."
@@ -1803,6 +1857,10 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
+     "text": "De vuelta del templo, en el dojo les llega el aviso de los vecinos: un tren carmesí cruza la llanura de noche con piezas escoltadas. Salen a interceptarlo antes de que llegue a su destino."
+    },
+    {
+     "speaker": "Narración",
      "text": "La pista llega de los vecinos del dojo: un tren carmesí cruza la llanura de noche, sin paradas, con vagones blindados y escolta. No transporta soldados. Transporta piezas."
     },
     {
@@ -1979,6 +2037,10 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
+     "text": "Tras el tren, vuelven hacia el dojo por el bosque con tres Bolas. El camino parece tranquilo hasta que dejan de oírse los pájaros."
+    },
+    {
+     "speaker": "Narración",
      "text": "Vuelven hacia el dojo por el bosque, con tres Bolas y la victoria del tren todavía en el cuerpo. El camino es tranquilo. Demasiado tranquilo."
     },
     {
@@ -2003,6 +2065,16 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Androide A-7",
      "text": "Shion. Shara. Confirmados.",
+     "art": "androide-a7"
+    },
+    {
+     "speaker": "Shara",
+     "text": "¿Cómo sabes nuestros nombres?",
+     "art": "shara"
+    },
+    {
+     "speaker": "Androide A-7",
+     "text": "El Coronel Escarlata cargó vuestros datos: nombres, colas, patrones de pelea. No necesito sentir vuestro ki para reconoceros.",
      "art": "androide-a7"
     },
     {
@@ -2154,6 +2226,14 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
   {
    "title": "Entrenar sin sentirlos",
    "lines": [
+    {
+     "speaker": "Narración",
+     "text": "A-7 les ha demostrado que ya no pueden fiarse de sentir el ki. Por eso viajan a la Isla Tortuga: Genbu les entrenará a pelear contra lo que no se siente."
+    },
+    {
+     "speaker": "Narración",
+     "text": "Del bosque vuelven al dojo, cuentan lo de A-7 a Ren y deciden no esperar al siguiente androide: al día siguiente viajan a la Isla Tortuga a entrenar con Genbu."
+    },
     {
      "speaker": "Narración",
      "text": "La Isla Tortuga amanece sin viento. El mar está tan quieto que se oye el agua golpeando los pilotes de la casa de Genbu, y Shion lleva despierto desde antes de que salga el sol."
@@ -2344,6 +2424,14 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
+     "text": "Del entrenamiento en la isla salen con una señal nueva: una Bola en la capital, en manos del Carmesí. Viajan hasta allí y entran entre banderas rojas y soldados en cada cruce."
+    },
+    {
+     "speaker": "Narración",
+     "text": "Tras días en la isla, un mensajero de la costa les trae la noticia: el Carmesí ha tomado el edificio del gobierno en la capital y guarda allí una Bola. Salen esa misma tarde y llegan a la capital al amanecer siguiente."
+    },
+    {
+     "speaker": "Narración",
      "text": "La capital se ve desde lejos por las banderas: rojas, enormes, colgando de edificios que antes no tenían dueño. El Ejército Carmesí no ha conquistado la ciudad a tiros. La ha conquistado ocupando cada esquina."
     },
     {
@@ -2516,6 +2604,14 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
+     "text": "En la capital, el Rey les deja ir usándolos de mensajeros. Siguiendo el rastro de las piezas del tren y de A-7, dan con el laboratorio oculto del Doctor Óxido y bajan a por respuestas."
+    },
+    {
+     "speaker": "Narración",
+     "text": "Salen de la capital sin Bola y siguen el rastro de las piezas del tren hasta una fábrica abandonada. Daikon reconoce el patrón de una base escondida y encuentran la entrada del laboratorio bajo ella."
+    },
+    {
+     "speaker": "Narración",
      "text": "El laboratorio no aparece en ningún mapa. Está bajo una fábrica abandonada, tras tres puertas blindadas y un ascensor que baja más de lo que debería bajar ningún ascensor."
     },
     {
@@ -2685,6 +2781,10 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
   {
    "title": "La bola del volcán",
    "lines": [
+    {
+     "speaker": "Narración",
+     "text": "Del laboratorio salen molidos y sin Bola, pero con la señal de la última esfera libre. Les lleva lejos de la ciudad, a una zona volcánica donde el Carmesí ya ha llegado también."
+    },
     {
      "speaker": "Narración",
      "text": "La última Bola libre duerme en una zona volcánica donde el suelo respira: grietas que echan vapor, ríos de lava lenta y un cielo del color de la ceniza."
@@ -2860,6 +2960,14 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
+     "text": "Con cuatro Bolas y el Rey con tres, ya no queda esconderse: el cuartel general carmesí guarda las suyas. Marchan hasta la llanura y asaltan la fortaleza para reunir las siete antes que él."
+    },
+    {
+     "speaker": "Narración",
+     "text": "Del volcán vuelven con cuatro Bolas y una decisión: no esperar a que el Rey reúna las suyas. Marchan dos días hasta la llanura del cuartel, observan las torretas una noche y asaltan al amanecer."
+    },
+    {
+     "speaker": "Narración",
      "text": "El cuartel general del Ejército Carmesí es una fortaleza de hormigón y banderas rojas en mitad de una llanura sin árboles. Dentro, según todas las señales, duermen las tres Bolas del Rey."
     },
     {
@@ -3015,7 +3123,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Dentro del cuartel, en la sala circular, el Coronel Escarlata coloca las siete Bolas de Dragón sobre el pedestal, una a una, con guantes blancos. Brillan juntas por primera vez, y el brillo se refleja en el cristal donde, al otro lado, una figura alta observa en silencio: el Rey Carmesí."
+     "text": "Dentro del cuartel, en la sala circular, el Coronel Escarlata coloca las siete Bolas de Dragón sobre el pedestal, una a una, con guantes blancos. Brillan juntas, y el brillo se refleja en el cristal donde, al otro lado, una figura alta observa en silencio: el Rey Carmesí."
     },
     {
      "speaker": "Narración",
@@ -3028,6 +3136,10 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
   {
    "title": "El deseo del Rey",
    "lines": [
+    {
+     "speaker": "Narración",
+     "text": "El asalto sale mal y Escarlata reúne las siete Bolas en la explanada de la capital. Shion, Shara y Daikon llegan entre la multitud justo cuando el Rey va a pedir su deseo."
+    },
     {
      "speaker": "Narración",
      "text": "Las siete Bolas de Dragón descansan sobre un círculo de piedra, en el centro de la explanada. Cuatro llegaron robadas en el asalto al cuartel; tres llevaban ya tiempo en manos del Rey Carmesí."
@@ -3078,6 +3190,10 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     {
      "speaker": "Narración",
      "text": "Las Bolas empiezan a brillar, una tras otra, como si algo enorme respirara debajo de la piedra."
+    },
+    {
+     "speaker": "Narración",
+     "text": "El Rey conoce el nombre porque Óxido lo encontró en los registros robados del templo de la montaña: Shenron, el dragón que acude cuando las siete Bolas se reúnen. Shion y Shara lo oyen por primera vez de su boca."
     },
     {
      "speaker": "Rey Carmesí",
@@ -3187,13 +3303,13 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
      "text": "Una luz serena atraviesa las nubes. Desciende despacio, sin prisa y sin amenaza, un ser alto de piel verde, con ropas sencillas y una calma que silencia la explanada entera."
     },
     {
-     "speaker": "Naril",
+     "speaker": "Ser verde",
      "text": "Deteneos. Ese deseo no se concederá hasta que yo haya escuchado a quienes lo piden y a quienes lo impiden.",
      "art": "naril"
     },
     {
      "speaker": "Narración",
-     "text": "El Rey Carmesí da un paso atrás por primera vez en su vida. Sobre él, el dragón espera. Y el Naril toca el suelo."
+     "text": "El Rey Carmesí da un paso atrás, algo que nadie le había visto hacer. Sobre él, el dragón espera. Y el ser verde toca el suelo."
     }
    ]
   }
@@ -3202,6 +3318,10 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
   {
    "title": "Androide Cero",
    "lines": [
+    {
+     "speaker": "Narración",
+     "text": "El ser verde detiene el deseo y el Rey, acorralado, ordena a Óxido soltar su arma guardada bajo la explanada. La puerta del laboratorio se abre y sale el Androide Cero."
+    },
     {
      "speaker": "Narración",
      "text": "El silencio dura lo que tarda un hombre asustado en buscar una salida. El Rey Carmesí la encuentra en la puerta del laboratorio, bajo la explanada."
@@ -3332,7 +3452,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Shion se levanta despacio. El filo verde enciende su pelo y su cola, sus ojos se vuelven blancos, y la explanada entera contiene la respiración: el Super Saiyan Legendario, despierto a propósito por primera vez."
+     "text": "Shion se levanta despacio. El filo verde enciende su pelo y su cola, sus ojos se vuelven blancos, y la explanada entera contiene la respiración: aquella transformación sin nombre previo, despierta a propósito por primera vez."
     },
     {
      "speaker": "Doctor Óxido",
@@ -3373,7 +3493,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "El verde deja de temblar. No se apaga: se ordena. Shion respira, mira a Cero a los ojos y, por primera vez, las pupilas amarillo-verdosas regresan a sus ojos y el Legendario, por primera vez, obedece."
+     "text": "El verde deja de temblar. No se apaga: se ordena. Shion respira, mira a Cero a los ojos y, por primera vez, las pupilas amarillo-verdosas regresan a sus ojos y la transformación, por primera vez, obedece."
     },
     {
      "speaker": "Shara",
@@ -3419,7 +3539,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "El verde se apaga de golpe, como una vela. Shion se tambalea y cae de rodillas, agotado hasta los huesos: controlar al Legendario le ha costado todo lo que tenía."
+     "text": "El verde se apaga de golpe, como una vela. Shion se tambalea y cae de rodillas, agotado hasta los huesos: controlar aquello le ha costado todo lo que tenía."
     },
     {
      "speaker": "Shara",
@@ -3442,7 +3562,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Sobre la explanada en ruinas, el dragón sigue esperando entre las nubes. Y Naril, que no ha intervenido, por fin habla."
+     "text": "Sobre la explanada en ruinas, el dragón sigue esperando entre las nubes. Y el ser verde, que no ha intervenido, por fin habla."
     }
    ]
   }
@@ -3453,11 +3573,15 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "El Naril camina entre los escombros sin apartar la mirada de nadie. Donde pasa, los heridos dejan de gemir un momento, como si el aire pesara menos."
+     "text": "Cero ha caído y Óxido está detenido. Sobre la explanada en ruinas, el dragón sigue esperando y el ser verde por fin se presenta ante todos."
+    },
+    {
+     "speaker": "Narración",
+     "text": "Naril camina entre los escombros sin apartar la mirada de nadie. Donde pasa, los heridos dejan de gemir un momento, como si el aire pesara menos."
     },
     {
      "speaker": "Naril",
-     "text": "Soy el Dios de esta Tierra. La vigilo desde antes de que vuestros abuelos tuvieran nombre para ella.",
+     "text": "Me llamo Naril. Soy el Dios de esta Tierra. La vigilo desde antes de que vuestros abuelos tuvieran nombre para ella.",
      "art": "naril"
     },
     {
@@ -3569,7 +3693,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Shion apenas puede tenerse en pie tras controlar al Legendario, así que es una pelea breve y limpia, sin ki desatado: Escarlata pelea como un hombre que ya sabe el final y aun así no se aparta. Shion lo desarma y lo deja de rodillas, vivo."
+     "text": "Shion apenas puede tenerse en pie tras controlar la transformación, así que es una pelea breve y limpia, sin ki desatado: Escarlata pelea como un hombre que ya sabe el final y aun así no se aparta. Shion lo desarma y lo deja de rodillas, vivo."
     },
     {
      "speaker": "Coronel Escarlata",
@@ -3607,7 +3731,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Dos soldados, sin insignias ya, escoltan al Rey fuera del círculo. No grita. Por primera vez, nadie le está escuchando, y eso parece dolerle más que las esposas."
+     "text": "Dos soldados, sin insignias ya, escoltan al Rey fuera del círculo. No grita. Nadie le está escuchando ya, y eso parece dolerle más que las esposas."
     },
     {
      "speaker": "Daikon",
@@ -3632,7 +3756,11 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "La explanada está en silencio. La multitud ha vuelto despacio, sin empujar, y mira el círculo de piedra como se mira un amanecer que nadie se atreve a anunciar."
+     "text": "El Rey y Óxido quedan detenidos y la explanada se calma. Con el dragón aún en el cielo, Naril ofrece los tres deseos a Shion y Shara."
+    },
+    {
+     "speaker": "Narración",
+     "text": "La explanada contiene la respiración. La multitud ha vuelto despacio, sin empujar, y mira el círculo de piedra como se mira un amanecer que nadie se atreve a anunciar."
     },
     {
      "speaker": "Naril",
@@ -3884,7 +4012,11 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
    "lines": [
     {
      "speaker": "Narración",
-     "text": "El dojo está en silencio cuando los tres aterrizan en el patio: Shion, Shara y un Daikon rejuvenecido al que ni su propia sombra reconoce todavía. La luz del atardecer entra por las ventanas como cualquier otro día, y eso es lo que más miedo da."
+     "text": "Pedidos los deseos, vuelan de vuelta al dojo con Daikon rejuvenecido. Aterrizan en el patio al atardecer, sin saber si Ryo y Akira estarán dentro."
+    },
+    {
+     "speaker": "Narración",
+     "text": "El dojo parece vacío cuando los tres aterrizan en el patio: Shion, Shara y un Daikon rejuvenecido al que ni su propia sombra reconoce todavía. La luz del atardecer entra por las ventanas como cualquier otro día, y eso es lo que más miedo da."
     },
     {
      "speaker": "Shara",
@@ -3939,7 +4071,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Akira",
-     "text": "Ven aquí, anda. Y no pongas esa cara, que hoy no compito con nadie.",
+     "text": "Ven aquí, anda. Y no pongas esa cara, que hoy solo quiero abrazarte.",
      "art": "akira"
     },
     {
@@ -4025,7 +4157,7 @@ export const SAGA2_DIALOGUE: Record<number, StoryScene[]> = {
     },
     {
      "speaker": "Narración",
-     "text": "Al caer la noche, la mesa del dojo está llena por primera vez en meses. Shara se sienta junto a Ren con la cola fuera, sin esconderla, moviéndose tranquila detrás de la silla."
+     "text": "Al caer la noche, la mesa del dojo vuelve a estar llena tras meses. Shara se sienta junto a Ren con la cola fuera, sin esconderla, moviéndose tranquila detrás de la silla."
     },
     {
      "speaker": "Narración",

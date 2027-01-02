@@ -166,6 +166,10 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
       "lines": [
         {
           "speaker": "Narración",
+          "text": "La nave de Daikon se aleja del planeta saiyan con Glacier detrás. Para perder el rastro no basta un salto: Daikon encadena mundos pequeños, apaga la señal de ki y convierte la huida en años de esconderse."
+        },
+        {
+          "speaker": "Narración",
           "text": "Años después, la huida ya tiene rutina: planetas remotos, refugios temporales, comida racionada y una nave siempre lista para despegar antes de que amanezca."
         },
         {
@@ -293,7 +297,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "El silencio que sigue pesa más que el entrenamiento. Por eso Daikon lo corta de la única forma que conoce."
+          "text": "Daikon no deja que la pausa se alargue: la corta de la única forma que conoce."
         },
         {
           "speaker": "Daikon",
@@ -336,6 +340,10 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
       "title": "La niña de la Tierra",
       "flashback": false,
       "lines": [
+        {
+          "speaker": "Narración",
+          "text": "Mientras Daikon y Shion huyen de planeta en planeta, en la Tierra otra cápsula ya había caído años atrás. Ren recogió a Shara bebé y la crió en su dojo sin contarle de dónde venía."
+        },
         {
           "speaker": "Narración",
           "text": "En la Tierra, la mañana empieza distinto: barrer el dojo, cargar agua, tender la ropa y llegar al entrenamiento con el estómago todavía vacío."
@@ -438,7 +446,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Shara se ríe y cambia de tema, como hace cada vez que alguien se acerca a lo que esconde bajo la ropa."
+          "text": "Shara se ríe y cambia de tema, como hace cada vez que alguien se acerca a lo que oculta bajo la ropa."
         },
         {
           "speaker": "Ren",
@@ -466,7 +474,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Cuando Ryo y Akira se van, el dojo se queda en silencio. Solo entonces Shara se sienta junto a Ren sin molestarse en esconder la cola."
+          "text": "Cuando Ryo y Akira se van, Shara se sienta junto a Ren sin molestarse en ocultar la cola."
         },
         {
           "speaker": "Shara",
@@ -500,7 +508,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Ren sirve el té y cambia de tema, como ha hecho siempre. Sabe que Shara no llegó como una niña normal; calla para protegerla, pero su silencio también le pesa a ella."
+          "text": "Ren sirve el té y cambia de tema, como ha hecho siempre. Sabe que Shara no llegó como una niña normal; calla para protegerla, pero ese callar también le pesa a ella."
         },
         {
           "speaker": "Ren",
@@ -524,6 +532,10 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
       "title": "La emboscada",
       "flashback": true,
       "lines": [
+        {
+          "speaker": "Narración",
+          "text": "De vuelta con Daikon y Shion: tras dejar el último refugio antes del amanecer, paran en un planeta remoto solo a cargar provisiones. Es una parada breve, como todas, y por eso duele más lo que viene."
+        },
         {
           "speaker": "Narración",
           "text": "En un planeta remoto, Daikon y Shion cargan provisiones con la prisa de siempre: agua, comida y nada que pese más que la necesidad de salir corriendo."
@@ -702,6 +714,10 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
       "title": "Caída en la Tierra",
       "flashback": false,
       "lines": [
+        {
+          "speaker": "Narración",
+          "text": "Shion escapa solo en la nave que su padre le obligó a tomar. Sin Daikon a los mandos y con el imperio siguiéndole la señal, la nave pierde altura y cae en el único planeta que tiene cerca: la Tierra, junto al dojo de Ren."
+        },
         {
           "speaker": "Narración",
           "text": "Cerca del dojo de Ren, la tarde es tranquila hasta que algo cruza el cielo dejando una estela de humo y cae entre los árboles."
@@ -891,6 +907,10 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
       "lines": [
         {
           "speaker": "Narración",
+          "text": "Shion y Shara aún no han llegado al dojo cuando la señal de la nave caída termina de viajar. El imperio la recibe, la compara con la antigua cápsula de Shara y manda a comprobarla a dos exploradores."
+        },
+        {
+          "speaker": "Narración",
           "text": "La señal de la nave de Shion ha llegado al imperio. Hasta entonces, Shara nunca había dado una señal que Glacier pudiera seguir: su cápsula llegó sola, Ren la recogió sin dejar rastro y ella aprendió a pasar desapercibida."
         },
         {
@@ -1000,7 +1020,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "El silencio después de la pelea llega tarde. La señal de ki ya había salido, y el imperio ya sabe que en la Tierra hay algo que merece una segunda visita."
+          "text": "La calma después de la pelea llega tarde. La señal de ki ya había salido, y el imperio ya sabe que en la Tierra hay algo que merece una segunda visita."
         },
         {
           "speaker": "Shara",
@@ -1065,7 +1085,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Shara obedece sin mirar atrás. Su vida escondida acaba de romperse por la llegada de Shion, y ninguno de los dos sabe todavía cuánto les va a costar."
+          "text": "Shara obedece sin mirar atrás. Su vida oculta acaba de romperse por la llegada de Shion, y ninguno de los dos sabe todavía cuánto les va a costar."
         }
       ]
     }
@@ -1077,7 +1097,11 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
       "lines": [
         {
           "speaker": "Narración",
-          "text": "Los dos exploradores yacen entre los árboles y el silencio que dejan es peor que la pelea. La nave de Shion ya ha gritado su posición al cielo; matar a quienes vinieron a escucharla no deshace la señal."
+          "text": "Con los exploradores muertos entre los árboles, Ren decide no dejar a Shion fuera: lo lleva al dojo a curarlo y a vigilarlo. Shara, Ryo y Akira lo siguen con más preguntas que confianza."
+        },
+        {
+          "speaker": "Narración",
+          "text": "Los dos exploradores yacen entre los árboles y la quietud que dejan es peor que la pelea. La nave de Shion ya ha gritado su posición al cielo; matar a quienes vinieron a escucharla no deshace la señal."
         },
         {
           "speaker": "Narración",
@@ -1218,7 +1242,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Shion tarda demasiado en responder. Ha visto la cola que Shara esconde y ha entendido lo que eso podría significar, pero decirlo en voz alta lo convertiría en una sentencia sobre ella."
+          "text": "Shion tarda demasiado en responder. Ha visto la cola que Shara oculta y ha entendido lo que eso podría significar, pero decirlo en voz alta lo convertiría en una sentencia sobre ella."
         },
         {
           "art": "shion",
@@ -1227,7 +1251,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Ren no insiste. Lleva años sabiendo que Shara no llegó como una niña humana normal y años callando lo poco que sabe; reconoce en Shion el mismo silencio, aunque venga de otro miedo."
+          "text": "Ren no insiste. Lleva años sabiendo que Shara no llegó como una niña humana normal y años callando lo poco que sabe; reconoce en Shion la misma reserva, aunque venga de otro miedo."
         },
         {
           "speaker": "Narración",
@@ -1235,7 +1259,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "No lo hablan. Él tampoco dice nada ni aparta la vista como si hubiera visto algo raro. Para los dos, acostumbrados a esconder lo que son de maneras opuestas, eso ya es decir mucho."
+          "text": "No lo hablan. Él tampoco dice nada ni aparta la vista como si hubiera visto algo raro. Para los dos, acostumbrados a ocultar lo que son de maneras opuestas, eso ya es decir mucho."
         },
         {
           "art": "shara",
@@ -1259,6 +1283,10 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
       "title": "El escuadrón de Glacier",
       "flashback": false,
       "lines": [
+        {
+          "speaker": "Narración",
+          "text": "La muerte de los exploradores no queda en el bosque: su informe llega a Glacier. Al saber que hay dos chavales con cola en la Tierra, Glacier deja de mandar soldados rasos y llama a su escuadrón."
+        },
         {
           "speaker": "Narración",
           "text": "Glacier recibe el informe de los exploradores muertos. Dos lecturas fuertes, dos chavales con cola y una fuerza que no encaja con los humanos de la Tierra. La cápsula que despreció años atrás, la que cayó sola y sin rumbo, acaba de volver a su mesa."
@@ -1427,6 +1455,14 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
       "lines": [
         {
           "speaker": "Narración",
+          "text": "El escuadrón llega a la Tierra y observa el dojo durante la noche, midiendo ki y rutinas. Al amanecer, cuando todos están dentro y la guardia baja, Zargon da la orden de entrar."
+        },
+        {
+          "speaker": "Narración",
+          "text": "Durante la noche el escuadrón rodea el dojo sin entrar: Mira mide el ki de dentro, Vex marca salidas y Zargon espera a que Ren baje la guardia. Solo entonces atacan."
+        },
+        {
+          "speaker": "Narración",
           "text": "El escuadrón ataca el dojo al amanecer, cuando la luz aún no ha decidido quedarse. No vienen a arrasar un pueblo ni a pelear con un ejército: vienen a comprobar quiénes son dos chavales y quién se atreve a protegerlos."
         },
         {
@@ -1436,7 +1472,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Shara se ajusta la ropa por reflejo. Ante Ryo y Akira, incluso con el peligro en la puerta, su cola sigue oculta; lleva demasiados años escondiéndola para dejar de hacerlo por miedo."
+          "text": "Shara se ajusta la ropa por reflejo. Ante Ryo y Akira, incluso con el peligro en la puerta, su cola sigue oculta; lleva demasiados años así para cambiarlo por miedo."
         },
         {
           "art": "shion",
@@ -1479,7 +1515,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Compiten incluso ahí, cada uno queriendo ser el que acierta, y el escuadrón lo castiga sin esfuerzo. Zargon no ordena el golpe final: observa cómo se miran, quién obedece a quién, qué nombre gritan cuando tienen miedo."
+          "text": "Se estorban incluso ahí, cada uno entrando por su lado, y el escuadrón lo castiga sin esfuerzo. Zargon no ordena el golpe final: observa cómo se miran, quién obedece a quién, qué nombre gritan cuando tienen miedo."
         },
         {
           "art": "zargon",
@@ -1600,6 +1636,10 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
       "lines": [
         {
           "speaker": "Narración",
+          "text": "Ren gana tiempo para que los cuatro escapen del dojo y se reúnan con él lejos de las ventanas, junto al arroyo. Allí, herido, les dice que el dojo ya no basta y les habla de Genbu."
+        },
+        {
+          "speaker": "Narración",
           "text": "Se reúnen donde el arroyo se esconde entre piedras, lejos del dojo y de las ventanas que ya no pueden protegerlos. Ren llega apoyándose en un palo, con el hombro vendado a tiras de su propia ropa. Nadie celebra haber escapado: escapar, esta vez, ha costado una casa."
         },
         {
@@ -1697,7 +1737,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         {
           "art": "ren",
           "speaker": "Ren",
-          "text": "No peleéis para demostrar nada. Si hay que pelear, que sea para salir, y luego calma. Cada pico vuestro es una campana para esa mujer."
+          "text": "Si hay que pelear, que sea para salir, y luego calma. Nada de alargar el pico de ki. Cada pico vuestro es una campana para esa mujer."
         },
         {
           "speaker": "Narración",
@@ -1715,7 +1755,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Lo dicen como una competición, porque es el idioma que conocen, pero la decisión es seria: van los cuatro, o el escuadrón los irá recogiendo de uno en uno."
+          "text": "Lo dicen a su manera, con pullas, pero la decisión es seria: van los cuatro, o el escuadrón los irá recogiendo de uno en uno."
         },
         {
           "speaker": "Narración",
@@ -1733,7 +1773,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Lejos de allí, el escuadrón espera en silencio. Mira escucha un mundo entero de ki tranquilo y no encuentra ningún pico que seguir."
+          "text": "Lejos de allí, el escuadrón aguarda sin moverse. Mira escucha un mundo entero de ki tranquilo y no encuentra ningún pico que seguir."
         },
         {
           "art": "mira",
@@ -1774,6 +1814,14 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
       "lines": [
         {
           "speaker": "Narración",
+          "text": "Con la dirección de Ren en la cabeza, los cuatro echan a andar hacia la costa buscando la Escuela Tortuga. No tienen mapa: preguntan en cada pueblo y duermen donde les deja el camino."
+        },
+        {
+          "speaker": "Narración",
+          "text": "Salen del arroyo con lo puesto, sin volver al dojo por miedo a guiar al escuadrón hasta Ren. El primer tramo lo hacen de noche, siguiendo el río hacia la costa que Ren les señaló."
+        },
+        {
+          "speaker": "Narración",
           "text": "El viaje hacia Genbu no es una línea en un mapa, sino una cadena de preguntas. En cada pueblo preguntan por la costa y por la Escuela Tortuga sin dar sus nombres; en cada camino aprenden que cuatro chavales jóvenes con hambre llaman menos la atención si no pelean y si Shara mantiene la cola oculta ante todo el mundo."
         },
         {
@@ -1798,7 +1846,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Llegan a un pueblo de puertas cerradas a plena luz. No hay mercado ni niños en la calle: hay huellas enormes en el barro, cercas rotas y un silencio de gente que ha aprendido a escuchar antes de abrir. Todas las miradas, sin necesidad de palabras, señalan hacia el bosque."
+          "text": "Llegan a un pueblo de puertas cerradas a plena luz. No hay mercado ni niños en la calle: hay huellas enormes en el barro, cercas rotas y vecinos que han aprendido a escuchar antes de abrir. Todas las miradas, sin necesidad de palabras, señalan hacia el bosque."
         },
         {
           "art": "shara",
@@ -1925,7 +1973,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         {
           "art": "mira",
           "speaker": "Mira",
-          "text": "Nada. Si han hecho algo, lo han hecho en silencio."
+          "text": "Nada. Si han hecho algo, lo han hecho sin dejar rastro."
         },
         {
           "art": "bruk",
@@ -1959,6 +2007,10 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
       "title": "Aventura: torneo local",
       "flashback": false,
       "lines": [
+        {
+          "speaker": "Narración",
+          "text": "El camino a la costa les deja sin dinero y sin comida. Al llegar a un pueblo con torneo local, entienden que pelear puede darles de comer… si no levantan demasiado ki delante de todos."
+        },
         {
           "speaker": "Narración",
           "text": "El hambre llegó antes que el pueblo: primero en las piernas, después en el humor, al final en esa forma de mirar el camino como si debiera pedir perdón. Sin dinero y con el estómago vacío, el cartel de un torneo local les pareció una puerta."
@@ -2146,7 +2198,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Mientras el escuadrón esperaba, los cuatro dormían con el estómago lleno por primera vez en días. Shion miró el cielo antes de cerrar los ojos, buscando naves. Solo encontró estrellas, y por una noche le bastaron."
+          "text": "Mientras el escuadrón esperaba, los cuatro dormían con el estómago lleno tras días de hambre. Shion miró el cielo antes de cerrar los ojos, buscando naves. Solo encontró estrellas, y por una noche le bastaron."
         }
       ]
     }
@@ -2156,6 +2208,10 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
       "title": "Aventura: desierto, bandidos y carta",
       "flashback": false,
       "lines": [
+        {
+          "speaker": "Narración",
+          "text": "Con el premio del torneo gastado en comida y camino, la ruta de Genbu les mete en el desierto. Allí el peligro ya no es solo el sol: hay bandidos, una caravana detenida y una carta por entregar."
+        },
         {
           "speaker": "Narración",
           "text": "El premio del torneo duró lo que dura la alegría cuando hay cuatro bocas y un camino largo. Después vino el desierto: una página en blanco donde el sol escribía siempre la misma palabra, sed."
@@ -2334,7 +2390,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Salieron con la ruta de la anciana memorizada y la carta ya entregada. El camino hacia Genbu seguía siendo largo, pero por primera vez Shion no caminaba solo para alejarse de algo: también caminaba para llegar a alguna parte."
+          "text": "Salieron con la ruta de la anciana memorizada y la carta ya entregada. El camino hacia Genbu seguía siendo largo, pero Shion ya no caminaba solo para alejarse de algo: también caminaba para llegar a alguna parte."
         }
       ]
     }
@@ -2346,7 +2402,11 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
       "lines": [
         {
           "speaker": "Narración",
-          "text": "Llegaron a la Isla Tortuga agotados, con sal en la ropa y el desierto todavía en los zapatos. El mar rodeaba la casa de Genbu como una respiración lenta, y por primera vez en mucho tiempo nadie les pidió que corrieran."
+          "text": "Tras cruzar el desierto y entregar la carta, siguen la ruta de la anciana hasta la costa y cruzan en barca a la Isla Tortuga. Genbu les espera como si llevara años sabiendo que vendrían."
+        },
+        {
+          "speaker": "Narración",
+          "text": "Llegaron a la Isla Tortuga agotados, con sal en la ropa y el desierto todavía en los zapatos. El mar rodeaba la casa de Genbu como una respiración lenta, y tras mucho tiempo nadie les pidió que corrieran."
         },
         {
           "art": "genbu",
@@ -2390,7 +2450,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         {
           "art": "shara",
           "speaker": "Shara",
-          "text": "¿Y si la carga es esconder siempre una parte de ti?"
+          "text": "¿Y si la carga es ocultar siempre una parte de ti?"
         },
         {
           "art": "genbu",
@@ -2399,7 +2459,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Genbu notó que Shion y Shara eran distintos en la fuerza, en el hambre, en la forma de sobresaltarse ante un estruendo del cielo. No preguntó. Shara agradeció ese silencio como se agradece una puerta que no se fuerza. Shion desconfió de él, porque en su vida el silencio solía esconder una emboscada."
+          "text": "Genbu notó que Shion y Shara eran distintos en la fuerza, en el hambre, en la forma de sobresaltarse ante un estruendo del cielo. No preguntó. Shara agradeció que no preguntara como se agradece una puerta que no se fuerza. Shion desconfió de él, porque en su vida el silencio solía esconder una emboscada."
         },
         {
           "art": "shion",
@@ -2432,7 +2492,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Shara entrenaba con la cola oculta incluso allí, incluso con el mar por único testigo cuando Ryo y Akira estaban cerca. Solo de noche, a solas con Shion frente a la orilla, dejaba de esconderse, y él aprendió a no mirar aquello como un secreto que robar, sino como una confianza que cuidar."
+          "text": "Shara entrenaba con la cola tapada incluso allí, incluso con el mar por único testigo cuando Ryo y Akira estaban cerca. Solo de noche, a solas con Shion frente a la orilla, dejaba de esconderse, y él aprendió a no mirar aquello como un secreto que robar, sino como una confianza que cuidar."
         },
         {
           "art": "shara",
@@ -2514,7 +2574,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         {
           "art": "genbu",
           "speaker": "Genbu",
-          "text": "Precisamente. Necesitáis pelear delante de gente sin perder el control. Esconderos siempre también os delata."
+          "text": "Precisamente. Necesitáis pelear delante de gente sin perder el control. Ocultaros siempre también os delata."
         },
         {
           "art": "shara",
@@ -2540,12 +2600,20 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
       "lines": [
         {
           "speaker": "Narración",
+          "text": "Genbu les entrena en la isla y, cuando ya controlan mejor el ki, les apunta al torneo grande de la ciudad. Viajan hasta allí como alumnos de la Escuela Tortuga, con nombres prestados y la cola de Shara oculta."
+        },
+        {
+          "speaker": "Narración",
+          "text": "El viaje desde la isla dura dos días: barca hasta la costa, camino hasta la ciudad y una noche en una posada pagada por Genbu. Llegan al torneo con nombres de alumnos y sin haber levantado el ki ni una vez."
+        },
+        {
+          "speaker": "Narración",
           "text": "El torneo grande era una ciudad dentro de la ciudad: banderas, tambores, luchadores humanos desconocidos y un público que aplaudía sin saber que entre ellos caminaban cuatro chavales buscados por un imperio."
         },
         {
           "art": "genbu",
           "speaker": "Genbu",
-          "text": "Usaréis nombres de alumnos de la Escuela Tortuga. Y recordaréis lo aprendido: proteger vale más que demostrar."
+          "text": "Usaréis nombres de alumnos de la Escuela Tortuga. Y recordad lo de la isla: primero los de al lado, después el lucimiento."
         },
         {
           "art": "shara",
@@ -2597,7 +2665,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "La final fue Shion contra Shara. El público vio a dos alumnos de la Escuela Tortuga. Ellos vieron meses de isla, años de esconderse y una pregunta que ninguno se atrevía a hacer en voz alta."
+          "text": "La final fue Shion contra Shara. El público vio a dos alumnos de la Escuela Tortuga. Ellos vieron meses de isla, años de ocultarse y una pregunta que ninguno se atrevía a hacer en voz alta."
         },
         {
           "art": "shara",
@@ -2707,7 +2775,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         {
           "art": "zargon",
           "speaker": "Zargon",
-          "text": "La chica pelea como si llevara años escondiendo fuerza."
+          "text": "La chica pelea como si llevara años conteniendo fuerza."
         },
         {
           "art": "mira",
@@ -2721,7 +2789,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Los cuatro salieron entre aplausos que no podían quedarse a escuchar. Shara llevaba la victoria escondida bajo la misma ropa que ocultaba su cola; Shion cargaba las bolsas de todos sin que nadie se lo pidiera, y eso, para Genbu, valía casi como otro trofeo."
+          "text": "Los cuatro salieron entre aplausos que no podían quedarse a escuchar. Shara llevaba la victoria guardada bajo la misma ropa que tapaba su cola; Shion cargaba las bolsas de todos sin que nadie se lo pidiera, y eso, para Genbu, valía casi como otro trofeo."
         }
       ]
     }
@@ -2731,6 +2799,14 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
       "title": "Aventuras que llevan a Glacier",
       "flashback": false,
       "lines": [
+        {
+          "speaker": "Narración",
+          "text": "Después del torneo vuelven con Genbu, pero ya no solo entrenan: en la costa y en los pueblos empiezan a aparecer restos de tecnología imperial. Siguiendo esas marcas, salen a buscar de dónde viene el rastro de Glacier."
+        },
+        {
+          "speaker": "Narración",
+          "text": "Vuelven a la isla en barca tras el torneo y descansan unos días. Solo cuando Genbu les manda a revisar la costa empiezan a aparecer los restos imperiales que convierten el entrenamiento en búsqueda."
+        },
         {
           "speaker": "Narración",
           "text": "Después del torneo, el viaje de vuelta no fue un regreso: fue una cuerda que se iba tensando. Cada salida con Genbu, cada resto de tecnología en la costa, cada contrabandista que huía antes de responder, tiraba de ellos hacia el imperio sin que lo hubieran elegido."
@@ -2771,7 +2847,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Shion se calló. Shara lo notó. Llevaban suficiente tiempo juntos para que ese silencio pesara más que antes, porque ya no era el silencio de un desconocido: era el de alguien a quien ella le había enseñado su cola y su confianza."
+          "text": "Shion se calló. Shara lo notó. Llevaban suficiente tiempo juntos para que ese silencio pesara más que antes, porque ya no era la reserva de un desconocido: era la de alguien a quien ella le había enseñado su cola y su confianza."
         },
         {
           "art": "shara",
@@ -2785,7 +2861,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "En una salida al interior encontraron una baliza enterrada, fría e inerte bajo raíces y tierra vieja. No la tocaron. Genbu les hizo marcar el lugar en la memoria y alejarse en silencio, porque hay objetos que no necesitan estar encendidos para estar esperando."
+          "text": "En una salida al interior encontraron una baliza enterrada, fría e inerte bajo raíces y tierra vieja. No la tocaron. Genbu les hizo marcar el lugar en la memoria y alejarse sin tocarla, porque hay objetos que no necesitan estar encendidos para estar esperando."
         },
         {
           "art": "akira",
@@ -2819,7 +2895,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         {
           "art": "zargon",
           "speaker": "Zargon",
-          "text": "No. El torneo nos los ha enseñado. La chica esconde fuerza desde hace años; Shion conoce nuestros símbolos demasiado bien."
+          "text": "No. El torneo nos los ha enseñado. La chica contiene fuerza desde hace años; Shion conoce nuestros símbolos demasiado bien."
         },
         {
           "art": "bruk",
@@ -2914,6 +2990,19 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
+          "text": "Al amanecer deciden: seguirán la flecha hacia el norte, a pie y con el ki bajo, de pueblo en pueblo. Genbu se queda en la isla guardando la señal y esperando noticias; Ren, en el dojo, no sabrá el destino exacto para que nadie pueda sacárselo."
+        },
+        {
+          "speaker": "Genbu",
+          "text": "Tres días de camino si no os desviáis. Dormid donde os dejen, preguntad por metal imperial y no toquéis ninguna baliza: si el rastro es una trampa, que se cierre lejos de casa.",
+          "art": "genbu"
+        },
+        {
+          "speaker": "Narración",
+          "text": "El viaje dura días: costa, interior, pueblos donde el metal imperial se vende como chatarra y caminos cada vez más fríos. Cada marca confirma la flecha de Ryo y cada noche duermen más lejos de la isla."
+        },
+        {
+          "speaker": "Narración",
           "text": "Lejos de la isla, el escuadrón esperaba sin prisa, y más lejos aún Glacier recibía informes que empezaban a parecerse a una confirmación. Los chavales creían seguir el rastro del imperio. El imperio, paciente, dejaba que el rastro los siguiera a ellos."
         }
       ]
@@ -2924,6 +3013,10 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
       "title": "La señal",
       "flashback": false,
       "lines": [
+        {
+          "speaker": "Narración",
+          "text": "Al tercer día, siguiendo las marcas de metal y el frío que baja del norte, llegan a una explanada de polvo donde el suelo suena a hueco. Bajo la tierra hay una base imperial dormida: puertas abiertas, sin guardias a la vista y el símbolo de Glacier en cada pared. No han llegado en nave ni por casualidad: les ha traído la flecha, paso a paso."
+        },
         {
           "speaker": "Narración",
           "text": "La base imperial duerme bajo el polvo, como una bestia que fingiera estar muerta. Puertas abiertas, pasillos vacíos, el símbolo de Glacier mirándolos desde cada pared."
@@ -3060,17 +3153,17 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Zargon",
-          "text": "Shara. La que pelea escondiendo fuerza. Hoy no hay público al que engañar.",
+          "text": "Shara. La que pelea conteniendo fuerza. Hoy no hay público al que engañar.",
           "art": "zargon"
         },
         {
           "speaker": "Shara",
-          "text": "Nunca escondí fuerza por el público.",
+          "text": "Nunca contuve fuerza por el público.",
           "art": "shara"
         },
         {
           "speaker": "Zargon",
-          "text": "No. La escondías de ti misma. Qué desperdicio tan elegante.",
+          "text": "No. La contenías por ti misma. Qué desperdicio tan elegante.",
           "art": "zargon"
         },
         {
@@ -3150,6 +3243,10 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
       "lines": [
         {
           "speaker": "Narración",
+          "text": "Dentro de la base, tras pelear con el escuadrón, una puerta se abre sola al fondo. Shion la cruza esperando a Glacier y encuentra algo peor y mejor a la vez: una celda."
+        },
+        {
+          "speaker": "Narración",
           "text": "Tras la puerta no espera un trono. Espera una celda, y dentro de la celda, un hombre que la oscuridad ha ido deshaciendo a tiras: ropa de vagabundo, barba sucia, manos que tiemblan al apoyarse en la pared."
         },
         {
@@ -3217,7 +3314,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Entonces Daikon mira a Shara. No sabe su nombre; solo ve su cola, que allí dentro ella ya no intenta esconder. Ryo y Akira la ven también por primera vez, y ninguno de los dos dice nada: hay verdades que primero se miran en silencio."
+          "text": "Entonces Daikon mira a Shara. No sabe su nombre; solo ve su cola, que allí dentro ella ya no intenta ocultar. Ryo y Akira la ven también por primera vez, y ninguno de los dos dice nada: hay verdades que primero se miran sin palabras."
         },
         {
           "speaker": "Daikon",
@@ -3271,7 +3368,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Shion",
-          "text": "Yo saqué… él me sacó a mí. Huimos de planeta en planeta. Entrenar, esconder el ki, no quedarse. Esa fue mi infancia.",
+          "text": "Yo saqué… él me sacó a mí. Huimos de planeta en planeta. Entrenar, bajar el ki, no quedarse. Esa fue mi infancia.",
           "art": "shion"
         },
         {
@@ -3281,11 +3378,11 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Shara mira a Shion y el silencio entre los dos pesa más que la celda. No es rabia todavía: es el hueco donde debería haber estado una conversación."
+          "text": "Shara mira a Shion y lo no dicho entre los dos pesa más que la celda. No es rabia todavía: es el hueco donde debería haber estado una conversación."
         },
         {
           "speaker": "Shion",
-          "text": "Sospechaba. Desde que te vi ajustarte la ropa para esconder la cola. No estaba seguro.",
+          "text": "Sospechaba. Desde que te vi ajustarte la ropa para taparte la cola. No estaba seguro.",
           "art": "shion"
         },
         {
@@ -3325,7 +3422,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Nadie defiende a Ren del todo y nadie lo condena del todo. Su silencio fue un techo y también una puerta cerrada; Shara lo entiende y le duele entenderlo, que es la forma adulta de doler."
+          "text": "Nadie defiende a Ren del todo y nadie lo condena del todo. Su callar fue un techo y también una puerta cerrada; Shara lo entiende y le duele entenderlo, que es la forma adulta de doler."
         },
         {
           "speaker": "Daikon",
@@ -3349,7 +3446,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "La verdad llega tarde y duele, pero llega antes de enfrentarse a Glacier. Y en esa base que huele a hielo y a encierro, dos saiyans se miran por fin sin esconderse la cola ni el pasado."
+          "text": "La verdad llega tarde y duele, pero llega antes de enfrentarse a Glacier. Y en esa base que huele a hielo y a encierro, dos saiyans se miran por fin sin ocultarse la cola ni el pasado."
         }
       ]
     }
@@ -3361,21 +3458,25 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
       "lines": [
         {
           "speaker": "Narración",
+          "text": "Con Daikon libre de la celda pero sin fuerzas, el grupo intenta salir de la base. No llegan lejos: Glacier, que les dejó entrar y pelear, por fin baja a verlos en persona."
+        },
+        {
+          "speaker": "Narración",
           "text": "La risa llega antes que Glacier, baja y limpia, como el crujido de un lago helado bajo un pie que sabe exactamente dónde pisa."
         },
         {
           "speaker": "Glacier",
-          "text": "Qué escena. El hijo que huyó, la cría que se escondió, dos humanos que creen que entrenar basta… y el padre, de pie por fin. Casi me emociono.",
+          "text": "Qué escena. El hijo que huyó, la cría que creció oculta, dos humanos que creen que entrenar basta… y el padre, de pie por fin. Casi me emociono.",
           "art": "glacier"
         },
         {
           "speaker": "Shara",
-          "text": "No me escondí. Me criaron aquí.",
+          "text": "No me oculté. Me criaron aquí.",
           "art": "shara"
         },
         {
           "speaker": "Glacier",
-          "text": "Te criaron ignorando lo que eras. Qué tierno. La Tierra te puso un nombre, un maestro y una cola que esconder.",
+          "text": "Te criaron ignorando lo que eras. Qué tierno. La Tierra te puso un nombre, un maestro y una cola que tapar.",
           "art": "glacier"
         },
         {
@@ -3385,7 +3486,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Glacier",
-          "text": "¿No? Lleva toda la vida preguntándolo en silencio.",
+          "text": "¿No? Lleva toda la vida preguntándolo sin atreverse a decirlo.",
           "art": "glacier"
         },
         {
@@ -3492,7 +3593,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Akira",
-          "text": "Yo cubro tu izquierda. Y esta vez no compito con nadie.",
+          "text": "Yo cubro tu izquierda. Tú marcas el ritmo y yo entro cuando digas.",
           "art": "akira"
         },
         {
@@ -3546,7 +3647,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Glacier",
-          "text": "Venid, entonces. Que la Tierra vea cómo se apaga una leyenda.",
+          "text": "Venid, entonces. Que la Tierra vea cómo se apaga lo último que queda de vuestro planeta.",
           "art": "glacier"
         }
       ]
@@ -3557,6 +3658,10 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
       "title": "Batalla final",
       "flashback": false,
       "lines": [
+        {
+          "speaker": "Narración",
+          "text": "Glacier les cierra la salida y la conversación se acaba. Daikon, demasiado débil para pelear, se queda tras los cuatro mientras Shion, Shara, Ryo y Akira se colocan frente a él."
+        },
         {
           "speaker": "Narración",
           "text": "Glacier contra Shion, Shara, Ryo y Akira. Daikon no puede pelear: no tiene fuerzas. Solo puede mirar, como lleva años haciendo desde una celda, y esta vez mirar es también una forma de quedarse."
@@ -3596,7 +3701,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Entonces el frío se vuelve serio. Glacier deja de jugar a la lección y pelea como exterminó a los saiyans: sin odio, sin prisa, sin dejar a nadie un sitio donde esconderse."
+          "text": "Entonces el frío se vuelve serio. Glacier deja de jugar a la lección y pelea como exterminó a los saiyans: sin odio, sin prisa, sin dejar a nadie un sitio donde refugiarse."
         },
         {
           "speaker": "Shara",
@@ -3619,7 +3724,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Ryo se interpone. No por lucirse, no por competir: porque Shara es su compañera desde antes de saber qué era una saiyan, y hay cosas que el cuerpo decide antes que la cabeza."
+          "text": "Ryo se interpone porque Shara es su compañera desde antes de saber qué era una saiyan, y hay cosas que el cuerpo decide antes que la cabeza."
         },
         {
           "speaker": "Shara",
@@ -3643,7 +3748,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Ryo muere con la mano todavía alzada, como si aún estuviera cubriendo a alguien. El silencio que deja no es vacío: es un hueco en la formación que nadie sabe rellenar."
+          "text": "Ryo muere con la mano todavía alzada, como si aún estuviera cubriendo a alguien. El hueco que deja no es vacío: es un hueco en la formación que nadie sabe rellenar."
         },
         {
           "speaker": "Akira",
@@ -3680,7 +3785,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Akira cae antes de ver si ha servido de algo. No muere por competir con Ryo ni por demostrar nada a Ren: muere porque ya son un equipo, y un equipo es eso, caer abriendo camino."
+          "text": "Akira cae antes de ver si ha servido de algo. Muere cubriendo a los suyos, porque ya son un equipo, y un equipo es eso, caer abriendo camino."
         },
         {
           "speaker": "Shion",
@@ -3734,9 +3839,13 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
   ],
   "21": [
     {
-      "title": "Super Saiyan Legendario",
+      "title": "Soy un Saiyan",
       "flashback": false,
       "lines": [
+        {
+          "speaker": "Narración",
+          "text": "Ryo y Akira han caído protegiendo a Shara y ella yace malherida. Shion se levanta entre sus muertos y algo que nadie había visto nunca empieza a salirle por el pelo."
+        },
         {
           "speaker": "Narración",
           "text": "Primero tiembla el suelo. Después, el aire. El ki de Shion deja de ser una llama y se vuelve presión, como si la sala entera contuviera la respiración a la fuerza."
@@ -3757,7 +3866,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Sus ojos se quedan blancos, sin pupila que mirar, y sin embargo mira a Glacier como nunca lo ha mirado nadie. Su cuerpo no crece ni se deforma: sigue siendo el chaval de siempre, con el físico normal de un saiyan joven. Lo que cambia no es el tamaño. Es la rabia, que por fin tiene nombre."
+          "text": "Sus ojos se quedan blancos, sin pupila que mirar, y sin embargo mira a Glacier como nunca lo ha mirado nadie. Su cuerpo no crece ni se deforma: sigue siendo el chaval de siempre, con el físico normal de un saiyan joven. Lo que cambia no es el tamaño. Es la rabia, que por fin tiene forma."
         },
         {
           "speaker": "Glacier",
@@ -3766,25 +3875,25 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Shion",
-          "text": "Soy el Super Saiyan Legendario.",
+          "text": "Soy un Saiyan.",
           "art": "legendario"
         },
         {
           "speaker": "Narración",
-          "text": "Es la primera vez que se escucha ese término. Shion no lo ha aprendido de Daikon ni de ningún libro: lo nombra él, en ese momento, como si la rabia le hubiera dado un nombre a lo que es."
+          "text": "Nadie ha visto nunca algo así. Ni Daikon, que conquistó mundos; ni Glacier, que exterminó un planeta. No hay cuento, ni nombre, ni leyenda previa que lo explique: está pasando delante de ellos por primera vez."
         },
         {
           "speaker": "Daikon",
-          "text": "El Legendario… los saiyans contábamos eso como un cuento para no dormirnos conquistando.",
+          "text": "Shion… eso no lo he visto jamás. Ni en nuestro planeta. Ni en ningún planeta.",
           "art": "daikon-vagabundo"
         },
         {
           "speaker": "Narración",
-          "text": "Glacier retrocede por primera vez en años, y en su cara no hay miedo a morir: hay ofensa. Él exterminó a los saiyans para que ninguna leyenda pudiera mirarlo así."
+          "text": "Glacier retrocede, algo que no hacía desde hacía años, y en su cara no hay miedo a morir: hay ofensa. Exterminó a los saiyans y aun así uno le está mirando así, con un color que no existía."
         },
         {
           "speaker": "Glacier",
-          "text": "¡Ese pelo! ¡Esa cola! ¡Yo borré ese color del universo!",
+          "text": "¡Ese pelo! ¡Esa cola! ¡Ese color no existía! ¡Yo exterminé a los saiyans!",
           "art": "glacier"
         },
         {
@@ -3813,7 +3922,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Glacier",
-          "text": "¡Yo exterminé a los saiyans! ¡Yo decidí que no quedara ni la leyenda!",
+          "text": "¡Yo exterminé a los saiyans! ¡Decidí que no quedara ninguno, y mucho menos uno así!",
           "art": "glacier"
         },
         {
@@ -3823,7 +3932,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Glacier ataca con todo lo que exterminó un planeta, y el Super Saiyan Legendario lo recibe de pie, con los ojos blancos y el pelo verde ardiendo sin quemarse. El hielo de la sala se raja como un espejo que ya no quiere reflejar a su dueño."
+          "text": "Glacier ataca con todo lo que exterminó un planeta, y Shion lo recibe de pie, con los ojos blancos y el pelo verde como una señal en mitad del hielo. El hielo de la sala se raja como un espejo que ya no quiere reflejar a su dueño."
         },
         {
           "speaker": "Glacier",
@@ -3851,7 +3960,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Glacier",
-          "text": "¡Defiende cadáveres, Legendario! ¡A ver cuánto te dura la leyenda de rodillas!",
+          "text": "¡Defiende cadáveres, saiyan! ¡A ver cuánto aguantas de rodillas!",
           "art": "glacier"
         },
         {
@@ -3893,7 +4002,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Glacier cae. Shion Super Saiyan Legendario lo ha matado, y no se queda con su imperio ni planta bandera sobre la base: se desploma junto a Shara, con el pelo volviendo a oscurecerse mechón a mechón."
+          "text": "Glacier cae. Shion lo ha matado así, transformado en algo sin nombre, y no se queda con su imperio ni planta bandera sobre la base: se desploma junto a Shara, con el pelo volviendo a oscurecerse mechón a mechón."
         },
         {
           "speaker": "Daikon",
@@ -3914,6 +4023,10 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
       "lines": [
         {
           "speaker": "Narración",
+          "text": "Glacier ha caído y Shion se desploma junto a Shara. Lejos de allí, Ren y Genbu siguen el rastro de la baliza de la base hasta encontrar, por fin, a los suyos."
+        },
+        {
+          "speaker": "Narración",
           "text": "Ren y Genbu llegan tarde, siguiendo el rastro de la baliza. La señal que fue una trampa se convierte, al final, en el hilo que los trae hasta los suyos."
         },
         {
@@ -3932,7 +4045,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Genbu se encarga de Ryo y Akira con un silencio que pesa más que cualquier discurso. Les cierra los ojos, les ordena las manos, los trata como alumnos hasta el final, porque un maestro no deja de serlo cuando el alumno ya no puede oírlo."
+          "text": "Genbu se encarga de Ryo y Akira sin discursos, con un cuidado que pesa más que las palabras. Les cierra los ojos, les ordena las manos, los trata como alumnos hasta el final, porque un maestro no deja de serlo cuando el alumno ya no puede oírlo."
         },
         {
           "speaker": "Genbu",
@@ -3973,13 +4086,32 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
           "text": "Shara no perdona todavía. Está demasiado herida para perdonar y demasiado viva para odiar. Aprieta la mano de Ren, que es su manera de decir: después. Si hay después, hablamos."
         },
         {
+          "speaker": "Narración",
+          "text": "Daikon mira al hombre que ha llegado con Genbu. No le conoce de nada: años de celda no le han dejado conocer a nadie de esta Tierra."
+        },
+        {
           "speaker": "Daikon",
-          "text": "Eres Ren. El que la crió.",
+          "text": "¿Quién eres tú?",
+          "art": "daikon-vagabundo"
+        },
+        {
+          "speaker": "Shara",
+          "text": "Ren. Me crió él, Daikon. Es mi maestro.",
+          "art": "shara"
+        },
+        {
+          "speaker": "Ren",
+          "text": "Ren, del dojo. ¿Y tú?",
+          "art": "ren"
+        },
+        {
+          "speaker": "Daikon",
+          "text": "Daikon. Padre de Shion. Estuve prisionero de Glacier desde que le empujé a esa nave.",
           "art": "daikon-vagabundo"
         },
         {
           "speaker": "Ren",
-          "text": "Y tú eres el padre de Shion. El que se quedó atrás.",
+          "text": "Entonces eres el que se quedó atrás por él. Shion nunca me habló de ti; ahora entiendo por qué.",
           "art": "ren"
         },
         {
@@ -4028,7 +4160,7 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
         },
         {
           "speaker": "Narración",
-          "text": "Nadie habla de victoria. La palabra victoria, con Ryo y Akira tendidos a pocos pasos, sonaría a insulto, y hasta Genbu, que siempre encuentra la frase, elige el silencio."
+          "text": "Nadie habla de victoria. La palabra victoria, con Ryo y Akira tendidos a pocos pasos, sonaría a insulto, y hasta Genbu, que siempre encuentra la frase, elige callar."
         },
         {
           "speaker": "Ren",
@@ -4065,8 +4197,13 @@ export const SAGA1_DIALOGUE: Record<number, StoryScene[]> = {
           "text": "Fuera, la Tierra sigue girando como si nada, con sus mercados llenos de voces y sus pueblos que no saben que estuvieron a punto de apagarse. Dentro, cuatro nombres pesan sobre dos supervivientes y un prisionero libre."
         },
         {
+          "speaker": "Genbu",
+          "text": "Lo que hizo Shion no tenía nombre cuando pasó. Si la gente necesita llamarlo de alguna manera, que lo llamen Super Saiyan Legendario: la leyenda no existía antes de él, la ha creado él al transformarse.",
+          "art": "genbu"
+        },
+        {
           "speaker": "Daikon",
-          "text": "Glacier ha muerto, pero su imperio tenía muchas razas sirviéndole. Alguien querrá venganza. Y alguien querrá usar al Legendario.",
+          "text": "Glacier ha muerto, pero su imperio tenía muchas razas sirviéndole. Alguien querrá venganza. Y alguien querrá usar lo que Shion hizo aquí, tenga el nombre que tenga.",
           "art": "daikon-vagabundo"
         },
         {

@@ -146,8 +146,8 @@ export const CARDS: CardDef[] = [
   },
   {
     "id": "daikon-vagabundo",
-    "name": "Daikon Prisionero",
-    "form": "Prisionero de Glacier",
+    "name": "Daikon",
+    "form": "Prisionero",
     "rarity": "SR",
     "type": "PHY",
     "art": "saga1/daikon-vagabundo",
@@ -160,7 +160,7 @@ export const CARDS: CardDef[] = [
   },
   {
     "id": "ren",
-    "name": "Maestro Ren",
+    "name": "Ren",
     "form": "Maestro",
     "rarity": "SSR",
     "type": "TEQ",
@@ -202,8 +202,8 @@ export const CARDS: CardDef[] = [
   },
   {
     "id": "genbu",
-    "name": "Maestro Genbu",
-    "form": "Escuela Tortuga",
+    "name": "Genbu",
+    "form": "Maestro · Escuela Tortuga",
     "rarity": "LR",
     "type": "TEQ",
     "art": "saga1/genbu",
@@ -300,7 +300,7 @@ export const CARDS: CardDef[] = [
   },
   {
     "id": "legendario",
-    "name": "Shion Super Saiyan Legendario",
+    "name": "Shion",
     "form": "Super Saiyan Legendario",
     "rarity": "DIVINA",
     "type": "STR",
@@ -358,7 +358,7 @@ export const CARDS: CardDef[] = [
   {
     "id": "guardia-glacier-1",
     "name": "Guardia Glacier 1",
-    "form": "Guardia de Glacier",
+    "form": "Imperio de Glacier",
     "rarity": "R",
     "type": "PHY",
     "art": "saga1/guardia-glacier-1",
@@ -372,7 +372,7 @@ export const CARDS: CardDef[] = [
   {
     "id": "guardia-glacier-2",
     "name": "Guardia Glacier 2",
-    "form": "Guardia de Glacier",
+    "form": "Imperio de Glacier",
     "rarity": "SR",
     "type": "STR",
     "art": "saga1/guardia-glacier-2",
@@ -456,7 +456,7 @@ export const CARDS: CardDef[] = [
   {
     "id": "bandido-1",
     "name": "Bandido 1",
-    "form": "Bandido",
+    "form": "Desierto",
     "rarity": "SR",
     "type": "AGL",
     "art": "saga1/bandido-1",
@@ -470,7 +470,7 @@ export const CARDS: CardDef[] = [
   {
     "id": "bandido-2",
     "name": "Bandido 2",
-    "form": "Bandido",
+    "form": "Desierto",
     "rarity": "N",
     "type": "TEQ",
     "art": "saga1/bandido-2",
@@ -582,7 +582,7 @@ export const CARDS: CardDef[] = [
   {
     "id": "publico-torneo",
     "name": "Público Torneo",
-    "form": "Público",
+    "form": "Torneo grande",
     "rarity": "SR",
     "type": "STR",
     "art": "saga1/publico-torneo",
@@ -610,7 +610,7 @@ export const CARDS: CardDef[] = [
 },
 {
   "id": "daikon-rejuvenecido",
-  "name": "Daikon Rejuvenecido",
+  "name": "Daikon",
   "form": "Rejuvenecido",
   "rarity": "LR",
   "type": "STR",
@@ -625,7 +625,7 @@ export const CARDS: CardDef[] = [
 {
   "id": "rey-carmesi",
   "name": "Rey Carmesí",
-  "form": "Rey",
+  "form": "Ejército Carmesí",
   "rarity": "UR",
   "type": "INT",
   "art": "saga2/rey-carmesi",
@@ -639,7 +639,7 @@ export const CARDS: CardDef[] = [
 {
   "id": "coronel-escarlata",
   "name": "Coronel Escarlata",
-  "form": "Coronel",
+  "form": "Ejército Carmesí",
   "rarity": "SSR",
   "type": "STR",
   "art": "saga2/coronel-escarlata",
@@ -653,7 +653,7 @@ export const CARDS: CardDef[] = [
 {
   "id": "capitana-rubi",
   "name": "Capitana Rubí",
-  "form": "Capitana",
+  "form": "Ejército Carmesí",
   "rarity": "SSR",
   "type": "AGL",
   "art": "saga2/capitana-rubi",
@@ -667,7 +667,7 @@ export const CARDS: CardDef[] = [
 {
   "id": "teniente-granate",
   "name": "Teniente Granate",
-  "form": "Teniente",
+  "form": "Ejército Carmesí",
   "rarity": "SR",
   "type": "PHY",
   "art": "saga2/teniente-granate",
@@ -681,7 +681,7 @@ export const CARDS: CardDef[] = [
 {
   "id": "sargento-carmin",
   "name": "Sargento Carmín",
-  "form": "Sargento",
+  "form": "Ejército Carmesí",
   "rarity": "SR",
   "type": "AGL",
   "art": "saga2/sargento-carmin",
@@ -723,7 +723,7 @@ export const CARDS: CardDef[] = [
 {
   "id": "androide-a7",
   "name": "Androide A-7",
-  "form": "Androide",
+  "form": "Serie A",
   "rarity": "UR",
   "type": "AGL",
   "art": "saga2/androide-a7",
@@ -737,7 +737,7 @@ export const CARDS: CardDef[] = [
 {
   "id": "androide-a8",
   "name": "Androide A-8",
-  "form": "Androide",
+  "form": "Serie A",
   "rarity": "UR",
   "type": "TEQ",
   "art": "saga2/androide-a8",
@@ -751,7 +751,7 @@ export const CARDS: CardDef[] = [
 {
   "id": "androide-a9",
   "name": "Androide A-9",
-  "form": "Androide",
+  "form": "Serie A",
   "rarity": "UR",
   "type": "PHY",
   "art": "saga2/androide-a9",
@@ -792,8 +792,8 @@ export const CARDS: CardDef[] = [
 },
 {
   "id": "shion-ssjl-controlado",
-  "name": "Shion SSJL Controlado",
-  "form": "Super Saiyan Legendario Controlado",
+  "name": "Shion",
+  "form": "SSJL Controlado",
   "rarity": "DIVINA",
   "type": "STR",
   "art": "saga2/shion-ssjl-controlado",
@@ -807,7 +807,7 @@ export const CARDS: CardDef[] = [
 {
   "id": "patron-de-barco",
   "name": "Patrón de barco",
-  "form": "Patrón",
+  "form": "Pueblo pesquero",
   "rarity": "R",
   "type": "PHY",
   "art": "saga2/patron-de-barco",
@@ -821,7 +821,7 @@ export const CARDS: CardDef[] = [
 {
   "id": "monje-guardian",
   "name": "Monje Guardián",
-  "form": "Monje",
+  "form": "Templo de la montaña",
   "rarity": "SR",
   "type": "TEQ",
   "art": "saga2/monje-guardian",
@@ -835,7 +835,7 @@ export const CARDS: CardDef[] = [
 {
   "id": "soldado-carmesi",
   "name": "Soldado Carmesí",
-  "form": "Soldado",
+  "form": "Ejército Carmesí",
   "rarity": "R",
   "type": "STR",
   "art": "saga2/soldado-carmesi",
@@ -849,7 +849,7 @@ export const CARDS: CardDef[] = [
 {
   "id": "militar-carmesi",
   "name": "Militar Carmesí",
-  "form": "Militar",
+  "form": "Ejército Carmesí",
   "rarity": "SR",
   "type": "INT",
   "art": "saga2/militar-carmesi",

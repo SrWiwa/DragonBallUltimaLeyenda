@@ -574,7 +574,7 @@ export const CHAPTERS: Chapter[] = [
   },
   {
     "id": 21,
-    "title": "Super Saiyan Legendario",
+    "title": "Soy un Saiyan",
     "arc": 1,
     "arcTitle": "Saga 1 · El último saiyan",
     "kind": "Combate",
