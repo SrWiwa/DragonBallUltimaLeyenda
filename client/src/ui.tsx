@@ -339,7 +339,7 @@ const giroCache = new Map<string, Promise<string>>();
 function loadGiroSrc(path: string): Promise<string> {
   let pending = giroCache.get(path);
   if (!pending) {
-    pending = fetch(path + ".txt?v=giro-fluido-1")
+    pending = fetch(path + ".txt?v=giro-fluido-2")
       .then((r) => { if (!r.ok) throw new Error("giro " + r.status); return r.text(); })
       .then((b64) => {
         const bin = atob(b64.trim());
@@ -358,7 +358,7 @@ export function FiguraGiro({ card, heroName, className = "" }: {
 }) {
   const slug = giroSlug(card);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const stateRef = useRef({ angle: 0, vel: 30, dragging: false, lastX: 0, lastT: 0, auto: true });
+  const stateRef = useRef({ angle: 0, vel: -28, dragging: false, lastX: 0, lastT: 0, auto: true, samples: [] as { t: number; angle: number }[] });
   const framesRef = useRef<(HTMLImageElement | null)[]>(Array(GIRO_FRAMES).fill(null));
   const [loaded, setLoaded] = useState(0);
   useEffect(() => {
@@ -392,34 +392,34 @@ export function FiguraGiro({ card, heroName, className = "" }: {
       prev = t;
       const st = stateRef.current;
       if (!st.dragging) {
-        if (st.auto && Math.abs(st.vel) < 32) st.vel += (30 - st.vel) * dt * 1.5;
+        if (st.auto) st.vel += (-28 - st.vel) * Math.min(dt * 1.2, 1);
         st.angle += st.vel * dt;
-        if (!st.auto) st.vel *= Math.pow(0.12, dt);
+        if (!st.auto) {
+          st.vel *= Math.pow(0.35, dt); // inercia natural, frena suave
+          if (Math.abs(st.vel) < 4) { st.vel = 0; st.auto = true; }
+        }
+        st.angle = ((st.angle % 360) + 360) % 360; // 360 continuo sin rebote
       }
       const cv = canvasRef.current;
       const ctx = cv?.getContext("2d");
       if (cv && ctx) {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = cv.clientWidth * dpr, h = cv.clientHeight * dpr;
-        if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+        const w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
+        if (w > 0 && h > 0 && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; }
         ctx.clearRect(0, 0, w, h);
+        // Frame más cercano, sin crossfade: el fundido entre ángulos se veía
+        // como doble imagen/raya. 72 frames (5°) ya dan giro fluido.
         const pos = (((st.angle % 360) + 360) % 360) / 360 * GIRO_FRAMES;
-        const i = Math.floor(pos) % GIRO_FRAMES, f = pos - Math.floor(pos);
-        const draw = (idx: number, alpha: number) => {
-          // Ángulo exacto o el cargado más cercano mientras llega el resto.
-          let img = framesRef.current[idx];
-          for (let d = 1; !img && d < GIRO_FRAMES; d++) {
-            img = framesRef.current[(idx + d) % GIRO_FRAMES] ?? framesRef.current[(idx - d + GIRO_FRAMES) % GIRO_FRAMES];
-          }
-          if (!img) return;
+        const i = Math.round(pos) % GIRO_FRAMES;
+        let img = framesRef.current[i];
+        for (let d = 1; !img && d < GIRO_FRAMES; d++) {
+          img = framesRef.current[(i + d) % GIRO_FRAMES] ?? framesRef.current[(i - d + GIRO_FRAMES) % GIRO_FRAMES];
+        }
+        if (img) {
           const s = Math.min(w / img.naturalWidth, h / img.naturalHeight);
           const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
-          ctx.globalAlpha = alpha;
           ctx.drawImage(img, (w - dw) / 2, h - dh, dw, dh);
-          ctx.globalAlpha = 1;
-        };
-        draw(i, 1);
-        if (f > 0.01) draw((i + 1) % GIRO_FRAMES, f);
+        }
       }
       raf = requestAnimationFrame(loop);
     };
@@ -436,20 +436,41 @@ export function FiguraGiro({ card, heroName, className = "" }: {
         const st = stateRef.current;
         st.dragging = true; st.auto = false; st.vel = 0;
         st.lastX = e.clientX; st.lastT = performance.now();
-        (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId);
+        st.samples = [{ t: st.lastT, angle: st.angle }];
+        try { (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId); } catch { /* noop */ }
       }}
       onPointerMove={(e) => {
         const st = stateRef.current;
         if (!st.dragging) return;
-        const now = performance.now();
+        // Dirección intuitiva: agarras la figura y la arrastras; deslizar a
+        // la derecha gira la cara hacia la derecha del jugador. Los frames
+        // avanzan en sentido contrario, por eso el signo va invertido.
+        // Una pasada de ~260px = vuelta completa 360.
+        const degPerPx = 360 / 260;
         const dx = e.clientX - st.lastX;
-        const degPerPx = 360 / Math.max(e.currentTarget.clientWidth * 0.9, 280);
-        st.angle += dx * degPerPx;
-        st.vel = 0.7 * st.vel + 0.3 * (dx * degPerPx) / Math.max((now - st.lastT) / 1000, 0.008);
-        st.lastX = e.clientX; st.lastT = now;
+        st.angle -= dx * degPerPx;
+        st.angle = ((st.angle % 360) + 360) % 360;
+        st.lastX = e.clientX;
+        const now = performance.now();
+        st.samples.push({ t: now, angle: st.angle });
+        st.samples = st.samples.filter((x) => now - x.t < 120);
       }}
-      onPointerUp={() => { stateRef.current.dragging = false; }}
-      onPointerCancel={() => { stateRef.current.dragging = false; }}>
+      onPointerUp={() => {
+        const st = stateRef.current;
+        st.dragging = false;
+        // Inercia desde el gesto real (últimos 120ms), con tope para que
+        // no salga disparada ni se raye.
+        const sm = st.samples;
+        if (sm.length >= 2) {
+          const a = sm[0], b = sm[sm.length - 1];
+          let d = b.angle - a.angle;
+          if (d > 180) d -= 360; if (d < -180) d += 360;
+          const dt = Math.max((b.t - a.t) / 1000, 0.03);
+          st.vel = Math.max(-540, Math.min(540, d / dt));
+        } else st.vel = 0;
+        st.samples = [];
+      }}
+      onPointerCancel={() => { stateRef.current.dragging = false; stateRef.current.vel = 0; }}>
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
       <span aria-hidden className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/55 px-3 py-1 text-xs font-bold text-amber-100">
         {loaded < 12 ? "Cargando figura 3D…" : "← desliza para girar →"}

@@ -72,7 +72,7 @@ export function useArtSrc(src: string): string {
     let pending = artPending.get(src);
     if (!pending) {
       const load = (retry: boolean): Promise<string> =>
-        fetch(src + ".txt?v=giro-fluido-1" + (retry ? "&retry=1" : ""), retry ? { cache: "reload" } : undefined)
+        fetch(src + ".txt?v=giro-fluido-2" + (retry ? "&retry=1" : ""), retry ? { cache: "reload" } : undefined)
           .then((r) => {
             if (!r.ok) throw new Error("arte " + r.status);
             return r.text();
