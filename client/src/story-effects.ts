@@ -105,13 +105,21 @@ function mentionRules(chapterId: number): MentionRule[] {
     // Colectivos inequívocos de la saga.
     { pattern: "escuadrón|cuatro razas distintas", ids: SQUAD, flags: "i" },
     { pattern: "cuatro chavales|los cuatro", ids: FOUR_KIDS, flags: "i" },
-    { pattern: "soldados exploradores|exploradores|un explorador", ids: ["explorador1", "explorador2"], flags: "i" },
-    { pattern: "bandidos", ids: ["bandido-1", "bandido-2"], flags: "i" },
-    { pattern: "guardias", ids: ["guardia-glacier-1", "guardia-glacier-2"], flags: "i" },
+    // Colectivos por saga: en la Saga 1 los soldados son los imperiales
+    // de Glacier; en la Saga 2 (23-44) son del Ejército Carmesí, nunca
+    // Soldado Imperial 1/2/3. Fuera de esas sagas no se inventa icono.
+    ...(chapterId < 23 ? [
+      { pattern: "soldados exploradores|exploradores|un explorador", ids: ["explorador1", "explorador2"], flags: "i" },
+      { pattern: "bandidos", ids: ["bandido-1", "bandido-2"], flags: "i" },
+      { pattern: "guardias", ids: ["guardia-glacier-1", "guardia-glacier-2"], flags: "i" },
+      { pattern: "soldados imperiales|soldados de muchos mundos|los soldados|unos soldados", ids: ["soldado-imperial-1", "soldado-imperial-2", "soldado-imperial-3"], flags: "i" },
+      { pattern: "soldado raso|soldado imperial", ids: ["soldado-imperial-1"], flags: "i" },
+    ] : []),
+    ...(chapterId >= 23 && chapterId <= 44 ? [
+      { pattern: "soldados|soldado", ids: ["soldado-carmesi", "militar-carmesi"], flags: "i" },
+    ] : []),
     { pattern: "luchadores locales", ids: ["luchador-local-1", "luchador-local-2"], flags: "i" },
     { pattern: "luchadores humanos desconocidos|luchadores del torneo", ids: ["luchador-torneo-1", "luchador-torneo-2", "luchador-torneo-3"], flags: "i" },
-    { pattern: "soldados imperiales|soldados de muchos mundos|los soldados|unos soldados", ids: ["soldado-imperial-1", "soldado-imperial-2", "soldado-imperial-3"], flags: "i" },
-    { pattern: "soldado raso|soldado imperial", ids: ["soldado-imperial-1"], flags: "i" },
     // Nombres propios sueltos (Mira con mayúscula: «mira» es un verbo).
     { pattern: "Shion", ids: [shion] },
     { pattern: "Shara", ids: [shara] },
