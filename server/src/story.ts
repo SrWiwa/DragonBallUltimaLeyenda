@@ -2,7 +2,7 @@ import type { StoryBattleEvent } from "./engine";
 export type SceneId = "ciudad" | "paramo" | "namek" | "torneo" | "laboratorio" | "demonio" | "bills" | "vacio" | "casa" | "playa" | "atalaya" | "sala" | "dojo" | "templo" | "capital" | "torneo-noche";
 export interface StoryFighter { cardId: string; level: number; boss?: boolean; displayLabel?: string }
 export interface Chapter { id: number; title: string; arc: number; arcTitle: string; kind: string; level: number; scene: SceneId; sceneName: string; team: StoryFighter[]; enemies: StoryFighter[]; rewardStones: number; rewardZeni: number; grantCards: string[]; noBattle?: boolean; measurementTurns?: number; originalId?: number }
-export const STORY_ARCS = [{ arc: 1, title: "Saga 1 · El último saiyan", from: 1, to: 22 }, { arc: 2, title: "Saga 2 · El Ejército Carmesí", from: 23, to: 44 }, { arc: 3, title: "Saga 3 · Kanzen", from: 45, to: 66 }];
+export const STORY_ARCS = [{ arc: 1, title: "Saga 1 · El último saiyan", from: 1, to: 22 }, { arc: 2, title: "Saga 2 · El Ejército Carmesí", from: 23, to: 44 }, { arc: 3, title: "Saga 3 · Kanzen", from: 45, to: 66 }, { arc: 4, title: "Saga 4 · El Kaio Vael", from: 67, to: 88 }];
 export const CHAPTERS: Chapter[] = [
   {
     "id": 1,
@@ -2247,6 +2247,633 @@ export const CHAPTERS: Chapter[] = [
   "rewardStones": 71,
   "rewardZeni": 5700,
   "grantCards": [],
+  "noBattle": true,
+  "measurementTurns": null
+},
+{
+  "id": 67,
+  "title": "El torneito",
+  "arc": 4,
+  "arcTitle": "Saga 4 · El Kaio Vael",
+  "kind": "Combate",
+  "level": 138,
+  "scene": "torneo",
+  "sceneName": "Tatami de la Escuela Tortuga Saiyan, torneito de pequeños",
+  "team": [
+    {
+      "cardId": "kion",
+      "level": 138
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "pina",
+      "level": 136,
+      "boss": false
+    }
+  ],
+  "rewardStones": 72,
+  "rewardZeni": 5780,
+  "grantCards": [
+    "kion",
+    "pina"
+  ],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 68,
+  "title": "Cómo empezó todo",
+  "arc": 4,
+  "arcTitle": "Saga 4 · El Kaio Vael",
+  "kind": "Historia",
+  "level": 140,
+  "scene": "playa",
+  "sceneName": "Escuela Tortuga Saiyan; flashbacks de Shion y Shara",
+  "team": [],
+  "enemies": [],
+  "rewardStones": 73,
+  "rewardZeni": 5860,
+  "grantCards": [],
+  "noBattle": true,
+  "measurementTurns": null
+},
+{
+  "id": 69,
+  "title": "El anciano y el mar",
+  "arc": 4,
+  "arcTitle": "Saga 4 · El Kaio Vael",
+  "kind": "Historia",
+  "level": 142,
+  "scene": "playa",
+  "sceneName": "Isla Tortuga, la hamaca de Genbu",
+  "team": [],
+  "enemies": [],
+  "rewardStones": 74,
+  "rewardZeni": 5940,
+  "grantCards": [],
+  "noBattle": true,
+  "measurementTurns": null
+},
+{
+  "id": 70,
+  "title": "La casa de Ren",
+  "arc": 4,
+  "arcTitle": "Saga 4 · El Kaio Vael",
+  "kind": "Historia",
+  "level": 144,
+  "scene": "dojo",
+  "sceneName": "Dojo de Ren y su casa",
+  "team": [],
+  "enemies": [],
+  "rewardStones": 75,
+  "rewardZeni": 6020,
+  "grantCards": [],
+  "noBattle": true,
+  "measurementTurns": null
+},
+{
+  "id": 71,
+  "title": "Dos cuerpos, un Dios",
+  "arc": 4,
+  "arcTitle": "Saga 4 · El Kaio Vael",
+  "kind": "Historia",
+  "level": 146,
+  "scene": "atalaya",
+  "sceneName": "La atalaya de Naril",
+  "team": [],
+  "enemies": [],
+  "rewardStones": 76,
+  "rewardZeni": 6100,
+  "grantCards": [
+    "nailo",
+    "kail"
+  ],
+  "noBattle": true,
+  "measurementTurns": null
+},
+{
+  "id": 72,
+  "title": "La danza",
+  "arc": 4,
+  "arcTitle": "Saga 4 · El Kaio Vael",
+  "kind": "Historia",
+  "level": 148,
+  "scene": "vacio",
+  "sceneName": "El más allá; flashback de la danza de la fusión",
+  "team": [],
+  "enemies": [],
+  "rewardStones": 77,
+  "rewardZeni": 6180,
+  "grantCards": [],
+  "noBattle": true,
+  "measurementTurns": null
+},
+{
+  "id": 73,
+  "title": "El amigo del cielo",
+  "arc": 4,
+  "arcTitle": "Saga 4 · El Kaio Vael",
+  "kind": "Historia",
+  "level": 150,
+  "scene": "playa",
+  "sceneName": "Escuela Tortuga Saiyan, llegada de Vael",
+  "team": [],
+  "enemies": [],
+  "rewardStones": 78,
+  "rewardZeni": 6260,
+  "grantCards": [],
+  "noBattle": true,
+  "measurementTurns": null
+},
+{
+  "id": 74,
+  "title": "Bardo el Saqueador",
+  "arc": 4,
+  "arcTitle": "Saga 4 · El Kaio Vael",
+  "kind": "Combate",
+  "level": 152,
+  "scene": "ciudad",
+  "sceneName": "Pueblo saqueado por Bardo",
+  "team": [
+    {
+      "cardId": "mina",
+      "level": 152
+    },
+    {
+      "cardId": "bruno",
+      "level": 152
+    },
+    {
+      "cardId": "kail",
+      "level": 152
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "bardo",
+      "level": 150,
+      "boss": false
+    }
+  ],
+  "rewardStones": 79,
+  "rewardZeni": 6340,
+  "grantCards": [
+    "bardo"
+  ],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 75,
+  "title": "Madame Vela",
+  "arc": 4,
+  "arcTitle": "Saga 4 · El Kaio Vael",
+  "kind": "Combate",
+  "level": 154,
+  "scene": "capital",
+  "sceneName": "Salón de Madame Vela",
+  "team": [
+    {
+      "cardId": "shara-adulta",
+      "level": 154
+    },
+    {
+      "cardId": "mina",
+      "level": 154
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "vela",
+      "level": 152,
+      "boss": false
+    }
+  ],
+  "rewardStones": 80,
+  "rewardZeni": 6420,
+  "grantCards": [
+    "vela"
+  ],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 76,
+  "title": "Torga de la cantera",
+  "arc": 4,
+  "arcTitle": "Saga 4 · El Kaio Vael",
+  "kind": "Combate",
+  "level": 156,
+  "scene": "paramo",
+  "sceneName": "La cantera de Torga",
+  "team": [
+    {
+      "cardId": "bruno",
+      "level": 156
+    },
+    {
+      "cardId": "kail",
+      "level": 156
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "torga",
+      "level": 154,
+      "boss": false
+    }
+  ],
+  "rewardStones": 81,
+  "rewardZeni": 6500,
+  "grantCards": [
+    "torga"
+  ],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 77,
+  "title": "La cuenta de Vael",
+  "arc": 4,
+  "arcTitle": "Saga 4 · El Kaio Vael",
+  "kind": "Historia",
+  "level": 158,
+  "scene": "atalaya",
+  "sceneName": "La atalaya, la cuenta de Vael",
+  "team": [],
+  "enemies": [],
+  "rewardStones": 82,
+  "rewardZeni": 6580,
+  "grantCards": [],
+  "noBattle": true,
+  "measurementTurns": null
+},
+{
+  "id": 78,
+  "title": "El juicio empieza",
+  "arc": 4,
+  "arcTitle": "Saga 4 · El Kaio Vael",
+  "kind": "Combate",
+  "level": 160,
+  "scene": "playa",
+  "sceneName": "Escuela Tortuga Saiyan, el juicio empieza",
+  "team": [
+    {
+      "cardId": "shion-adulto",
+      "level": 160
+    },
+    {
+      "cardId": "shara-ssj",
+      "level": 160
+    },
+    {
+      "cardId": "kail",
+      "level": 160
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "vael",
+      "level": 158,
+      "boss": true
+    }
+  ],
+  "rewardStones": 83,
+  "rewardZeni": 6660,
+  "grantCards": [],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 79,
+  "title": "El pelo de oro de Shara",
+  "arc": 4,
+  "arcTitle": "Saga 4 · El Kaio Vael",
+  "kind": "Combate",
+  "level": 162,
+  "scene": "playa",
+  "sceneName": "Escuela Tortuga Saiyan",
+  "team": [
+    {
+      "cardId": "shara-ssj2",
+      "level": 162
+    },
+    {
+      "cardId": "shion-adulto",
+      "level": 162
+    },
+    {
+      "cardId": "kail",
+      "level": 162
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "vael",
+      "level": 160,
+      "boss": true
+    }
+  ],
+  "rewardStones": 84,
+  "rewardZeni": 6740,
+  "grantCards": [
+    "shara-ssj2"
+  ],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 80,
+  "title": "Akyo",
+  "arc": 4,
+  "arcTitle": "Saga 4 · El Kaio Vael",
+  "kind": "Combate",
+  "level": 164,
+  "scene": "playa",
+  "sceneName": "Escuela Tortuga Saiyan",
+  "team": [
+    {
+      "cardId": "akyo",
+      "level": 164
+    },
+    {
+      "cardId": "kail",
+      "level": 164
+    },
+    {
+      "cardId": "mina",
+      "level": 164
+    },
+    {
+      "cardId": "bruno",
+      "level": 164
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "vael",
+      "level": 162,
+      "boss": true
+    }
+  ],
+  "rewardStones": 85,
+  "rewardZeni": 6820,
+  "grantCards": [
+    "akyo"
+  ],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 81,
+  "title": "El abuelo y el juez",
+  "arc": 4,
+  "arcTitle": "Saga 4 · El Kaio Vael",
+  "kind": "Historia",
+  "level": 166,
+  "scene": "playa",
+  "sceneName": "Casa de Shion y Shara, Daikon y Kion",
+  "team": [],
+  "enemies": [],
+  "rewardStones": 86,
+  "rewardZeni": 6900,
+  "grantCards": [],
+  "noBattle": true,
+  "measurementTurns": null
+},
+{
+  "id": 82,
+  "title": "La cuenta revisada",
+  "arc": 4,
+  "arcTitle": "Saga 4 · El Kaio Vael",
+  "kind": "Historia",
+  "level": 168,
+  "scene": "atalaya",
+  "sceneName": "La atalaya, la cuenta revisada",
+  "team": [],
+  "enemies": [],
+  "rewardStones": 87,
+  "rewardZeni": 6980,
+  "grantCards": [],
+  "noBattle": true,
+  "measurementTurns": null
+},
+{
+  "id": 83,
+  "title": "La tormenta de sellos",
+  "arc": 4,
+  "arcTitle": "Saga 4 · El Kaio Vael",
+  "kind": "Combate",
+  "level": 170,
+  "scene": "paramo",
+  "sceneName": "Llanura de los sellos",
+  "team": [
+    {
+      "cardId": "shion-adulto",
+      "level": 170
+    },
+    {
+      "cardId": "shara-ssj2",
+      "level": 170
+    },
+    {
+      "cardId": "akyo",
+      "level": 170
+    },
+    {
+      "cardId": "kail",
+      "level": 170
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "bardo",
+      "level": 168,
+      "boss": false
+    },
+    {
+      "cardId": "vela",
+      "level": 168,
+      "boss": false
+    },
+    {
+      "cardId": "torga",
+      "level": 168,
+      "boss": false
+    }
+  ],
+  "rewardStones": 88,
+  "rewardZeni": 7060,
+  "grantCards": [],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 84,
+  "title": "Dentro de la cuenta",
+  "arc": 4,
+  "arcTitle": "Saga 4 · El Kaio Vael",
+  "kind": "Combate",
+  "level": 172,
+  "scene": "vacio",
+  "sceneName": "Dentro de la cuenta de Vael",
+  "team": [
+    {
+      "cardId": "shion-ssjl2",
+      "level": 172
+    },
+    {
+      "cardId": "shara-ssj2",
+      "level": 172
+    },
+    {
+      "cardId": "akyo",
+      "level": 172
+    },
+    {
+      "cardId": "kail",
+      "level": 172
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "vael",
+      "level": 170,
+      "boss": true
+    }
+  ],
+  "rewardStones": 89,
+  "rewardZeni": 7140,
+  "grantCards": [],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 85,
+  "title": "El precio del tres",
+  "arc": 4,
+  "arcTitle": "Saga 4 · El Kaio Vael",
+  "kind": "Combate",
+  "level": 174,
+  "scene": "vacio",
+  "sceneName": "Dentro de la cuenta, el precio del tres",
+  "team": [
+    {
+      "cardId": "shion-ssjl3",
+      "level": 174
+    },
+    {
+      "cardId": "shara-ssj2",
+      "level": 174
+    },
+    {
+      "cardId": "akyo",
+      "level": 174
+    },
+    {
+      "cardId": "kail",
+      "level": 174
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "vael",
+      "level": 172,
+      "boss": true
+    }
+  ],
+  "rewardStones": 90,
+  "rewardZeni": 7220,
+  "grantCards": [
+    "shion-ssjl3"
+  ],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 86,
+  "title": "El torneito de Vael",
+  "arc": 4,
+  "arcTitle": "Saga 4 · El Kaio Vael",
+  "kind": "Combate",
+  "level": 176,
+  "scene": "torneo",
+  "sceneName": "Tatami de la Escuela Tortuga Saiyan, torneito de Vael",
+  "team": [
+    {
+      "cardId": "kion",
+      "level": 176
+    },
+    {
+      "cardId": "pina",
+      "level": 176
+    },
+    {
+      "cardId": "mina",
+      "level": 176
+    },
+    {
+      "cardId": "bruno",
+      "level": 176
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "bardo",
+      "level": 174,
+      "boss": false
+    },
+    {
+      "cardId": "vela",
+      "level": 174,
+      "boss": false
+    },
+    {
+      "cardId": "torga",
+      "level": 174,
+      "boss": false
+    }
+  ],
+  "rewardStones": 91,
+  "rewardZeni": 7300,
+  "grantCards": [],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 87,
+  "title": "Los ciruelos de Ren",
+  "arc": 4,
+  "arcTitle": "Saga 4 · El Kaio Vael",
+  "kind": "Historia",
+  "level": 178,
+  "scene": "casa",
+  "sceneName": "La casa de Ren y sus ciruelos",
+  "team": [],
+  "enemies": [],
+  "rewardStones": 92,
+  "rewardZeni": 7380,
+  "grantCards": [],
+  "noBattle": true,
+  "measurementTurns": null
+},
+{
+  "id": 88,
+  "title": "Epílogo Saga 4",
+  "arc": 4,
+  "arcTitle": "Saga 4 · El Kaio Vael",
+  "kind": "Historia",
+  "level": 180,
+  "scene": "playa",
+  "sceneName": "Escuela Tortuga Saiyan, epílogo",
+  "team": [],
+  "enemies": [],
+  "rewardStones": 93,
+  "rewardZeni": 7460,
+  "grantCards": [
+    "vael"
+  ],
   "noBattle": true,
   "measurementTurns": null
 }

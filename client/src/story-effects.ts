@@ -2,7 +2,7 @@ export type StoryEffectKind = "ninguno" | "pelea" | "impacto" | "explosion" | "t
 export interface StoryEffect { kind: StoryEffectKind; color?: string; label?: string; onomatopoeia?: string; art?: string; serioTone?: string }
 export interface StoryLineLike { speaker: string; text: string; note?: string; art?: string }
 export interface StoryEffectContext { chapterId: number; sceneTitle: string }
-export const SPEAKER_ART: Record<string,string> = {"Shion": "shion", "Shara": "shara", "Glacier": "glacier", "Daikon": "daikon", "Daikon Prisionero": "daikon-vagabundo", "Daikon vagabundo": "daikon-vagabundo", "Maestro Ren": "ren", "Ryo": "ryo", "Akira": "akira", "Maestro Genbu": "genbu", "Zargon": "zargon", "Bruk": "bruk", "Vex": "vex", "Mira": "mira", "Soldado Explorador 1": "explorador1", "Soldado Explorador 2": "explorador2", "Shion Super Saiyan Legendario": "legendario", "Soldado Imperial 1": "soldado-imperial-1", "Guardia Glacier 1": "guardia-glacier-1", "Monstruo Herido": "monstruo-herido", "Luchador Tramposo": "luchador-tramposo", "Anciana": "anciana-carta", "Ren": "ren", "Genbu": "genbu", "Soldado imperial": "soldado-imperial-1", "Daikon Libre": "daikon-libre", "Daikon Rejuvenecido": "daikon-rejuvenecido", "Rey Carmesí": "rey-carmesi", "Coronel Escarlata": "coronel-escarlata", "Capitana Rubí": "capitana-rubi", "Teniente Granate": "teniente-granate", "Sargento Carmín": "sargento-carmin", "Doctor Óxido": "doctor-oxido", "Naril": "naril", "Androide A-7": "androide-a7", "Androide A-8": "androide-a8", "Androide A-9": "androide-a9", "Androide Cero": "androide-cero", "Shenron": "shenron", "Dragón": "shenron", "Shion SSJL Controlado": "shion-ssjl-controlado", "Patrón de barco": "patron-de-barco", "Monje Guardián": "monje-guardian", "Soldado carmesí": "soldado-carmesi", "Militar Carmesí": "militar-carmesi", "Aldeano": "aldeano-pueblo", "Hijo de la anciana": "hijo-anciana", "Humano Ciudad 1": "humano-ciudad-1", "Humano Ciudad 2": "humano-ciudad-2", "Luchador local 1": "luchador-local-1", "Shion adulto": "shion-adulto", "Shara adulta": "shara-adulta", "Ryo adulto": "ryo-adulto", "Akira adulto": "akira-adulto", "Daikon maestro": "daikon-maestro", "Ren anciano": "ren-anciano", "Genbu retirado": "genbu-retirado", "Shion SSJ Legendario 1": "shion-ssjl1-adulto", "Shion SSJ Legendario 2": "shion-ssjl2", "Super Saiyan Verde": "shion-ssjl2", "Shara Super Saiyan": "shara-ssj", "Daikon Super Saiyan": "daikon-ssj", "Kanzen": "kanzen", "Maestro Yomichi": "yomichi", "Mina": "mina", "Bruno": "bruno", "Vasco": "vasco", "Lira": "lira", "Roque": "roque", "Rouke el Carmesí": "rouke", "Anciana Alba": "anciana-brisa", "Alcalde Tobías": "tobias", "Cantera Lina": "lina", "Pastor Iker": "iker"};
+export const SPEAKER_ART: Record<string,string> = {"Shion": "shion", "Shara": "shara", "Glacier": "glacier", "Daikon": "daikon", "Daikon Prisionero": "daikon-vagabundo", "Daikon vagabundo": "daikon-vagabundo", "Maestro Ren": "ren", "Ryo": "ryo", "Akira": "akira", "Maestro Genbu": "genbu", "Zargon": "zargon", "Bruk": "bruk", "Vex": "vex", "Mira": "mira", "Soldado Explorador 1": "explorador1", "Soldado Explorador 2": "explorador2", "Shion Super Saiyan Legendario": "legendario", "Soldado Imperial 1": "soldado-imperial-1", "Guardia Glacier 1": "guardia-glacier-1", "Monstruo Herido": "monstruo-herido", "Luchador Tramposo": "luchador-tramposo", "Anciana": "anciana-carta", "Ren": "ren", "Genbu": "genbu", "Soldado imperial": "soldado-imperial-1", "Daikon Libre": "daikon-libre", "Daikon Rejuvenecido": "daikon-rejuvenecido", "Rey Carmesí": "rey-carmesi", "Coronel Escarlata": "coronel-escarlata", "Capitana Rubí": "capitana-rubi", "Teniente Granate": "teniente-granate", "Sargento Carmín": "sargento-carmin", "Doctor Óxido": "doctor-oxido", "Naril": "naril", "Androide A-7": "androide-a7", "Androide A-8": "androide-a8", "Androide A-9": "androide-a9", "Androide Cero": "androide-cero", "Shenron": "shenron", "Dragón": "shenron", "Shion SSJL Controlado": "shion-ssjl-controlado", "Patrón de barco": "patron-de-barco", "Monje Guardián": "monje-guardian", "Soldado carmesí": "soldado-carmesi", "Militar Carmesí": "militar-carmesi", "Aldeano": "aldeano-pueblo", "Hijo de la anciana": "hijo-anciana", "Humano Ciudad 1": "humano-ciudad-1", "Humano Ciudad 2": "humano-ciudad-2", "Luchador local 1": "luchador-local-1", "Shion adulto": "shion-adulto", "Shara adulta": "shara-adulta", "Ryo adulto": "ryo-adulto", "Akira adulto": "akira-adulto", "Daikon maestro": "daikon-maestro", "Ren anciano": "ren-anciano", "Genbu retirado": "genbu-retirado", "Shion SSJ Legendario 1": "shion-ssjl1-adulto", "Shion SSJ Legendario 2": "shion-ssjl2", "Super Saiyan Verde": "shion-ssjl2", "Shara Super Saiyan": "shara-ssj", "Daikon Super Saiyan": "daikon-ssj", "Kanzen": "kanzen", "Maestro Yomichi": "yomichi", "Mina": "mina", "Bruno": "bruno", "Vasco": "vasco", "Lira": "lira", "Roque": "roque", "Rouke el Carmesí": "rouke", "Anciana Alba": "anciana-brisa", "Alcalde Tobías": "tobias", "Cantera Lina": "lina", "Pastor Iker": "iker", "Kion": "kion", "El Kaio Vael": "vael", "Vael": "vael", "Nailo": "nailo", "Kail": "kail", "Shion SSJ Legendario 3": "shion-ssjl3", "Shara Super Saiyan 2": "shara-ssj2", "Akyo": "akyo", "Bardo": "bardo", "Madame Vela": "vela", "Torga": "torga", "Pina": "pina", "Voz de la cuenta": "vael"};
 export const DIALOGUE_ART: Record<string,string> = {};
 export const MISSING_ART_SPEAKERS: ReadonlySet<string> = new Set();
 export const FLASHBACK_SCENES: ReadonlySet<string> = new Set();
@@ -23,9 +23,9 @@ interface MentionRule { pattern: string; ids: string[]; flags?: string }
 function mentionRules(chapterId: number): MentionRule[] {
   // Daikon Prisionero desde el capítulo 18: su icono es el de
   // esa forma, igual que en sus diálogos de esos capítulos.
-  const daikon = chapterId >= 56 ? "daikon-ssj" : chapterId >= 45 ? "daikon-maestro" : chapterId >= 44 ? "daikon-rejuvenecido" : chapterId >= 23 ? "daikon-libre" : chapterId >= 18 ? "daikon-vagabundo" : "daikon";
-  const shion = chapterId >= 64 ? "shion-ssjl2" : chapterId >= 61 ? "shion-ssjl1-adulto" : chapterId >= 45 ? "shion-adulto" : "shion";
-  const shara = chapterId >= 51 ? "shara-ssj" : chapterId >= 45 ? "shara-adulta" : "shara";
+  const daikon = chapterId >= 67 ? "daikon-maestro" : chapterId >= 56 ? "daikon-ssj" : chapterId >= 45 ? "daikon-maestro" : chapterId >= 44 ? "daikon-rejuvenecido" : chapterId >= 23 ? "daikon-libre" : chapterId >= 18 ? "daikon-vagabundo" : "daikon";
+  const shion = chapterId >= 85 ? "shion-ssjl3" : chapterId >= 84 ? "shion-ssjl2" : chapterId >= 67 ? "shion-adulto" : chapterId >= 64 ? "shion-ssjl2" : chapterId >= 61 ? "shion-ssjl1-adulto" : chapterId >= 45 ? "shion-adulto" : "shion";
+  const shara = chapterId >= 79 ? "shara-ssj2" : chapterId >= 67 ? "shara-adulta" : chapterId >= 51 ? "shara-ssj" : chapterId >= 45 ? "shara-adulta" : "shara";
   const ryo = chapterId >= 45 ? "ryo-adulto" : "ryo";
   const akira = chapterId >= 45 ? "akira-adulto" : "akira";
   const ren = chapterId >= 45 ? "ren-anciano" : "ren";
@@ -33,6 +33,17 @@ function mentionRules(chapterId: number): MentionRule[] {
   return [
     // Formas y nombres largos primero: al solaparse gana la mención larga
     // (Maestro Ren sobre Ren, Hijo de la Anciana sobre Anciana…).
+    { pattern: "SSJ Legendario 3|Super Saiyan 3 Legendario|Legendario 3", ids: ["shion-ssjl3"] },
+    { pattern: "Super Saiyan 2 de Shara|Shara Super Saiyan 2", ids: ["shara-ssj2"] },
+    { pattern: "El Kaio Vael|Kaio Vael|Vael", ids: ["vael"] },
+    { pattern: "Nailo", ids: ["nailo"] },
+    { pattern: "Kail", ids: ["kail"] },
+    { pattern: "Akyo", ids: ["akyo"] },
+    { pattern: "Madame Vela", ids: ["vela"] },
+    { pattern: "Bardo el Saqueador|Bardo", ids: ["bardo"] },
+    { pattern: "Torga", ids: ["torga"] },
+    { pattern: "Kion", ids: ["kion"] },
+    { pattern: "Pina", ids: ["pina"] },
     { pattern: "SSJ Legendario 2|Super Saiyan Verde", ids: ["shion-ssjl2"] },
     { pattern: "SSJ Legendario 1|Legendario adulto|verde controlado|Verde controlado", ids: ["shion-ssjl1-adulto"] },
     { pattern: "Kanzen", ids: ["kanzen"] },
@@ -141,6 +152,7 @@ export function narrationArts(text: string, chapterId = 0): string[] {
   // Shion y su forma Legendaria son la misma persona: se queda la forma
   // que la narración está mostrando, no las dos.
   if (out.includes("legendario")) return out.filter((id) => id !== "shion");
+  if (out.includes("shion-ssjl3")) return out.filter((id) => !["shion","shion-adulto","shion-ssjl1-adulto","shion-ssjl2"].includes(id));
   if (out.includes("shion-ssjl2")) return out.filter((id) => !["shion","shion-adulto","shion-ssjl1-adulto"].includes(id));
   if (out.includes("shion-ssjl1-adulto")) return out.filter((id) => !["shion","shion-adulto"].includes(id));
   return out;

@@ -1396,7 +1396,7 @@ export const api = {
       const pool = CARDS.filter((c) => c.obtain === "gacha" && !isArtPending(c.id)
         && isCardVisibleForGender(c.id, p.heroGender)
         && (p.storyChapter >= 45 || !SAGA3_CARD_IDS.has(c.id))
-        && (p.storyChapter >= 210 || !SAGA4_CARD_IDS.has(c.id))
+        && (p.storyChapter >= 67 || !SAGA4_CARD_IDS.has(c.id))
         && (p.storyChapter >= 248 || !SAGA5_CARD_IDS.has(c.id))
         && (c.rarity === "LR" || c.rarity === "DIVINA"));
       const divina = pool.filter((c) => c.rarity === "DIVINA");

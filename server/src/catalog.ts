@@ -988,6 +988,7 @@ export const CARDS: CardDef[] = [
   "signature": "Puño del Super Saiyan Verde",
   "ultimate": "Super Saiyan Verde: Lo que no se absorbe",
   "obtain": "story",
+  "transformTo": "shion-ssjl3",
   "origin": "original"
 },
 {
@@ -1002,6 +1003,7 @@ export const CARDS: CardDef[] = [
   "signature": "Palma dorada de Shara",
   "ultimate": "Super Saiyan de Shara: Ira que protege",
   "obtain": "story",
+  "transformTo": "shara-ssj2",
   "origin": "original"
 },
 {
@@ -1185,13 +1187,167 @@ export const CARDS: CardDef[] = [
   "ultimate": "Rebaño Dormido de Iker",
   "obtain": "gacha",
   "origin": "original"
+},
+{
+  "id": "kion",
+  "name": "Kion",
+  "form": "Hijo de Shion y Shara",
+  "rarity": "SR",
+  "type": "AGL",
+  "art": "saga4/kion",
+  "power": 175,
+  "archetype": "veloz",
+  "signature": "Patada del torneito",
+  "ultimate": "Kion: El primer torneito",
+  "obtain": "story",
+  "origin": "original"
+},
+{
+  "id": "vael",
+  "name": "El Kaio Vael",
+  "form": "Glind juez",
+  "rarity": "DIVINA",
+  "type": "INT",
+  "art": "saga4/vael",
+  "power": 345,
+  "archetype": "equilibrado",
+  "signature": "Sello del juicio",
+  "ultimate": "La Cuenta de Vael: Juicio sin sangre",
+  "obtain": "story",
+  "origin": "original"
+},
+{
+  "id": "nailo",
+  "name": "Nailo",
+  "form": "Dios sanador",
+  "rarity": "LR",
+  "type": "TEQ",
+  "art": "saga4/nailo",
+  "power": 260,
+  "archetype": "apoyo",
+  "signature": "Palma que sana",
+  "ultimate": "Nailo: La mano que cura",
+  "obtain": "story",
+  "origin": "original"
+},
+{
+  "id": "kail",
+  "name": "Kail",
+  "form": "Guerrero namekiano",
+  "rarity": "LR",
+  "type": "STR",
+  "art": "saga4/kail",
+  "power": 275,
+  "archetype": "fisico",
+  "signature": "Puño de Kail",
+  "ultimate": "Kail: El puño que protege",
+  "obtain": "story",
+  "origin": "original"
+},
+{
+  "id": "shion-ssjl3",
+  "name": "Shion",
+  "form": "SSJ Legendario 3",
+  "rarity": "DIVINA",
+  "type": "STR",
+  "art": "saga4/shion-ssjl3",
+  "power": 365,
+  "archetype": "equilibrado",
+  "signature": "Puño del precio del tres",
+  "ultimate": "SSJ Legendario 3: Romper la cuenta",
+  "obtain": "story",
+  "origin": "original"
+},
+{
+  "id": "shara-ssj2",
+  "name": "Shara",
+  "form": "Super Saiyan 2",
+  "rarity": "LR",
+  "type": "AGL",
+  "art": "saga4/shara-ssj2",
+  "power": 310,
+  "archetype": "veloz",
+  "signature": "Palma erizada de Shara",
+  "ultimate": "Super Saiyan 2 de Shara: Nadie toca a Kion",
+  "obtain": "story",
+  "origin": "original"
+},
+{
+  "id": "akyo",
+  "name": "Akyo",
+  "form": "Fusión de Ryo y Akira",
+  "rarity": "LR",
+  "type": "STR",
+  "art": "saga4/akyo",
+  "power": 305,
+  "archetype": "equilibrado",
+  "signature": "Puño de la danza",
+  "ultimate": "Akyo: Treinta minutos perfectos",
+  "obtain": "story",
+  "origin": "original"
+},
+{
+  "id": "bardo",
+  "name": "Bardo",
+  "form": "El Saqueador",
+  "rarity": "SSR",
+  "type": "STR",
+  "art": "saga4/bardo",
+  "power": 200,
+  "archetype": "fisico",
+  "signature": "Llave del saqueador",
+  "ultimate": "Bardo: Todo tiene precio",
+  "obtain": "gacha",
+  "origin": "original"
+},
+{
+  "id": "vela",
+  "name": "Madame Vela",
+  "form": "La Madame",
+  "rarity": "SSR",
+  "type": "INT",
+  "art": "saga4/vela",
+  "power": 195,
+  "archetype": "equilibrado",
+  "signature": "Abanico de Madame Vela",
+  "ultimate": "Madame Vela: La última función",
+  "obtain": "gacha",
+  "origin": "original"
+},
+{
+  "id": "torga",
+  "name": "Torga",
+  "form": "De la cantera",
+  "rarity": "SR",
+  "type": "PHY",
+  "art": "saga4/torga",
+  "power": 180,
+  "archetype": "tanque",
+  "signature": "Carga de Torga",
+  "ultimate": "Torga: Hombro de cantera",
+  "obtain": "gacha",
+  "origin": "original"
+},
+{
+  "id": "pina",
+  "name": "Pina",
+  "form": "Alumna del torneito",
+  "rarity": "R",
+  "type": "AGL",
+  "art": "saga4/pina",
+  "power": 115,
+  "archetype": "veloz",
+  "signature": "Palma rápida de Pina",
+  "ultimate": "Pina: La guardia alta",
+  "obtain": "gacha",
+  "origin": "original"
 }
 ];
 export const CARD_MAP = new Map(CARDS.map((c) => [c.id, c]));
 export function getCard(id: string): CardDef { const c = CARD_MAP.get(id); if (!c) throw new Error(`Carta desconocida: ${id}`); return c; }
 export const SAGA2_CARD_IDS: ReadonlySet<string> = new Set(["daikon-libre", "daikon-rejuvenecido", "rey-carmesi", "coronel-escarlata", "capitana-rubi", "teniente-granate", "sargento-carmin", "doctor-oxido", "naril", "androide-a7", "androide-a8", "androide-a9", "androide-cero", "shenron", "shion-ssjl-controlado", "patron-de-barco", "monje-guardian", "soldado-carmesi", "militar-carmesi"]);
 export const SAGA3_CARD_IDS: ReadonlySet<string> = new Set(["shion-adulto", "shara-adulta", "ryo-adulto", "akira-adulto", "daikon-maestro", "ren-anciano", "genbu-retirado", "shion-ssjl1-adulto", "shion-ssjl2", "shara-ssj", "daikon-ssj", "kanzen", "yomichi", "mina", "bruno", "vasco", "lira", "roque", "rouke", "anciana-brisa", "tobias", "lina", "iker"]);
-export const SAGA4_CARD_IDS: ReadonlySet<string> = new Set();
+export const SAGA4_CARD_IDS: ReadonlySet<string> = new Set(["kion", "vael", "nailo", "kail", "shion-ssjl3", "shara-ssj2", "akyo", "bardo", "vela", "torga", "pina"]);
 export const SAGA5_CARD_IDS: ReadonlySet<string> = new Set();
 export const SAGA6_CARD_IDS: ReadonlySet<string> = new Set();
 export const RARITY_ORDER: Rarity[] = ["N", "R", "SR", "SSR", "UR", "LR", "DIVINA"];
@@ -1366,6 +1522,17 @@ const FAMILIES: [string, [string, MoveKind][]][] = [
   ["tobias", [["Sello del alcalde", "fisico"], ["Golpe de banda municipal", "fisico"], ["Esfera del molino frío", "ki"], ["Patada nerviosa", "fisico"], ["Serie de Vado Seco", "fisico"], ["Onda de aviso vecinal", "ki"]]],
   ["lina", [["Pico de cantera de Lina", "fisico"], ["Puño de piedra alta", "fisico"], ["Esfera de polvo drenado", "ki"], ["Patada de trabajadora", "fisico"], ["Serie de pala clavada", "fisico"], ["Onda de cantera", "ki"]]],
   ["iker", [["Bastón entero de Iker", "fisico"], ["Golpe de pastor", "fisico"], ["Esfera de loma ventosa", "ki"], ["Patada de campo", "fisico"], ["Serie del superviviente", "fisico"], ["Onda de placa partida", "ki"]]],
+  ["kion", [["Patada del torneito", "fisico"], ["Puño pequeño valiente", "fisico"], ["Esfera de niño saiyan", "ki"], ["Salto de la escuela", "fisico"], ["Serie de papá y mamá", "fisico"], ["Onda verde pequeña", "ki"]]],
+  ["vael", [["Sello del juicio", "ki"], ["Palma que mide", "fisico"], ["Rayo de la cuenta", "ki"], ["Golpe del amigo del cielo", "fisico"], ["Tormenta de sellos", "ki"], ["Esfera del juez caído", "ki"]]],
+  ["nailo", [["Palma que sana", "ki"], ["Bastón sereno de Nailo", "fisico"], ["Onda del Dios sanador", "ki"], ["Golpe que aparta", "fisico"], ["Serie de la atalaya", "fisico"], ["Esfera de agua clara", "ki"]]],
+  ["kail", [["Puño de Kail", "fisico"], ["Serie namekiana", "fisico"], ["Esfera del guerrero", "ki"], ["Patada de la atalaya", "fisico"], ["Agarre que no suelta", "fisico"], ["Onda de Kail", "ki"]]],
+  ["shion-ssjl3", [["Puño del precio del tres", "fisico"], ["Esfera verde inmensa", "ki"], ["Serie del pelo hasta la cintura", "fisico"], ["Onda Legendaria 3", "ki"], ["Patada que rompe sellos", "fisico"], ["Ráfaga amarillo-verdosa final", "ki"]]],
+  ["shara-ssj2", [["Palma erizada de Shara", "fisico"], ["Paso dorado segundo", "fisico"], ["Onda amarilla erizada", "ki"], ["Patada Super Saiyan 2", "fisico"], ["Golpe de madre que protege", "fisico"], ["Esfera dorada furiosa", "ki"]]],
+  ["akyo", [["Puño de la danza", "fisico"], ["Patada giratoria de Akyo", "fisico"], ["Esfera de la fusión", "ki"], ["Serie de dos ritmos", "fisico"], ["Golpe del chaleco", "fisico"], ["Onda de Akyo", "ki"]]],
+  ["bardo", [["Llave del saqueador", "fisico"], ["Puño de bandido", "fisico"], ["Ráfaga de saqueo", "ki"], ["Patada de botas sucias", "fisico"], ["Serie sin pedir permiso", "fisico"], ["Esfera del botín", "ki"]]],
+  ["vela", [["Abanico de Madame Vela", "fisico"], ["Corte de abanico", "fisico"], ["Esfera de terciopelo", "ki"], ["Patada de salón", "fisico"], ["Serie de la Madame", "fisico"], ["Onda de la función final", "ki"]]],
+  ["torga", [["Carga de Torga", "fisico"], ["Puño de cantera", "fisico"], ["Esfera pesada de Torga", "ki"], ["Patada de obra", "fisico"], ["Serie de casco firme", "fisico"], ["Onda de polvo de cantera", "ki"]]],
+  ["pina", [["Palma rápida de Pina", "fisico"], ["Paso de alumna pequeña", "fisico"], ["Esfera pequeña de Pina", "ki"], ["Patada del torneito", "fisico"], ["Serie de guardia alta", "fisico"], ["Onda de los sábados", "ki"]]],
   ["publico-torneo", [["Empujón de grada", "fisico"], ["Golpe asustado del público", "fisico"], ["Silbido de la grada", "fisico"], ["Bandera del torneo agitada", "fisico"], ["Patada de espectador", "fisico"], ["Cabezazo de grada", "fisico"]]],
 ];
 const SUPPORT_FAMILIES: Record<string, [string, NonNullable<MoveDef["effect"]>][]> = {
@@ -1446,6 +1613,17 @@ const SUPPORT_FAMILIES: Record<string, [string, NonNullable<MoveDef["effect"]>][
   "tobias": [["Aviso a los pueblos", "curar"], ["Orden municipal", "subirDefensa"]],
   "lina": [["Casco firme", "subirDefensa"], ["Conocer la piedra", "bajarDefensa"]],
   "iker": [["Mirada que avisa", "curar"], ["Rebaño tranquilo", "subirDefensa"]],
+  "kion": [["Ánimo del abuelo", "subirAtaque"], ["Respirar como en clase", "cargarKi"]],
+  "vael": [["Mirada que cuenta", "bajarDefensa"], ["Calma de Kaio", "subirDefensa"]],
+  "nailo": [["Curación namekiana", "curar"], ["Sabiduría de Nailo", "subirDefensa"]],
+  "kail": [["Guardia del guerrero", "subirDefensa"], ["Fuerza contenida", "subirAtaque"]],
+  "shion-ssjl3": [["Cuerpo que paga el precio", "subirAtaque"], ["Ancla de su familia", "subirDefensa"]],
+  "shara-ssj2": [["Ira de madre", "subirAtaque"], ["Aura erizada firme", "subirDefensa"]],
+  "akyo": [["Dos corazones, un ritmo", "cargarKi"], ["Confianza de la danza", "subirAtaque"]],
+  "bardo": [["Mirada de saqueador", "bajarVelocidad"], ["Fuerza bruta", "subirAtaque"]],
+  "vela": [["Sonrisa de Madame", "bajarDefensa"], ["Elegancia fría", "subirDefensa"]],
+  "torga": [["Casco de obra firme", "subirDefensa"], ["Aguantar la carga", "subirAtaque"]],
+  "pina": [["Guardia alta", "subirDefensa"], ["Ánimo de alumna", "cargarKi"]],
   "publico-torneo": [["Ánimo del público", "subirAtaque"], ["Ovación de la grada", "curar"]],
 };
 const ULTIMATE_KIND: Record<string, MoveKind> = {
@@ -1507,6 +1685,17 @@ const ULTIMATE_KIND: Record<string, MoveKind> = {
   "tobias": "fisico",
   "lina": "fisico",
   "iker": "fisico",
+  "kion": "fisico",
+  "vael": "ki",
+  "nailo": "ki",
+  "kail": "fisico",
+  "shion-ssjl3": "ki",
+  "shara-ssj2": "fisico",
+  "akyo": "ki",
+  "bardo": "fisico",
+  "vela": "ki",
+  "torga": "fisico",
+  "pina": "fisico",
   "publico-torneo": "fisico",
 };
 export function signatureFamily(card: CardDef): [string, MoveKind][] {
@@ -1707,7 +1896,7 @@ const BASE_RATES: [Rarity, number][] = [["N", 28], ["R", 30], ["SR", 24], ["SSR"
 // Banner único de summons (Jesus, 2027-01-01): todos los personajes
 // invocables de la Saga 1 en un solo banner, sin pestañas ni bloqueo.
 export const BANNERS: Banner[] = [
-  { id: "saga1", name: "Sagas 1-3 · La Última Leyenda", desc: "Todos los personajes invocables de las Sagas 1, 2 y 3 en un solo banner, incluidos Ren anciano, Genbu retirado, Vasco, Lira, Roque, Rouke el Carmesí y el relleno de los pueblos. Shion, sus formas Legendarias, Kanzen y los alumnos de la Escuela Tortuga Saiyan se consiguen en la historia.", cost1: 10, cost10: 100, pool: (c) => c.obtain === "gacha", rates: BASE_RATES },
+  { id: "saga1", name: "Sagas 1-4 · La Última Leyenda", desc: "Todos los personajes invocables de las Sagas 1, 2, 3 y 4 en un solo banner, incluidos Bardo el Saqueador, Madame Vela, Torga y Pina. Kion, El Kaio Vael, Nailo, Kail, Akyo y las formas SSJ Legendario 3 y Super Saiyan 2 se consiguen en la historia.", cost1: 10, cost10: 100, pool: (c) => c.obtain === "gacha", rates: BASE_RATES },
 ];
 export function bannerPoolForGender(banner: Banner, _gender: HeroGender, _storyChapter = 0): CardDef[] {
   return CARDS.filter((c) => banner.pool(c));

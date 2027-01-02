@@ -388,6 +388,17 @@ export const COMBATE_FIGURAS: Record<string, string> = {
   "saga3/tobias": "tobias",
   "saga3/lina": "lina",
   "saga3/iker": "iker",
+  "saga4/kion": "kion",
+  "saga4/vael": "vael",
+  "saga4/nailo": "nailo",
+  "saga4/kail": "kail",
+  "saga4/shion-ssjl3": "shion-ssjl3",
+  "saga4/shara-ssj2": "shara-ssj2",
+  "saga4/akyo": "akyo",
+  "saga4/bardo": "bardo",
+  "saga4/vela": "vela",
+  "saga4/torga": "torga",
+  "saga4/pina": "pina",
 };
 export function combateSlug(card: CardDef, gender?: HeroGender): string | undefined {
   return COMBATE_FIGURAS[heroArtKey(card, gender)];
@@ -396,7 +407,7 @@ const giroCache = new Map<string, Promise<string>>();
 function loadGiroSrc(path: string): Promise<string> {
   let pending = giroCache.get(path);
   if (!pending) {
-    pending = fetch(path + ".txt?v=saga3-1")
+    pending = fetch(path + ".txt?v=saga4-1")
       .then((r) => { if (!r.ok) throw new Error("giro " + r.status); return r.text(); })
       .then((b64) => {
         const bin = atob(b64.trim());
