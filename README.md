@@ -1,5 +1,5 @@
 # Dragon Ball: La Última Leyenda
 
-Saga 1 nueva (2027-01-01) con el diseño y sistema del juego anterior al borrado: Inicio, Historia en viñetas (22 capítulos), Summons, Mazo y cartas, PvP Ranked, Entrenamiento, Torre y Misiones. 36 personajes nuevos aprobados 1 a 1; en combate e historia se usa el icono redondo con borde dorado, en colección y summons la carta dorada con paisaje. Protagonista único: Shion.
+Sagas 1, 2 y 3 con Shion: Historia en viñetas (66 capítulos), Summons, Mazo y cartas (78), PvP Ranked, Entrenamiento, Torre y Misiones. Saga 3 · Kanzen: salto de 6 años, Escuela Tortuga Saiyan, Shara y Daikon Super Saiyan amarillo, Shion SSJ Legendario 2 y Kanzen, bioandroide de Óxido. En viñetas van iconos circulares; figuras para cartas/colección y poses transparentes para combate. Protagonista único: Shion.
 
 Web: https://srwiwa.github.io/DragonBallUltimaLeyenda/

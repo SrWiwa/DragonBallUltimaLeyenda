@@ -365,6 +365,29 @@ export const COMBATE_FIGURAS: Record<string, string> = {
   "saga2/monje-guardian": "monje-guardian",
   "saga2/soldado-carmesi": "soldado-carmesi",
   "saga2/militar-carmesi": "militar-carmesi",
+  "saga3/shion-adulto": "shion-adulto",
+  "saga3/shara-adulta": "shara-adulta",
+  "saga3/ryo-adulto": "ryo-adulto",
+  "saga3/akira-adulto": "akira-adulto",
+  "saga3/daikon-maestro": "daikon-maestro",
+  "saga3/ren-anciano": "ren-anciano",
+  "saga3/genbu-retirado": "genbu-retirado",
+  "saga3/shion-ssjl1-adulto": "shion-ssjl1-adulto",
+  "saga3/shion-ssjl2": "shion-ssjl2",
+  "saga3/shara-ssj": "shara-ssj",
+  "saga3/daikon-ssj": "daikon-ssj",
+  "saga3/kanzen": "kanzen",
+  "saga3/yomichi": "yomichi",
+  "saga3/mina": "mina",
+  "saga3/bruno": "bruno",
+  "saga3/vasco": "vasco",
+  "saga3/lira": "lira",
+  "saga3/roque": "roque",
+  "saga3/rouke": "rouke",
+  "saga3/anciana-brisa": "anciana-brisa",
+  "saga3/tobias": "tobias",
+  "saga3/lina": "lina",
+  "saga3/iker": "iker",
 };
 export function combateSlug(card: CardDef, gender?: HeroGender): string | undefined {
   return COMBATE_FIGURAS[heroArtKey(card, gender)];
@@ -373,7 +396,7 @@ const giroCache = new Map<string, Promise<string>>();
 function loadGiroSrc(path: string): Promise<string> {
   let pending = giroCache.get(path);
   if (!pending) {
-    pending = fetch(path + ".txt?v=fijas-3")
+    pending = fetch(path + ".txt?v=saga3-1")
       .then((r) => { if (!r.ok) throw new Error("giro " + r.status); return r.text(); })
       .then((b64) => {
         const bin = atob(b64.trim());
