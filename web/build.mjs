@@ -51,8 +51,8 @@ function artMap(file, prefix, exportName, expected) {
   const entries = keys.map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(`${prefix}${k}.webp`)},`).join("\n");
   return `export const ${exportName}: Record<string, string> = {\n${entries}\n};\n`;
 }
-write("art.ts", artMap("client/src/art.ts", "art/", "ART", 36)); // 282 de carta + 44 solo diálogo aprobados
-write("art-thumb.ts", artMap("client/src/art-thumb.ts", "art/thumb/", "ART_THUMB", 36));
+write("art.ts", artMap("client/src/art.ts", "art/", "ART", 55)); // 282 de carta + 44 solo diálogo aprobados
+write("art-thumb.ts", artMap("client/src/art-thumb.ts", "art/thumb/", "ART_THUMB", 55));
 
 // ui.tsx: escenas como ficheros art/scenes/*.webp
 let ui = read("client/src/ui.tsx");
@@ -242,7 +242,7 @@ writeFileSync(join(docs, "icon.svg"), iconSvg);
 writeFileSync(join(docs, "manifest.webmanifest"), JSON.stringify({
   name: "Dragon Ball: La Última Leyenda",
   short_name: "Dragon Ball",
-  description: "Saga 1 con Shion: historia en viñetas, cartas, summons, PvP, entrenamiento y torre.",
+  description: "Saga 1 y 2 con Shion: historia en viñetas, cartas, summons, PvP, entrenamiento y torre.",
   lang: "es",
   id: ".",
   start_url: ".",
@@ -265,7 +265,7 @@ writeFileSync(join(docs, "index.html"), `<!doctype html>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Dragon Ball: La Última Leyenda — Saga 1 nueva con Shion: 22 capítulos en viñetas, 36 cartas, summons, PvP ranked, entrenamiento y torre. Combate con icono y diseño clásico del juego." />
+    <meta name="description" content="Dragon Ball: La Última Leyenda — Saga 1 y 2 con Shion: 44 capítulos en viñetas, 55 cartas, summons, PvP ranked, entrenamiento y torre. Combate con icono y diseño clásico del juego." />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="apple-touch-icon" sizes="192x192" href="${icon192Uri}" />
     <link rel="manifest" href="./manifest.webmanifest" />

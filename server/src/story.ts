@@ -2,7 +2,7 @@ import type { StoryBattleEvent } from "./engine";
 export type SceneId = "ciudad" | "paramo" | "namek" | "torneo" | "laboratorio" | "demonio" | "bills" | "vacio" | "casa" | "playa" | "atalaya" | "sala" | "dojo" | "templo" | "capital" | "torneo-noche";
 export interface StoryFighter { cardId: string; level: number; boss?: boolean; displayLabel?: string }
 export interface Chapter { id: number; title: string; arc: number; arcTitle: string; kind: string; level: number; scene: SceneId; sceneName: string; team: StoryFighter[]; enemies: StoryFighter[]; rewardStones: number; rewardZeni: number; grantCards: string[]; noBattle?: boolean; measurementTurns?: number; originalId?: number }
-export const STORY_ARCS = [{ arc: 1, title: "Saga 1 · El último saiyan", from: 1, to: 22 }];
+export const STORY_ARCS = [{ arc: 1, title: "Saga 1 · El último saiyan", from: 1, to: 22 }, { arc: 2, title: "Saga 2 · El Ejército Carmesí", from: 23, to: 44 }];
 export const CHAPTERS: Chapter[] = [
   {
     "id": 1,
@@ -620,7 +620,871 @@ export const CHAPTERS: Chapter[] = [
     ],
     "noBattle": true,
     "measurementTurns": null
-  }
+  },
+{
+  "id": 23,
+  "title": "El funeral",
+  "arc": 2,
+  "arcTitle": "Saga 2 · El Ejército Carmesí",
+  "kind": "Historia",
+  "level": 50,
+  "scene": "dojo",
+  "sceneName": "Dojo de Ren",
+  "team": [],
+  "enemies": [],
+  "rewardStones": 28,
+  "rewardZeni": 2260,
+  "grantCards": [
+    "daikon-libre"
+  ],
+  "noBattle": true,
+  "measurementTurns": null
+},
+{
+  "id": 24,
+  "title": "La bola de Genbu",
+  "arc": 2,
+  "arcTitle": "Saga 2 · El Ejército Carmesí",
+  "kind": "Historia",
+  "level": 52,
+  "scene": "dojo",
+  "sceneName": "Dojo de Ren e Isla Tortuga (flashback)",
+  "team": [],
+  "enemies": [],
+  "rewardStones": 29,
+  "rewardZeni": 2340,
+  "grantCards": [],
+  "noBattle": true,
+  "measurementTurns": null
+},
+{
+  "id": 25,
+  "title": "El pueblo cercado",
+  "arc": 2,
+  "arcTitle": "Saga 2 · El Ejército Carmesí",
+  "kind": "Combate",
+  "level": 54,
+  "scene": "casa",
+  "sceneName": "Pueblo de la Anciana de la carta",
+  "team": [
+    {
+      "cardId": "shion",
+      "level": 54
+    },
+    {
+      "cardId": "shara",
+      "level": 54
+    },
+    {
+      "cardId": "daikon-libre",
+      "level": 54
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "soldado-carmesi",
+      "level": 52,
+      "boss": false
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 52,
+      "boss": false
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 52,
+      "boss": false
+    },
+    {
+      "cardId": "militar-carmesi",
+      "level": 52,
+      "boss": true
+    },
+    {
+      "cardId": "sargento-carmin",
+      "level": 52,
+      "boss": true
+    }
+  ],
+  "rewardStones": 30,
+  "rewardZeni": 2420,
+  "grantCards": [
+    "sargento-carmin",
+    "soldado-carmesi"
+  ],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 26,
+  "title": "Patrullas del desierto",
+  "arc": 2,
+  "arcTitle": "Saga 2 · El Ejército Carmesí",
+  "kind": "Combate",
+  "level": 56,
+  "scene": "paramo",
+  "sceneName": "Desierto del sur",
+  "team": [
+    {
+      "cardId": "shion",
+      "level": 56
+    },
+    {
+      "cardId": "shara",
+      "level": 56
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "soldado-carmesi",
+      "level": 54,
+      "boss": false
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 54,
+      "boss": false
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 54,
+      "boss": false
+    },
+    {
+      "cardId": "militar-carmesi",
+      "level": 54,
+      "boss": true
+    }
+  ],
+  "rewardStones": 31,
+  "rewardZeni": 2500,
+  "grantCards": [],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 27,
+  "title": "La bola de la ciudad",
+  "arc": 2,
+  "arcTitle": "Saga 2 · El Ejército Carmesí",
+  "kind": "Combate",
+  "level": 58,
+  "scene": "ciudad",
+  "sceneName": "Ciudad del sur y almacén del Ejército Carmesí",
+  "team": [
+    {
+      "cardId": "shion",
+      "level": 58
+    },
+    {
+      "cardId": "shara",
+      "level": 58
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "teniente-granate",
+      "level": 56,
+      "boss": true
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 56,
+      "boss": false
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 56,
+      "boss": false
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 56,
+      "boss": false
+    },
+    {
+      "cardId": "militar-carmesi",
+      "level": 56,
+      "boss": true
+    }
+  ],
+  "rewardStones": 32,
+  "rewardZeni": 2580,
+  "grantCards": [
+    "teniente-granate"
+  ],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 28,
+  "title": "El laboratorio bajo la arena",
+  "arc": 2,
+  "arcTitle": "Saga 2 · El Ejército Carmesí",
+  "kind": "Combate",
+  "level": 60,
+  "scene": "paramo",
+  "sceneName": "Base carmesí bajo el desierto",
+  "team": [
+    {
+      "cardId": "shion",
+      "level": 60
+    },
+    {
+      "cardId": "shara",
+      "level": 60
+    },
+    {
+      "cardId": "daikon-libre",
+      "level": 60
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "soldado-carmesi",
+      "level": 58,
+      "boss": false
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 58,
+      "boss": false
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 58,
+      "boss": false
+    },
+    {
+      "cardId": "militar-carmesi",
+      "level": 58,
+      "boss": true
+    }
+  ],
+  "rewardStones": 33,
+  "rewardZeni": 2660,
+  "grantCards": [],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 29,
+  "title": "La bola del fondo del mar",
+  "arc": 2,
+  "arcTitle": "Saga 2 · El Ejército Carmesí",
+  "kind": "Combate",
+  "level": 62,
+  "scene": "casa",
+  "sceneName": "Pueblo pesquero y pecio hundido frente a la costa",
+  "team": [
+    {
+      "cardId": "shion",
+      "level": 62
+    },
+    {
+      "cardId": "shara",
+      "level": 62
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "soldado-carmesi",
+      "level": 60,
+      "boss": false
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 60,
+      "boss": false
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 60,
+      "boss": false
+    }
+  ],
+  "rewardStones": 34,
+  "rewardZeni": 2740,
+  "grantCards": [
+    "patron-de-barco"
+  ],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 30,
+  "title": "La Capitana Rubí",
+  "arc": 2,
+  "arcTitle": "Saga 2 · El Ejército Carmesí",
+  "kind": "Combate",
+  "level": 64,
+  "scene": "casa",
+  "sceneName": "Camino de costa a la salida del pueblo pesquero",
+  "team": [
+    {
+      "cardId": "shion",
+      "level": 64
+    },
+    {
+      "cardId": "shara",
+      "level": 64
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "capitana-rubi",
+      "level": 62,
+      "boss": true
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 62,
+      "boss": false
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 62,
+      "boss": false
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 62,
+      "boss": false
+    },
+    {
+      "cardId": "militar-carmesi",
+      "level": 62,
+      "boss": true
+    }
+  ],
+  "rewardStones": 35,
+  "rewardZeni": 2820,
+  "grantCards": [
+    "capitana-rubi"
+  ],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 31,
+  "title": "Volver al dojo",
+  "arc": 2,
+  "arcTitle": "Saga 2 · El Ejército Carmesí",
+  "kind": "Historia",
+  "level": 66,
+  "scene": "dojo",
+  "sceneName": "Dojo del Maestro Ren",
+  "team": [],
+  "enemies": [],
+  "rewardStones": 36,
+  "rewardZeni": 2900,
+  "grantCards": [],
+  "noBattle": true,
+  "measurementTurns": null
+},
+{
+  "id": 32,
+  "title": "El templo de la montaña",
+  "arc": 2,
+  "arcTitle": "Saga 2 · El Ejército Carmesí",
+  "kind": "Combate",
+  "level": 68,
+  "scene": "templo",
+  "sceneName": "Templo de los monjes en la montaña",
+  "team": [
+    {
+      "cardId": "shion",
+      "level": 68
+    },
+    {
+      "cardId": "shara",
+      "level": 68
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "monje-guardian",
+      "level": 66,
+      "boss": true
+    }
+  ],
+  "rewardStones": 37,
+  "rewardZeni": 2980,
+  "grantCards": [
+    "monje-guardian"
+  ],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 33,
+  "title": "El tren carmesí",
+  "arc": 2,
+  "arcTitle": "Saga 2 · El Ejército Carmesí",
+  "kind": "Combate",
+  "level": 70,
+  "scene": "laboratorio",
+  "sceneName": "Tren/base móvil carmesí en la llanura",
+  "team": [
+    {
+      "cardId": "shion",
+      "level": 70
+    },
+    {
+      "cardId": "shara",
+      "level": 70
+    },
+    {
+      "cardId": "daikon-libre",
+      "level": 70
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "soldado-carmesi",
+      "level": 68,
+      "boss": false
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 68,
+      "boss": false
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 68,
+      "boss": false
+    },
+    {
+      "cardId": "militar-carmesi",
+      "level": 68,
+      "boss": true
+    },
+    {
+      "cardId": "sargento-carmin",
+      "level": 68,
+      "boss": true
+    }
+  ],
+  "rewardStones": 38,
+  "rewardZeni": 3060,
+  "grantCards": [],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 34,
+  "title": "A-7",
+  "arc": 2,
+  "arcTitle": "Saga 2 · El Ejército Carmesí",
+  "kind": "Combate",
+  "level": 72,
+  "scene": "dojo",
+  "sceneName": "Bosque y claro junto al camino de vuelta al dojo",
+  "team": [
+    {
+      "cardId": "shion",
+      "level": 72
+    },
+    {
+      "cardId": "shara",
+      "level": 72
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "androide-a7",
+      "level": 70,
+      "boss": true
+    }
+  ],
+  "rewardStones": 39,
+  "rewardZeni": 3140,
+  "grantCards": [
+    "androide-a7"
+  ],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 35,
+  "title": "Entrenar sin sentirlos",
+  "arc": 2,
+  "arcTitle": "Saga 2 · El Ejército Carmesí",
+  "kind": "Historia",
+  "level": 74,
+  "scene": "playa",
+  "sceneName": "Isla Tortuga",
+  "team": [],
+  "enemies": [],
+  "rewardStones": 40,
+  "rewardZeni": 3220,
+  "grantCards": [],
+  "noBattle": true,
+  "measurementTurns": null
+},
+{
+  "id": 36,
+  "title": "La capital carmesí",
+  "arc": 2,
+  "arcTitle": "Saga 2 · El Ejército Carmesí",
+  "kind": "Combate",
+  "level": 76,
+  "scene": "capital",
+  "sceneName": "Capital bajo control del Ejército Carmesí",
+  "team": [
+    {
+      "cardId": "shion",
+      "level": 76
+    },
+    {
+      "cardId": "shara",
+      "level": 76
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "coronel-escarlata",
+      "level": 74,
+      "boss": true
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 74,
+      "boss": false
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 74,
+      "boss": false
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 74,
+      "boss": false
+    },
+    {
+      "cardId": "militar-carmesi",
+      "level": 74,
+      "boss": true
+    }
+  ],
+  "rewardStones": 41,
+  "rewardZeni": 3300,
+  "grantCards": [
+    "coronel-escarlata",
+    "militar-carmesi"
+  ],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 37,
+  "title": "El laboratorio del Doctor Óxido",
+  "arc": 2,
+  "arcTitle": "Saga 2 · El Ejército Carmesí",
+  "kind": "Combate",
+  "level": 78,
+  "scene": "laboratorio",
+  "sceneName": "Laboratorio secreto del Doctor Óxido",
+  "team": [
+    {
+      "cardId": "shion",
+      "level": 78
+    },
+    {
+      "cardId": "shara",
+      "level": 78
+    },
+    {
+      "cardId": "daikon-libre",
+      "level": 78
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "androide-a8",
+      "level": 76,
+      "boss": true
+    },
+    {
+      "cardId": "androide-a9",
+      "level": 76,
+      "boss": true
+    }
+  ],
+  "rewardStones": 42,
+  "rewardZeni": 3380,
+  "grantCards": [
+    "androide-a8",
+    "androide-a9",
+    "doctor-oxido"
+  ],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 38,
+  "title": "La bola del volcán",
+  "arc": 2,
+  "arcTitle": "Saga 2 · El Ejército Carmesí",
+  "kind": "Combate",
+  "level": 80,
+  "scene": "paramo",
+  "sceneName": "Zona volcánica",
+  "team": [
+    {
+      "cardId": "shion",
+      "level": 80
+    },
+    {
+      "cardId": "shara",
+      "level": 80
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "capitana-rubi",
+      "level": 78,
+      "boss": true
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 78,
+      "boss": false
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 78,
+      "boss": false
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 78,
+      "boss": false
+    },
+    {
+      "cardId": "militar-carmesi",
+      "level": 78,
+      "boss": true
+    }
+  ],
+  "rewardStones": 43,
+  "rewardZeni": 3460,
+  "grantCards": [],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 39,
+  "title": "Asalto al cuartel",
+  "arc": 2,
+  "arcTitle": "Saga 2 · El Ejército Carmesí",
+  "kind": "Combate",
+  "level": 82,
+  "scene": "capital",
+  "sceneName": "Cuartel general del Ejército Carmesí",
+  "team": [
+    {
+      "cardId": "shion",
+      "level": 82
+    },
+    {
+      "cardId": "shara",
+      "level": 82
+    },
+    {
+      "cardId": "daikon-libre",
+      "level": 82
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "coronel-escarlata",
+      "level": 80,
+      "boss": true
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 80,
+      "boss": false
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 80,
+      "boss": false
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 80,
+      "boss": false
+    },
+    {
+      "cardId": "militar-carmesi",
+      "level": 80,
+      "boss": true
+    }
+  ],
+  "rewardStones": 44,
+  "rewardZeni": 3540,
+  "grantCards": [
+    "rey-carmesi"
+  ],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 40,
+  "title": "El deseo del Rey",
+  "arc": 2,
+  "arcTitle": "Saga 2 · El Ejército Carmesí",
+  "kind": "Combate",
+  "level": 84,
+  "scene": "capital",
+  "sceneName": "Explanada de la fortaleza carmesí, ante la capital",
+  "team": [
+    {
+      "cardId": "shion",
+      "level": 84
+    },
+    {
+      "cardId": "shara",
+      "level": 84
+    },
+    {
+      "cardId": "daikon-libre",
+      "level": 84
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "soldado-carmesi",
+      "level": 82,
+      "boss": false
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 82,
+      "boss": false
+    },
+    {
+      "cardId": "soldado-carmesi",
+      "level": 82,
+      "boss": false
+    },
+    {
+      "cardId": "militar-carmesi",
+      "level": 82,
+      "boss": true
+    },
+    {
+      "cardId": "coronel-escarlata",
+      "level": 82,
+      "boss": true
+    }
+  ],
+  "rewardStones": 45,
+  "rewardZeni": 3620,
+  "grantCards": [],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 41,
+  "title": "Androide Cero",
+  "arc": 2,
+  "arcTitle": "Saga 2 · El Ejército Carmesí",
+  "kind": "Combate",
+  "level": 86,
+  "scene": "capital",
+  "sceneName": "Explanada de la fortaleza carmesí, bajo el cielo oscurecido",
+  "team": [
+    {
+      "cardId": "shion-ssjl-controlado",
+      "level": 90
+    },
+    {
+      "cardId": "shara",
+      "level": 86
+    },
+    {
+      "cardId": "daikon-libre",
+      "level": 86
+    }
+  ],
+  "enemies": [
+    {
+      "cardId": "androide-cero",
+      "level": 84,
+      "boss": true
+    }
+  ],
+  "rewardStones": 46,
+  "rewardZeni": 3700,
+  "grantCards": [
+    "androide-cero",
+    "shion-ssjl-controlado"
+  ],
+  "noBattle": false,
+  "measurementTurns": null
+},
+{
+  "id": 42,
+  "title": "El Naril",
+  "arc": 2,
+  "arcTitle": "Saga 2 · El Ejército Carmesí",
+  "kind": "Historia",
+  "level": 88,
+  "scene": "capital",
+  "sceneName": "Explanada de la fortaleza carmesí, ante el dragón y la multitud",
+  "team": [],
+  "enemies": [],
+  "rewardStones": 47,
+  "rewardZeni": 3780,
+  "grantCards": [
+    "naril",
+    "shenron"
+  ],
+  "noBattle": true,
+  "measurementTurns": null
+},
+{
+  "id": 43,
+  "title": "El deseo",
+  "arc": 2,
+  "arcTitle": "Saga 2 · El Ejército Carmesí",
+  "kind": "Historia",
+  "level": 90,
+  "scene": "capital",
+  "sceneName": "Círculo de piedra de la explanada, ante el dragón",
+  "team": [],
+  "enemies": [],
+  "rewardStones": 48,
+  "rewardZeni": 3860,
+  "grantCards": [],
+  "noBattle": true,
+  "measurementTurns": null
+},
+{
+  "id": 44,
+  "title": "Epílogo Saga 2",
+  "arc": 2,
+  "arcTitle": "Saga 2 · El Ejército Carmesí",
+  "kind": "Historia",
+  "level": 92,
+  "scene": "dojo",
+  "sceneName": "El dojo, al atardecer",
+  "team": [],
+  "enemies": [],
+  "rewardStones": 49,
+  "rewardZeni": 3940,
+  "grantCards": [
+    "daikon-rejuvenecido"
+  ],
+  "noBattle": true,
+  "measurementTurns": null
+}
 ];
 export const STORY_BATTLE_EVENTS: Record<number, StoryBattleEvent[]> = {};
 export const STORY_TOTAL = CHAPTERS.length;
