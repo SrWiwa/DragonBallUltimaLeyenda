@@ -211,7 +211,7 @@ export function CharacterArt({ card, heroName, displayName, rarityTier = 0, clas
   useEffect(() => { setLoadedSrc(""); }, [artKey]);
   // En combate, las figuras con giro usan su pose de pelea transparente
   // sobre el campo de batalla; el resto sigue con icono redondo.
-  const battleSlug = battleFigure && !artOverride ? giroSlug(card, heroGender) : undefined;
+  const battleSlug = battleFigure && !artOverride ? combateSlug(card, heroGender) : undefined;
   const [battleSrc, setBattleSrc] = useState("");
   useEffect(() => {
     setBattleSrc("");
@@ -328,7 +328,43 @@ export const GIRO_FIGURAS: Record<string, string> = {
   "saga1/shara": "shara",
   "saga1/glacier": "glacier",
   "saga1/daikon": "daikon",
+  "saga1/luchador-torneo-1": "luchador-torneo-1",
+  "saga1/luchador-torneo-2": "luchador-torneo-2",
+  "saga1/luchador-torneo-3": "luchador-torneo-3",
+  "saga1/publico-torneo": "publico-torneo",
+  "saga1/luchador-local-2": "luchador-local-2",
 };
+// Pose de combate transparente sobre el campo: todas las figuras con
+// combate.webp subido, tengan ya giro 360 o no.
+export const COMBATE_FIGURAS: Record<string, string> = {
+  "saga1/shion": "shion", "saga1/shara": "shara", "saga1/glacier": "glacier",
+  "saga1/daikon": "daikon", "saga1/daikon-vagabundo": "daikon-vagabundo",
+  "saga1/ren": "ren", "saga1/ryo": "ryo", "saga1/akira": "akira",
+  "saga1/genbu": "genbu", "saga1/zargon": "zargon", "saga1/bruk": "bruk",
+  "saga1/vex": "vex", "saga1/mira": "mira", "saga1/explorador1": "explorador1",
+  "saga1/explorador2": "explorador2", "saga1/legendario": "legendario",
+  "saga1/soldado-imperial-1": "soldado-imperial-1",
+  "saga1/soldado-imperial-2": "soldado-imperial-2",
+  "saga1/soldado-imperial-3": "soldado-imperial-3",
+  "saga1/guardia-glacier-1": "guardia-glacier-1",
+  "saga1/guardia-glacier-2": "guardia-glacier-2",
+  "saga1/monstruo-herido": "monstruo-herido",
+  "saga1/luchador-tramposo": "luchador-tramposo",
+  "saga1/aldeano-pueblo": "aldeano-pueblo",
+  "saga1/luchador-local-1": "luchador-local-1",
+  "saga1/luchador-local-2": "luchador-local-2",
+  "saga1/bandido-1": "bandido-1", "saga1/bandido-2": "bandido-2",
+  "saga1/anciana-carta": "anciana-carta", "saga1/hijo-anciana": "hijo-anciana",
+  "saga1/humano-ciudad-1": "humano-ciudad-1",
+  "saga1/humano-ciudad-2": "humano-ciudad-2",
+  "saga1/luchador-torneo-1": "luchador-torneo-1",
+  "saga1/luchador-torneo-2": "luchador-torneo-2",
+  "saga1/luchador-torneo-3": "luchador-torneo-3",
+  "saga1/publico-torneo": "publico-torneo",
+};
+export function combateSlug(card: CardDef, gender?: HeroGender): string | undefined {
+  return COMBATE_FIGURAS[heroArtKey(card, gender)];
+}
 export function giroSlug(card: CardDef, gender?: HeroGender): string | undefined {
   return GIRO_FIGURAS[heroArtKey(card, gender)];
 }
